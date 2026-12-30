@@ -23,6 +23,8 @@ import { localToday } from '../shared/today';
 import { EInvoice } from './e-invoice';
 import { InvoiceParticulars } from './invoice-particulars';
 import { InvoicePrint } from './invoice-print';
+import { InvoiceSeveral } from './invoice-several';
+import type { SeveralLine } from './invoice-several-rules';
 import { InvoiceVat, type VatConfirmed } from './invoice-vat';
 import { confirmedEarlier } from './invoice-vat-rules';
 import {
@@ -88,7 +90,7 @@ const text = (form: FormData, name: string): string => {
  */
 @Component({
   selector: 'flie-invoice',
-  imports: [RouterLink, EInvoice, InvoiceParticulars, InvoicePrint, InvoiceVat],
+  imports: [RouterLink, EInvoice, InvoiceParticulars, InvoicePrint, InvoiceSeveral, InvoiceVat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .invoice-actions {
@@ -489,6 +491,18 @@ const text = (form: FormData, name: string): string => {
               </form>
             </section>
 
+            @if (openWeeks().length + openMaterials().length + openOrders().length > 1) {
+              <flie-invoice-several
+                [weeks]="openWeeks()"
+                [materials]="openMaterials()"
+                [orders]="openOrders()"
+                [codes]="activeTaxCodes()"
+                [existing]="detail.lines.length"
+                [busy]="busy()"
+                [add]="addSeveral"
+              />
+            }
+
             <section class="card" aria-labelledby="invoice-header-heading">
               <h2 id="invoice-header-heading">{{ i18n.t('invoices.customerDetails') }}</h2>
               <form class="form" (submit)="saveHeader($event)">
@@ -769,6 +783,24 @@ export class InvoicePage implements OnInit {
       this.quotedQuantity.set('');
     });
   }
+
+  /** Adds the lines one by one, each on the draft's next version; how many the server took. */
+  protected readonly addSeveral = async (lines: readonly SeveralLine[]): Promise<number> => {
+    const detail = this.detail();
+    if (detail === null) return 0;
+    let taken = 0;
+    await this.run(async () => {
+      for (const line of lines) {
+        await this.api.send('POST', `/invoices/${detail.invoice.id}/lines`, {
+          id: crypto.randomUUID(),
+          version: detail.invoice.version + taken,
+          ...line.body,
+        });
+        taken += 1;
+      }
+    });
+    return taken;
+  };
 
   /** For a draft's line that bills a quotation line: billed so far beside quoted, or null. */
   protected quotedText(line: InvoiceLine): string | null {

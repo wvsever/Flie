@@ -321,3 +321,4 @@
 | [EV-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79](evidence/ev-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79.md#ev-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79) | A statement of hours with the pay slip (BC125) |
 | [EV-13e958cb-d3ce-4e06-8bc0-14ac07c52737](evidence/ev-13e958cb-d3ce-4e06-8bc0-14ac07c52737.md#ev-13e958cb-d3ce-4e06-8bc0-14ac07c52737) | Letters to a carrier and to a supplier by e-mail (BC116, BC124) |
 | [EV-729bdacf-1f38-4a99-8c32-a43ec11dbc3d](evidence/ev-729bdacf-1f38-4a99-8c32-a43ec11dbc3d.md#ev-729bdacf-1f38-4a99-8c32-a43ec11dbc3d) | Reminders for energy declarations and temporary contracts (BC101, BC121) |
+| [EV-3c8b026f-4398-4be0-9903-cb7df4c603d1](evidence/ev-3c8b026f-4398-4be0-9903-cb7df4c603d1.md#ev-3c8b026f-4398-4be0-9903-cb7df4c603d1) | Several lines on a draft invoice at once (BC96) |

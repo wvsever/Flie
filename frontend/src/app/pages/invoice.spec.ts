@@ -226,6 +226,95 @@ describe('invoice page', () => {
     expect(field('#line-price').value).toBe('50');
   });
 
+  it('adds several weeks and orders at once, and keeps what the server refused', async () => {
+    const { fixture, http, element } = await render(detail());
+    // One week alone needs no list of several.
+    expect(element.querySelector('flie-invoice-several')).toBeNull();
+    const [week] = SOURCES.weeks;
+    if (week === undefined) throw new Error('week missing');
+    const sources: BillableSources = {
+      ...SOURCES,
+      weeks: [week, { ...week, workerId: 'w2', workerName: 'Sam (synthetic)', billedMinutes: 0 }],
+      workOrders: [
+        {
+          id: 'o1',
+          title: 'Replace the gutter',
+          plannedOn: '2026-06-10',
+          state: 'accepted',
+          signedVersion: 1,
+          billedOn: null,
+        },
+      ],
+    };
+    const reload = async (version: number, billable: BillableSources): Promise<void> => {
+      http.expectOne(`/api/v1/invoices/${ID}`).flush(detail({ version }));
+      http.expectOne('/api/v1/invoices').flush(OVERVIEW);
+      await settle(fixture);
+      http.expectOne('/api/v1/projects/p1/billable').flush(billable);
+      await settle(fixture);
+    };
+    const field = (id: string): HTMLInputElement => {
+      const input = element.querySelector<HTMLInputElement>(`[id="several-${id}"]`);
+      if (input === null) throw new Error(`${id} missing`);
+      return input;
+    };
+    const type = (id: string, value: string): void => {
+      field(id).value = value;
+      field(id).dispatchEvent(new Event('input'));
+    };
+    const add = async (): Promise<void> => {
+      element.querySelector<HTMLFormElement>('flie-invoice-several form')?.requestSubmit();
+      await settle(fixture);
+    };
+    // Any change reads the billable work again.
+    element.querySelector<HTMLInputElement>('#line-price')?.setAttribute('value', '45');
+    element.querySelector<HTMLFormElement>('#invoice-add-heading ~ form')?.requestSubmit();
+    await settle(fixture);
+    http
+      .expectOne(`/api/v1/invoices/${ID}/lines`)
+      .flush({ line: {}, invoice: {}, replayed: false });
+    await settle(fixture);
+    await reload(3, sources);
+
+    await add();
+    expect(element.querySelector('flie-invoice-several [role=alert]')?.textContent).toContain(
+      'Fill in at least one field',
+    );
+    element.querySelector<HTMLButtonElement>('flie-invoice-several button[type=button]')?.click();
+    await settle(fixture);
+    expect(field('week/w1/2026-06-08').value).toBe('28:00');
+    expect(field('week/w2/2026-06-08').value).toBe('38:00');
+    await add();
+    expect(field('rate').getAttribute('aria-invalid')).toBe('true');
+    type('rate', '45');
+    type('week/w2/2026-06-08', '20');
+    type('order/o1', '350');
+    await add();
+    const first = http.expectOne(`/api/v1/invoices/${ID}/lines`);
+    expect(first.request.body).toMatchObject({ version: 3, workerId: 'w1', minutes: 1680 });
+    first.flush({ line: {}, invoice: {}, replayed: false });
+    await settle(fixture);
+    const second = http.expectOne(`/api/v1/invoices/${ID}/lines`);
+    expect(second.request.body).toMatchObject({ version: 4, workerId: 'w2', minutes: 1200 });
+    second.flush({ line: {}, invoice: {}, replayed: false });
+    await settle(fixture);
+    const third = http.expectOne(`/api/v1/invoices/${ID}/lines`);
+    expect(third.request.body).toMatchObject({ version: 5, kind: 'fixed', workOrderId: 'o1' });
+    third.flush(
+      { error: { code: 'CONFLICT', reason: 'already-billed' } },
+      { status: 409, statusText: 'Conflict' },
+    );
+    await settle(fixture);
+    await reload(5, {
+      ...sources,
+      weeks: [{ ...week, workerId: 'w2', workerName: 'Sam (synthetic)', billedMinutes: 1200 }],
+    });
+    // The second worker's 20 hours are on the draft, so they are not offered a second time.
+    expect(field('week/w2/2026-06-08').value).toBe('');
+    expect(field('order/o1').value).toBe('350');
+    expect(element.querySelector('.notice-error')).not.toBeNull();
+  });
+
   it('names a missing approval of extra work, and adds every unbilled line of the quotation', async () => {
     const { fixture, http, answer, element } = await render(detail());
     const [first] = SOURCES.quotationLines;

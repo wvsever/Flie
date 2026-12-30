@@ -14609,6 +14609,21 @@ export const pagesEn = {
   'invoices.extraApproved': 'Extra work: the customer approved version {version} on {day}.',
   'invoices.extraMissing':
     'Extra work: no approval by the customer is recorded for version {version}. You can still bill it.',
+  'invoiceSeveral.title': 'Add several at once',
+  'invoiceSeveral.hint':
+    'Fill in what you want to bill. A field you leave empty is not added. Flie proposes no price.',
+  'invoiceSeveral.weeks': 'Approved hours to bill',
+  'invoiceSeveral.weeksHint':
+    'A week holds all approved hours of that worker, also those on another project. Lower the hours if part belongs elsewhere.',
+  'invoiceSeveral.rate': 'Rate per hour for all these hours, in euro',
+  'invoiceSeveral.fill': 'Fill in all hours left',
+  'invoiceSeveral.materials': 'Material: price per unit, in euro',
+  'invoiceSeveral.orders': 'Accepted work orders: price for the whole order, in euro',
+  'invoiceSeveral.ordersHint':
+    'Don’t bill hours or material and the whole order for the same work.',
+  'invoiceSeveral.tax': 'Tax code for all of these',
+  'invoiceSeveral.add': 'Add what I filled in',
+  'invoiceSeveral.nothing': 'Fill in at least one field.',
   'invoices.addWhole': 'Add all {count} unbilled lines of “{title}”',
   'sitePermits.file.add': 'Add the permit as a PDF (at most 5 MB)',
   'sitePermits.file.replace': 'Replace the PDF',
