@@ -3,6 +3,7 @@ import { Api, ApiError } from '../api/api';
 import { Session } from '../session/session.service';
 import { DEVICE_STORE } from './device-store.token';
 import { PhotoQueue } from './photo-queue';
+import { SignalBack } from './signal-back';
 import { queuedAction, workOrderIdOf } from './work-order-queue';
 
 export type OutboxState = 'pending' | 'rejected';
@@ -33,10 +34,6 @@ export interface OutboxAction {
  * on the device and can be sent again (a replay if the server got it).
  */
 export const SEND_TIMEOUT_MS = 10_000;
-
-/** For this long after the signal came back, a send that failed is tried again every second. */
-const JUST_BACK_MS = 5_000;
-const AGAIN_MS = 1_000;
 
 export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected' | 'throttled';
 
@@ -77,17 +74,13 @@ export class Outbox {
   private readonly api = inject(Api);
   private readonly session = inject(Session);
   private readonly device = inject(DEVICE_STORE);
+  private readonly signal = inject(SignalBack);
   private readonly photos = inject(PhotoQueue);
 
   private readonly items = signal<OutboxAction[]>([]);
   private running: Promise<SyncOutcome> | null = null;
   private again: Promise<SyncOutcome> | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
-  private backAt = 0;
-
-  constructor() {
-    window.addEventListener('online', () => (this.backAt = Date.now()));
-  }
 
   /** Only the signed-in member's actions; other accounts' drafts stay hidden. */
   readonly actions = computed(() => {
@@ -201,9 +194,14 @@ export class Outbox {
    */
   sync(): Promise<SyncOutcome> {
     if (this.running === null) {
-      this.running = this.runUntilBack().finally(() => {
-        this.running = null;
-      });
+      this.running = this.signal
+        .send(
+          () => this.run(),
+          (outcome) => outcome === 'offline',
+        )
+        .finally(() => {
+          this.running = null;
+        });
       return this.running;
     }
     // The caller hears what happened to its actions: the follow-up's outcome, or the current
@@ -214,18 +212,6 @@ export class Outbox {
       return second === 'idle' ? first : second;
     });
     return this.again;
-  }
-
-  /**
-   * A browser says that the signal is back a moment before its network answers. A send that fails
-   * in that moment would wait until somebody opens the page again.
-   */
-  private async runUntilBack(): Promise<SyncOutcome> {
-    for (;;) {
-      const outcome = await this.run();
-      if (outcome !== 'offline' || Date.now() - this.backAt > JUST_BACK_MS) return outcome;
-      await new Promise((resolve) => setTimeout(resolve, AGAIN_MS));
-    }
   }
 
   private async run(): Promise<SyncOutcome> {

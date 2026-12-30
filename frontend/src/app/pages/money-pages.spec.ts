@@ -469,6 +469,32 @@ describe('SupplierToPay', () => {
     await settle(page.fixture);
     expect(page.text('[role=alert]')).toContain('more than is left of that payment');
   });
+
+  it('records that the supplier paid a credit note back', async () => {
+    const note = invoice({ id: 's2', kind: 'credit-note', number: 'CN-1', openCents: 30_000 });
+    const page = await render(
+      SupplierToPay,
+      ['/withholding-checks', checks('clear')],
+      [
+        '/supplier-invoices-to-pay',
+        all({ documents: [note], payments: [payment('p1', 30_000, 'CN-1')] }),
+      ],
+    );
+    page.click('The supplier paid back credit note CN-1');
+    // Only a day and an amount: a payment of the company does not settle a credit note.
+    expect(page.root.querySelector('#settle-source')).toBeNull();
+    page.click('Record');
+    const request = page.http.expectOne({
+      method: 'POST',
+      url: `${API}/supplier-invoices/s2/settlements`,
+    });
+    expect(request.request.body).toMatchObject({
+      paymentId: null,
+      creditNoteId: null,
+      paidOn: TODAY,
+      amountCents: 30_000,
+    });
+  });
 });
 
 describe('Bankruptcies', () => {

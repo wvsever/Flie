@@ -10465,7 +10465,7 @@ export const pagesNl: PageMessages = {
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
   'toPay.heldBack': 'Je houdt hiervan {amount} in tot de vrijgave.',
   'toPay.openCredit':
-    'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor u de rest betaalt.',
+    'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor je de rest betaalt. Betaalde de leverancier ze terug? Noteer ook dat daar.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',
   'toPay.receipt':
     'Lijkt op een bonnetje dat een werknemer indiende: {day}, {amount}. Kijk na dat het niet twee keer betaald wordt.',
@@ -10485,6 +10485,14 @@ export const pagesNl: PageMessages = {
   'toPay.by.payment': '{amount} met de betaling van {day}',
   'toPay.by.day': '{amount} betaald op {day}',
   'toPay.by.credit': '{amount} met creditnota {number}',
+  'toPay.by.refund': '{amount} door de leverancier terugbetaald op {day}',
+  'toPay.refund.paid': 'Terugbetaald',
+  'toPay.refund.paidNamed': 'De leverancier betaalde creditnota {number} terug',
+  'toPay.refund.paidOn': 'Terugbetaald op',
+  'toPay.refund.amount': 'Terugbetaald bedrag, in euro',
+  'toPay.refund.amountHint': 'Met btw. Wat overblijft, kun je nog met een factuur verrekenen.',
+  'toPay.refund.save': 'Noteren',
+  'toPay.refund.saved': 'Genoteerd.',
   'toPay.by.cancelled': 'De betaling van {day} is later geschrapt en telt niet mee',
   'toPay.undo': 'Ontkoppelen',
   'toPay.undoNamed': 'Ontkoppelen: {link}',

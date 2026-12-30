@@ -207,8 +207,36 @@ describe('what settled a supplier invoice', () => {
     ]);
     expect((await settle(id, link({ creditNoteId: note, amountCents: 30_000 }))).status).toBe(201);
     expect(await open()).toEqual({ [id]: 70_000, [note]: 0 });
-    // Nothing settles a credit note itself.
-    expect((await settle(note, link({ paidOn: today }))).status).toBe(404);
+    // Nothing is left of it to pay back.
+    expect(await reasonOf(await settle(note, link({ paidOn: today, amountCents: 1 })))).toEqual([
+      422,
+      'amountCents',
+      'over-credit-note',
+    ]);
+  });
+
+  it('closes a credit note that the supplier paid back, in part or whole', async () => {
+    const id = await document();
+    const note = await document({ kind: 'credit-note', netCents: 30_000, dueOn: null });
+    const paid = await payment();
+    for (const source of [{ paymentId: paid }, { creditNoteId: note }])
+      expect(await reasonOf(await settle(note, link({ ...source, amountCents: 1_000 })))).toEqual([
+        422,
+        'paidOn',
+        'refund-day',
+      ]);
+    const back = link({ paidOn: today, amountCents: 20_000 });
+    expect((await settle(note, back)).status).toBe(201);
+    expect((await settle(note, back)).status).toBe(200);
+    expect(await open()).toEqual({ [id]: 100_000, [note]: 10_000 });
+    // What was paid back can no longer be set off against an invoice.
+    expect(
+      await reasonOf(await settle(id, link({ creditNoteId: note, amountCents: 10_001 }))),
+    ).toEqual([422, 'amountCents', 'over-credit-note']);
+    expect((await settle(id, link({ creditNoteId: note, amountCents: 10_000 }))).status).toBe(201);
+    expect(await open()).toEqual({ [id]: 90_000, [note]: 0 });
+    expect((await remove(back.id)).status).toBe(200);
+    expect(await open()).toEqual({ [id]: 90_000, [note]: 20_000 });
   });
 
   it('refuses what cannot be right', async () => {

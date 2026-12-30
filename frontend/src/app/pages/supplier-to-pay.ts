@@ -160,9 +160,9 @@ import type { WithholdingListing } from './withholding-check-rules';
                     </span>
                   }
                 </div>
-                @if (item.kind === 'invoice' && item.openCents > 0) {
+                @if (item.openCents > 0) {
                   <div class="row-actions">
-                    @if (known().has(item.companyNumber)) {
+                    @if (item.kind === 'invoice' && known().has(item.companyNumber)) {
                       <button
                         type="button"
                         class="btn btn-secondary"
@@ -178,36 +178,38 @@ import type { WithholdingListing } from './withholding-check-rules';
                       type="button"
                       class="btn btn-secondary"
                       [attr.aria-expanded]="opened() === item.id"
-                      [attr.aria-label]="i18n.t('toPay.paidNamed', { number: item.number })"
+                      [attr.aria-label]="i18n.t(own(item, 'paidNamed'), { number: item.number })"
                       (click)="toggle(item)"
                     >
-                      {{ i18n.t('toPay.paid') }}
+                      {{ i18n.t(own(item, 'paid')) }}
                     </button>
                   </div>
                 }
                 @if (opened() === item.id) {
                   <div class="panel">
                     <form class="form" (submit)="settle($event, item)">
-                      <div class="field">
-                        <label class="field-label" for="settle-source">{{
-                          i18n.t('toPay.source')
-                        }}</label>
-                        <select id="settle-source" (change)="pick($any($event.target).value)">
-                          @for (option of sources(); track option.value) {
-                            <option
-                              [value]="option.value"
-                              [selected]="option.value === source()?.value"
-                            >
-                              {{ sourceText(option) }}
-                            </option>
-                          }
-                        </select>
-                      </div>
+                      @if (item.kind === 'invoice') {
+                        <div class="field">
+                          <label class="field-label" for="settle-source">{{
+                            i18n.t('toPay.source')
+                          }}</label>
+                          <select id="settle-source" (change)="pick($any($event.target).value)">
+                            @for (option of sources(); track option.value) {
+                              <option
+                                [value]="option.value"
+                                [selected]="option.value === source()?.value"
+                              >
+                                {{ sourceText(option) }}
+                              </option>
+                            }
+                          </select>
+                        </div>
+                      }
                       <div class="form-row">
                         @if (source()?.value === 'day') {
                           <div class="field grow">
                             <label class="field-label" for="settle-day">{{
-                              i18n.t('toPay.paidOn')
+                              i18n.t(own(item, 'paidOn'))
                             }}</label>
                             <input
                               id="settle-day"
@@ -221,7 +223,7 @@ import type { WithholdingListing } from './withholding-check-rules';
                         }
                         <div class="field grow">
                           <label class="field-label" for="settle-amount">{{
-                            i18n.t('toPay.amount')
+                            i18n.t(own(item, 'amount'))
                           }}</label>
                           <input
                             id="settle-amount"
@@ -233,7 +235,7 @@ import type { WithholdingListing } from './withholding-check-rules';
                             (input)="change(amount, $any($event.target).value)"
                           />
                           <span id="settle-amount-hint" class="muted small">{{
-                            i18n.t('toPay.amountHint')
+                            i18n.t(own(item, 'amountHint'))
                           }}</span>
                         </div>
                       </div>
@@ -242,7 +244,7 @@ import type { WithholdingListing } from './withholding-check-rules';
                         class="btn btn-primary"
                         [disabled]="busy() || !complete()"
                       >
-                        {{ i18n.t('toPay.save') }}
+                        {{ i18n.t(own(item, 'save')) }}
                       </button>
                     </form>
                   </div>
@@ -327,6 +329,13 @@ export class SupplierToPay implements OnInit {
   protected groupKey(group: Group): MessageKey {
     return `toPay.group.${group}`;
   }
+  /** The form says other things of a credit note, which the supplier paid back. */
+  protected own(
+    { kind }: PayableDocument,
+    name: 'paid' | 'paidNamed' | 'paidOn' | 'amount' | 'amountHint' | 'save',
+  ): MessageKey {
+    return kind === 'invoice' ? `toPay.${name}` : `toPay.refund.${name}`;
+  }
   /** What the office knows when it would pay today. */
   protected advice(item: PayableDocument): readonly { kind: AdviceKind; text: string }[] {
     const checks = this.checks();
@@ -377,6 +386,8 @@ export class SupplierToPay implements OnInit {
     };
     if (link.cancelled) return this.i18n.t('toPay.by.cancelled', params);
     if (link.creditNoteId !== null) return this.i18n.t('toPay.by.credit', params);
+    const settled = this.listed()?.documents.find(({ id }) => id === link.invoiceId);
+    if (settled?.kind === 'credit-note') return this.i18n.t('toPay.by.refund', params);
     return this.i18n.t(link.paymentId === null ? 'toPay.by.day' : 'toPay.by.payment', params);
   }
 
@@ -438,7 +449,10 @@ export class SupplierToPay implements OnInit {
         amountCents: parseAmountCents(this.amount()),
       });
       this.opened.set(null);
-      this.message.set({ text: this.i18n.t('toPay.saved'), error: false });
+      this.message.set({
+        text: this.i18n.t(item.kind === 'invoice' ? 'toPay.saved' : 'toPay.refund.saved'),
+        error: false,
+      });
     });
   }
 

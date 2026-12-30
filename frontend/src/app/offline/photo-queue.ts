@@ -1,6 +1,7 @@
 import { Injectable, InjectionToken, computed, inject, signal } from '@angular/core';
 import { Session } from '../session/session.service';
 import { DEVICE_STORE } from './device-store.token';
+import { SignalBack } from './signal-back';
 
 const PREFIX = 'photo:';
 
@@ -106,6 +107,7 @@ export class PhotoQueue {
   private readonly uploader = inject(PHOTO_UPLOADER);
   private readonly session = inject(Session);
   private readonly device = inject(DEVICE_STORE);
+  private readonly signal = inject(SignalBack);
   private readonly items = signal<QueuedPhoto[]>([]);
   /** Upload progress per photo id, 0–100, while sending. */
   readonly progress = signal<ReadonlyMap<string, number>>(new Map());
@@ -174,9 +176,13 @@ export class PhotoQueue {
     if (item === undefined) return false;
     this.setProgress(id, 0);
     try {
-      const result = await this.uploader(uploadPath(item), item.blob, (percent) => {
-        this.setProgress(id, percent);
-      });
+      const result = await this.signal.send(
+        () =>
+          this.uploader(uploadPath(item), item.blob, (percent) => {
+            this.setProgress(id, percent);
+          }),
+        ({ status }) => status === 0 || status >= 500,
+      );
       if (result.status === 200 || result.status === 201) {
         await this.remove(id);
         return true;

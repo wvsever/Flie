@@ -16523,10 +16523,11 @@ paths:
       - $ref: '#/components/parameters/Id'
     post:
       operationId: settleSupplierInvoice
-      summary: Link a recorded payment, a credit note or a day of payment to an invoice (administrators).
+      summary: Link a recorded payment, a credit note or a day of payment to an invoice, or a day of refund to a credit note (administrators).
       description: >-
         Exactly one of paymentId, creditNoteId and paidOn is given (422 one-source). 422 other-company, over-payment,
-        over-credit-note or over-invoice when the link does not fit; 409 already-settled when somebody linked it first. The
+        over-credit-note or over-invoice when the link does not fit. A credit note takes only paidOn, the day the supplier
+        paid it back (422 refund-day). 409 already-settled when somebody linked it first. The
         browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused.
       requestBody:
         required: true

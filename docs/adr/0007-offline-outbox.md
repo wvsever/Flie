@@ -35,4 +35,4 @@ A browser reports that the signal is back a moment before its network answers. T
 
 - **For five seconds after the signal comes back,** a send that failed is tried again every second. The server treats a repeat of the same action as a replay, so nothing is recorded twice.
 - **After that a failed send waits,** as before, for the next page, tap or reconnect.
-- **Not changed:** photos have a queue of their own, without this second try.
+- **Photos** have a queue of their own; it tries again in the same way.

@@ -96,6 +96,29 @@ describe('PhotoQueue', () => {
     expect(states[second.id]).toEqual(['failed', 'not-in-progress']);
   });
 
+  it('tries again when the signal has only just come back', async () => {
+    const { queue } = setUp();
+    const item = await queue.add('o1', photo());
+    if (item === 'full') throw new Error('full');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] });
+    try {
+      window.dispatchEvent(new Event('online'));
+      // The service worker answers 504 for a network that is not there yet.
+      answers = [
+        { status: 0, body: null },
+        { status: 504, body: null },
+        { status: 201, body: {} },
+      ];
+      const upload = queue.upload(item.id);
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect(await upload).toBe(true);
+      expect(sent).toHaveLength(3);
+      expect(queue.mine()).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('keeps a photo waiting when the server says there were too many requests', async () => {
     const { queue } = setUp();
     const item = await queue.add('o1', photo());

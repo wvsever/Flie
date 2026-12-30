@@ -1,6 +1,7 @@
 /**
  * What settled a supplier's invoice (BC70, ADR 0135): a payment recorded in Flie, a credit note, or
- * a payment on a typed day. A record of what a person linked: Flie pays nothing, prepares no
+ * a payment on a typed day. A credit note that the supplier paid back is settled by a typed day of
+ * its own. A record of what a person linked: Flie pays nothing, prepares no
  * transfer and gives no payment instruction. Pure functions, no I/O.
  */
 import { EARLIEST_PAYMENT } from './counterparty-payments';

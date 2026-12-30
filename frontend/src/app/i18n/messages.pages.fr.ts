@@ -10567,7 +10567,7 @@ export const pagesFr: PageMessages = {
     'Le dernier contrôle signalait une obligation de retenue. Ouvrez « Avant de payer » pour les montants.',
   'toPay.heldBack': 'Vous retenez {amount} de ce montant jusqu’à la libération.',
   'toPay.openCredit':
-    'La note de crédit {number} de ce fournisseur a encore {amount} à déduire. Choisissez « Payée » sous Factures fournisseurs à payer et liez-la avant de payer le reste.',
+    'La note de crédit {number} de ce fournisseur a encore {amount} à déduire. Choisissez « Payée » sous Factures fournisseurs à payer et liez-la avant de payer le reste. Le fournisseur l’a remboursée ? Notez-le aussi là.',
   'toPay.notApproved': 'Pas encore approuvée par rapport à la commande.',
   'toPay.receipt':
     'Ressemble à un ticket remis par un travailleur : {day}, {amount}. Vérifiez que l’achat n’est pas payé deux fois.',
@@ -10587,6 +10587,14 @@ export const pagesFr: PageMessages = {
   'toPay.by.payment': '{amount} par le paiement du {day}',
   'toPay.by.day': '{amount} payés le {day}',
   'toPay.by.credit': '{amount} par la note de crédit {number}',
+  'toPay.by.refund': '{amount} remboursés par le fournisseur le {day}',
+  'toPay.refund.paid': 'Remboursée',
+  'toPay.refund.paidNamed': 'Le fournisseur a remboursé la note de crédit {number}',
+  'toPay.refund.paidOn': 'Remboursée le',
+  'toPay.refund.amount': 'Montant remboursé, en euros',
+  'toPay.refund.amountHint': 'TVA comprise. Le reste peut encore être imputé sur une facture.',
+  'toPay.refund.save': 'Noter',
+  'toPay.refund.saved': 'Noté.',
   'toPay.by.cancelled': 'Le paiement du {day} a été annulé et ne compte pas',
   'toPay.undo': 'Délier',
   'toPay.undoNamed': 'Délier : {link}',
