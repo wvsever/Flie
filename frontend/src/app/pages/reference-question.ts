@@ -39,7 +39,9 @@ import type { FinishedProject } from './reference-rules';
         </p>
       </section>
     }
-    <p role="status">{{ message() }}</p>
+    @if (message() !== '') {
+      <p role="status">{{ message() }}</p>
+    }
   `,
 })
 export class ReferenceQuestion {
