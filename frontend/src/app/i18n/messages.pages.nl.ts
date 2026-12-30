@@ -10706,6 +10706,12 @@ export const pagesNl: PageMessages = {
     'Zit al in een vroeger bestand: {numbers}. Heeft de bank dat bestand, dan betaal je twee keer. Toch een nieuw bestand maken?',
   'bankruptcy.title': 'Faillissement van een klant of onderaannemer',
   'bankruptcy.hint': 'Wat er nog openstaat en ten laatste wanneer je je schuldvordering aangeeft.',
+  'bankruptcy.warningPay':
+    'Je houdt een open faillissementsdossier bij over dit bedrijf, met een vonnis van {day}. Vanaf die dag beheert de curator de zaken, en een betaling aan het bedrijf zelf telt niet tegenover de boedel (art. XX.110). Vraag de curator op welke rekening je betaalt. Is het bedrijf jou ook geld schuldig? Vraag je advocaat eerst naar schuldvergelijking.',
+  'bankruptcy.warningCollect':
+    'Je houdt een open faillissementsdossier bij over dit bedrijf, met een vonnis van {day}. Vanaf die dag beheert de curator de zaken (art. XX.110). Schrijf naar de curator en geef je schuldvordering aan: met een herinnering aan het bedrijf doe je geen van beide.',
+  'bankruptcy.warningFailed':
+    'Flie kon niet nagaan of je een faillissementsdossier over dit bedrijf bijhoudt.',
   'bankruptcy.off':
     'Dit bedrijf houdt geen dossiers over faillissementen bij in Flie. Een beheerder kan het inschakelen bij',
   'bankruptcy.never':

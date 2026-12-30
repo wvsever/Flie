@@ -40,3 +40,20 @@ Entering the claim in the court's register, looking up bankruptcies, the open re
 ## Amendment: open complaints (24 December 2026)
 
 Open complaints of BC64 can be added for a subcontractor and are named for a customer ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: a warning before a payment or a reminder (30 December 2026)
+
+Accepted by the agent. The office could keep a bankruptcy file about a company and still pay that company, or send it a reminder, because no other page knew of the file.
+
+- **Where:** beside the chosen company on **Before a payment**, a ticked invoice on **Payment file**, a supplier invoice being recorded, and an opened invoice under **Paid and late invoices**. It names the day of the judgment and links to the files.
+- **It blocks nothing** and changes no amount. It speaks of open files only, and only while the choice `bankruptcyFiles` is on.
+- **Matched** by company number when both have one, otherwise by the same name. The same name under another number is another company.
+- **Only what the office recorded.** Flie looks up no bankruptcies, so no warning says nothing about a company. When Flie could not look, it says so.
+- **Less than a file:** `GET /bankruptcy-files/parties` gives administrators the number, the name and the day of the judgment. It is audited as a reading of the files, because a name can be a sole trader's.
+- No migration and no new personal data.
+
+How the text is read (Economic Law Code, art. XX.110, §§ 1 and 2, `economic-law-code-2013`): from the day of the judgment the bankrupt party no longer manages its goods, and payments made to it from that day cannot be invoked against the estate. So the warning says to ask the trustee which account to pay to, and to write to the trustee instead of sending a reminder. Set-off is left to a lawyer. This is an AI reading; no lawyer checked it.
+
+Not built: the warning on the list of supplier invoices to pay and on the bank-file pages.
+
+Evidence: [EV-82bac8ed-f1e6-45ea-8051-bb89e1c428c6](../evidence/ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6.md).

@@ -77,6 +77,29 @@ export interface OwedInvoice {
 
 const plain = (name: string): string => name.trim().toLowerCase().replace(/\s+/g, ' ');
 
+/** An open file as the warning reads it. */
+export type BankruptParty = Pick<BankruptcyFile, 'companyNumber' | 'partyName' | 'judgmentOn'>;
+
+/** The ten digits of a Belgian company or VAT number, or null when it is something else. */
+const tenDigits = (number: string | null): string | null =>
+  /^(?:BE)?(\d{10})$/i.exec((number ?? '').replace(/[\s.]/g, ''))?.[1] ?? null;
+
+/** The open file about this company: by number when both have one, by name otherwise. */
+export function bankruptcyOf(
+  party: { readonly companyNumber: string | null; readonly name: string },
+  files: readonly BankruptParty[],
+): BankruptParty | null {
+  const number = tenDigits(party.companyNumber);
+  const name = plain(party.name);
+  return (
+    files.find((file) =>
+      number !== null && file.companyNumber !== null
+        ? file.companyNumber === number
+        : name !== '' && plain(file.partyName) === name,
+    ) ?? null
+  );
+}
+
 /** The invoices to this party that have no line yet. */
 export function owedBy(
   partyName: string,

@@ -87,7 +87,8 @@ describe('interest and costs on a late invoice', () => {
       const text = page.root.querySelector<HTMLTextAreaElement>('#late-claim-text')?.value ?? '';
       expect(text).toContain('Interest at 10.5%');
     }
-    // The page only asks whether letters can be e-mailed (ADR 0190).
+    // The page only asks whether letters can be e-mailed (ADR 0190), and about a bankruptcy.
+    await page.answer('/bankruptcy-files/parties', { parties: [] });
     page.http.expectOne({
       method: 'GET',
       url: '/api/v1/letter-mails?kind=payment-reminder&subjectId=i1',
@@ -491,6 +492,7 @@ describe('PaymentFilePage', () => {
     await page.answer('/payment-holds/companies', {
       companies: claims === 0 ? [] : [{ companyNumber: '0876543270', claims }],
     });
+    await page.answer('/bankruptcy-files/parties', { parties: [] });
   };
   const read = async (blob: Blob | undefined): Promise<string> => (await blob?.text()) ?? '';
 

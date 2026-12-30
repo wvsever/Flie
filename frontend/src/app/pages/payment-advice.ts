@@ -15,6 +15,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import { formatCompanyNumber } from './chain';
+import { BankruptcyWarning } from './bankruptcy-warning';
 import { ClaimWarning } from './claim-warning';
 import { isDay, paymentAdvice, type AdviceKind } from './payment-advice-rules';
 import {
@@ -39,7 +40,7 @@ const HISTORY_LIMIT = 200;
  */
 @Component({
   selector: 'flie-payment-advice',
-  imports: [ClaimWarning, RouterLink, WithholdingProposal],
+  imports: [BankruptcyWarning, ClaimWarning, RouterLink, WithholdingProposal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .advice {
@@ -123,6 +124,11 @@ const HISTORY_LIMIT = 200;
         </form>
       }
 
+      <flie-bankruptcy-warning
+        side="pay"
+        [companyNumber]="chosen()?.companyNumber ?? null"
+        [name]="chosen()?.name ?? ''"
+      />
       <flie-claim-warning [companyNumber]="chosen()?.companyNumber ?? null" />
 
       @if (historyNeeded() !== null) {
