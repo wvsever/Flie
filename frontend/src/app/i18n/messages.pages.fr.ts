@@ -11682,13 +11682,19 @@ export const pagesFr: PageMessages = {
   'vehicleCosts.source.open': 'Partir d’une facture ou d’un ticket dans Flie',
   'vehicleCosts.source.label': 'Facture ou ticket',
   'vehicleCosts.source.hint':
-    'De la dernière année. Cela remplit le formulaire ci-dessous ; vous choisissez le véhicule et le type, et vérifiez le montant. Pour une facture qui couvre plusieurs véhicules, indiquez la part de chacun.',
+    'De la dernière année. Cela remplit le formulaire ci-dessous ; vous choisissez le véhicule et le type, et vérifiez le montant. Pour une facture qui couvre plusieurs véhicules, indiquez la part du premier ; après l’enregistrement, Flie remplit le reste pour le suivant.',
   'vehicleCosts.source.invoices': 'Factures de fournisseurs, sans TVA',
   'vehicleCosts.source.receipts': 'Tickets approuvés, montant payé',
   'vehicleCosts.source.none':
     'Aucune facture de fournisseur ni ticket approuvé de la dernière année.',
   'vehicleCosts.source.noSupplier': 'aucun fournisseur noté',
   'vehicleCosts.source.recorded': 'semble déjà noté',
+  'vehicleCosts.source.partly': 'dont {amount} déjà noté',
+  'vehicleCosts.source.filledRest':
+    'Rempli ci-dessous : {source}. Le montant est ce qui reste : {amount}.',
+  'vehicleCosts.source.left': '{amount} de {invoice} n’est pas encore attribué à un véhicule.',
+  'vehicleCosts.source.divided': '{invoice} est maintenant entièrement attribuée à des véhicules.',
+  'vehicleCosts.source.next': 'Remplir le reste pour un autre véhicule',
   'vehicleCosts.source.incomplete': 'Tous les tickets ne sont pas affichés : il y en a trop.',
   'vehicleCosts.source.filled': 'Rempli ci-dessous : {source}.',
   'vehicleCosts.source.filledReceipt':

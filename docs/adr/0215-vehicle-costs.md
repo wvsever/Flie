@@ -49,4 +49,15 @@ On **What vehicles cost** an administrator can start a line from what Flie alrea
 - **Nothing is linked**, on purpose: one invoice can cover several vehicles, so it can be chosen again for the next one, with that vehicle's share. A choice that has a line of the same day with the same supplier and number says it looks recorded already; a receipt without a supplier is compared by its amount. It is a hint, and blocks nothing.
 - No migration, no new route and no new personal data.
 
-Not built: dividing an invoice over vehicles in one action, and comparing a receipt with a supplier invoice here (**Supplier invoices** does that).
+Not built: comparing a receipt with a supplier invoice here (**Supplier invoices** does that).
+
+## Amendment, 30 December 2026: one invoice over several vehicles
+
+A leasing company or fuel card often sends one invoice for all vans. The office had to work out itself what was left for the next one. Now the list says how much of an invoice is recorded already, and choosing it again fills in **what is left**, with the kind of a line saved before. After a line is saved, the page says what is not with a vehicle yet, with a button for the next vehicle, or that the whole invoice is divided.
+
+- **Still nothing is linked.** The lines of the same day with the same supplier and number are added up. A line whose day or note was changed is not found; the full amount is then filled in, as before.
+- **Invoices only.** A receipt holds VAT and its line may not, so what is left of it is not known.
+- Flie does not divide by itself: each vehicle's share is for the office. More than the invoice can be recorded; nothing is blocked.
+- Accepted by the agent. Administrators only; no migration, no new route and no personal data.
+
+Evidence: [EV-55137d5c-1645-41b7-9a53-5ef3f8df6817](../evidence/ev-55137d5c-1645-41b7-9a53-5ef3f8df6817.md).

@@ -114,13 +114,13 @@ describe('VehicleCosts (BC45)', () => {
     const list = root.querySelector<HTMLSelectElement>('#cost-source');
     if (list === null) throw new Error('list');
     expect(list.querySelectorAll('optgroup')).toHaveLength(1);
-    expect(list.options[1]?.textContent).toContain('looks recorded already');
+    expect(list.options[1]?.textContent).toContain('€80.50 of it recorded');
     list.value = 'i1';
     list.dispatchEvent(new Event('change'));
     await settle(fixture);
-    expect(root.querySelector<HTMLInputElement>('#cost-amountCents')?.value).toBe('320.00');
+    expect(root.querySelector<HTMLInputElement>('#cost-amountCents')?.value).toBe('239.50');
     expect(root.querySelector<HTMLInputElement>('#cost-note')?.value).toBe('Garage Example G-1');
-    expect(root.textContent).toContain('Filled in below');
+    expect(root.textContent).toContain('The amount is what is left: €239.50.');
     // Nothing is sent before the office saves.
     http.verify();
   });

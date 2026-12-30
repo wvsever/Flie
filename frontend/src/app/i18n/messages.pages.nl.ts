@@ -11573,13 +11573,19 @@ export const pagesNl: PageMessages = {
   'vehicleCosts.source.open': 'Vertrekken van een factuur of bonnetje in Flie',
   'vehicleCosts.source.label': 'Factuur of bonnetje',
   'vehicleCosts.source.hint':
-    'Van het laatste jaar. Dit vult het formulier hieronder in; jij kiest het voertuig en de soort, en kijkt het bedrag na. Geldt een factuur voor meer voertuigen, typ dan het deel van elk.',
+    'Van het laatste jaar. Dit vult het formulier hieronder in; jij kiest het voertuig en de soort, en kijkt het bedrag na. Geldt een factuur voor meer voertuigen, typ dan het deel van het eerste; na het bewaren vult Flie in wat overblijft voor het volgende.',
   'vehicleCosts.source.invoices': 'Leveranciersfacturen, zonder btw',
   'vehicleCosts.source.receipts': 'Goedgekeurde bonnetjes, zoals betaald',
   'vehicleCosts.source.none':
     'Geen leveranciersfactuur of goedgekeurd bonnetje van het laatste jaar.',
   'vehicleCosts.source.noSupplier': 'geen leverancier genoteerd',
   'vehicleCosts.source.recorded': 'lijkt al genoteerd',
+  'vehicleCosts.source.partly': '{amount} ervan genoteerd',
+  'vehicleCosts.source.filledRest':
+    'Hieronder ingevuld: {source}. Het bedrag is wat overblijft: {amount}.',
+  'vehicleCosts.source.left': '{amount} van {invoice} staat nog niet bij een voertuig.',
+  'vehicleCosts.source.divided': '{invoice} staat nu helemaal bij voertuigen.',
+  'vehicleCosts.source.next': 'Vul de rest in voor een ander voertuig',
   'vehicleCosts.source.incomplete': 'Niet elk bonnetje staat hier: het zijn er te veel.',
   'vehicleCosts.source.filled': 'Hieronder ingevuld: {source}.',
   'vehicleCosts.source.filledReceipt':
