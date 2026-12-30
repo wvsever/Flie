@@ -1619,9 +1619,9 @@ export const pagesNl: PageMessages = {
     'AREI, Boek 1, versie 07 van 15 september 2026. Een selectie: buiten woningen bestaan er uitzonderingen voor dwingende bedrijfsvereisten. Niet gevalideerd door een specialist. Flie controleert en verstuurt niets.',
   'certificates.energy.title': 'EPB-aangifte (energieprestatie)',
   'certificates.energy.flanders':
-    'Vlaanderen: de werken starten pas nadat de verslaggever de startverklaring heeft ingediend. Vraagt de aangifteplichtige, uw klant, gegevens over de materialen en installaties die echt gebruikt zijn, geef ze dan meteen. Voor een nieuw gebouw moet de aangifte er zijn binnen twaalf maanden na de ingebruikname of het einde van de werken, en ten laatste zes jaar na de vergunning; voor andere werken binnen zes jaar na de vergunning.',
+    'Vlaanderen: de werken starten pas nadat de verslaggever de startverklaring heeft ingediend. Meestal is uw klant de aangifteplichtige. Bouwt uw bedrijf om te verkopen, of valt het contract onder de Woningbouwwet (wet-Breyne), dan is uw bedrijf het normaal zelf, tenzij de plicht onder drie voorwaarden is overgedragen (art. 11.1.9, § 2): vraag het uw verslaggever. Vraagt de aangifteplichtige gegevens over de materialen en installaties die echt gebruikt zijn, geef ze dan meteen. Voor een nieuw gebouw moet de aangifte er zijn binnen twaalf maanden na de ingebruikname of het einde van de werken, en ten laatste zes jaar na de vergunning; voor andere werken binnen zes jaar na de vergunning.',
   'certificates.energy.flanders.source':
-    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8 en 11.1.11',
+    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8, 11.1.9 en 11.1.11',
   'certificates.energy.wallonia':
     'Wallonië: u moet de EPB-verantwoordelijke elk document of gegeven geven dat nodig is, en toegang tot de werf. Voor een nieuw gebouw of een ingrijpende renovatie moet de definitieve aangifte er zijn binnen twaalf maanden na het einde van de werken; bij een nieuw gebouw kan die termijn ook starten bij de bewoning.',
   'certificates.energy.wallonia.source': 'Decreet van 28 november 2013, art. 20, 24 en 26',
@@ -6000,6 +6000,15 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.reminder': 'Voertuigdocumenten die binnen {days} dagen verlopen: {count}.',
   'vehiclePapers.reminderItem': '{name} van {vehicle} verloopt op {date}.',
   'vehiclePapers.derogation': 'Afwijking of vergunning voor de lage-emissiezone {zone}',
+  'vehiclePapers.extension':
+    'Verlengingen aan te vragen voor de Brusselse lage-emissiezone: {count}.',
+  'vehiclePapers.extensionItem':
+    '{vehicle}: de afwijking of vergunning verloopt op {date}. Vraag de verlenging ten laatste op {askBy}.',
+  'vehiclePapers.extensionPast':
+    '{vehicle}: de afwijking of vergunning verloopt op {date}. Een verlenging moest ten laatste op {askBy} gevraagd zijn. Vraag Brussel Fiscaliteit wat nog kan.',
+  'vehiclePapers.extensionSource':
+    'Een verlenging van een afwijking vraag je minstens drie maanden voor ze verloopt (besluit van 25 januari 2018, art. 8). Sommige afwijkingen worden zonder aanvraag gegeven. Een AI las dit; geen jurist keek het na.',
+  'vehiclePapers.openPlan': 'Planning openen',
   'vehiclePapers.openVehicles': 'Voertuigen openen',
   'vehicleService.summary': 'Volgend onderhoud: {facts}',
   'vehicleService.none': 'niet ingevuld',

@@ -1639,9 +1639,9 @@ export const pagesFr: PageMessages = {
     'RGIE, Livre 1, version 07 du 15 septembre 2026, lu en néerlandais. Une sélection : hors habitations, il existe des exceptions pour des impératifs d’exploitation. Non validé par un spécialiste. Flie ne contrôle et n’envoie rien.',
   'certificates.energy.title': 'Déclaration PEB (performance énergétique)',
   'certificates.energy.flanders':
-    'Flandre : les travaux ne commencent qu’après le dépôt de la déclaration de commencement par le rapporteur. Si le déclarant, votre client, demande les données des matériaux et installations réellement utilisés, donnez-les immédiatement. Pour un bâtiment neuf, la déclaration est due dans les douze mois de la mise en usage ou de la fin des travaux, et au plus tard six ans après le permis ; pour les autres travaux, dans les six ans du permis.',
+    'Flandre : les travaux ne commencent qu’après le dépôt de la déclaration de commencement par le rapporteur. Le déclarant est en général votre client. Si votre entreprise construit pour vendre, ou si le contrat relève de la loi Breyne, c’est normalement votre entreprise, sauf si l’obligation a été transférée à trois conditions (art. 11.1.9, § 2) : demandez-le à votre rapporteur. Si le déclarant demande les données des matériaux et installations réellement utilisés, donnez-les immédiatement. Pour un bâtiment neuf, la déclaration est due dans les douze mois de la mise en usage ou de la fin des travaux, et au plus tard six ans après le permis ; pour les autres travaux, dans les six ans du permis.',
   'certificates.energy.flanders.source':
-    'Décret flamand sur l’énergie du 8 mai 2009, art. 11.1.7, 11.1.8 et 11.1.11',
+    'Décret flamand sur l’énergie du 8 mai 2009, art. 11.1.7, 11.1.8, 11.1.9 et 11.1.11',
   'certificates.energy.wallonia':
     'Wallonie : vous devez donner au responsable PEB tout document ou renseignement nécessaire, et l’accès au chantier. Pour un bâtiment neuf ou une rénovation importante, la déclaration finale est due dans les douze mois de la fin des travaux ; pour un bâtiment neuf, l’occupation peut aussi faire courir ce délai.',
   'certificates.energy.wallonia.source': 'Décret du 28 novembre 2013, art. 20, 24 et 26',
@@ -6053,6 +6053,15 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.reminder': 'Documents de véhicules qui expirent dans les {days} jours : {count}.',
   'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
   'vehiclePapers.derogation': 'Dérogation ou autorisation pour la zone de basses émissions {zone}',
+  'vehiclePapers.extension':
+    'Prolongations à demander pour la zone de basses émissions de Bruxelles : {count}.',
+  'vehiclePapers.extensionItem':
+    '{vehicle} : la dérogation ou l’autorisation expire le {date}. Demandez la prolongation au plus tard le {askBy}.',
+  'vehiclePapers.extensionPast':
+    '{vehicle} : la dérogation ou l’autorisation expire le {date}. Une prolongation devait être demandée au plus tard le {askBy}. Demandez à Bruxelles Fiscalité ce qui est encore possible.',
+  'vehiclePapers.extensionSource':
+    'La prolongation d’une dérogation se demande au moins trois mois avant son expiration (arrêté du 25 janvier 2018, art. 8). Certaines dérogations sont accordées sans demande. Une IA a lu ce texte ; aucun juriste ne l’a vérifié.',
+  'vehiclePapers.openPlan': 'Ouvrir le planning',
   'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
   'vehicleService.summary': 'Prochain entretien : {facts}',
   'vehicleService.none': 'non indiqué',

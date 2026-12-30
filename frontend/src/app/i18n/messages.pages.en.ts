@@ -1593,9 +1593,9 @@ export const pagesEn = {
     'AREI, Book 1, version 07 of 15 September 2026. A selection: outside homes there are exceptions for urgent operating needs. Not validated by a specialist. Flie checks and sends nothing.',
   'certificates.energy.title': 'Energy performance declaration (EPB / PEB)',
   'certificates.energy.flanders':
-    'Flanders: works start only after the reporter has filed the start declaration. When the client, who owes the declaration, asks for data on the materials and installations really used, give them at once. For a new building the declaration is due within twelve months of first use or the end of the works, and at the latest six years after the permit; for other works, within six years of the permit.',
+    'Flanders: works start only after the reporter has filed the start declaration. Usually the client owes the declaration. If your company builds homes or other buildings to sell them, or the contract falls under the Breyne Act, your company normally owes it, unless it was transferred under three conditions (art. 11.1.9, § 2): ask your reporter. When the person who owes it asks for data on the materials and installations really used, give them at once. For a new building the declaration is due within twelve months of first use or the end of the works, and at the latest six years after the permit; for other works, within six years of the permit.',
   'certificates.energy.flanders.source':
-    'Energy Decree of 8 May 2009, arts. 11.1.7, 11.1.8 and 11.1.11',
+    'Energy Decree of 8 May 2009, arts. 11.1.7, 11.1.8, 11.1.9 and 11.1.11',
   'certificates.energy.wallonia':
     'Wallonia: you must give the PEB manager every document or detail that person needs, and let them onto the site. For a new building or a major renovation, the final declaration is due within twelve months of the end of the works; for a new building, first occupation can also start that period.',
   'certificates.energy.wallonia.source': 'Decree of 28 November 2013, arts. 20, 24 and 26',
@@ -5891,6 +5891,14 @@ export const pagesEn = {
   'vehiclePapers.reminder': 'Vehicle papers ending within {days} days: {count}.',
   'vehiclePapers.reminderItem': '{name} of {vehicle} ends on {date}.',
   'vehiclePapers.derogation': 'Derogation or permit for the low-emission zone {zone}',
+  'vehiclePapers.extension': 'Extensions to ask for the Brussels low-emission zone: {count}.',
+  'vehiclePapers.extensionItem':
+    '{vehicle}: the derogation or permit ends on {date}. Ask for the extension by {askBy}.',
+  'vehiclePapers.extensionPast':
+    '{vehicle}: the derogation or permit ends on {date}. An extension had to be asked by {askBy}. Ask Brussels Fiscality what is still possible.',
+  'vehiclePapers.extensionSource':
+    'An extension of a derogation must be asked at least three months before it ends (government decree of 25 January 2018, art. 8). Some derogations are given without a request. An AI read this; no lawyer checked it.',
+  'vehiclePapers.openPlan': 'Open the plan',
   'vehiclePapers.openVehicles': 'Open Vehicles',
   'vehicleService.summary': 'Next service: {facts}',
   'vehicleService.none': 'not recorded',
