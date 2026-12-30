@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
   "kind": "definition",
   "title": "Average daily wage: monthly wage / 26, hourly wage x Q/6, variable pay excludes overtime",
@@ -73,7 +73,8 @@
     "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
     "Q and S are defined elsewhere in the decree or royal decree (typically weekly hours of the worker and of a full-time reference worker) and were not resolved from this passage.",
     "Explains why hourly-wage, weekly-hours and overtime data in payroll exports matter, but Flie must not calculate official benefits.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines.",
+    "Split on 30 December 2026 into lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be (the average daily wage of a worker with a fixed monthly or hourly wage (art. 67, § 1, first and second paragraphs)); lk-b866936d-26aa-483b-8ea6-ac63317874f1 (the average daily wage of a worker without a fixed wage (art. 67, § 1, third paragraph)); lk-937c97f3-e841-4a4e-b3d9-45da22573db5 (the average daily and hourly wage of a voluntary part-time worker (art. 67, § 2)). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
   ],
   "secondOpinions": [
     {
@@ -83,14 +84,14 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 67 of the ministerial decree of 26 November 1991 was read in full and the formulas are quoted correctly, but the average daily wage for benefits is determined by RVA and the payment institutions. Rejected as of no use: it binds only those bodies, and Flie must not compute benefits."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Art. 67 sets separate formulas for a worker with a fixed wage, a worker without a fixed wage and a voluntary part-time worker. Successors: lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be (the average daily wage of a worker with a fixed monthly or hourly wage (art. 67, § 1, first and second paragraphs)); lk-b866936d-26aa-483b-8ea6-ac63317874f1 (the average daily wage of a worker without a fixed wage (art. 67, § 1, third paragraph)); lk-937c97f3-e841-4a4e-b3d9-45da22573db5 (the average daily and hourly wage of a voluntary part-time worker (art. 67, § 2)).",
+    "successorIds": [
+      "lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be",
+      "lk-b866936d-26aa-483b-8ea6-ac63317874f1",
+      "lk-937c97f3-e841-4a4e-b3d9-45da22573db5"
+    ]
   }
 }
