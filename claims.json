@@ -414854,6 +414854,80 @@
    "session": "claude-20261229-im279r",
    "state": "CLAIMED",
    "ttl": 14400
+  },
+  {
+   "attempt": 1,
+   "baseCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+   "claimedAt": "2026-12-30T00:16:44Z",
+   "completion": null,
+   "expiresAt": "2026-12-30T04:16:44Z",
+   "fence": 3425,
+   "findingTargets": [
+    {
+     "assessmentIds": [
+      "qa-9c7ffd498e1d754fc88158612a105688cbd0eae774d8d96e76f44bc6c8e589c8"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e1",
+       "e3"
+      ],
+      "explanation": "The record gives 1,000 fibres/m3 as the limit value for the Flemish Region without a territorial exception. VLAREM II art. 2.5.1.1 \u00a7 4 applies the values of annex 2.5.1 only in areas other than protection zones. Art. 2.5.1.2 \u00a7 2 makes the guide values of annex 2.5.1 the limit values inside protection zones. For asbestos the limit value there is therefore 500 fibres/m3 as an annual average, half of what the record states. Art. 1.1.2 defines a protection zone for air pollution as certain nature areas and reserves, forest reserves and nature parks. No limitation mentions this. How the 24-hour maximum of 5,000 fibres/m3, for which the annex gives no separate guide value, applies inside a protection zone is not stated expressly.",
+      "id": "f1",
+      "path": "/exceptions",
+      "proposedCorrection": "Quote art. 2.5.1.1 \u00a7\u00a7 1 and 4 and art. 2.5.1.2 \u00a7 2, limit the 1,000 fibres/m3 value to areas outside protection zones, add 500 fibres/m3 as the limit value inside them, and keep the effect on the 24-hour maximum as UNKNOWN.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+     "observationId": "lf-d2da3d85b22fdc98a188f40ff68ac5fd4cf5efe3beae46a0995a0dc5d201ba61",
+     "openSourceGaps": [
+      "Applicable occupational asbestos exposure legislation for comparison; not relied on here",
+      "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 \u00a74 protection-zone scope; equivalent-method conversion and permit context.",
+      "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation.",
+      "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+      "Complete semantic corpus comparison including skipped bucket",
+      "Corpus-wide comparison of equivalent proposition digests",
+      "Corpus-wide semantic equivalence and overlap analysis.",
+      "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules.",
+      "Current corpus semantic overlap comparison"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "ce72590e645a204a6856948887a21a082eeb56c89d782448dd22001401588c3e",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+     "originResultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+     "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    }
+   ],
+   "heartbeatAt": "2026-12-30T00:16:44Z",
+   "history": [
+    {
+     "actor": "claude-20261229-im279r",
+     "at": "2026-12-30T00:16:44Z",
+     "baseCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+     "from": "QUEUED",
+     "reason": "claimed as IMPROVER",
+     "requestDigest": "d8aa601138b7c0a773d8d1168fb66dd8a1ea7b8dc2e8a08689a9976f1ac054db",
+     "requestId": "fr-a7c1ab97-a644-458d-8513-1ee237126ddb",
+     "to": "CLAIMED"
+    }
+   ],
+   "members": [
+    {
+     "digest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+     "id": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de"
+    }
+   ],
+   "packageId": "lp-1b9b7d73e7e45362a3562b07",
+   "role": "IMPROVER",
+   "session": "claude-20261229-im279r",
+   "state": "CLAIMED",
+   "ttl": 14400
   }
  ],
  "expireReceipts": {
@@ -414863,7 +414937,7 @@
    "revision": 441
   }
  },
- "fence": 3424,
+ "fence": 3425,
  "ledgerVersion": "1.0.0",
- "revision": 6517
+ "revision": 6518
 }
