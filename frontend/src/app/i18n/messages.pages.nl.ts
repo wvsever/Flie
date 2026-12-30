@@ -1631,6 +1631,99 @@ export const pagesNl: PageMessages = {
     'Brussels Wetboek van Lucht, Klimaat en Energiebeheersing (BWLKE), art. 2.2.8, 2.2.9 en 2.2.11',
   'certificates.energy.note':
     'Gelezen op 23 december 2026 en niet gevalideerd door een specialist. Niet elk project heeft een aangifte nodig, en er zijn uitzonderingen: vraag het aan de verslaggever, verantwoordelijke of adviseur. Flie berekent en verstuurt niets.',
+  'roofPremium.title': 'Premie voor een asbestdak met zonnepanelen (Vlaanderen)',
+  'roofPremium.open': 'Premie voor een asbestdak met zonnepanelen',
+  'roofPremium.hint':
+    'Voor een onverwarmde loods, stal of een magazijn waar het hele asbestdak verdwijnt en zonnepanelen komen. De klant vraagt de premie aan bij de netbeheerder; Flie verstuurt niets.',
+  'roofPremium.follows': 'Wat daaruit volgt',
+  'roofPremium.check': 'Let op:',
+  'roofPremium.law':
+    'Energiebesluit van 19 november 2010, art. 6.4.1/5/2, § 3. Eén premie per gebouw. Bij de eerste aanvraag horen de ondertekende offerte en een factuur van minstens 10% van de verwijdering, allebei hoogstens twee jaar oud. Een AI las deze tekst; geen jurist keek het na. Vraag de netbeheerder naar het formulier en of een andere premie samen kan.',
+  'roofPremium.print': 'Dit blad afdrukken',
+  'roofPremium.found': 'Gevonden',
+  'roofPremium.missing': 'Ontbreekt',
+  'roofPremium.facts': 'Feiten',
+  'roofPremium.yes': 'Ja',
+  'roofPremium.no': 'Nee',
+  'roofPremium.areas': 'Oppervlaktes en prijzen',
+  'roofPremium.days': 'Dagen',
+  'roofPremium.daysHint': 'Je kunt ook een geplande dag invullen.',
+  'roofPremium.papers': 'Gevonden op de papieren',
+  'roofPremium.papersHint':
+    'Vink aan wat al op het ondertekende attest, de facturen en de aanvraag staat.',
+  'roofPremium.field.home': 'Is het een woning of een gebouw met woningen?',
+  'roofPremium.field.heated': 'Is het gebouw verwarmd?',
+  'roofPremium.field.before2006':
+    'Is het aangesloten op het net, of is de vergunning aangevraagd, voor 1 januari 2006?',
+  'roofPremium.field.rebuilt': 'Wordt het afgebroken en herbouwd?',
+  'roofPremium.field.corrugatedDm2': 'Asbestgolfplaten (m²)',
+  'roofPremium.field.slatesDm2': 'Asbestleien (m²)',
+  'roofPremium.field.underlayDm2': 'Asbesthoudend onderdak (m²)',
+  'roofPremium.field.removalCents': 'Prijs van de verwijdering, zonder btw (€)',
+  'roofPremium.field.disposalCents': 'Prijs van de afvoer, zonder btw (€)',
+  'roofPremium.field.panelDm2': 'Oppervlakte van één zonnepaneel (m²)',
+  'roofPremium.field.panelCount': 'Aantal nieuwe zonnepanelen',
+  'roofPremium.field.quoteSignedOn': 'Offerte voor de verwijdering ondertekend',
+  'roofPremium.field.firstInvoiceOn': 'Eerste factuur voor de verwijdering',
+  'roofPremium.field.activationOn': 'Eerste aanvraag verstuurd (activatie)',
+  'roofPremium.field.serviceOn': 'Zonnepanelen in dienst genomen',
+  'roofPremium.field.notifiedOn': 'Zonnepanelen aangemeld bij de netbeheerder',
+  'roofPremium.field.paymentAskedOn': 'Uitbetaling aangevraagd',
+  'roofPremium.paper.removalPrice': 'De prijs van de verwijdering',
+  'roofPremium.paper.disposalPrice': 'De prijs van de afvoer',
+  'roofPremium.paper.areaPerKind': 'De m² per soort asbest',
+  'roofPremium.paper.worksDeclaration':
+    'Het nummer van de aangifte van werken (30bis) waarin de asbestverwijdering gemeld is',
+  'roofPremium.paper.fullyRemoved': 'Dat al het asbest van het dak of onderdak weg is',
+  'roofPremium.paper.roofRenewed': 'Dat het volledige asbesthoudende dakdeel vernieuwd is',
+  'roofPremium.paper.notHeated': 'Dat het gebouw niet verwarmd is en geen woning is',
+  'roofPremium.paper.handlingCertificate':
+    'Dat wie het asbest verwijderde een geldig attest eenvoudige handelingen had',
+  'roofPremium.paper.goodPractice':
+    'Dat gewerkt is volgens de code van goede praktijk van OVAM, of dat de dakwerker lid is van het Asbestcharter',
+  'roofPremium.paper.ownSite': 'In de aanvraag: de panelen liggen op een gebouw op de eigen site',
+  'roofPremium.paper.installerCertificate':
+    'In de aanvraag: het certificaatnummer van wie de zonnepanelen valideert',
+  'roofPremium.none.flanders':
+    'Geen actieve werf van dit project staat in Vlaanderen, dus deze premie geldt niet.',
+  'roofPremium.none.home': 'Geen premie: ze geldt niet voor een woning of een gebouw met woningen.',
+  'roofPremium.none.heated': 'Geen premie: het dak moet op een niet-verwarmd gebouw liggen.',
+  'roofPremium.none.before2006':
+    'Geen premie: het gebouw moet aangesloten zijn, of de vergunning aangevraagd, voor 1 januari 2006.',
+  'roofPremium.none.rebuilt': 'Geen premie: een herbouw komt niet in aanmerking.',
+  'roofPremium.empty':
+    'Vul in wat je weet. Het bedrag, de laatste dagen en de ontbrekende papieren verschijnen dan hier.',
+  'roofPremium.confirm': 'Nog te bevestigen: {list}',
+  'roofPremium.noArea': 'Vul de m² asbestdak in om het bedrag te zien.',
+  'roofPremium.amount': '€ 12 per m² gesaneerd dak: {amount}.',
+  'roofPremium.capped':
+    'Hoogstens {amount}, de prijs van verwijdering en afvoer zonder btw. Aan € 12 per m² zou het {full} zijn.',
+  'roofPremium.uncapped':
+    '€ 12 per m² gesaneerd dak: {amount}, maar nooit meer dan de verwijdering en de afvoer kosten zonder btw. Vul beide prijzen in.',
+  'roofPremium.panelsEnough':
+    'De panelen beslaan {panels} m²; minstens {needed} m² is nodig, een tiende van het gesaneerde dak.',
+  'roofPremium.panelsFew':
+    'De panelen beslaan {panels} m², maar minstens {needed} m² is nodig, een tiende van het gesaneerde dak.',
+  'roofPremium.date.activateBy':
+    'De klant moet de eerste aanvraag ten laatste op {date} versturen.',
+  'roofPremium.date.activatedLate': 'De eerste aanvraag is te laat: {date} is de laatste dag.',
+  'roofPremium.date.quoteOutside':
+    'De offerte is niet ondertekend in de twee jaar voor de eerste aanvraag van {date}.',
+  'roofPremium.date.invoiceMissing':
+    'Bij de eerste aanvraag van {date} was er nog geen factuur voor de verwijdering, en die hoort erbij.',
+  'roofPremium.date.serviceEarly':
+    'De zonnepanelen zijn in dienst genomen voor de eerste factuur van de verwijdering, van {date}. Dat kan de hele premie kosten.',
+  'roofPremium.date.notifyBy':
+    'De zonnepanelen moeten ten laatste op {date} aangemeld zijn bij de netbeheerder.',
+  'roofPremium.date.notifiedLate': 'De zonnepanelen zijn aangemeld na de laatste dag, {date}.',
+  'roofPremium.date.askBy': 'De klant moet de uitbetaling ten laatste op {date} aanvragen.',
+  'roofPremium.date.askedLate': 'De uitbetaling is aangevraagd na de laatste dag, {date}.',
+  'roofPremium.papersAll': 'Alles wat op de papieren moet staan, is aangevinkt.',
+  'roofPremium.papersMissing':
+    'Nog niet gevonden op de papieren: {count} van 11. Ze staan hieronder.',
+  'roofPremium.wrong':
+    '“{field}” is geen getal dat Flie kan lezen. Gebruik hoogstens twee decimalen.',
+  'roofPremium.confirmRemove': 'De feiten van deze premie voor dit project verwijderen?',
   'energyDeclaration.title': 'EPB-aangifte (Vlaanderen)',
   'energyDeclaration.open': 'Wie de aangifte moet doen, en tegen wanneer',
   'energyDeclaration.hint':

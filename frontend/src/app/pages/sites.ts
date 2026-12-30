@@ -265,6 +265,13 @@ import { SitePermitReminder } from './site-permit-reminder';
                         <a class="small" [routerLink]="['/projects', project.id, 'energy']">{{
                           i18n.t('energy.open')
                         }}</a>
+                        @if (flemishSites().has(project.id)) {
+                          <a
+                            class="small"
+                            [routerLink]="['/projects', project.id, 'roof-premium']"
+                            >{{ i18n.t('roofPremium.open') }}</a
+                          >
+                        }
                       }
                       <flie-project-public-contract [project]="project" />
                     }

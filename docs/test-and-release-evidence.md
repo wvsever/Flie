@@ -294,3 +294,4 @@
 | [EV-cf4cda65-8fda-40af-a528-d718545f8dc6](evidence/ev-cf4cda65-8fda-40af-a528-d718545f8dc6.md#ev-cf4cda65-8fda-40af-a528-d718545f8dc6) | What is still open before a project or site is archived (BC40) |
 | [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md#ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc) | A bankruptcy warning before an order or a contract (BC77) |
 | [EV-1e38f578-8249-4605-9bc3-20cb666a5685](evidence/ev-1e38f578-8249-4605-9bc3-20cb666a5685.md#ev-1e38f578-8249-4605-9bc3-20cb666a5685) | Who owes the energy declaration, and a Brussels derogation extended in time (BC101, BC40, BC21) |
+| [EV-3abc26d6-36c9-4ab9-bb7b-e75df8dfec38](evidence/ev-3abc26d6-36c9-4ab9-bb7b-e75df8dfec38.md#ev-3abc26d6-36c9-4ab9-bb7b-e75df8dfec38) | The Flemish premium for an asbestos roof replaced under solar panels (BC111) |

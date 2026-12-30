@@ -1605,6 +1605,98 @@ export const pagesEn = {
     'Air, Climate and Energy Code (COBRACE), arts. 2.2.8, 2.2.9 and 2.2.11',
   'certificates.energy.note':
     'Read on 23 December 2026 and not validated by a specialist. Not every project needs a declaration, and exceptions exist: ask the reporter, manager or adviser. Flie calculates and sends nothing.',
+  'roofPremium.title': 'Premium for an asbestos roof with solar panels (Flanders)',
+  'roofPremium.open': 'Premium for an asbestos roof with solar panels',
+  'roofPremium.hint':
+    'For an unheated shed, stable or warehouse that loses its whole asbestos roof and gets solar panels. The customer applies to the network operator; Flie sends nothing.',
+  'roofPremium.follows': 'What follows from this',
+  'roofPremium.check': 'Check:',
+  'roofPremium.law':
+    'Flemish Energy Decision of 19 November 2010, art. 6.4.1/5/2, § 3. One premium per building. The signed quotation and an invoice for at least 10% of the removal go with the first request, and neither may be more than two years old. An AI read this text; no lawyer checked it. Ask the network operator for its form and whether another premium may be combined.',
+  'roofPremium.print': 'Print this sheet',
+  'roofPremium.found': 'Found',
+  'roofPremium.missing': 'Missing',
+  'roofPremium.facts': 'Facts',
+  'roofPremium.yes': 'Yes',
+  'roofPremium.no': 'No',
+  'roofPremium.areas': 'Areas and prices',
+  'roofPremium.days': 'Days',
+  'roofPremium.daysHint': 'You can also fill in a planned day.',
+  'roofPremium.papers': 'Found on the papers',
+  'roofPremium.papersHint':
+    'Tick what the signed certificate, the invoices and the application already state.',
+  'roofPremium.field.home': 'Is it a home or a building with homes?',
+  'roofPremium.field.heated': 'Is the building heated?',
+  'roofPremium.field.before2006':
+    'Was it connected to the grid, or its permit asked, before 1 January 2006?',
+  'roofPremium.field.rebuilt': 'Is it demolished and rebuilt?',
+  'roofPremium.field.corrugatedDm2': 'Asbestos corrugated sheets (m²)',
+  'roofPremium.field.slatesDm2': 'Asbestos slates (m²)',
+  'roofPremium.field.underlayDm2': 'Asbestos underlay (m²)',
+  'roofPremium.field.removalCents': 'Price of the removal, without VAT (€)',
+  'roofPremium.field.disposalCents': 'Price of the disposal, without VAT (€)',
+  'roofPremium.field.panelDm2': 'Area of one solar panel (m²)',
+  'roofPremium.field.panelCount': 'Number of new solar panels',
+  'roofPremium.field.quoteSignedOn': 'Quotation for the removal signed',
+  'roofPremium.field.firstInvoiceOn': 'First invoice for the removal',
+  'roofPremium.field.activationOn': 'First request sent (activation)',
+  'roofPremium.field.serviceOn': 'Solar panels put into service',
+  'roofPremium.field.notifiedOn': 'Solar panels reported to the network operator',
+  'roofPremium.field.paymentAskedOn': 'Payment asked',
+  'roofPremium.paper.removalPrice': 'The price of the removal',
+  'roofPremium.paper.disposalPrice': 'The price of the disposal',
+  'roofPremium.paper.areaPerKind': 'The m² per kind of asbestos',
+  'roofPremium.paper.worksDeclaration':
+    'The number of the declaration of works (30bis) that reports the asbestos removal',
+  'roofPremium.paper.fullyRemoved': 'That all asbestos is gone from the roof or underlay',
+  'roofPremium.paper.roofRenewed': 'That the whole asbestos part of the roof was renewed',
+  'roofPremium.paper.notHeated': 'That the building is not heated and is not a home',
+  'roofPremium.paper.handlingCertificate':
+    'That whoever removed the asbestos had a valid certificate for simple handling',
+  'roofPremium.paper.goodPractice':
+    'That the work followed OVAM’s code of good practice, or that the roofer is a member of the asbestos charter',
+  'roofPremium.paper.ownSite':
+    'In the application: the panels are on a building on the customer’s own site',
+  'roofPremium.paper.installerCertificate':
+    'In the application: the certificate number of the person who approves the panels',
+  'roofPremium.none.flanders':
+    'No active site of this project is in Flanders, so this premium does not apply.',
+  'roofPremium.none.home': 'No premium: it is not for a home or a building with homes.',
+  'roofPremium.none.heated': 'No premium: the roof must be on a building that is not heated.',
+  'roofPremium.none.before2006':
+    'No premium: the building must be connected, or its permit asked, before 1 January 2006.',
+  'roofPremium.none.rebuilt':
+    'No premium: a building that is demolished and rebuilt does not count.',
+  'roofPremium.empty':
+    'Fill in what you know. The amount, the last days and the missing papers then appear here.',
+  'roofPremium.confirm': 'Still to confirm: {list}',
+  'roofPremium.noArea': 'Fill in the m² of asbestos roof to see the amount.',
+  'roofPremium.amount': '€12 per m² of roof cleared: {amount}.',
+  'roofPremium.capped':
+    'At most {amount}, the price of removal and disposal without VAT. At €12 per m² it would be {full}.',
+  'roofPremium.uncapped':
+    '€12 per m² of roof cleared: {amount}, but never more than removal and disposal cost without VAT. Fill in both prices.',
+  'roofPremium.panelsEnough':
+    'The panels cover {panels} m²; at least {needed} m² is needed, a tenth of the roof cleared.',
+  'roofPremium.panelsFew':
+    'The panels cover {panels} m², but at least {needed} m² is needed, a tenth of the roof cleared.',
+  'roofPremium.date.activateBy': 'The customer must send the first request by {date}.',
+  'roofPremium.date.activatedLate': 'The first request is too late: {date} is the last day.',
+  'roofPremium.date.quoteOutside':
+    'The quotation was not signed in the two years before the first request of {date}.',
+  'roofPremium.date.invoiceMissing':
+    'There was no invoice for the removal yet at the first request of {date}, and one must go with it.',
+  'roofPremium.date.serviceEarly':
+    'The solar panels went into service before the first invoice for the removal, of {date}. That can cost the whole premium.',
+  'roofPremium.date.notifyBy':
+    'The solar panels must be reported to the network operator by {date}.',
+  'roofPremium.date.notifiedLate': 'The solar panels were reported after the last day, {date}.',
+  'roofPremium.date.askBy': 'The customer must ask for the payment by {date}.',
+  'roofPremium.date.askedLate': 'The payment was asked after the last day, {date}.',
+  'roofPremium.papersAll': 'Everything the papers must state is ticked.',
+  'roofPremium.papersMissing': 'Not found on the papers yet: {count} of 11. They are listed below.',
+  'roofPremium.wrong': '“{field}” is not a number Flie can read. Use at most two decimals.',
+  'roofPremium.confirmRemove': 'Remove the facts of this premium for this project?',
   'energyDeclaration.title': 'Energy declaration (Flanders)',
   'energyDeclaration.open': 'Who owes the declaration, and by when',
   'energyDeclaration.hint':
