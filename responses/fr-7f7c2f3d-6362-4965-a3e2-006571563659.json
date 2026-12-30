@@ -1,0 +1,594 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-30T06:58:37Z",
+  "executorCommit": "39b6b93585152ee453f0876cec48ab215b60ab41",
+  "requestCommit": "2d826c6b59e4c5bfca8cdeb20d867732d3c1d356",
+  "resourceUsage": {
+   "processCpuNanoseconds": 876943924,
+   "processPeakRssBytes": 1086357504,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 876943799,
+   "waitedChildCpuNanoseconds": 3567000,
+   "waitedChildPeakRssBytes": 1086357504
+  },
+  "runAttempt": "1",
+  "runId": "52698768086",
+  "startedAt": "2026-12-30T06:58:36Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7f7c2f3d-6362-4965-a3e2-006571563659",
+ "requestSha256": "f519f407410215986bc7b749298aea7aae7e52e15127ca7059d8369922dab1c1",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ae8482173ad85cf83b668dd69f4dd38b08c1b6c8522f931d7c479d4b403221e6",
+   "digestVersion": "2",
+   "executorCommit": "39b6b93585152ee453f0876cec48ab215b60ab41",
+   "mainCommit": "39b6b93585152ee453f0876cec48ab215b60ab41",
+   "propositionDigests": {
+    "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625": "81abbabf54063c3cccbcf4c54f0fdbbd7f637d4eb96b685548c68c38c438dfca",
+    "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec": "21a01c13a241ccb7b88ce4a07cad7c84ce8031caf9dd8ac8fc380f1a65e3a43d",
+    "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff": "02d8f76ac36656da6998532dc3c63790fc2b218e7ae87ad9549e8f3abdd5c991"
+   },
+   "sourcesDigest": "fd3cf23dc9d37a29c80492c58c28e47995f49dc10ca6ea8ab133003e2ba2f137",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "458104bd9c2ee3dd53b919e892ec0536e421224a081e49542e47aca036651515",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "8e2795b7a4e0a0eca6c59fb092d4b9bdf2086cf8ed9ed687f9635d18fa0ade5e"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "65446e70ee6037ef9fadd087c8439b07232577487c6e044659995e218d77d42e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 65446e70ee60; this record has 81abbabf5406",
+      "propositionId": "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "81abbabf54063c3cccbcf4c54f0fdbbd7f637d4eb96b685548c68c38c438dfca",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625",
+    "valid": true
+   },
+   {
+    "currentDigest": "146e936b15f207bdd20ae4863d2a252e1c8cfd0c91ecb1b0937c4b09b2bd34a7",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 146e936b15f2; this record has 02d8f76ac366",
+      "propositionId": "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "02d8f76ac36656da6998532dc3c63790fc2b218e7ae87ad9549e8f3abdd5c991",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3059d93f15fd968f86804121",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-208e795a7c32474db21f15f4",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-208e795a7c32474db21f15f4",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-208e795a7c32474db21f15f4",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ae65c5808c6452481b27a4c6",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ae65c5808c6452481b27a4c6",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-98689c7ea4e988a7caf6f0fe",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-98689c7ea4e988a7caf6f0fe",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e82ddfc15d8441bdd1e2682b",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e82ddfc15d8441bdd1e2682b",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-3a24d59f036d073436036dac",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f2cb1514f2744d57181fc38c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f2cb1514f2744d57181fc38c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3a24d59f036d073436036dac",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-a2dab88958050437ee185623",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-441fd2be0a1b3982a1d9788c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-441fd2be0a1b3982a1d9788c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-1b854b9991a4b249d511fe95",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-68cf02870ed91a1991a423aa",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-68cf02870ed91a1991a423aa",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-3041e85f02dd30bae228e576",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-3041e85f02dd30bae228e576",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-3041e85f02dd30bae228e576",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-4b1ccc6a444fcf524d21d737",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-e088739f40863104e812e940",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-b755c158de6423e079a6d212",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-676732458d29506b6de052a1",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-676732458d29506b6de052a1",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-e8d4f85cd8962edc7235f595",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-e82ddfc15d8441bdd1e2682b",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+    "valid": true
+   },
+   {
+    "currentDigest": "f7c9ed3540ec9ffe4885b5a5a632e5cd60fdf0e03cc5e07b792c5944283c5d5e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f7c9ed3540ec; this record has 21a01c13a241",
+      "propositionId": "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "21a01c13a241ccb7b88ce4a07cad7c84ce8031caf9dd8ac8fc380f1a65e3a43d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d19519476fa43ea7b7859d92",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9b3fbbe5cbf3bdf1f9459557",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e8b83401d97fa00c81dfe5af",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-fce2e3f7324c91f7f0319923",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e69e5ce90cac69c18c5c68d3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3f04d32729cf3b375c9e2131",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3f04d32729cf3b375c9e2131",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-3f04d32729cf3b375c9e2131",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-3242571d3cdc4d56eee8bb10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-14f68a05ebbfc4eda9101c12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-7fddc94ac28e98cde4e68c4b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
