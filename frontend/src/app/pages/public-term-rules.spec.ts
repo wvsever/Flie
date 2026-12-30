@@ -2,6 +2,7 @@ import {
   countedDays,
   countTerm,
   delayOf,
+  endingTerms,
   fineBackBy,
   fineCents,
   shortNotice,
@@ -10,6 +11,7 @@ import {
   type TermFacts,
   type TermWeather,
 } from './public-term-rules';
+import { shiftDays } from '../shared/today';
 
 // The acceptance evidence of BC97: a synthetic town, €300,000, 40 working days from 1 March 2027.
 const TERM: PublicTerm = {
@@ -152,5 +154,26 @@ describe('the days of a public contract’s term (BC97)', () => {
     expect(shortNotice(TERM)).toBeNull();
     expect(shortNotice({ startLetterOn: '2027-02-16', startOn: '2027-03-01' })).toBe(13);
     expect(shortNotice({ startLetterOn: null, startOn: '2027-03-01' })).toBeNull();
+  });
+});
+
+describe('the terms the Overview names', () => {
+  it('are those that end within 30 days or have ended, on the day the page shows', () => {
+    const daysOff = [{ from: '2027-04-01', to: '2027-04-02' }];
+    const running = [
+      { projectId: 'later', projectLabel: 'Quay', term: { ...TERM, extraDays: 5 }, daysOff },
+      { projectId: 'first', projectLabel: 'Lock', term: TERM, daysOff },
+      { projectId: 'unknown', projectLabel: 'Path', term: { ...TERM, startOn: null }, daysOff },
+    ];
+    const own = countTerm({ term: TERM, weather: [], daysOff }, '2027-04-01');
+    const ends = own?.endsOn ?? '';
+    expect(endingTerms(running, shiftDays(ends, -31))).toEqual([]);
+    expect(endingTerms(running, shiftDays(ends, -30))).toEqual([
+      { projectId: 'first', projectLabel: 'Lock', endsOn: ends },
+    ]);
+    expect(endingTerms(running, '2027-12-01').map(({ projectId }) => projectId)).toEqual([
+      'first',
+      'later',
+    ]);
   });
 });

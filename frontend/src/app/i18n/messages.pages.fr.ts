@@ -13868,6 +13868,12 @@ export const pagesFr: PageMessages = {
   'loan.personal-data-unreadable':
     'Ce qui est noté ici ne peut pas être ouvert avec la clé de cette installation. Vous pouvez le supprimer et le noter à nouveau.',
   'publicTerm.title': 'Délai d’exécution et retard de l’autorité',
+  'publicTerm.reminder':
+    'Délais d’exécution de marchés publics qui se terminent bientôt ou sont dépassés :',
+  'publicTerm.reminder.ends':
+    'le délai se termine le {day}. Un délai supplémentaire doit être demandé avant la fin de ce jour.',
+  'publicTerm.reminder.ended':
+    'le délai s’est terminé le {day}. Si les travaux sont achevés, notez le jour avec le marché public.',
   'publicTerm.open': 'Délai : jours utilisés, retard et droits',
   'publicTerm.hint':
     'Flie compte les jours du délai et montre ce que vous pouvez faire si l’autorité ne fixe pas de date de début, arrête les travaux ou paie en retard. Vérifiez les documents du marché : ils peuvent différer. Vous décidez et envoyez. Flie ne compte pas les jours de congé de votre calendrier : pour ce décompte, seuls y ont leur place les congés et jours de repos du secteur, fixés par arrêté royal ou CCT obligatoire.',

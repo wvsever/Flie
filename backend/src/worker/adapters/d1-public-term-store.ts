@@ -2,6 +2,7 @@ import type {
   PublicTerm,
   PublicTermFacts,
   PublicTermStore,
+  RunningTerm,
   TermWeather,
 } from '../../application/public-terms';
 import type { TimeRange } from '../../domain/planning';
@@ -112,6 +113,39 @@ export class D1PublicTermStore implements PublicTermStore {
       })),
       daysOff: (daysOff?.results ?? []) as PublicTermFacts['daysOff'],
     };
+  }
+
+  async running(): Promise<readonly RunningTerm[]> {
+    // The days off are those `facts` reads: for the whole company or a region of the project.
+    const { results } = await this.db
+      .prepare(
+        `SELECT t.*, p.label, c.project_id,
+           (SELECT json_group_array(DISTINCT json_object('from', e.starts_on, 'to', e.ends_on))
+            FROM calendar_entries e
+            WHERE e.worksite_id IS NULL AND e.ends_on >= t.start_on AND (e.region IS NULL
+              OR e.region IN (SELECT region FROM worksites WHERE project_id = c.project_id)))
+             AS days_off
+         FROM public_terms t JOIN public_contracts c ON c.project_id = t.project_id
+           JOIN projects p ON p.id = c.project_id
+         WHERE p.state = 'active' AND c.completed_on IS NULL AND c.provisional_on IS NULL
+           AND t.start_on IS NOT NULL AND t.term_count IS NOT NULL
+         ORDER BY p.label, p.id LIMIT 200`,
+      )
+      .all<TermRow & { project_id: string; days_off: string }>();
+    return results.map((row) => ({
+      projectId: row.project_id,
+      projectLabel: row.label,
+      term: {
+        termCount: row.term_count,
+        termUnit: row.term_unit,
+        saturdays: row.saturdays === 1,
+        startOn: row.start_on,
+        extraDays: row.extra_days,
+        acceptedDays: JSON.parse(row.accepted_days) as string[],
+        stoppages: JSON.parse(row.stoppages) as Stoppage[],
+      },
+      daysOff: JSON.parse(row.days_off) as RunningTerm['daysOff'],
+    }));
   }
 
   /** Written only when the statement before it changed a row. */

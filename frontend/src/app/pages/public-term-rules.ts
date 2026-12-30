@@ -217,6 +217,30 @@ export function countedDays(
   return count;
 }
 
+/** Days ahead the Overview names the end of a term. */
+export const TERM_AHEAD_DAYS = 30;
+
+export interface RunningTerm {
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly term: TermDays;
+  readonly daysOff: readonly DaysOff[];
+}
+/** The running terms that end within 30 days or have ended, earliest first (BC97). */
+export function endingTerms(
+  running: readonly RunningTerm[],
+  today: string,
+): { readonly projectId: string; readonly projectLabel: string; readonly endsOn: string }[] {
+  return running
+    .flatMap(({ projectId, projectLabel, term, daysOff }) => {
+      const count = countTerm({ term, daysOff, weather: [] }, today);
+      return count === null || count.endsOn > shiftDays(today, TERM_AHEAD_DAYS)
+        ? []
+        : [{ projectId, projectLabel, endsOn: count.endsOn }];
+    })
+    .sort((a, b) => a.endsOn.localeCompare(b.endsOn));
+}
+
 /** Null while the start day or the length is not known. */
 export function countTerm(facts: TermFacts<TermDays>, today: string): TermCount | null {
   const { startOn, termCount, extraDays, acceptedDays } = facts.term;

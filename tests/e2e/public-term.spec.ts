@@ -38,7 +38,8 @@ const name = (what: string): string =>
 // BC97 and BC117, ADRs 0221 and 0222: the days used, a stop by the authority and its letter.
 test('the office follows the term of a public contract and a stop', async ({ page }) => {
   await signInAs(page, /Alex Admin/);
-  const id = await publicProject(page, name('Term'));
+  const label = name('Term');
+  const id = await publicProject(page, label);
   await page.goto(`/projects/${id}/public-term`);
   await expect(page.getByText('Fill in the start day and the length of the term.')).toBeVisible();
   await page.locator('#field-start-on').fill('2026-03-02');
@@ -63,6 +64,15 @@ test('the office follows the term of a public contract and a stop', async ({ pag
   await expectNoAxeViolations(page);
   await page.reload();
   await expect(stops.locator('[data-stop]')).toHaveCount(1);
+
+  // The Overview names the term while no completion is noted.
+  await page.goto('/');
+  const reminder = page.locator('[data-term-reminder]');
+  await expect(reminder).toContainText('the term ended on 27 Apr 2026');
+  expect(await fits(page)).toBe(true);
+  await expectNoAxeViolations(page);
+  await reminder.getByRole('link', { name: label }).click();
+  await expect(status).toContainText('The term ended on');
 });
 
 // BC118, ADR 0223: a levy is held against the tenth day before the last day for tenders.

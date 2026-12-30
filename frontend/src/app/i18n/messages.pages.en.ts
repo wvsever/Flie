@@ -13490,6 +13490,11 @@ export const pagesEn = {
   'loan.personal-data-unreadable':
     'What is recorded here cannot be opened with this installation’s key. You can remove it and record it again.',
   'publicTerm.title': 'Contract term and late authority',
+  'publicTerm.reminder': 'Terms of public works contracts that end soon or have ended:',
+  'publicTerm.reminder.ends':
+    'the term ends on {day}. More time must be asked for before that day is over.',
+  'publicTerm.reminder.ended':
+    'the term ended on {day}. If the works are completed, note the day with the public contract.',
   'publicTerm.open': 'Term: days used, delay and rights',
   'publicTerm.hint':
     'Flie counts the days of the term, and shows what you can do when the authority sets no start day, stops the works or pays late. Check your contract documents: they can differ. You decide and send. Flie leaves out the days off in your company calendar: only the sector’s holidays and rest days, set by royal decree or a binding agreement, belong there for this count.',

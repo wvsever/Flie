@@ -14047,6 +14047,55 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /public-terms:
+    get:
+      operationId: listPublicTerms
+      summary: The running terms of public works contracts, for the overview (administrators, BC97, ADR 0222).
+      description: >-
+        Active projects with a start day and a length, whose works are neither completed nor provisionally accepted. The
+        browser counts the last day, without bad-weather days the authority has not accepted. At most 200.
+      responses:
+        '200':
+          description: The terms with the company's days off since each start day.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [terms]
+                properties:
+                  terms:
+                    type: array
+                    items:
+                      type: object
+                      required: [projectId, projectLabel, term, daysOff]
+                      properties:
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+                        term:
+                          type: object
+                          description: As PublicTermFields, without what the count does not need.
+                          required:
+                            [
+                              termCount,
+                              termUnit,
+                              saturdays,
+                              startOn,
+                              extraDays,
+                              acceptedDays,
+                              stoppages,
+                            ]
+                          properties:
+                            termCount: { type: integer }
+                            termUnit: { type: string, enum: [working, calendar] }
+                            saturdays: { type: boolean }
+                            startOn: { type: string, format: date }
+                            extraDays: { type: integer }
+                            acceptedDays: { type: array, items: { type: string, format: date } }
+                            stoppages:
+                              type: array
+                              items: { $ref: '#/components/schemas/PublicStoppage' }
+                        daysOff: { $ref: '#/components/schemas/TermDaysOff' }
+        '403': { $ref: '#/components/responses/Problem' }
   /projects/{id}/public-term:
     parameters:
       - $ref: '#/components/parameters/Id'

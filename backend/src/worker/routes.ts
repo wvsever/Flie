@@ -62,6 +62,7 @@ export type RouteId =
   | 'project.publicAdvance.remove'
   | 'project.publicTerm.get'
   | 'project.publicTerm.save'
+  | 'publicTerms.list'
   | 'project.publicTerm.remove'
   | 'worksite.worksDeclarations.get'
   | 'worksite.publicContract.get'
@@ -1988,6 +1989,7 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'project.publicAdvance.remove',
     },
   },
+  { path: '/public-terms', methods: { GET: 'publicTerms.list' } },
   {
     path: '/projects/:id/public-term',
     methods: {

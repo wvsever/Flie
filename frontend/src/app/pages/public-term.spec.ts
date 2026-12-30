@@ -7,6 +7,7 @@ import { settle } from '../testing/settle';
 import type { PublicClaim, PublicContract } from './public-contract-rules';
 import { TERM_LETTERS, termLetter } from './public-term-letter';
 import { PublicTermPage } from './public-term';
+import { PublicTermReminder } from './public-term-reminder';
 import type { PublicTerm, PublicTermFacts } from './public-term-rules';
 
 const TERM_PATH = '/api/v1/projects/p1/public-term';
@@ -297,5 +298,53 @@ describe('the letters about the term', () => {
         // The office sees what it still has to fill in.
         expect(paper.join('\n')).toMatch(/\[(aan te vullen|à compléter|to complete)\]/);
       }
+  });
+});
+
+describe('PublicTermReminder (BC97)', () => {
+  it('names a term that ends soon and one that ended, and stays away when it cannot read', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const running = (projectId: string, startOn: string) => ({
+      projectId,
+      projectLabel: `Works ${projectId}`,
+      daysOff: [],
+      term: {
+        termCount: 10,
+        termUnit: 'calendar',
+        saturdays: false,
+        startOn,
+        extraDays: 0,
+        acceptedDays: [],
+        stoppages: [],
+      },
+    });
+    const fixture = TestBed.createComponent(PublicTermReminder);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/public-terms').flush({
+      terms: [
+        running('p1', shiftDays(today, -9)),
+        running('p2', shiftDays(today, -10)),
+        running('p3', shiftDays(today, 60)),
+      ],
+    });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const lines = [...root.querySelectorAll('li')].map((line) => line.textContent);
+    expect(lines).toHaveLength(2);
+    // The last day itself still counts.
+    expect(lines[0]).toContain('Works p2');
+    expect(lines[0]).toContain('the term ended on');
+    expect(lines[1]).toContain('More time must be asked for before that day is over');
+    expect(root.querySelector('a')?.getAttribute('href')).toBe('/projects/p2/public-term');
+    fixture.destroy();
+    const empty = TestBed.createComponent(PublicTermReminder);
+    empty.detectChanges();
+    http.expectOne('/api/v1/public-terms').flush(null, { status: 500, statusText: 'x' });
+    await settle(empty);
+    expect((empty.nativeElement as HTMLElement).querySelector('.notice')).toBeNull();
+    http.verify();
   });
 });
