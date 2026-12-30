@@ -15035,6 +15035,21 @@ export const pagesFr: PageMessages = {
     'Travaux supplémentaires : le client a approuvé la version {version} le {day}.',
   'invoices.extraMissing':
     'Travaux supplémentaires : aucune approbation du client n’est notée pour la version {version}. Vous pouvez quand même facturer.',
+  'invoiceSeveral.title': 'Ajouter plusieurs lignes à la fois',
+  'invoiceSeveral.hint':
+    'Remplissez ce que vous voulez facturer. Un champ laissé vide n’est pas ajouté. Flie ne propose aucun prix.',
+  'invoiceSeveral.weeks': 'Heures approuvées à facturer',
+  'invoiceSeveral.weeksHint':
+    'Une semaine contient toutes les heures approuvées de cet ouvrier, y compris sur un autre projet. Réduisez les heures si une partie relève d’un autre projet.',
+  'invoiceSeveral.rate': 'Tarif par heure pour toutes ces heures, en euros',
+  'invoiceSeveral.fill': 'Remplir toutes les heures restantes',
+  'invoiceSeveral.materials': 'Matériel : prix par unité, en euros',
+  'invoiceSeveral.orders': 'Bons de travail acceptés : prix pour le bon entier, en euros',
+  'invoiceSeveral.ordersHint':
+    'Ne facturez pas à la fois les heures ou le matériel et le bon entier pour le même travail.',
+  'invoiceSeveral.tax': 'Code TVA pour toutes ces lignes',
+  'invoiceSeveral.add': 'Ajouter ce que j’ai rempli',
+  'invoiceSeveral.nothing': 'Remplissez au moins un champ.',
   'invoices.addWhole': 'Ajouter les {count} lignes non facturées de « {title} »',
   'sitePermits.file.add': 'Ajouter l’autorisation en PDF (5 Mo maximum)',
   'sitePermits.file.replace': 'Remplacer le PDF',

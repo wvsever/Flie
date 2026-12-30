@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
@@ -7,13 +8,8 @@ import { expectNoAxeViolations, signInAs } from './support';
 const HARBOUR_PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
-test('an administrator bills two progress claims and corrects one with a credit note', async ({
-  page,
-}) => {
-  await signInAs(page, /Alex Admin/);
-  const tag = `${test.info().project.name} ${String(Date.now())}`;
-  const workerName = `Jo ${tag} (demo)`;
-  // A contract value on the project, a worker with eight approved hours there last week.
+/** A contract value on the project, a worker with eight approved hours there last week. */
+async function approveHours(page: Page, workerName: string): Promise<void> {
   await page.evaluate(
     async ([project, site, worker]) => {
       const send = async (method: string, path: string, body: unknown): Promise<unknown> => {
@@ -63,6 +59,15 @@ test('an administrator bills two progress claims and corrects one with a credit 
     },
     [HARBOUR_PROJECT, HARBOUR_SITE, workerName] as const,
   );
+}
+
+test('an administrator bills two progress claims and corrects one with a credit note', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const tag = `${test.info().project.name} ${String(Date.now())}`;
+  const workerName = `Jo ${tag} (demo)`;
+  await approveHours(page, workerName);
 
   // The page is in the administrator's menu.
   await page.goto('/invoices');
@@ -384,4 +389,58 @@ test('workers and supervisors have no invoices page or menu entry', async ({ pag
     expect(status).toBe(404);
     await page.context().clearCookies();
   }
+});
+
+test('an administrator adds several weeks to a draft at once (BC96)', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  const tag = `${test.info().project.name} ${String(Date.now())}`;
+  await approveHours(page, `Ann ${tag} (demo)`);
+  await approveHours(page, `Bo ${tag} (demo)`);
+  const invoiceId = await page.evaluate(
+    async ([project, label]) => {
+      const send = async (path: string, body: unknown): Promise<void> => {
+        const response = await fetch(`/api/v1${path}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) throw new Error(`${path}: ${String(response.status)}`);
+      };
+      await send('/tax-codes', { id: crypto.randomUUID(), label, rateBasisPoints: 2100 });
+      const id = crypto.randomUUID();
+      await send('/invoices', {
+        id,
+        kind: 'invoice',
+        projectId: project,
+        billToName: 'Example Client NV (demo)',
+      });
+      return id;
+    },
+    [HARBOUR_PROJECT, `Several ${tag}`] as const,
+  );
+  await page.goto(`/invoices/${invoiceId}`);
+  const several = page.getByRole('region', { name: 'Add several at once' });
+  const add = several.getByRole('button', { name: 'Add what I filled in' });
+  await add.click();
+  await expect(several.getByRole('alert')).toHaveText('Fill in at least one field.');
+  await several.getByRole('button', { name: 'Fill in all hours left' }).click();
+  const hours = several.getByLabel('not billed');
+  const weeks = await hours.count();
+  expect(weeks).toBeGreaterThan(1);
+  await expect(several.getByLabel(`Ann ${tag}`)).toHaveValue('8:00');
+  // Hours without a rate: Flie proposes none and goes to the field.
+  await add.click();
+  await expect(several.getByLabel('Rate per hour')).toBeFocused();
+  await page.keyboard.type('45');
+  await several.getByLabel(`Bo ${tag}`).fill('6');
+  await several.getByLabel('Tax code').selectOption({ label: `Several ${tag}` });
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/invoice-several.png', fullPage: true });
+  await add.click();
+  await expect(page.getByText(/· €270\.00$/)).toBeVisible();
+  await expect(page.getByText(/· €360\.00$/).first()).toBeVisible();
+  await expect(
+    page.getByLabel('Worker and week').locator('option', { hasText: `Bo ${tag}` }),
+  ).toContainText('2:00 not billed');
+  await expectNoAxeViolations(page);
 });

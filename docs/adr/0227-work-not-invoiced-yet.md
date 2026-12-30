@@ -22,7 +22,7 @@ An AI review of 30 December 2026 checked these rules against the official texts 
 - A Worker rolled back to the previous version ignores the table and the two indexes.
 - **Not read:** the royal decree of 18 December 2026 changing royal decree no. 1 (numac 2026009630). Its text could not be downloaded; the next attempt is planned for January 2027. The 15th must be compared with it before a release.
 
-Not built: a subcontractor's work received without an invoice, and starting an invoice with the chosen lines filled in; the link opens the invoices page with the project chosen.
+Not built: a subcontractor's work received without an invoice. The link opens the invoices page with the project chosen; the draft then takes several lines at once (amendment below).
 
 ## Alternatives considered
 
@@ -30,3 +30,15 @@ Not built: a subcontractor's work received without an invoice, and starting an i
 - **Counting unfinished projects.** Rejected: a percentage of progress is not recorded, so Flie would guess.
 
 Evidence: [EV-16bc886a-55c3-406f-989e-87de600905dd](../evidence/ev-16bc886a-55c3-406f-989e-87de600905dd.md). The Dutch and French texts need a native speaker's review.
+
+## Amendment: several lines at once (30 December 2026)
+
+Status: accepted by the agent on 30 December 2026, within [BC96](../belgian-construction/bc96.md). No migration, no new personal data and no change on the server.
+
+- **What.** A draft invoice with more than one unbilled week, material or accepted work order shows **Add several at once**. The office types hours per week with one hourly rate, and a price per material and per work order. An empty field adds nothing.
+- **No price proposed.** Flie holds no selling price for hours or material, so it asks for it.
+- **Nothing filled in beforehand.** An approved week holds all hours of that worker, also those on another project, and the list above leaves out work marked "will not be invoiced" while the draft still offers it. **Fill in all hours left** is a button for that reason, and the page says to lower a shared week.
+- **One line at a time.** Each line goes through the existing request with its own checks and audit event. Adding stops at the first refusal; the lines before it stay on the draft.
+- **Rejected:** one request for all lines. It would need its own rules for a partial refusal, for the few lines a draft has.
+
+Evidence: [EV-3c8b026f-4398-4be0-9903-cb7df4c603d1](../evidence/ev-3c8b026f-4398-4be0-9903-cb7df4c603d1.md#ev-3c8b026f-4398-4be0-9903-cb7df4c603d1).

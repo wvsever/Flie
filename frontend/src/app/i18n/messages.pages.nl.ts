@@ -14876,6 +14876,21 @@ export const pagesNl: PageMessages = {
   'invoices.extraApproved': 'Meerwerk: de klant keurde versie {version} goed op {day}.',
   'invoices.extraMissing':
     'Meerwerk: voor versie {version} is geen goedkeuring van de klant genoteerd. Je kunt het toch factureren.',
+  'invoiceSeveral.title': 'Meerdere tegelijk toevoegen',
+  'invoiceSeveral.hint':
+    'Vul in wat je wil aanrekenen. Een veld dat je leeg laat, wordt niet toegevoegd. Flie stelt geen prijs voor.',
+  'invoiceSeveral.weeks': 'Goedgekeurde uren om aan te rekenen',
+  'invoiceSeveral.weeksHint':
+    'Een week bevat alle goedgekeurde uren van die arbeider, ook die op een ander project. Verlaag de uren als een deel elders hoort.',
+  'invoiceSeveral.rate': 'Tarief per uur voor al deze uren, in euro',
+  'invoiceSeveral.fill': 'Alle resterende uren invullen',
+  'invoiceSeveral.materials': 'Materiaal: prijs per eenheid, in euro',
+  'invoiceSeveral.orders': 'Aanvaarde werkbonnen: prijs voor de hele bon, in euro',
+  'invoiceSeveral.ordersHint':
+    'Reken voor hetzelfde werk niet zowel uren of materiaal als de hele bon aan.',
+  'invoiceSeveral.tax': 'Btw-code voor al deze lijnen',
+  'invoiceSeveral.add': 'Ingevulde lijnen toevoegen',
+  'invoiceSeveral.nothing': 'Vul minstens één veld in.',
   'invoices.addWhole': 'Alle {count} niet-gefactureerde regels van “{title}” toevoegen',
   'sitePermits.file.add': 'Vergunning toevoegen als pdf (hoogstens 5 MB)',
   'sitePermits.file.replace': 'Pdf vervangen',
