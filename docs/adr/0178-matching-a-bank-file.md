@@ -81,3 +81,16 @@ Accepted by the agent for ticket [BC66](../belgian-construction/bc66.md). The pa
 - **Administrators only.** No migration, no new route on the server, no new personal data and no company choice.
 
 Evidence: [EV-e2a60d25-c07d-47bb-b07d-4894f47fbeb5](../evidence/ev-e2a60d25-c07d-47bb-b07d-4894f47fbeb5.md).
+
+## Amendment: receipts paid back to a worker (30 December 2026)
+
+Accepted by the agent for ticket [BC14](../belgian-construction/bc14.md). A repayment of expense receipts leaves the same account as payments to suppliers, but the office had to type its day by hand on another page.
+
+- **Beside the invoices** the page for money that went out holds each person's approved receipts that are still to pay back: all of them together, and each one alone. The match is the amount and the person's name, never a number.
+- **Whole receipts only.** A receipt is paid back or it is not ([ADR 0037](0037-expense-receipts.md)), so another amount than their total is not recorded; the page says to tick the right receipts under **Expense receipts**. A payment from before one of the expenses is refused as there.
+- **The day only.** The confirmed repayment is stored as the ordinary day of repayment, without a link to the bank's payment. While the page is open it shows the payment as recorded. When the file is read again later, the page says that somebody may have recorded it already, from what each person got back per day in the last 100 days (`repaid` in `GET /expense-receipts/repayment`).
+- **Administrators only,** who saw these names and amounts already. No migration, no new personal data and no company choice. The bank's file still never leaves the device.
+
+Not built: a transfer for some of a person's receipts, one transfer for wages and receipts together, and two repayments to one person on one day, which are not recognised when the file is read again.
+
+Evidence: [EV-755feef2-d6c1-4249-aa24-976aeaef2fc1](../evidence/ev-755feef2-d6c1-4249-aa24-976aeaef2fc1.md).

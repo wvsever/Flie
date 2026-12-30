@@ -6461,6 +6461,7 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.repay.title': 'Terug te betalen',
   'expenseReceipts.repay.intro':
     'Goedgekeurde bonnetjes uit elke periode waarvoor niets over een terugbetaling is geregistreerd, per persoon. Flie betaalt niets en weet niet hoe een bonnetje is betaald: vink uit waar het niet om gaat, en kies Geen terugbetaling nodig voor wat het bedrijf zelf betaalde, bijvoorbeeld met de bedrijfskaart.',
+  'expenseReceipts.repay.bankFile': 'Zoek terugbetalingen in een bestand van je bank',
   'expenseReceipts.repay.day': 'Terugbetaald op',
   'expenseReceipts.repay.record': 'Registreer als terugbetaald',
   'expenseReceipts.repay.recordFor': 'Registreer als terugbetaald aan {name}: {amount}',
@@ -10653,7 +10654,17 @@ export const pagesNl: PageMessages = {
     'Flie weet niet welk bedrag “{value}” is. Kies een andere kolom, of gebruik een CODA- of camt.053-bestand.',
   'bankPaid.title': 'Betaalde leveranciersfacturen uit een bankbestand',
   'bankPaid.hint':
-    'Open het afschriftbestand van je bank en zie voor welke leveranciersfactuur elke betaling was.',
+    'Open het afschriftbestand van je bank en zie voor welke leveranciersfactuur elke betaling was. Ook onkostenbonnen die je aan een werknemer terugbetaalde, vind je zo.',
+  'bankPaid.receipt': 'bonnetje van {day}',
+  'bankPaid.receipts': '{count} bonnetjes',
+  'bankPaid.receiptsOf': 'bonnetjes van {name}',
+  'bankPaid.receiptsNote': 'Je noteert dat het bedrijf dit op die dag aan {name} terugbetaalde.',
+  'bankPaid.receiptsWhole':
+    'Kies dit alleen als {amount} volledig is terugbetaald. Was de betaling voor een deel van de bonnetjes? Noteer die onder Onkostenbonnen.',
+  'bankPaid.receiptsOther':
+    'Niet genoteerd: het bedrag is niet het totaal van deze bonnetjes. Noteer ze onder Onkostenbonnen.',
+  'bankPaid.repaid': 'Genoteerd als terugbetaald.',
+  'bankPaid.beforeExpense': 'Niet genoteerd: deze betaling is ouder dan een van de uitgaven.',
   'bankPaid.withheld':
     'Ging een deel van een factuur naar de RSZ of de fiscus? Kies dan zelf die factuur bij die betaling. Flie noteert alleen wat je bevestigt; het zegt niet dat een betaling mocht.',
   'bankPaid.cameIn': 'Betalingen van klanten, en geld dat een leverancier terugbetaalde',

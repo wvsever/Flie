@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { localToday, shiftDays } from '../shared/today';
 import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
@@ -319,8 +320,20 @@ describe('SupplierBankFile', () => {
     codaMovement({ sequence: 2, cents: 2_500, payer: 'Customer Example' }),
   ]);
   const NONE = { ...listed(), enabled: false };
-  const open = async (list: ToPay, customers: object = NONE, file = paid) => {
-    const page = await render(SupplierBankFile, [PATH, list], ['/customer-payments', customers]);
+  const RECEIPTS = '/expense-receipts/repayment';
+  const NO_RECEIPTS = { complete: true, receipts: [], invoices: [], repaid: [] };
+  const open = async (
+    list: ToPay,
+    customers: object = NONE,
+    file = paid,
+    receipts: object = NO_RECEIPTS,
+  ) => {
+    const page = await render(
+      SupplierBankFile,
+      [PATH, list],
+      ['/customer-payments', customers],
+      [RECEIPTS, receipts],
+    );
     await chooseFiles(page, '#bank-file', file);
     return page;
   };
@@ -361,6 +374,7 @@ describe('SupplierBankFile', () => {
       toPay({ documents: [payable({ openCents: 0 })], settlements: [settlement] }),
     );
     await page.answer('/customer-payments', NONE);
+    await page.answer(RECEIPTS, NO_RECEIPTS);
     expect(page.text('[data-recorded]')).toContain('€1,210.00 recorded on SYNTH-UBL-1');
     expect(page.text()).toContain('Fully recorded: 1.');
   });
@@ -383,6 +397,7 @@ describe('SupplierBankFile', () => {
     await settle(page.fixture);
     await page.answer(PATH, toPay({ payments: [{ ...payment, paidOn: '2026-11-23' }] }));
     await page.answer('/customer-payments', NONE);
+    await page.answer(RECEIPTS, NO_RECEIPTS);
     expect(page.text('[role=alert]')).toContain('Somebody recorded this payment meanwhile');
     // More than a week apart is another payment.
     expect(page.root.querySelector('[data-note]')).toBeNull();
@@ -435,8 +450,81 @@ describe('SupplierBankFile', () => {
       channel: null,
     } as const;
     await page.answer('/customer-payments', listed({ ...over, entries: [paidInFull, refund] }));
+    await page.answer(RECEIPTS, NO_RECEIPTS);
     expect(page.text('[data-recorded]')).toContain('€300.00 recorded on your invoice 2026-0001');
     expect(page.text()).toContain('Fully recorded: 1.');
+  });
+
+  const receipt = (id: string, spentOn: string, amountCents: number) => ({
+    id,
+    spentOn,
+    amountCents,
+    state: 'approved',
+    repaidOn: null,
+    repaymentNotNeeded: false,
+    workerId: 'w1',
+    submitterName: 'Robin Example',
+  });
+  const toRobin = (cents: number) =>
+    codaFile([codaMovement({ cents, credit: false, payer: 'Robin Example', text: 'receipts' })]);
+  const both = {
+    ...NO_RECEIPTS,
+    receipts: [receipt('r1', '2026-11-03', 1_250), receipt('r2', '2026-11-20', 2_000)],
+  };
+
+  it('finds receipts that were paid back to a worker, together or one (BC14)', async () => {
+    const page = await open(toPay(), NONE, toRobin(3_250), both);
+    const options = [...page.root.querySelectorAll('#field-invoice-0 option')].map((option) =>
+      option.textContent.trim(),
+    );
+    expect(options.slice(1, 4)).toEqual([
+      '2 receipts · Robin Example · €32.50 open',
+      'receipt of 3 Nov 2026 · Robin Example · €12.50 open',
+      'receipt of 20 Nov 2026 · Robin Example · €20.00 open',
+    ]);
+    expect(page.text('[data-note]')).toContain('paid this back to Robin Example on that day');
+    page.click('Record the payment');
+    const request = page.http.expectOne({ method: 'POST', url: `${API}${RECEIPTS}` });
+    expect(request.request.body).toEqual({ receiptIds: ['r1', 'r2'], repaidOn: '2026-12-01' });
+    request.flush({});
+    await settle(page.fixture);
+    const repaid = [{ name: 'Robin Example', repaidOn: '2026-12-01', amountCents: 3_250 }];
+    await page.answer(PATH, toPay());
+    await page.answer('/customer-payments', NONE);
+    await page.answer(RECEIPTS, { ...NO_RECEIPTS, repaid });
+    expect(page.text('[role=status]')).toContain('Recorded as paid back.');
+    expect(page.text('[data-recorded]')).toContain('€32.50 recorded on receipts of Robin Example');
+    expect(page.text()).toContain('Fully recorded: 1.');
+    TestBed.resetTestingModule();
+
+    // Read again on another day: the page only knows that this amount went back around then.
+    const again = await open(toPay(), NONE, toRobin(3_250), { ...NO_RECEIPTS, repaid });
+    expect(again.text('[data-payment]')).toContain(
+      'Somebody may have typed this payment already: see receipts of Robin Example.',
+    );
+  });
+
+  it('records no other amount than the receipts add up to, nor a day before one', async () => {
+    const page = await open(toPay(), NONE, toRobin(2_500), both);
+    page.fill('#field-invoice-0', 'receipts:r1,r2', 'change');
+    expect(page.text('[data-note]')).toContain('Choose this only when €32.50 was paid back');
+    page.click('Record the payment');
+    await settle(page.fixture);
+    page.http.expectNone(`${API}${RECEIPTS}`);
+    expect(page.text('[role=alert]')).toContain('is not the total of these receipts');
+    TestBed.resetTestingModule();
+
+    const late = { ...NO_RECEIPTS, receipts: [receipt('r3', '2026-12-05', 2_500)] };
+    const early = await open(toPay(), NONE, toRobin(2_500), late);
+    early.click('Record the payment');
+    early.http
+      .expectOne({ method: 'POST', url: `${API}${RECEIPTS}` })
+      .flush({ reason: 'before-expense' }, { status: 422, statusText: 'Unprocessable' });
+    await settle(early.fixture);
+    await early.answer(PATH, toPay());
+    await early.answer('/customer-payments', NONE);
+    await early.answer(RECEIPTS, late);
+    expect(early.text('[role=alert]')).toContain('older than one of the expenses');
   });
 
   it('does not count a payment that was cancelled later', () => {

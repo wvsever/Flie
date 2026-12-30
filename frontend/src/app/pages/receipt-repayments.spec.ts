@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { ExpenseReceipt } from '../api/models';
 import { localToday } from '../shared/today';
 import { settle } from '../testing/settle';
@@ -44,7 +45,7 @@ async function render(
   invoices?: unknown[],
 ) {
   TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting()],
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
   });
   const fixture = TestBed.createComponent(ReceiptRepayments);
   fixture.componentRef.setInput('receipts', period);

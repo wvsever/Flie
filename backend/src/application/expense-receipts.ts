@@ -161,6 +161,8 @@ export interface ExpenseReceiptStore {
   ): Promise<boolean>;
   /** Approved receipts with nothing recorded about their repayment, oldest expense first. */
   listToRepay(limit: number): Promise<ExpenseReceiptRow[]>;
+  /** Receipts recorded as paid back on that day or later, latest first. */
+  listRepaidSince(since: LocalDate, limit: number): Promise<ExpenseReceiptRow[]>;
   /** Supplier invoices dated that day or later, settled or not, latest first. */
   supplierInvoicesSince(since: LocalDate): Promise<ComparedInvoice[]>;
   /**
@@ -703,12 +705,33 @@ export interface InvoiceLikeReceipt {
 }
 /** An invoice can be dated before the purchase was paid; one much older is not compared. */
 const INVOICE_DAYS = 60;
+/** How long what was paid back is named, so that a bank's file read again finds it (ADR 0178). */
+const REPAID_DAYS = 100;
+const REPAID_ROWS = 2_000;
+
+/** What one person got back on one day. */
+export interface RepaidTotal {
+  readonly name: string;
+  readonly repaidOn: LocalDate;
+  readonly amountCents: number;
+}
+function repaidTotals(rows: readonly ExpenseReceiptRow[]): RepaidTotal[] {
+  const totals = new Map<string, RepaidTotal>();
+  for (const { submittedBy, submitterName: name, repaidOn, amountCents } of rows) {
+    if (repaidOn === null) continue;
+    const key = `${submittedBy}|${repaidOn}`;
+    const known = totals.get(key)?.amountCents ?? 0;
+    totals.set(key, { name, repaidOn, amountCents: known + amountCents });
+  }
+  return [...totals.values()];
+}
 
 /**
  * What is still to pay back, whatever the day of the expense (ADR 0037 amendment of 26 December
  * 2026): approved receipts with neither a day of repayment nor "no repayment needed", oldest
  * first. With them the supplier invoices that look like the same purchase, paid or not: a note, so
- * that the company doesn't pay twice (ADR 0135). Administrators only.
+ * that the company doesn't pay twice (ADR 0135). `repaid` is what each person got back lately, per
+ * day. Administrators only.
  */
 export async function receiptsToRepay(
   deps: ExpenseReceiptDeps,
@@ -718,6 +741,7 @@ export async function receiptsToRepay(
     complete: boolean;
     receipts: ExpenseReceiptView[];
     invoices: InvoiceLikeReceipt[];
+    repaid: RepaidTotal[];
   }>
 > {
   if (actor === null) return fail({ kind: 'unauthenticated' });
@@ -739,6 +763,12 @@ export async function receiptsToRepay(
       const { supplierName, number, issuedOn, totalCents } = invoice;
       return [{ receiptId, supplierName, number, issuedOn, amountCents: totalCents }];
     }),
+    repaid: repaidTotals(
+      await deps.expenseReceipts.listRepaidSince(
+        addDays(await today(deps), -REPAID_DAYS),
+        REPAID_ROWS,
+      ),
+    ),
   });
 }
 
