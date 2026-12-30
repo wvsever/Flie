@@ -66,6 +66,8 @@ export interface OfficeCounts {
   readonly visits: number;
   /** Customer invoices past their due day, still open and not disputed (BC66). */
   readonly lateInvoices: number;
+  /** Invoices on which a customer paid too much (BC66). */
+  readonly overpaidInvoices: number;
   /** Supplier invoices still open and due within a week, or overdue (BC70). */
   readonly supplierInvoices: number;
   /** Quotations without an answer whose day to ask again has come (BC69). */
@@ -132,6 +134,7 @@ const KINDS = [
   'letters',
   'visits',
   'lateInvoices',
+  'overpaidInvoices',
   'supplierInvoices',
   'quotations',
   'claims',
@@ -182,6 +185,7 @@ export const NOTHING_DUE: OfficeCounts = {
   letters: 0,
   visits: 0,
   lateInvoices: 0,
+  overpaidInvoices: 0,
   supplierInvoices: 0,
   quotations: 0,
   claims: 0,
@@ -304,6 +308,7 @@ const WORDS: Readonly<
       letters: 'Letters about vehicle fines to answer or pay',
       visits: 'Inspection visits with something still to do',
       lateInvoices: 'Customer invoices past their due day',
+      overpaidInvoices: 'Customers who paid too much',
       supplierInvoices: 'Supplier invoices to pay within a week or overdue',
       quotations: 'Quotations to ask the customer about',
       claims: 'Claims to enter in a bankruptcy',
@@ -361,6 +366,7 @@ const WORDS: Readonly<
       letters: 'Brieven over verkeersboetes om te beantwoorden of te betalen',
       visits: 'Inspectiebezoeken waarvoor nog iets moet gebeuren',
       lateInvoices: 'Klantenfacturen voorbij hun vervaldag',
+      overpaidInvoices: 'Klanten die te veel betaalden',
       supplierInvoices: 'Leveranciersfacturen om binnen een week te betalen of al vervallen',
       quotations: 'Offertes om bij de klant na te vragen',
       claims: 'Schuldvorderingen om in een faillissement in te dienen',
@@ -419,6 +425,7 @@ const WORDS: Readonly<
       letters: 'Lettres sur des amendes de véhicules à traiter ou à payer',
       visits: 'Visites d’inspection avec quelque chose encore à faire',
       lateInvoices: 'Factures clients dont l’échéance est dépassée',
+      overpaidInvoices: 'Clients qui ont payé trop',
       supplierInvoices: 'Factures fournisseurs à payer dans la semaine ou échues',
       quotations: 'Devis à relancer auprès du client',
       claims: 'Créances à déclarer dans une faillite',

@@ -14,6 +14,11 @@ export const LATE_INVOICES = `(SELECT count(*) FROM invoices i
     AND i.issued_on >= ?2 AND c.disputed_since IS NULL
     AND ${OPEN_INVOICE_CENTS} > ${HELD_INVOICE_CENTS})`;
 
+/** Customers who paid more than their invoice asks, for example before a credit note. */
+export const OVERPAID_INVOICES = `(SELECT count(*) FROM invoices i
+  WHERE i.kind = 'invoice' AND i.state = 'issued' AND i.issued_on >= ?2
+    AND ${OPEN_INVOICE_CENTS} < 0)`;
+
 /** Quotations waiting for an answer whose day to ask again has come. */
 export const QUOTATIONS_TO_ASK = `(SELECT count(*) FROM quotation_follow_ups f
   JOIN quotation_revisions r ON r.id = f.revision_id

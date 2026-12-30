@@ -7,12 +7,12 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Api, ApiError } from '../api/api';
+import { Api } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { BankFileList, type BankPart } from './bank-file-list';
 import type { BankInvoice } from './bank-file-rules';
-import { customerBankInvoice, type CustomerPayments } from './customer-payment-rules';
+import { customerBankInvoice, entryRefusal, type CustomerPayments } from './customer-payment-rules';
 import { settlementRefusal, supplierBankInvoices } from './supplier-bank-file-rules';
 import type { ToPay } from './supplier-to-pay-rules';
 
@@ -126,7 +126,7 @@ export class BankFilePage implements OnInit {
           channel: null,
         });
     } catch (error: unknown) {
-      said = { key: refund ? settlementRefusal(error) : this.refusal(error), error: true };
+      said = { key: refund ? settlementRefusal(error) : entryRefusal(error), error: true };
     }
     try {
       await this.load();
@@ -135,20 +135,4 @@ export class BankFilePage implements OnInit {
     }
     return said;
   };
-
-  private refusal(error: unknown): MessageKey {
-    const reason = error instanceof ApiError ? error.reason : null;
-    switch (reason) {
-      case 'switched-off':
-      case 'too-many-records':
-      case 'not-after-today':
-      case 'before-invoice':
-        return `customerPayments.error.${reason}`;
-      // Somebody recorded this payment meanwhile, on another invoice or for another amount.
-      case 'mutation-reused':
-        return 'bankFile.reused';
-      default:
-        return 'customerPayments.failed';
-    }
-  }
 }

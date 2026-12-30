@@ -5,6 +5,7 @@ import {
   CLAIMS_DUE,
   INBOX_UNREAD,
   LATE_INVOICES,
+  OVERPAID_INVOICES,
   QUOTATIONS_TO_ASK,
   RECEIPTS_TO_REPAY,
   SUPPLIER_INVOICES_DUE,
@@ -27,6 +28,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
         .prepare(
           `SELECT
            ${LATE_INVOICES} AS lateInvoices,
+           ${OVERPAID_INVOICES} AS overpaidInvoices,
            ${QUOTATIONS_TO_ASK} AS quotationsToAsk,
            ${SUPPLIER_INVOICES_DUE} AS supplierInvoicesDue,
            (SELECT json_group_array(b.claim_by ORDER BY b.claim_by) FROM ${CLAIMS_DUE}) AS claimDays,
@@ -48,6 +50,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       (Record<string, number> & { claimDays: string; plannedSites: string }) | undefined;
     return {
       lateInvoices: row?.['lateInvoices'] ?? 0,
+      overpaidInvoices: row?.['overpaidInvoices'] ?? 0,
       quotationsToAsk: row?.['quotationsToAsk'] ?? 0,
       supplierInvoicesDue: row?.['supplierInvoicesDue'] ?? 0,
       claimDays: JSON.parse(row?.claimDays ?? '[]') as string[],

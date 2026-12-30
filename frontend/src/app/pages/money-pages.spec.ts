@@ -613,6 +613,7 @@ describe('OfficeReminder', () => {
       '/office-reminders',
       {
         lateInvoices: 1,
+        overpaidInvoices: 1,
         quotationsToAsk: 2,
         supplierInvoicesDue: 0,
         claimDays: [shiftDays(TODAY, -1)],
@@ -623,8 +624,10 @@ describe('OfficeReminder', () => {
       '/invoices/bankruptcies',
       '/inspection-visits',
       '/invoices/payments',
+      '/invoices/payments',
       '/quotations/follow-up',
     ]);
+    expect(page.text()).toContain('1 customer’s invoice was paid too much');
     expect(page.text()).toContain('1 customer invoice is late');
     expect(page.text()).toContain('the last day for your claim was');
     expect(page.text()).toContain('Inspection: something is due by');

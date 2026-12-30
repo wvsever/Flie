@@ -78,6 +78,12 @@ const list = async () => json<Listed>(await call(PATH, { cookie: admin }));
 const late = async () =>
   (await json<{ lateInvoices: number }>(await call('/api/v1/office-reminders', { cookie: admin })))
     .lateInvoices;
+const overpaid = async () =>
+  (
+    await json<{ overpaidInvoices: number }>(
+      await call('/api/v1/office-reminders', { cookie: admin }),
+    )
+  ).overpaidInvoices;
 const reasonOf = async (response: Response): Promise<unknown[]> => {
   const problem = await json<{ field?: string; reason?: string }>(response);
   return [response.status, problem.field, problem.reason];
@@ -103,6 +109,21 @@ describe('what customers paid', () => {
     ]);
     expect((await remove(paid.id)).status).toBe(200);
     expect((await remove(paid.id)).status).toBe(404);
+  });
+
+  it('counts an invoice paid too much until the money went back', async () => {
+    await choose(true);
+    const id = await invoice();
+    expect((await add(id, entry({ amountCents: 100_000 }))).status).toBe(201);
+    expect(await overpaid()).toBe(0);
+    // The credit note came after the payment: 300 goes back.
+    await invoice({ credits: id });
+    expect([await overpaid(), await late()]).toEqual([1, 0]);
+    await choose(false);
+    expect(await overpaid()).toBe(0);
+    await choose(true);
+    expect((await add(id, entry({ kind: 'refund', amountCents: 30_000 }))).status).toBe(201);
+    expect(await overpaid()).toBe(0);
   });
 
   it('leaves what the customer holds back out of what is late (BC68, ADR 0172)', async () => {

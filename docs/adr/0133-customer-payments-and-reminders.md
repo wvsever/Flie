@@ -47,3 +47,14 @@ The office can work out interest and costs on a late invoice, with a letter ([AD
 ## Amendment: by e-mail (24 December 2026)
 
 An administrator can e-mail the reminder from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)). It is then recorded on the invoice by itself, and its text gives the term that starts the day after sending.
+
+## Amendment: a customer who paid too much (30 December 2026)
+
+Accepted by the agent. The list of payments had a group for invoices that were paid too much, for example when a credit note came after the payment, but nothing pointed to it. The company could keep a customer's money without noticing.
+
+- **A line on the Overview and a count in the weekly office e-mail** ([ADR 0137](0137-office-registers.md)): how many invoices were paid too much, without a customer or an amount. They disappear once the refund is recorded.
+- **Every such invoice counts,** also when the difference is a few cents or the customer disputes something. Whether and when the money goes back is for the office; Flie asserts no legal term.
+- **Only while the company follows payments,** and as long as it keeps them. No migration and no new company choice.
+- **The refund** can be read from the bank's file ([ADR 0178](0178-matching-a-bank-file.md#amendment-money-that-went-back-to-a-customer-30-december-2026)).
+
+Evidence: [EV-e2a60d25-c07d-47bb-b07d-4894f47fbeb5](../evidence/ev-e2a60d25-c07d-47bb-b07d-4894f47fbeb5.md).

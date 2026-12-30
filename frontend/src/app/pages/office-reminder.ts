@@ -31,6 +31,7 @@ import { declareBy } from './payment-hold-rules';
 
 interface OfficeReminders {
   readonly lateInvoices: number;
+  readonly overpaidInvoices?: number;
   readonly quotationsToAsk: number;
   readonly supplierInvoicesDue: number;
   readonly claimDays: readonly string[];
@@ -228,6 +229,7 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.prevention', found.preventionDue ?? 0, '/settings/prevention'),
       ...counted('officeReminder.ownAgreements', found.ownAgreements ?? 0, '/settings/agreements'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
+      ...counted('officeReminder.overpaid', found.overpaidInvoices ?? 0, '/invoices/payments'),
       ...counted('officeReminder.notSent', found.invoicesNotSent ?? 0, '/invoices'),
       ...counted(
         'officeReminder.supplier',
