@@ -118,6 +118,35 @@ const answers = (request: TestRequest): void => {
         { workerId: 'w2', name: 'Shed key', returnedOn: null },
       ],
     });
+  else if (url === '/api/v1/workers/w1/open-work')
+    request.flush({
+      assignments: [
+        { worksiteId: 's1', siteLabel: 'Quay', siteRole: 'supervisor', endsOn: null },
+        { worksiteId: 's2', siteLabel: 'Yard', siteRole: 'crew', endsOn: '2027-03-01' },
+        { worksiteId: 's3', siteLabel: 'Depot', siteRole: 'crew', endsOn: '2027-01-29' },
+      ],
+      workOrders: [
+        { worksiteId: 's1', siteLabel: 'Quay', title: 'Gutter', plannedOn: '2027-01-20' },
+      ],
+    });
+  else if (url === '/api/v1/expense-receipts?from=2027-02-10&to=2027-02-10')
+    request.flush({
+      complete: true,
+      receipts: [
+        { workerId: 'w1', state: 'submitted', spentOn: '2027-01-12' },
+        { workerId: 'w1', state: 'approved', spentOn: '2027-01-13' },
+        { workerId: 'w2', state: 'submitted', spentOn: '2027-01-14' },
+      ],
+    });
+  else if (url === '/api/v1/expense-receipts/repayment')
+    request.flush({
+      complete: true,
+      receipts: [
+        { workerId: 'w1', state: 'approved', spentOn: '2027-01-13', amountCents: 1_250 },
+        { workerId: 'w1', state: 'approved', spentOn: '2027-01-15', amountCents: 800 },
+        { workerId: 'w2', state: 'approved', spentOn: '2027-01-15', amountCents: 9_900 },
+      ],
+    });
   else if (url === '/api/v1/members') request.flush({ members: [{ id: 'u1', status: 'active' }] });
   else request.flush({ status: 503 }, { status: 503, statusText: 'Service Unavailable' });
 };
@@ -143,6 +172,12 @@ describe('WorkerLeaving', () => {
     expect(text()).not.toContain('Van 4');
     expect(text()).toContain('sign-in is still active');
     expect(text()).toContain('Not returned yet: Harness.');
+    expect(text()).toContain('Still supervisor of Quay:');
+    expect(text()).toContain('Still in the crew of Yard:');
+    expect(text()).not.toContain('Depot');
+    expect(text()).toContain('Work order not finished: Gutter, Quay, planned on 20 Jan 2027.');
+    expect(text()).toContain('waiting for a decision, of: 12 Jan 2027.');
+    expect(text()).toContain('not paid back yet: €20.50.');
     expect(text()).not.toContain('Could not be read');
   });
 
@@ -159,6 +194,9 @@ describe('WorkerLeaving', () => {
     expect(text()).toContain('Could not be read:');
     expect(text()).not.toContain('Shifts planned after the last day');
     expect(text()).not.toContain('Van 3');
+    expect(text()).not.toContain('Quay');
+    // Money for an expense before the last day is still owed.
+    expect(text()).toContain('not paid back yet: €20.50.');
     expect(text()).not.toContain('sign-in is still active');
   });
 

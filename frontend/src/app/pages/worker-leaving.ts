@@ -11,6 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type {
+  ExpenseReceipt,
   Employer,
   Engagement,
   Member,
@@ -21,6 +22,7 @@ import type {
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { formatEuro } from '../shared/expense-receipts';
 import { pc124FitOn, type WorkerCategories } from '../shared/joint-committee';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import type { RestOwed } from '../shared/working-time';
@@ -33,11 +35,31 @@ interface PlanAnswer {
   readonly shifts: readonly { readonly workerId: string; readonly date: string }[];
   readonly absences: readonly { readonly workerId: string; readonly date: string }[];
 }
+/** What the worker still has on the sites; ending an engagement leaves it as it is. */
+interface OpenWork {
+  readonly assignments: readonly {
+    readonly worksiteId: string;
+    readonly siteLabel: string;
+    readonly siteRole: 'crew' | 'supervisor';
+    readonly startsOn: string;
+    readonly endsOn: string | null;
+  }[];
+  readonly workOrders: readonly {
+    readonly worksiteId: string;
+    readonly siteLabel: string;
+    readonly title: string;
+    readonly plannedOn: string;
+  }[];
+}
 /** One thing still open for the worker, with the page to settle it. */
 interface LooseEnd {
   readonly text: string;
   readonly link: string;
   readonly label: MessageKey;
+}
+interface ReceiptList {
+  readonly complete: boolean;
+  readonly receipts: readonly ExpenseReceipt[];
 }
 /** The plan is read this many days after the last day: the most one request takes. */
 const PLAN_DAYS = 62;
@@ -415,6 +437,66 @@ export class WorkerLeaving implements OnInit {
                 label: 'workerItems.title',
               },
             ];
+      }),
+      part('leaving.sitesPart', async () => {
+        if (next !== undefined) return [];
+        const { assignments, workOrders } = await this.api.get<OpenWork>(
+          `/workers/${worker.id}/open-work`,
+        );
+        return [
+          ...assignments
+            .filter(({ endsOn }) => endsOn === null || endsOn > lastDay)
+            .map(({ worksiteId, siteLabel, siteRole }) => ({
+              text: this.i18n.t(siteRole === 'supervisor' ? 'leaving.leads' : 'leaving.crew', {
+                site: siteLabel,
+              }),
+              link: `/sites/${worksiteId}`,
+              label: 'nav.sites' as const,
+            })),
+          // Before the last day somebody can still finish what was planned by then.
+          ...workOrders
+            .filter(({ plannedOn }) => lastDay < today || plannedOn > lastDay)
+            .map(({ worksiteId, siteLabel, title, plannedOn }) => ({
+              text: this.i18n.t('leaving.workOrder', {
+                title,
+                site: siteLabel,
+                day: this.date(plannedOn),
+              }),
+              link: `/sites/${worksiteId}`,
+              label: 'nav.sites' as const,
+            })),
+        ];
+      }),
+      part('expenseReceipts.title', async () => {
+        const mine = ({ workerId, spentOn }: ExpenseReceipt): boolean =>
+          workerId === worker.id && spentOn >= engagement.startsOn && spentOn <= lastDay;
+        // Every receipt that waits for a decision comes with any period.
+        const [waiting, repay] = await Promise.all([
+          this.api.get<ReceiptList>(`/expense-receipts?from=${today}&to=${today}`),
+          this.api.get<ReceiptList>('/expense-receipts/repayment'),
+        ]);
+        if (!waiting.complete || !repay.complete) failed.push(this.i18n.t('expenseReceipts.title'));
+        const open = waiting.receipts.filter((one) => one.state === 'submitted' && mine(one));
+        const cents = repay.receipts.filter(mine).reduce((sum, one) => sum + one.amountCents, 0);
+        return [
+          ...line(
+            'leaving.receiptsWaiting',
+            open.map(({ spentOn }) => spentOn),
+            '/expense-receipts',
+            'expenseReceipts.title',
+          ),
+          ...(cents === 0
+            ? []
+            : [
+                {
+                  text: this.i18n.t('leaving.receiptsRepay', {
+                    amount: formatEuro(cents, this.i18n.locale()),
+                  }),
+                  link: '/expense-receipts',
+                  label: 'expenseReceipts.title' as const,
+                },
+              ]),
+        ];
       }),
       part('nav.people', async () => {
         if (worker.userId === null || next !== undefined) return [];

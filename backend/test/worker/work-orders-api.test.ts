@@ -363,3 +363,43 @@ describe('editing and Today', () => {
     expect(site.workOrders).toHaveLength(2);
   });
 });
+
+// BC53, ADR 0095 amendment: what stays with a worker whose engagement ends.
+describe('what a worker still has on the sites', () => {
+  it('lists running assignments and unfinished orders for administrators only', async () => {
+    const at = '2026-01-05T08:00:00Z';
+    const order = (title: string, state: string, plannedOn: string) =>
+      env.DB.prepare(
+        'INSERT INTO work_orders (id, worksite_id, title, planned_on, assignee_worker_id, state, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      ).bind(crypto.randomUUID(), SITE.yard, title, plannedOn, LEE.worker, state, LEE.user, at, at);
+    await env.DB.batch([
+      order('Later', 'in-progress', '2026-03-02'),
+      order('First', 'assigned', '2026-02-02'),
+      order('Done', 'completed', '2026-02-03'),
+      env.DB.prepare(
+        "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, ?, 'crew', '2026-01-05', '2026-01-09', ?, ?)",
+      ).bind(crypto.randomUUID(), LEE.worker, SITE.harbour, at, at),
+    ]);
+    const path = `/api/v1/workers/${LEE.worker}/open-work`;
+    const open = await json<{
+      assignments: { worksiteId: string; siteRole: string; endsOn: string | null }[];
+      workOrders: { title: string }[];
+    }>(await call(path, { cookie: admin }));
+    expect(open.assignments).toMatchObject([
+      { worksiteId: SITE.yard, siteRole: 'crew', endsOn: null },
+    ]);
+    expect(open.workOrders.map(({ title }) => title)).toEqual(['First', 'Later']);
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?")
+      .bind(SITE.yard)
+      .run();
+    expect(await json(await call(path, { cookie: admin }))).toEqual({
+      assignments: [],
+      workOrders: [],
+    });
+    expect((await call(path, { cookie: sam })).status).toBe(403);
+    expect((await call(path, { cookie: robin })).status).toBe(403);
+    expect((await call(path)).status).toBe(401);
+    const unknown = `/api/v1/workers/${crypto.randomUUID()}/open-work`;
+    expect((await call(unknown, { cookie: admin })).status).toBe(404);
+  });
+});

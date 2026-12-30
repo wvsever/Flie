@@ -3282,6 +3282,14 @@ export const pagesNl: PageMessages = {
   'leaving.givenPart': 'weken gegeven aan de loonadministratie',
   'leaving.restPart': 'inhaalrust',
   'leaving.vehicle': 'Voertuig nog toegewezen: {vehicle}.',
+  'leaving.sitesPart': 'werven en werkbonnen',
+  'leaving.leads':
+    'Nog werfleider van {site}: duid daar iemand anders aan en beëindig deze toewijzing.',
+  'leaving.crew': 'Nog in de ploeg van {site}: beëindig deze toewijzing.',
+  'leaving.workOrder':
+    'Werkbon niet afgewerkt: {title}, {site}, gepland op {day}. Geef hem aan iemand anders.',
+  'leaving.receiptsWaiting': 'Onkostenbonnen die op een beslissing wachten, van: {days}.',
+  'leaving.receiptsRepay': 'Goedgekeurde onkostenbonnen die nog niet terugbetaald zijn: {amount}.',
   'leaving.login': 'De werknemer kan nog aanmelden.',
   'leaving.unread': 'Kon niet gelezen worden: {parts}.',
   'leaving.openHint':

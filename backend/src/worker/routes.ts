@@ -35,6 +35,7 @@ export type RouteId =
   | 'workers.create'
   | 'worker.update'
   | 'worker.engagements.create'
+  | 'worker.openWork.get'
   | 'engagement.end'
   | 'projects.list'
   | 'projects.create'
@@ -983,6 +984,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/employers/:id', methods: { PATCH: 'employer.update' } },
   { path: '/workers', methods: { GET: 'workers.list', POST: 'workers.create' } },
   { path: '/workers/:id', methods: { PATCH: 'worker.update' } },
+  { path: '/workers/:id/open-work', methods: { GET: 'worker.openWork.get' } },
   { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },

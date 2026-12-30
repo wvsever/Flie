@@ -290,3 +290,4 @@
 | [EV-82bac8ed-f1e6-45ea-8051-bb89e1c428c6](evidence/ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6.md#ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6) | A warning before a bankrupt company is paid or reminded (BC77) |
 | [EV-755feef2-d6c1-4249-aa24-976aeaef2fc1](evidence/ev-755feef2-d6c1-4249-aa24-976aeaef2fc1.md#ev-755feef2-d6c1-4249-aa24-976aeaef2fc1) | Receipts paid back to a worker, found in the bank's file (BC14) |
 | [EV-9e03eec0-a872-44d4-8e58-5255fa59a5da](evidence/ev-9e03eec0-a872-44d4-8e58-5255fa59a5da.md#ev-9e03eec0-a872-44d4-8e58-5255fa59a5da) | Money held back in the file for a bankruptcy (BC68, BC77) |
+| [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md#ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad) | What a worker who leaves still has on the sites (BC53) |
