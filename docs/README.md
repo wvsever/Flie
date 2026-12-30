@@ -199,6 +199,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Saved answers of the nine points decision | [docs/adr/0212-saved-nine-points-answers.md](adr/0212-saved-nine-points-answers.md) |
 | Work away from home decision | [docs/adr/0214-work-away-from-home.md](adr/0214-work-away-from-home.md) |
 | What is still open before archiving | [docs/adr/0216-open-before-archiving.md](adr/0216-open-before-archiving.md) |
+| Who owes the Flemish energy declaration | [docs/adr/0217-energy-declaration-builder.md](adr/0217-energy-declaration-builder.md) |
 | Vehicle costs decision | [docs/adr/0215-vehicle-costs.md](adr/0215-vehicle-costs.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |

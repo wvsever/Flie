@@ -1631,6 +1631,57 @@ export const pagesNl: PageMessages = {
     'Brussels Wetboek van Lucht, Klimaat en Energiebeheersing (BWLKE), art. 2.2.8, 2.2.9 en 2.2.11',
   'certificates.energy.note':
     'Gelezen op 23 december 2026 en niet gevalideerd door een specialist. Niet elk project heeft een aangifte nodig, en er zijn uitzonderingen: vraag het aan de verslaggever, verantwoordelijke of adviseur. Flie berekent en verstuurt niets.',
+  'energyDeclaration.title': 'EPB-aangifte (Vlaanderen)',
+  'energyDeclaration.open': 'Wie de aangifte moet doen, en tegen wanneer',
+  'energyDeclaration.hint':
+    'Voor woningen en andere gebouwen die je bedrijf bouwt om te verkopen, of onder de wet-Breyne. Vul de dagen in die je kent; Flie dient niets in.',
+  'energyDeclaration.notFlanders':
+    'Geen actieve werf van dit project staat in Vlaanderen. Deze regels gelden alleen in Vlaanderen.',
+  'energyDeclaration.follows': 'Wat daaruit volgt',
+  'energyDeclaration.law':
+    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8 en 11.1.9, § 2. Bij een project in fasen tellen de zes jaar per fase. Een AI las deze teksten; geen jurist keek het na. Vraag het je verslaggever.',
+  'energyDeclaration.days': 'Dagen en feiten',
+  'energyDeclaration.breyne':
+    'Bij een offerte van dit project staat dat ze onder de wet-Breyne valt.',
+  'energyDeclaration.toSell': 'Bouwt je bedrijf dit om te verkopen?',
+  'energyDeclaration.toSellHint': 'Ja als je bedrijf geregeld bouwt of verbouwt om te verkopen.',
+  'energyDeclaration.newBuilding': 'Is het een nieuw gebouw?',
+  'energyDeclaration.yes': 'Ja',
+  'energyDeclaration.no': 'Nee',
+  'energyDeclaration.day.permitOn': 'Vergunning verleend',
+  'energyDeclaration.day.reporterOn': 'Verslaggever aangesteld',
+  'energyDeclaration.day.startDeclaredOn': 'Startverklaring ingediend',
+  'energyDeclaration.day.firstUseOn': 'Gebouw in gebruik genomen',
+  'energyDeclaration.day.worksEndedOn': 'Werken beëindigd',
+  'energyDeclaration.day.declaredOn': 'Aangifte ingediend',
+  'energyDeclaration.day.certificateGivenOn': 'Certificaat aan de eigenaar gegeven',
+  'energyDeclaration.transfer': 'De aangifteplicht overdragen aan de nieuwe eigenaar',
+  'energyDeclaration.transferHint':
+    'De plicht gaat pas over als alle drie de voorwaarden vervuld zijn.',
+  'energyDeclaration.day.deedClauseOn': 'De akte vermeldt dat de plicht overgaat, en aan wie',
+  'energyDeclaration.day.interimReportOn':
+    'Tussentijds verslag, door alle drie ondertekend, bij de akte overgedragen',
+  'energyDeclaration.day.dataGivenOn':
+    'Gegevens van de werken na de werken aan de nieuwe eigenaar gegeven',
+  'energyDeclaration.who.company': 'Normaal is je bedrijf de aangifteplichtige.',
+  'energyDeclaration.who.newOwner':
+    'De drie voorwaarden staan genoteerd: de nieuwe eigenaar is de aangifteplichtige, door de akte van {date}.',
+  'energyDeclaration.who.client': 'Meestal is de klant de aangifteplichtige.',
+  'energyDeclaration.who.unknown':
+    'Zeg of je bedrijf dit bouwt om te verkopen; tot dan weet Flie niet wie de aangifteplichtige is.',
+  'energyDeclaration.missing': 'Nog niet genoteerd, dus de plicht is niet overgegaan: {list}.',
+  'energyDeclaration.startFirst':
+    'Er staat geen startverklaring genoteerd. De verslaggever dient ze in voor de werken starten.',
+  'energyDeclaration.filed': 'Aangifte ingediend op {date}.',
+  'energyDeclaration.filedLate': 'Aangifte ingediend op {date}, na de laatste dag, {by}.',
+  'energyDeclaration.noLastDay':
+    'De laatste dag van de aangifte is niet bekend. Zeg of het een nieuw gebouw is, en vul de dag van de vergunning en de ingebruikname of het einde van de werken in.',
+  'energyDeclaration.lastDay': 'De aangifte moet er ten laatste op {date} zijn.',
+  'energyDeclaration.lastDayPast':
+    'De laatste dag van de aangifte was {date}. Bel je verslaggever.',
+  'energyDeclaration.keep': 'De aangifteplichtige houdt tien jaar een ondertekend exemplaar bij.',
+  'energyDeclaration.confirmRemove':
+    'De genoteerde dagen van de EPB-aangifte van dit project verwijderen?',
   'certificates.gas.title': 'Nieuwe gasinstallatie',
   'certificates.gas.flanders':
     'Vlaanderen: voor een geheel of gedeeltelijk nieuwe binneninstallatie in gebruik gaat, geeft de netgebruiker de netbeheerder een conformiteitsattest. Daaruit blijkt dat de installatie aan de geldende NBN-normen voldoet. Het besluit zegt niet wie het attest opstelt.',

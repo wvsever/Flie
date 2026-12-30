@@ -1605,6 +1605,55 @@ export const pagesEn = {
     'Air, Climate and Energy Code (COBRACE), arts. 2.2.8, 2.2.9 and 2.2.11',
   'certificates.energy.note':
     'Read on 23 December 2026 and not validated by a specialist. Not every project needs a declaration, and exceptions exist: ask the reporter, manager or adviser. Flie calculates and sends nothing.',
+  'energyDeclaration.title': 'Energy declaration (Flanders)',
+  'energyDeclaration.open': 'Who owes the declaration, and by when',
+  'energyDeclaration.hint':
+    'For homes and other buildings your company builds to sell, or builds under the Breyne Act. Type the days you know; Flie files nothing.',
+  'energyDeclaration.notFlanders':
+    'No active site of this project is recorded in Flanders. These rules are Flemish only.',
+  'energyDeclaration.follows': 'What follows',
+  'energyDeclaration.law':
+    'Energy Decree of 8 May 2009, arts. 11.1.7, 11.1.8 and 11.1.9, § 2. For a project with several phases, the six years count per phase. An AI read these texts; no lawyer checked it. Ask your reporter.',
+  'energyDeclaration.days': 'Days and facts',
+  'energyDeclaration.breyne':
+    'A quotation of this project is marked as falling under the Breyne Act.',
+  'energyDeclaration.toSell': 'Does your company build this to sell?',
+  'energyDeclaration.toSellHint': 'Yes when your company regularly builds or renovates to sell.',
+  'energyDeclaration.newBuilding': 'Is it a new building?',
+  'energyDeclaration.yes': 'Yes',
+  'energyDeclaration.no': 'No',
+  'energyDeclaration.day.permitOn': 'Permit granted',
+  'energyDeclaration.day.reporterOn': 'Reporter appointed',
+  'energyDeclaration.day.startDeclaredOn': 'Start declaration filed',
+  'energyDeclaration.day.firstUseOn': 'First use of the building',
+  'energyDeclaration.day.worksEndedOn': 'Works ended',
+  'energyDeclaration.day.declaredOn': 'Declaration filed',
+  'energyDeclaration.day.certificateGivenOn': 'Certificate given to the owner',
+  'energyDeclaration.transfer': 'Passing the declaration on to the new owner',
+  'energyDeclaration.transferHint': 'The duty moves only when all three conditions are met.',
+  'energyDeclaration.day.deedClauseOn': 'The deed says the duty passes, and to whom',
+  'energyDeclaration.day.interimReportOn':
+    'Interim report signed by all three and handed over with the deed',
+  'energyDeclaration.day.dataGivenOn': 'Data on the works given to the new owner after the works',
+  'energyDeclaration.who.company': 'Your company normally owes the declaration.',
+  'energyDeclaration.who.newOwner':
+    'The three conditions are recorded: the new owner owes the declaration, under the deed of {date}.',
+  'energyDeclaration.who.client': 'Usually the client owes the declaration.',
+  'energyDeclaration.who.unknown':
+    'Say whether your company builds this to sell; until then Flie does not know who owes the declaration.',
+  'energyDeclaration.missing': 'Not recorded yet, so the duty has not passed: {list}.',
+  'energyDeclaration.startFirst':
+    'No start declaration is recorded. The reporter files it before the works start.',
+  'energyDeclaration.filed': 'Declaration filed on {date}.',
+  'energyDeclaration.filedLate': 'Declaration filed on {date}, after the last day, {by}.',
+  'energyDeclaration.noLastDay':
+    'The last day of the declaration is not known. Say whether it is a new building, and type the permit day and the first use or the end of the works.',
+  'energyDeclaration.lastDay': 'The declaration must be filed by {date} at the latest.',
+  'energyDeclaration.lastDayPast':
+    'The last day of the declaration was {date}. Call your reporter.',
+  'energyDeclaration.keep': 'Whoever owes the declaration keeps a signed copy for ten years.',
+  'energyDeclaration.confirmRemove':
+    'Remove the recorded days of this project’s energy declaration?',
   'certificates.gas.title': 'New gas installation',
   'certificates.gas.flanders':
     'Flanders: before a wholly or partly new indoor installation is used, the network user gives the network operator a conformity certificate. It shows that the installation meets the NBN standards in force. The decree doesn’t say who issues it.',

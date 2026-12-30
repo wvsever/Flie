@@ -1651,6 +1651,57 @@ export const pagesFr: PageMessages = {
     'Code bruxellois de l’air, du climat et de la maîtrise de l’énergie (COBRACE), art. 2.2.8, 2.2.9 et 2.2.11',
   'certificates.energy.note':
     'Lu le 23 décembre 2026 et non validé par un spécialiste. Tous les projets n’ont pas besoin d’une déclaration, et des exceptions existent : demandez au rapporteur, responsable ou conseiller. Flie ne calcule et n’envoie rien.',
+  'energyDeclaration.title': 'Déclaration PEB (Flandre)',
+  'energyDeclaration.open': 'Qui doit faire la déclaration, et pour quand',
+  'energyDeclaration.hint':
+    'Pour les logements et autres bâtiments que votre entreprise construit pour les vendre, ou sous la loi Breyne. Indiquez les jours que vous connaissez ; Flie n’introduit rien.',
+  'energyDeclaration.notFlanders':
+    'Aucun chantier actif de ce projet n’est situé en Flandre. Ces règles ne valent qu’en Flandre.',
+  'energyDeclaration.follows': 'Ce qui en découle',
+  'energyDeclaration.law':
+    'Décret flamand sur l’énergie du 8 mai 2009, art. 11.1.7, 11.1.8 et 11.1.9, § 2. Pour un projet en plusieurs phases, les six ans se comptent par phase. Une IA a lu ces textes ; aucun juriste ne l’a vérifié. Demandez à votre rapporteur.',
+  'energyDeclaration.days': 'Jours et faits',
+  'energyDeclaration.breyne': 'Un devis de ce projet est marqué comme relevant de la loi Breyne.',
+  'energyDeclaration.toSell': 'Votre entreprise construit-elle ceci pour le vendre ?',
+  'energyDeclaration.toSellHint':
+    'Oui si votre entreprise construit ou rénove régulièrement pour vendre.',
+  'energyDeclaration.newBuilding': 'Est-ce un bâtiment neuf ?',
+  'energyDeclaration.yes': 'Oui',
+  'energyDeclaration.no': 'Non',
+  'energyDeclaration.day.permitOn': 'Permis accordé',
+  'energyDeclaration.day.reporterOn': 'Rapporteur désigné',
+  'energyDeclaration.day.startDeclaredOn': 'Déclaration de commencement déposée',
+  'energyDeclaration.day.firstUseOn': 'Mise en usage du bâtiment',
+  'energyDeclaration.day.worksEndedOn': 'Fin des travaux',
+  'energyDeclaration.day.declaredOn': 'Déclaration déposée',
+  'energyDeclaration.day.certificateGivenOn': 'Certificat remis au propriétaire',
+  'energyDeclaration.transfer': 'Transférer l’obligation au nouveau propriétaire',
+  'energyDeclaration.transferHint':
+    'L’obligation ne passe que si les trois conditions sont remplies.',
+  'energyDeclaration.day.deedClauseOn': 'L’acte indique que l’obligation est transférée, et à qui',
+  'energyDeclaration.day.interimReportOn':
+    'Rapport intermédiaire signé par les trois et remis avec l’acte',
+  'energyDeclaration.day.dataGivenOn':
+    'Données des travaux remises au nouveau propriétaire après les travaux',
+  'energyDeclaration.who.company': 'En principe, votre entreprise est le déclarant.',
+  'energyDeclaration.who.newOwner':
+    'Les trois conditions sont notées : le nouveau propriétaire est le déclarant, par l’acte du {date}.',
+  'energyDeclaration.who.client': 'En général, le client est le déclarant.',
+  'energyDeclaration.who.unknown':
+    'Indiquez si votre entreprise construit ceci pour le vendre ; d’ici là, Flie ne sait pas qui est le déclarant.',
+  'energyDeclaration.missing': 'Pas encore noté, donc l’obligation n’est pas transférée : {list}.',
+  'energyDeclaration.startFirst':
+    'Aucune déclaration de commencement n’est notée. Le rapporteur la dépose avant le début des travaux.',
+  'energyDeclaration.filed': 'Déclaration déposée le {date}.',
+  'energyDeclaration.filedLate': 'Déclaration déposée le {date}, après le dernier jour, le {by}.',
+  'energyDeclaration.noLastDay':
+    'Le dernier jour de la déclaration n’est pas connu. Indiquez s’il s’agit d’un bâtiment neuf, le jour du permis et la mise en usage ou la fin des travaux.',
+  'energyDeclaration.lastDay': 'La déclaration doit être déposée au plus tard le {date}.',
+  'energyDeclaration.lastDayPast':
+    'Le dernier jour de la déclaration était le {date}. Appelez votre rapporteur.',
+  'energyDeclaration.keep': 'Le déclarant conserve un exemplaire signé pendant dix ans.',
+  'energyDeclaration.confirmRemove':
+    'Supprimer les jours notés de la déclaration PEB de ce projet ?',
   'certificates.gas.title': 'Nouvelle installation de gaz',
   'certificates.gas.flanders':
     'Flandre : avant la mise en service d’une installation intérieure entièrement ou partiellement neuve, l’utilisateur du réseau remet au gestionnaire de réseau une attestation de conformité. Elle montre que l’installation répond aux normes NBN en vigueur. L’arrêté ne dit pas qui l’établit.',

@@ -808,6 +808,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     'held_releases WHERE held_id IN (SELECT id FROM held_amounts WHERE project_id IN',
     'held_amounts WHERE (project_id IN',
     'project_acceptances WHERE (project_id IN',
+    // Who owes the energy declaration (BC101, ADR 0217).
+    'project_energy_declarations WHERE (project_id IN',
     // The acceptance records, signatures included (ADR 0194).
     'acceptance_records WHERE (project_id IN',
     // How a job stopped (BC93, ADR 0147).
@@ -877,6 +879,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_energy_files t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_energy_declarations t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM acceptance_records t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_stops t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM handover_shares t WHERE t.project_id = p.id)

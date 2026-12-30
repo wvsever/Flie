@@ -12200,6 +12200,68 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/energy-declaration:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getEnergyDeclaration
+      summary: The Flemish energy performance declaration of a project (administrators, BC101, ADR 0217).
+      description: >-
+        The days the office typed, whether an active site is in Flanders, and whether a quotation is marked as falling
+        under the Breyne Act. Who owes the declaration and by when is advice the browser works out; Flie files nothing.
+      responses:
+        '200':
+          description: The declaration is null when nothing is recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projectLabel, declaration, inFlanders, breyne]
+                properties:
+                  projectLabel: { type: string }
+                  declaration:
+                    {
+                      oneOf: [{ $ref: '#/components/schemas/EnergyDeclaration' }, { type: 'null' }],
+                    }
+                  inFlanders: { type: boolean }
+                  breyne: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveEnergyDeclaration
+      summary: Save the days against the version read (administrators).
+      description: Version 0 records them for the first time; 409 stale-version when somebody saved since.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/EnergyDeclarationFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  declaration: { $ref: '#/components/schemas/EnergyDeclaration' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeEnergyDeclaration
+      summary: Remove the days of a project (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/acceptance-records:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -26048,6 +26110,30 @@ components:
         claimedCents: { type: integer, minimum: 0, description: The claims so far, without VAT. }
         advance: { oneOf: [{ $ref: '#/components/schemas/PublicAdvance' }, { type: 'null' }] }
         size: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
+    EnergyDeclarationFields:
+      type: object
+      description: Days not after today; first use, end of the works and declaration not before the permit.
+      properties:
+        toSell: { type: [boolean, 'null'], description: Whether the company builds this to sell. }
+        newBuilding: { type: [boolean, 'null'] }
+        permitOn: { type: [string, 'null'], format: date }
+        reporterOn: { type: [string, 'null'], format: date }
+        startDeclaredOn: { type: [string, 'null'], format: date }
+        firstUseOn: { type: [string, 'null'], format: date }
+        worksEndedOn: { type: [string, 'null'], format: date }
+        declaredOn: { type: [string, 'null'], format: date }
+        certificateGivenOn: { type: [string, 'null'], format: date }
+        deedClauseOn: { type: [string, 'null'], format: date }
+        interimReportOn: { type: [string, 'null'], format: date }
+        dataGivenOn: { type: [string, 'null'], format: date }
+    EnergyDeclaration:
+      allOf:
+        - $ref: '#/components/schemas/EnergyDeclarationFields'
+        - type: object
+          required: [projectId, version]
+          properties:
+            projectId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     ProjectAcceptance:
       allOf:
         - $ref: '#/components/schemas/AcceptanceFields'
