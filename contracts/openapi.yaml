@@ -7455,6 +7455,29 @@ paths:
                         quantity: { type: integer }
                         givenOn: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
+  /me/hours-statement:
+    get:
+      operationId: getMyHoursStatement
+      summary: The facts for the signed-in worker's own statement of hours (BC125, ADR 0244).
+      description: >-
+        As GET /payroll/hours-statement, for the caller's own worker record only. Without from and to the answer only
+        says whether the company makes statements. While the company choice hoursStatement is off, or without a worker
+        record, enabled is false and statement is null.
+      parameters:
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The statement's facts, or enabled false while the choice is off.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HoursStatementAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/travel:
     get:
       operationId: getMyTravel
@@ -18587,6 +18610,38 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /payroll/hours-statement:
+    get:
+      operationId: readHoursStatement
+      summary: The facts for one worker's statement of hours in a pay period (administrators, BC125).
+      description: >-
+        Approved hours per day since the recovery year began, the weeks that still wait for approval, days off, and the
+        normal week (ADR 0244). The browser works out the balance; nothing is stored and no pay is computed. At most 35
+        days (too-long), inside one recovery year (other-year). A day the office planned off carries its kind, never
+        the reason somebody typed. enabled is false while the company choice hoursStatement is off.
+      parameters:
+        - name: workerId
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The statement's facts, or enabled false while the choice is off.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HoursStatementAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /payroll/worked-days:
     get:
       operationId: readWorkedDays
@@ -18857,7 +18912,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, customerDefectPhotos, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, customerDefectPhotos, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, hoursStatement, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -18965,6 +19020,7 @@ paths:
                 keepSiteDocuments: { type: boolean }
                 siteSupplementEntry: { type: boolean }
                 siteTravelEntry: { type: boolean }
+                hoursStatement: { type: boolean }
                 customerDefectPhotos: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
@@ -27459,6 +27515,7 @@ components:
           keepSiteDocuments,
           siteSupplementEntry,
           siteTravelEntry,
+          hoursStatement,
           customerDefectPhotos,
           recoveryYearJuly,
           quotationValidDays,
@@ -27779,6 +27836,9 @@ components:
         siteTravelEntry:
           type: boolean
           description: Whether supervisors record the daily travel of the crew at their own sites (BC35, ADR 0077); off by default.
+        hoursStatement:
+          type: boolean
+          description: Whether the office makes a statement of hours per pay period and workers read their own (BC125, ADR 0244); off by default.
         customerDefectPhotos:
           type: boolean
           description: Whether customers add photos to a defect they report (BC64, ADR 0193); off by default, and needs customerDefects.
@@ -28083,6 +28143,7 @@ components:
               keepSiteDocuments,
               siteSupplementEntry,
               siteTravelEntry,
+              hoursStatement,
               customerDefectPhotos,
               quotationValidDays,
               recoveryYear,
@@ -28198,6 +28259,7 @@ components:
             keepSiteDocuments: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteSupplementEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteTravelEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            hoursStatement: { $ref: '#/components/schemas/CompanyChoiceChange' }
             customerDefectPhotos: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -29172,6 +29234,117 @@ components:
                 type: [string, 'null']
                 format: date-time
                 description: The last mark on an approval that was reopened since.
+    HoursStatementAnswer:
+      type: object
+      required: [enabled, statement]
+      properties:
+        enabled: { type: boolean }
+        statement:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/HoursStatement'
+    HoursStatement:
+      type: object
+      required:
+        [
+          workerId,
+          workerName,
+          today,
+          from,
+          to,
+          yearFrom,
+          employments,
+          approved,
+          weather,
+          waiting,
+          off,
+          normalWeeks,
+          workRules,
+        ]
+      properties:
+        workerId: { type: string, format: uuid }
+        workerName: { type: string }
+        today: { type: string, format: date }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        yearFrom:
+          type: string
+          format: date
+          description: First day of the recovery year the period lies in (ADR 0168).
+        employments:
+          type: array
+          description: Time with the company itself, never with an agency.
+          items:
+            type: object
+            required: [startsOn, endsOn, partTime]
+            properties:
+              startsOn: { type: string, format: date }
+              endsOn: { type: [string, 'null'], format: date }
+              partTime: { type: boolean }
+        approved:
+          type: array
+          items:
+            type: object
+            required: [monday, dailyMs]
+            properties:
+              monday: { type: string, format: date }
+              dailyMs:
+                type: array
+                description: Milliseconds worked, Monday to Sunday.
+                items: { type: integer, minimum: 0 }
+        weather:
+          type: array
+          items:
+            type: object
+            required: [date, wholeDay]
+            properties:
+              date: { type: string, format: date }
+              wholeDay: { type: boolean }
+        waiting:
+          type: array
+          description: Mondays of weeks with recorded time that nobody approved yet.
+          items: { type: string, format: date }
+        off:
+          type: array
+          items:
+            type: object
+            required: [date, kind, startsAt, endsAt]
+            properties:
+              date: { type: string, format: date }
+              kind:
+                type: string
+                enum:
+                  [
+                    public-holiday,
+                    rest-day,
+                    building-holiday,
+                    rest,
+                    economic,
+                    leave,
+                    other,
+                    weather,
+                    weather-stopped,
+                  ]
+              startsAt: { type: [string, 'null'], description: Null for a whole day. }
+              endsAt: { type: [string, 'null'] }
+        normalWeeks:
+          type: array
+          items:
+            type: object
+            required: [startsOn, endsOn, weeklyMinutes]
+            properties:
+              startsOn: { type: string, format: date }
+              endsOn: { type: [string, 'null'], format: date }
+              weeklyMinutes: { type: integer }
+        workRules:
+          type: array
+          description: The hours stated in the work rules, by the day they start.
+          items:
+            type: object
+            required: [startsOn, hours]
+            properties:
+              startsOn: { type: string, format: date }
+              hours: { type: [object, 'null'] }
     WorkedDays:
       type: object
       required: [month, days, people]

@@ -10178,6 +10178,239 @@ export const pagesNl: PageMessages = {
   'mealDays.amounts': 'Hoeveel een cheque waard is, en andere toeslagen',
   'mealDays.source':
     'Cao 199088 van PC 124 van 19 maart 2026, art. 1 en 11 tot 13; koninklijk besluit van 28 november 1969, art. 19bis, § 2, 2°. Gelezen door een AI; geen jurist keek het na.',
+  'hoursStatement.title': 'Urenoverzicht bij het loon',
+  'hoursStatement.intro':
+    'Eén blad per arbeider voor een loonperiode: de uren per dag, en hoeveel die aan het begin en aan het einde boven of onder normaal liggen. Geef het mee met de loonbrief.',
+  'hoursStatement.ownTitle': 'Mijn urenoverzicht',
+  'hoursStatement.ownIntro':
+    'Uw uren per dag in een loonperiode, en hoeveel die boven of onder normaal liggen. Alleen u en het kantoor lezen dit.',
+  'hoursStatement.ownOpen': 'Bekijk of druk uw uren van een loonperiode af',
+  'hoursStatement.isOff': 'Uw bedrijf maakt geen urenoverzichten in Flie.',
+  'hoursStatement.ownOff': 'Uw bedrijf toont hier geen urenoverzichten. Vraag het aan het kantoor.',
+  'hoursStatement.choices': 'Open de bedrijfskeuzes',
+  'hoursStatement.choose': 'Loonperiode',
+  'hoursStatement.from': 'Eerste dag',
+  'hoursStatement.to': 'Laatste dag',
+  'hoursStatement.everybody': 'Alle eigen arbeiders',
+  'hoursStatement.show': 'Maak het overzicht',
+  'hoursStatement.nobody': 'Niemand werkte in deze periode voor het bedrijf zelf.',
+  'hoursStatement.refused.date': 'Kies een eerste dag en een laatste dag die erna komt.',
+  'hoursStatement.refused.tooLong': 'Kies hoogstens 35 dagen: één loonperiode.',
+  'hoursStatement.refused.otherYear':
+    'In deze periode begint een nieuw jaar voor inhaalrust, en dan begint de telling opnieuw. Maak één overzicht tot die dag en één vanaf die dag.',
+  'hoursStatement.paper': 'Urenoverzicht',
+  'hoursStatement.period': 'Loonperiode {from} tot {to}',
+  'hoursStatement.noBalance': 'Nog geen saldo.',
+  'hoursStatement.why.noEmployment':
+    'Deze persoon werkte in deze periode niet voor het bedrijf zelf.',
+  'hoursStatement.why.partTime':
+    'Deze persoon staat als deeltijds vastgelegd, en Flie kent de normale uren per dag niet.',
+  'hoursStatement.why.notOver': 'De loonperiode is niet voorbij.',
+  'hoursStatement.why.waiting': 'Er wachten nog uren op goedkeuring.',
+  'hoursStatement.why.noTime':
+    'Flie heeft geen uren van deze persoon sinds het begin van de telling.',
+  'hoursStatement.weeks': 'Weken van {weeks}.',
+  'hoursStatement.before': 'Aan het begin van de periode: {hours}',
+  'hoursStatement.after': 'Aan het einde van de periode: {hours}',
+  'hoursStatement.highest': 'Hoogste stand aan het einde van een week: {hours}, op {date}',
+  'hoursStatement.neverAbove':
+    'Aan het einde van geen enkele week in deze periode lagen de uren boven normaal.',
+  'hoursStatement.day': 'Dag',
+  'hoursStatement.worked': 'Gewerkt',
+  'hoursStatement.normal': 'Normaal',
+  'hoursStatement.remark': 'Opmerking',
+  'hoursStatement.total': 'Totaal',
+  'hoursStatement.credit': '{hours} telt als gewerkt',
+  'hoursStatement.check': 'Geen uren en geen reden: nakijken',
+  'hoursStatement.checkBefore':
+    'Voor deze periode hebben {count} werkdagen geen uren en geen reden. Ze tellen als niet gewerkt. Kijk ze eerst na: {days}.',
+  'hoursStatement.countedFrom':
+    'Geteld vanaf {date}, de eerste dag in deze telling. Uren van voor die dag zitten er niet in.',
+  'hoursStatement.restDue':
+    'Inhaalrust nog te nemen aan het einde van de periode (het kantoor vult dit in):',
+  'hoursStatement.restGiven':
+    'Dagen of uren inhaalrust gegeven in de periode (het kantoor vult dit in):',
+  'hoursStatement.keep': 'Het bedrijf bewaart een kopie van dit blad bij de sociale documenten.',
+  'hoursStatement.off.publicHoliday': 'Feestdag',
+  'hoursStatement.off.restDay': 'Rustdag van de sector',
+  'hoursStatement.off.buildingHoliday': 'Bouwverlof',
+  'hoursStatement.off.rest': 'Inhaalrust',
+  'hoursStatement.off.economic': 'Economische werkloosheid',
+  'hoursStatement.off.leave': 'Verlof of afwezigheid',
+  'hoursStatement.off.other': 'Vrije dag',
+  'hoursStatement.off.weather': 'Geen werk door het weer',
+  'hoursStatement.off.weatherStopped': 'Werk gestopt door het weer',
+  'hoursStatement.howTitle': 'Hoe Flie telt',
+  'hoursStatement.how':
+    'Flie neemt alleen goedgekeurde uren, sinds het begin van het jaar voor inhaalrust. De normale uren komen uit uw werkuren in Flie, of zijn 40 per week, gelijk verdeeld over de werkdagen. Een feestdag, verlof of een dag zonder werk door het weer telt voor de normale uren. Inhaalrust telt als niet gewerkt. Is inhaalrust gegeven voor werk op zondag of voor dringend werk, dan telt ze misschien wel mee: vraag het aan het loonkantoor.',
+  'hoursStatement.who':
+    'De wet vraagt dit overzicht als de werkweken niet gelijk zijn, bijvoorbeeld nu langere weken en later rust. Vraag eerst aan uw loonkantoor of het dit al maakt.',
+  'hoursStatement.source':
+    'Koninklijk besluit van 18 januari 1984, art. 1 tot 4; arbeidswet van 16 maart 1971, art. 26bis. Gelezen door een AI; geen jurist keek het na.',
+  'wageDeduction.title': 'Iets van een loon afhouden',
+  'wageDeduction.intro':
+    'Kijk of een bedrag van het loon van een arbeider af mag, hoeveel per keer, en druk het blad ervoor af.',
+  'wageDeduction.what': 'Waarover gaat het?',
+  'wageDeduction.reason': 'Reden',
+  'wageDeduction.reason.advance': 'Voorschot dat al in geld betaald is',
+  'wageDeduction.reason.damage': 'Schade',
+  'wageDeduction.reason.lost': 'Verloren gereedschap of ander materiaal',
+  'wageDeduction.reason.fine': 'Boete volgens het arbeidsreglement',
+  'wageDeduction.reason.traffic': 'Verkeersboete',
+  'wageDeduction.chooseWorker': 'Kies een arbeider',
+  'wageDeduction.sum': 'Bedrag in euro',
+  'wageDeduction.net': 'Nettoloon van de betaling in euro',
+  'wageDeduction.netHint':
+    'Het loon in geld van één betaling, na belasting en sociale zekerheid. Het loonkantoor kent het.',
+  'wageDeduction.happenedOn': 'Dag waarop het gebeurde',
+  'wageDeduction.cause': 'Hoe is het gebeurd?',
+  'wageDeduction.causeHint':
+    'U oordeelt hierover, zo nodig met het loonkantoor of een jurist. Flie toont alleen wat eruit volgt.',
+  'wageDeduction.cause.unknown': 'Nog niet beoordeeld',
+  'wageDeduction.cause.fraud': 'Met opzet, door bedrog',
+  'wageDeduction.cause.serious': 'Zware fout',
+  'wageDeduction.cause.habitual': 'Lichte fout die telkens terugkomt',
+  'wageDeduction.cause.single': 'Lichte fout, één keer',
+  'wageDeduction.cause.wear': 'Normale slijtage',
+  'wageDeduction.cause.accident': 'Toevallig verloren of stuk',
+  'wageDeduction.agreedOn': 'Dag van het akkoord',
+  'wageDeduction.agreedHint':
+    'Laat dit leeg als er nog geen is. Het blad laat dan plaats voor de dag.',
+  'wageDeduction.leftFreely': 'De arbeider vertrok uit eigen beweging voor dit geregeld was',
+  'wageDeduction.lastDay': 'Laatste vastgelegde dag bij het bedrijf: {date}.',
+  'wageDeduction.dayWage': 'Loon van één dag in euro',
+  'wageDeduction.foundOn': 'Dag waarop het bedrijf de overtreding vaststelde',
+  'wageDeduction.about': 'Omschrijving voor het blad',
+  'wageDeduction.notKept': 'Flie bewaart of verstuurt niet wat u hier typt.',
+  'wageDeduction.answer': 'Wat de wet zegt',
+  'wageDeduction.listed.advance':
+    'Een voorschot in geld staat op de lijst van wat van een loon af mag.',
+  'wageDeduction.listed.damage':
+    'Een schadevergoeding staat op de lijst van wat van een loon af mag, maar alleen bij bedrog, een zware fout of een lichte fout die telkens terugkomt. De arbeider moet na de feiten akkoord gaan, of een rechter moet het bedrag bepalen.',
+  'wageDeduction.listed.fine':
+    'Een boete staat op de lijst van wat van een loon af mag, maar alleen een boete die uw arbeidsreglement noemt.',
+  'wageDeduction.listed.traffic': 'De lijst van wat van een loon af mag, noemt geen verkeersboete.',
+  'wageDeduction.unreadable': 'Typ een bedrag zoals 450 of 450,50.',
+  'wageDeduction.refused.notListed':
+    'Of ze als schade af mag, is een open vraag. Houd ze nog niet af: stuur de vraag naar het loonkantoor.',
+  'wageDeduction.refused.causeUnknown':
+    'Beoordeel eerst hoe het gebeurde. Zonder dat toont Flie geen plan en geen blad.',
+  'wageDeduction.refused.singleFault':
+    'Voor een lichte fout die één keer gebeurt, is de arbeider niet aansprakelijk (art. 18). Er gaat niets van het loon af.',
+  'wageDeduction.refused.wear':
+    'De arbeider is niet aansprakelijk voor normale slijtage (art. 19). Er gaat niets van het loon af.',
+  'wageDeduction.refused.accident':
+    'De arbeider is niet aansprakelijk voor een toevallig verlies (art. 19). Er gaat niets van het loon af.',
+  'wageDeduction.refused.agreedTooEarly':
+    'Het akkoord dateert van voor de schade. Het moet na de feiten komen.',
+  'wageDeduction.refused.aboveDayLimit': 'Deze boete ligt boven die grens.',
+  'wageDeduction.refused.netTooLow': 'Met dit nettoloon kan er niets af.',
+  'wageDeduction.dayLimit':
+    'Alle boetes van één dag samen: hoogstens {amount}, één vijfde van het dagloon.',
+  'wageDeduction.tellBy':
+    'Zeg het de arbeider uiterlijk op {date}, de eerste werkdag erna. Zaterdag telt hier als werkdag, voor de zekerheid.',
+  'wageDeduction.fineRules':
+    'Schrijf de boete in het register van de straffen voor de volgende loonbetaling. Het geld gaat naar de arbeiders, zoals het arbeidsreglement zegt.',
+  'wageDeduction.noLimit':
+    'Eén vijfde staat hier niet als grens: de wet heft die op voor schade als de arbeider uit eigen beweging vertrok voor de regeling. Vraag het loonkantoor wat er van de laatste betaling af gaat.',
+  'wageDeduction.limit': 'Hoogstens {amount} per betaling, één vijfde van het nettoloon.',
+  'wageDeduction.onePayment': 'Het bedrag past in één betaling.',
+  'wageDeduction.manyPayments': 'Het bedrag vraagt {count} betalingen, de laatste van {last}.',
+  'wageDeduction.together':
+    'Alles wat van dezelfde betaling af gaat, zoals een ander voorschot, moet samen in dat vijfde passen. Is het volgende nettoloon lager, dan mag er minder af.',
+  'wageDeduction.fraud':
+    'De wet heft deze grens op als de arbeider bedrog pleegde. Het plan houdt één vijfde aan; vraag het loonkantoor voor u erboven gaat.',
+  'wageDeduction.paper.agreement': 'Akkoord over schade',
+  'wageDeduction.paper.note': 'Nota voor het loonkantoor',
+  'wageDeduction.paper.question': 'Vraag aan het loonkantoor',
+  'wageDeduction.paper.questionText':
+    'Wij kregen een verkeersboete voor deze arbeider. De lijst van wat van een loon af mag (loonbeschermingswet van 12 april 1965, art. 23) noemt ze niet. Mag ze van het loon af, op welke grond, en wat moet de arbeider tekenen?',
+  'wageDeduction.paper.facts': 'Wat er gebeurde op {date}:',
+  'wageDeduction.paper.agreed':
+    'De arbeider en het bedrijf spreken na de feiten af dat hiervoor {amount} van het loon af gaat.',
+  'wageDeduction.paper.please': 'Gelieve dit na te kijken en {amount} van het loon af te houden.',
+  'wageDeduction.paper.payment': 'Betaling',
+  'wageDeduction.paper.amount': 'Hoogstens',
+  'wageDeduction.paper.long':
+    'In {count} betalingen van hoogstens {amount}, de laatste van {last}.',
+  'wageDeduction.paper.fifth':
+    'Van geen enkele betaling gaat meer dan één vijfde van het nettoloon af. Is een nettoloon lager, dan gaat er minder af en duurt het langer.',
+  'wageDeduction.paper.signedOn': 'Afgesproken en getekend op {date}, in twee exemplaren.',
+  'wageDeduction.paper.worker': 'Handtekening van de arbeider:',
+  'wageDeduction.paper.company': 'Handtekening voor het bedrijf:',
+  'wageDeduction.ask': 'Vraag dit aan het loonkantoor',
+  'wageDeduction.askText':
+    'Hoe één vijfde telt als er meerdere bedragen af gaan, of als een schuldeiser al beslag legt op een deel van het loon. Opleidingskosten staan niet op deze pagina. Flie zegt niet dat een arbeider een bedrag schuldig is.',
+  'wageDeduction.source':
+    'Loonbeschermingswet van 12 april 1965, art. 23; arbeidsovereenkomstenwet van 3 juli 1978, art. 18 en 19; wet op de arbeidsreglementen van 8 april 1965, art. 16 tot 19. Gelezen door een AI; geen jurist keek het na.',
+  'noWork.title': 'De ploeg kan niet werken',
+  'noWork.intro':
+    'Bij een technische storing of een staking elders: wie wordt betaald voor de dag, en wat u tegen wanneer meldt.',
+  'noWork.what': 'Wat is er gebeurd?',
+  'noWork.cause': 'Waarom kan de ploeg niet werken?',
+  'noWork.cause.breakdown': 'Technische storing, zoals een kraan of de stroom',
+  'noWork.cause.strike': 'Staking elders',
+  'noWork.cause.weather': 'Het weer',
+  'noWork.weather': 'Voor slecht weer heeft Flie een eigen pagina:',
+  'noWork.day': 'Eerste dag',
+  'noWork.site': 'Werf',
+  'noWork.chooseSite': 'Kies een werf',
+  'noWork.aboutBreakdown': 'Wat viel uit, en hoe laat?',
+  'noWork.aboutStrike': 'Welke staking, en hoe houdt die het werk tegen?',
+  'noWork.notKept':
+    'Flie bewaart of verstuurt niet wat u hier typt. Schrijf niet wie staakt of wie bij een vakbond is.',
+  'noWork.sheetBreakdown': 'Technische storing: loon en meldingen',
+  'noWork.sheetStrike': 'Staking elders: loon en melding',
+  'noWork.pay': 'Loon',
+  'noWork.report': 'Meldingen',
+  'noWork.crew': 'Gepland op deze werf op de eerste dag',
+  'noWork.breakdown.first':
+    '{date} is dag 1. Een arbeider die begonnen was of klaarstond om te beginnen, wordt voor die hele dag betaald.',
+  'noWork.breakdown.seven': 'Het normale loon loopt zeven dagen door, tot en met {date}.',
+  'noWork.breakdown.other':
+    'U mag in die dagen ander passend werk geven. Wie dat weigert, verliest het loon voor die tijd.',
+  'noWork.breakdown.notice':
+    'Uiterlijk op {date}: meld de RVA de dag en de aard van de storing. Dat is de eerste werkdag erna. Zaterdag telt hier als werkdag, voor de zekerheid.',
+  'noWork.breakdown.council':
+    'Uiterlijk op {date}: meld de ondernemingsraad of, als die er niet is, de vakbondsafvaardiging de aard van de storing en de dagen zonder werk. Is er geen van beide, dan valt deze stap weg.',
+  'noWork.breakdown.list':
+    'Uiterlijk op {date}: stuur de RVA de namen en rijksregisternummers van de arbeiders die u werkloos stelt, met het begin en de werkplaats.',
+  'noWork.breakdown.suspension':
+    'Vanaf {date}: de eerste dag waarop de overeenkomst geschorst kan worden. Volle dagen inhaalrust die nog open staan, komen eerst. Meld de RVA elke maand opnieuw de eerste dag zonder werk.',
+  'noWork.breakdown.late':
+    'Is een melding te laat of ontbreekt ze, dan kan het bedrijf langer het normale loon verschuldigd zijn.',
+  'noWork.breakdown.ask':
+    'Of deze storing telt als een storing in de onderneming. Voor stroom bij een klant of een gehuurde kraan zegt geen tekst die we lazen dat. Ontbrekend materiaal is op deze pagina geen technische storing.',
+  'noWork.strike.onTheWay':
+    'Gewoon naar het werk vertrokken, maar door de staking onderweg te laat of niet aangekomen: het loon voor die dag is verschuldigd.',
+  'noWork.strike.atWork':
+    'Op het werk, maar door een staking niet kunnen beginnen of verder werken: de wet maakt hier een uitzondering, dus het loon voor de niet gewerkte uren is niet gewaarborgd. Vraag het loonkantoor voor u beslist.',
+  'noWork.strike.report':
+    'Vraagt het bedrijf tijdelijke werkloosheid, meld het dan meteen aan de RVA. Er is geen vaste termijn. Haar infoblad vraagt:',
+  'noWork.strike.report.company': 'het bedrijf',
+  'noWork.strike.report.workers':
+    'de arbeiders die niet kunnen werken, met hun rijksregisternummer',
+  'noWork.strike.report.day': 'de eerste dag zonder werk',
+  'noWork.strike.report.place': 'het volledige adres van de werkplaats',
+  'noWork.strike.report.strike': 'welke staking het is en waarom die dit werk tegenhoudt',
+  'noWork.strike.notFor':
+    'Niet voor dagen die al betaald zijn, een deel van een dag of dagen waarop niemand zou werken.',
+  'noWork.strike.ask':
+    'Of de RVA tijdelijke werkloosheid voor deze staking aanvaardt. De RVA beslist, niet Flie.',
+  'noWork.nobody': 'Er was die dag geen eigen arbeider op deze werf gepland.',
+  'noWork.numbers': 'Voeg de rijksregisternummers zelf toe; ze staan niet op dit blad.',
+  'noWork.others': 'Geen eigen arbeiders: verwittig hun werkgever, die meldt en betaalt.',
+  'noWork.employerUnknown': 'werkgever niet vastgelegd',
+  'noWork.rest': 'Geef eerst de inhaalrust die nog open staat: {count}, voor werk op {days}.',
+  'noWork.restFirst':
+    'Flie zocht volle dagen inhaalrust voor zondagen en feestdagen waarop in de laatste zes weken gewerkt is. Rust voor overuren zit er niet in: kijk ook die na.',
+  'noWork.restUnread':
+    'Flie kon de inhaalrust niet lezen. Kijk zelf na wie nog een volle dag te goed heeft.',
+  'noWork.planFailed': 'De planning kon niet gelezen worden. Schrijf de namen zelf.',
+  'noWork.source':
+    'Arbeidsovereenkomstenwet van 3 juli 1978, art. 27, 49 en 51bis; infoblad E25 van de RVA voor een staking. Gelezen door een AI; geen jurist keek het na.',
+  'wageDeduction.openLost': 'Verloren: mag het van het loon af?',
+  'wageDeduction.openDamage': 'Mag het van het loon van een arbeider af?',
   'teamWork.title': 'Ploegwerk op de werf',
   'teamWork.intro':
     'Geef aan wie op een werf samenwerkte en aan welke taak. Flie maakt dan de maandlijst voor uw loonadministratie.',
@@ -14240,6 +14473,15 @@ export const pagesNl: PageMessages = {
   'choices.siteTravelEntry.law':
     'Geen wet vraagt dit. De vergoeding volgt uit hoe en hoe ver een arbeider zich verplaatste (cao nr. 156421/CO/124, art. 5 en 6), en de werfleider weet vaak wie in de bestelwagen zat. Zeg uw arbeiders wie het vastlegt. Een AI-lezing; geen jurist keek ze na.',
   'choices.siteTravelEntry.link': 'Open het dagelijks vervoer',
+  'choices.hoursStatement.title': 'Urenoverzicht bij de loonbrief',
+  'choices.hoursStatement.question':
+    'Maakt u in Flie een urenoverzicht per arbeider en loonperiode?',
+  'choices.hoursStatement.on': 'Ja, en elke arbeider leest het eigen overzicht',
+  'choices.hoursStatement.what':
+    'Beheerders drukken per arbeider een blad af uit de goedgekeurde uren: de uren per dag, de normale uren en het saldo aan het begin en het einde. Een arbeider opent alleen het eigen blad, vanaf Vandaag. Flie bewaart niets nieuws. Kiest u later Nee, dan sluiten beide pagina’s.',
+  'choices.hoursStatement.law':
+    'De wet vraagt het bij elke definitieve betaling als de werkweken niet gelijk zijn (koninklijk besluit van 18 januari 1984). Veel loonkantoren maken het al: vraag dat eerst. Een AI-lezing; geen jurist keek ze na.',
+  'choices.hoursStatement.link': 'Open het urenoverzicht',
   'choices.siteAccidentEntry.title': 'Ongevallen gemeld op de werf',
   'choices.siteAccidentEntry.question':
     'Mogen werfleiders een ongeval op hun eigen werven in het logboek zetten?',

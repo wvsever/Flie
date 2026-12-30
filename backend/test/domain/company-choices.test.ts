@@ -145,6 +145,7 @@ describe('company choices', () => {
       keepSiteDocuments: false,
       siteSupplementEntry: false,
       siteTravelEntry: false,
+      hoursStatement: false,
       customerDefectPhotos: false,
       recoveryYearJuly: false,
       quotationValidDays: 0,
@@ -195,6 +196,7 @@ describe('company choices', () => {
       'keepSiteDocuments',
       'siteSupplementEntry',
       'siteTravelEntry',
+      'hoursStatement',
       'customerDefectPhotos',
       'recoveryYearJuly',
     ];
@@ -214,6 +216,7 @@ describe('company choices', () => {
       keepSiteDocuments: true,
       siteSupplementEntry: true,
       siteTravelEntry: true,
+      hoursStatement: true,
       customerDefectPhotos: true,
       recoveryYearJuly: true,
     };
@@ -235,6 +238,7 @@ describe('company choices', () => {
       'keepSiteDocuments',
       'siteSupplementEntry',
       'siteTravelEntry',
+      'hoursStatement',
       'customerDefectPhotos',
       'recoveryYear',
     ]);

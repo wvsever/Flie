@@ -299,3 +299,7 @@ Accepted by the agent on 29 December 2026 with the [amendment of ADR 0193](0193-
 ## Amendment, 29 December 2026: work away from home
 
 One more choice, off by default, a row of `company_choice_values`: `awayStays` ([ADR 0214](0214-work-away-from-home.md)). A body without the field keeps the stored value.
+
+## Amendment, 30 December 2026: statement of hours
+
+One more choice, off by default, a row of `company_choice_values`: whether the office makes a statement of hours per pay period and workers read their own (`hoursStatement`, [ADR 0244](0244-statement-of-hours.md)). A body without the field keeps the stored value.

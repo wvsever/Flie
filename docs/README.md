@@ -199,6 +199,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Saved answers of the nine points decision | [docs/adr/0212-saved-nine-points-answers.md](adr/0212-saved-nine-points-answers.md) |
 | Work away from home decision | [docs/adr/0214-work-away-from-home.md](adr/0214-work-away-from-home.md) |
 | What is still open before archiving | [docs/adr/0216-open-before-archiving.md](adr/0216-open-before-archiving.md) |
+| Taking something off a wage | [docs/adr/0242-taking-something-off-a-wage.md](adr/0242-taking-something-off-a-wage.md) |
+| A crew that cannot work | [docs/adr/0243-crew-cannot-work.md](adr/0243-crew-cannot-work.md) |
+| Statement of hours | [docs/adr/0244-statement-of-hours.md](adr/0244-statement-of-hours.md) |
 | Vehicle costs decision | [docs/adr/0215-vehicle-costs.md](adr/0215-vehicle-costs.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |

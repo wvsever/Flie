@@ -293,3 +293,6 @@
 | [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md#ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad) | What a worker who leaves still has on the sites (BC53) |
 | [EV-cf4cda65-8fda-40af-a528-d718545f8dc6](evidence/ev-cf4cda65-8fda-40af-a528-d718545f8dc6.md#ev-cf4cda65-8fda-40af-a528-d718545f8dc6) | What is still open before a project or site is archived (BC40) |
 | [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md#ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc) | A bankruptcy warning before an order or a contract (BC77) |
+| [EV-df053546-36e7-43e9-8b0c-19ac086907ab](evidence/ev-df053546-36e7-43e9-8b0c-19ac086907ab.md#ev-df053546-36e7-43e9-8b0c-19ac086907ab) | Taking something off a wage (BC99) |
+| [EV-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd](evidence/ev-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd.md#ev-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd) | A crew that cannot work, other than for the weather (BC113) |
+| [EV-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79](evidence/ev-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79.md#ev-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79) | A statement of hours with the pay slip (BC125) |

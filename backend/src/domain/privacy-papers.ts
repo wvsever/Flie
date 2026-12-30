@@ -180,6 +180,7 @@ export const PRIVACY_CHOICES = {
   keepSiteDocuments: false,
   siteSupplementEntry: true,
   siteTravelEntry: true,
+  hoursStatement: false,
   customerDefectPhotos: true,
   recoveryYearJuly: false,
   quotationValidDays: false,

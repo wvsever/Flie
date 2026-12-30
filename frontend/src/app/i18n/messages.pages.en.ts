@@ -10001,6 +10001,235 @@ export const pagesEn = {
   'mealDays.amounts': 'What a voucher is worth, and other supplements',
   'mealDays.source':
     'PC 124 agreement 199088 of 19 March 2026, arts. 1 and 11 to 13; royal decree of 28 November 1969, art. 19bis, § 2, 2°. An AI read them; no lawyer checked it.',
+  'hoursStatement.title': 'Statement of hours',
+  'hoursStatement.intro':
+    'One page per worker for a pay period: the hours per day, and how far they are above or below normal at the start and at the end. Give it with the pay slip.',
+  'hoursStatement.ownTitle': 'My statement of hours',
+  'hoursStatement.ownIntro':
+    'Your hours per day in a pay period, and how far they are above or below normal. Only you and the office read this.',
+  'hoursStatement.ownOpen': 'See or print your hours of a pay period',
+  'hoursStatement.isOff': 'Your company does not make statements of hours in Flie.',
+  'hoursStatement.ownOff': 'Your company does not show statements of hours here. Ask the office.',
+  'hoursStatement.choices': 'Open the company choices',
+  'hoursStatement.choose': 'Pay period',
+  'hoursStatement.from': 'First day',
+  'hoursStatement.to': 'Last day',
+  'hoursStatement.everybody': 'All own workers',
+  'hoursStatement.show': 'Make the statement',
+  'hoursStatement.nobody': 'Nobody worked for the company itself in this period.',
+  'hoursStatement.refused.date': 'Choose a first day and a last day that comes after it.',
+  'hoursStatement.refused.tooLong': 'Choose at most 35 days: one pay period.',
+  'hoursStatement.refused.otherYear':
+    'In this period a new year for catch-up rest begins, and the count starts again. Make one statement up to that day and one from it.',
+  'hoursStatement.paper': 'Statement of hours',
+  'hoursStatement.period': 'Pay period {from} to {to}',
+  'hoursStatement.noBalance': 'No balance yet.',
+  'hoursStatement.why.noEmployment':
+    'This person did not work for the company itself in this period.',
+  'hoursStatement.why.partTime':
+    'This person is recorded as part-time, and Flie does not know their normal hours per day.',
+  'hoursStatement.why.notOver': 'The pay period is not over.',
+  'hoursStatement.why.waiting': 'Hours still wait for approval.',
+  'hoursStatement.why.noTime': 'Flie holds no hours for this person since the count began.',
+  'hoursStatement.weeks': 'Weeks of {weeks}.',
+  'hoursStatement.before': 'At the start of the period: {hours}',
+  'hoursStatement.after': 'At the end of the period: {hours}',
+  'hoursStatement.highest': 'Highest at the end of a week: {hours}, on {date}',
+  'hoursStatement.neverAbove': 'At the end of no week in this period were the hours above normal.',
+  'hoursStatement.day': 'Day',
+  'hoursStatement.worked': 'Worked',
+  'hoursStatement.normal': 'Normal',
+  'hoursStatement.remark': 'Remark',
+  'hoursStatement.total': 'Total',
+  'hoursStatement.credit': '{hours} counts as worked',
+  'hoursStatement.check': 'No hours and no reason: check',
+  'hoursStatement.checkBefore':
+    'Before this period, {count} working days have no hours and no reason. They count as not worked. Check them first: {days}.',
+  'hoursStatement.countedFrom':
+    'Counted from {date}, the first day in this count. Hours from before that day are not in it.',
+  'hoursStatement.restDue':
+    'Catch-up rest still due at the end of the period (the office fills this in):',
+  'hoursStatement.restGiven':
+    'Days or hours of catch-up rest given in the period (the office fills this in):',
+  'hoursStatement.keep': 'The company keeps a copy of this paper with its social documents.',
+  'hoursStatement.off.publicHoliday': 'Public holiday',
+  'hoursStatement.off.restDay': 'Rest day of the sector',
+  'hoursStatement.off.buildingHoliday': 'Building holiday',
+  'hoursStatement.off.rest': 'Catch-up rest',
+  'hoursStatement.off.economic': 'Economic unemployment',
+  'hoursStatement.off.leave': 'Leave or absence',
+  'hoursStatement.off.other': 'Day off',
+  'hoursStatement.off.weather': 'No work because of the weather',
+  'hoursStatement.off.weatherStopped': 'Work stopped because of the weather',
+  'hoursStatement.howTitle': 'How Flie counts',
+  'hoursStatement.how':
+    'Flie takes approved hours only, since the year for catch-up rest began. The normal hours come from your working hours in Flie, or are 40 a week, spread evenly over the working days. A holiday, leave or a day without work because of the weather counts as its normal hours. Catch-up rest counts as not worked. If catch-up rest was given for work on a Sunday or for urgent work, it may count as worked: ask the payroll office.',
+  'hoursStatement.who':
+    'The law asks for this statement when working weeks are not equal, for instance longer weeks now and rest later. First ask your payroll office whether it already makes one.',
+  'hoursStatement.source':
+    'Royal decree of 18 January 1984, arts. 1 to 4; Labour Act of 16 March 1971, art. 26bis. An AI read them; no lawyer checked it.',
+  'wageDeduction.title': 'Taking something off a wage',
+  'wageDeduction.intro':
+    'See whether a sum may come off a worker’s wage, how much at a time, and print the paper for it.',
+  'wageDeduction.what': 'What is it about?',
+  'wageDeduction.reason': 'Reason',
+  'wageDeduction.reason.advance': 'Advance already paid in money',
+  'wageDeduction.reason.damage': 'Damage',
+  'wageDeduction.reason.lost': 'Lost tool or other thing',
+  'wageDeduction.reason.fine': 'Fine under the work rules',
+  'wageDeduction.reason.traffic': 'Traffic fine',
+  'wageDeduction.chooseWorker': 'Choose a worker',
+  'wageDeduction.sum': 'Sum in euro',
+  'wageDeduction.net': 'Net wage of the payment in euro',
+  'wageDeduction.netHint':
+    'The wage in money of one payment, after tax and social security. The payroll office knows it.',
+  'wageDeduction.happenedOn': 'Day it happened',
+  'wageDeduction.cause': 'How did it happen?',
+  'wageDeduction.causeHint':
+    'You judge this, if needed with the payroll office or a lawyer. Flie only shows what follows from it.',
+  'wageDeduction.cause.unknown': 'Not judged yet',
+  'wageDeduction.cause.fraud': 'On purpose, by deceit',
+  'wageDeduction.cause.serious': 'Serious fault',
+  'wageDeduction.cause.habitual': 'Light fault that keeps happening',
+  'wageDeduction.cause.single': 'Light fault, once',
+  'wageDeduction.cause.wear': 'Normal wear',
+  'wageDeduction.cause.accident': 'Lost or broken by accident',
+  'wageDeduction.agreedOn': 'Day of the agreement',
+  'wageDeduction.agreedHint':
+    'Leave this empty if there is none yet. The paper then leaves room for the day.',
+  'wageDeduction.leftFreely': 'The worker left of their own accord before this was settled',
+  'wageDeduction.lastDay': 'Last recorded day with the company: {date}.',
+  'wageDeduction.dayWage': 'Wage of one day in euro',
+  'wageDeduction.foundOn': 'Day the company found the breach',
+  'wageDeduction.about': 'Description for the paper',
+  'wageDeduction.notKept': 'Flie does not keep or send what you type here.',
+  'wageDeduction.answer': 'What the law says',
+  'wageDeduction.listed.advance':
+    'An advance paid in money is on the list of what may come off a wage.',
+  'wageDeduction.listed.damage':
+    'Compensation for damage is on the list of what may come off a wage, but only for deceit, a serious fault, or a light fault that keeps happening. The worker must agree after the facts, or a court must fix the sum.',
+  'wageDeduction.listed.fine':
+    'A fine is on the list of what may come off a wage, but only a fine that your work rules name.',
+  'wageDeduction.listed.traffic':
+    'The list of what may come off a wage does not name a traffic fine.',
+  'wageDeduction.unreadable': 'Type an amount such as 450 or 450,50.',
+  'wageDeduction.refused.notListed':
+    'Whether it can come off as damage is an open question. Don’t take it off yet: send the question to the payroll office.',
+  'wageDeduction.refused.causeUnknown':
+    'First judge how it happened. Without that, Flie shows no plan and no paper.',
+  'wageDeduction.refused.singleFault':
+    'For a light fault that happens once, the worker does not answer (art. 18). Nothing comes off the wage.',
+  'wageDeduction.refused.wear':
+    'The worker does not answer for normal wear (art. 19). Nothing comes off the wage.',
+  'wageDeduction.refused.accident':
+    'The worker does not answer for a loss by accident (art. 19). Nothing comes off the wage.',
+  'wageDeduction.refused.agreedTooEarly':
+    'The agreement is dated before the damage. It must come after the facts.',
+  'wageDeduction.refused.aboveDayLimit': 'This fine is above that limit.',
+  'wageDeduction.refused.netTooLow': 'With this net wage nothing can come off.',
+  'wageDeduction.dayLimit':
+    'All fines of one day together: at most {amount}, one fifth of the day’s wage.',
+  'wageDeduction.tellBy':
+    'Tell the worker by {date}, the first working day after. Saturday is counted as a working day here, to be safe.',
+  'wageDeduction.fineRules':
+    'Write the fine in the register of penalties before the next wage payment. The money goes to the workers, as the work rules say.',
+  'wageDeduction.noLimit':
+    'One fifth is not shown as a limit: the law lifts it for damage when the worker left of their own accord before settling. Ask the payroll office what comes off the last payment.',
+  'wageDeduction.limit': 'At most {amount} per payment, one fifth of the net wage.',
+  'wageDeduction.onePayment': 'The sum fits in one payment.',
+  'wageDeduction.manyPayments': 'The sum takes {count} payments, the last one of {last}.',
+  'wageDeduction.together':
+    'Everything that comes off the same payment, such as another advance, must fit in that fifth together. If the next net wage is lower, less may come off.',
+  'wageDeduction.fraud':
+    'The law lifts this limit when the worker acted with deceit. The plan keeps to one fifth; ask the payroll office before you go above it.',
+  'wageDeduction.paper.agreement': 'Agreement about damage',
+  'wageDeduction.paper.note': 'Note for the payroll office',
+  'wageDeduction.paper.question': 'Question for the payroll office',
+  'wageDeduction.paper.questionText':
+    'We received a traffic fine for this worker. The list of what may come off a wage (Wage Protection Act of 12 April 1965, art. 23) does not name it. May it come off the wage, on what ground, and what must the worker sign?',
+  'wageDeduction.paper.facts': 'What happened on {date}:',
+  'wageDeduction.paper.agreed':
+    'The worker and the company agree, after the facts, that {amount} comes off the wage for this.',
+  'wageDeduction.paper.please': 'Please check this and take {amount} off the wage.',
+  'wageDeduction.paper.payment': 'Payment',
+  'wageDeduction.paper.amount': 'At most',
+  'wageDeduction.paper.long': 'In {count} payments of at most {amount}, the last one of {last}.',
+  'wageDeduction.paper.fifth':
+    'No payment loses more than one fifth of its net wage. If a net wage is lower, less comes off and the plan takes longer.',
+  'wageDeduction.paper.signedOn': 'Agreed and signed on {date}, in two copies.',
+  'wageDeduction.paper.worker': 'Signature of the worker:',
+  'wageDeduction.paper.company': 'Signature for the company:',
+  'wageDeduction.ask': 'Ask the payroll office',
+  'wageDeduction.askText':
+    'How one fifth is counted when several sums come off, or when a creditor already seizes part of the wage. This page does not cover training costs. Flie does not say that a worker owes a sum.',
+  'wageDeduction.source':
+    'Wage Protection Act of 12 April 1965, art. 23; Employment Contracts Act of 3 July 1978, arts. 18 and 19; Work Rules Act of 8 April 1965, arts. 16 to 19. An AI read them; no lawyer checked it.',
+  'noWork.title': 'The crew cannot work',
+  'noWork.intro':
+    'For a technical breakdown or a strike elsewhere: who is paid for the day, and what to report by when.',
+  'noWork.what': 'What happened?',
+  'noWork.cause': 'Why can the crew not work?',
+  'noWork.cause.breakdown': 'Technical breakdown, such as a crane or the power',
+  'noWork.cause.strike': 'Strike elsewhere',
+  'noWork.cause.weather': 'The weather',
+  'noWork.weather': 'For bad weather Flie has its own page:',
+  'noWork.day': 'First day',
+  'noWork.site': 'Site',
+  'noWork.chooseSite': 'Choose a site',
+  'noWork.aboutBreakdown': 'What broke down, and at what time?',
+  'noWork.aboutStrike': 'Which strike, and how does it stop the work?',
+  'noWork.notKept':
+    'Flie does not keep or send what you type here. Do not write who strikes or who belongs to a union.',
+  'noWork.sheetBreakdown': 'Technical breakdown: pay and notices',
+  'noWork.sheetStrike': 'Strike elsewhere: pay and report',
+  'noWork.pay': 'Pay',
+  'noWork.report': 'Notices',
+  'noWork.crew': 'Planned at this site on the first day',
+  'noWork.breakdown.first':
+    '{date} is day 1. A worker who had started or was ready to start is paid for that whole day.',
+  'noWork.breakdown.seven': 'The normal wage goes on for seven days, up to and including {date}.',
+  'noWork.breakdown.other':
+    'You may give other suitable work in these days. Who refuses it loses the wage for that time.',
+  'noWork.breakdown.notice':
+    'By {date}: tell the RVA the day and the nature of the breakdown. This is the first working day after it. Saturday is counted as a working day here, to be safe.',
+  'noWork.breakdown.council':
+    'By {date}: tell the works council or, without one, the union delegation the nature of the breakdown and the days without work. With neither, this step falls away.',
+  'noWork.breakdown.list':
+    'By {date}: send the RVA the names and national numbers of the workers you will put on unemployment, with the start and the workplace.',
+  'noWork.breakdown.suspension':
+    'From {date}: the first day on which the contract can be suspended. Full days of catch-up rest still owed come first. Tell the RVA again on the first day without work of each month.',
+  'noWork.breakdown.late':
+    'If a notice is late or missing, the company can owe the normal wage for longer.',
+  'noWork.breakdown.ask':
+    'Whether this breakdown counts as one in the company. For power at a customer’s site or a hired crane, no text we read says so. Missing material is not a technical breakdown on this page.',
+  'noWork.strike.onTheWay':
+    'Left for work as usual, but arrived late or not at all because of the strike on the way: the wage for that day is due.',
+  'noWork.strike.atWork':
+    'At work, but unable to start or go on because of a strike: the law makes an exception here, so the wage for the hours not worked is not guaranteed. Ask the payroll office before you decide.',
+  'noWork.strike.report':
+    'If the company asks for temporary unemployment, tell the RVA at once. There is no fixed term. Its leaflet asks for:',
+  'noWork.strike.report.company': 'the company',
+  'noWork.strike.report.workers': 'the workers who cannot work, with their national numbers',
+  'noWork.strike.report.day': 'the first day without work',
+  'noWork.strike.report.place': 'the full address of the workplace',
+  'noWork.strike.report.strike': 'which strike it is and why it stops this work',
+  'noWork.strike.notFor': 'Not for days already paid, part of a day, or days nobody would work.',
+  'noWork.strike.ask':
+    'Whether the RVA accepts temporary unemployment for this strike. The RVA decides, not Flie.',
+  'noWork.nobody': 'No own worker was planned at this site that day.',
+  'noWork.numbers': 'Add the national numbers yourself; they are not on this paper.',
+  'noWork.others': 'Not your own workers: tell their employer, who reports and pays.',
+  'noWork.employerUnknown': 'employer not recorded',
+  'noWork.rest': 'First give the catch-up rest still owed: {count}, for work on {days}.',
+  'noWork.restFirst':
+    'Flie looked for full days of catch-up rest for Sundays and public holidays worked in the last six weeks. Rest for overtime is not in it: check that too.',
+  'noWork.restUnread':
+    'Flie could not read the catch-up rest. Check yourself who is still owed a full day.',
+  'noWork.planFailed': 'The plan could not be read. Write the names yourself.',
+  'noWork.source':
+    'Employment Contracts Act of 3 July 1978, arts. 27, 49 and 51bis; RVA leaflet E25 for a strike. An AI read them; no lawyer checked it.',
+  'wageDeduction.openLost': 'Lost: may it come off the wage?',
+  'wageDeduction.openDamage': 'May it come off a worker’s wage?',
   'teamWork.title': 'Team work on site',
   'teamWork.intro':
     'Say who worked together on a site and on which task. Flie then makes the month’s list for your payroll office.',
@@ -13992,6 +14221,15 @@ export const pagesEn = {
   'choices.siteTravelEntry.law':
     'No law asks for this. The allowance follows how a worker travelled and how far (agreement no. 156421/CO/124, art. 5 and 6), and the supervisor often knows who was in the van. Tell your workers who records it. An AI reading; no lawyer checked it.',
   'choices.siteTravelEntry.link': 'Open the daily travel',
+  'choices.hoursStatement.title': 'Statement of hours with the pay slip',
+  'choices.hoursStatement.question':
+    'Do you make a statement of hours per worker and pay period in Flie?',
+  'choices.hoursStatement.on': 'Yes, and each worker reads their own',
+  'choices.hoursStatement.what':
+    'Administrators print a page per worker from the approved hours: the hours per day, the normal hours, and the balance at the start and the end. A worker opens only their own page, from Today. Flie stores nothing new. If you choose No later, both pages close.',
+  'choices.hoursStatement.law':
+    'The law asks for it with each final payment when working weeks are not equal (royal decree of 18 January 1984). Many payroll offices already make it: ask first. An AI reading; no lawyer checked it.',
+  'choices.hoursStatement.link': 'Open the statement of hours',
   'choices.siteAccidentEntry.title': 'Accidents entered on site',
   'choices.siteAccidentEntry.question':
     'May supervisors enter an accident at their own sites in the log?',

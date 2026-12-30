@@ -411,6 +411,8 @@ export interface CompanyChoiceValues {
   readonly siteSupplementEntry: boolean;
   /** Whether supervisors record the daily travel of their crew (BC35, ADR 0077). */
   readonly siteTravelEntry: boolean;
+  /** Whether the office makes statements of hours and workers read their own (BC125, ADR 0244). */
+  readonly hoursStatement: boolean;
   /** Whether customers add photos to a defect they report; needs `customerDefects` (ADR 0193). */
   readonly customerDefectPhotos: boolean;
   /**
@@ -570,6 +572,7 @@ export type ChoiceCard =
   | 'keepSiteDocuments'
   | 'siteSupplementEntry'
   | 'siteTravelEntry'
+  | 'hoursStatement'
   | 'customerDefectPhotos'
   | 'recoveryYear'
   | 'quotationValidDays';
@@ -646,6 +649,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'keepSiteDocuments',
   'siteSupplementEntry',
   'siteTravelEntry',
+  'hoursStatement',
   'customerDefectPhotos',
   'recoveryYear',
   'quotationValidDays',
@@ -794,6 +798,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   keepSiteDocuments: false,
   siteSupplementEntry: false,
   siteTravelEntry: false,
+  hoursStatement: false,
   customerDefectPhotos: false,
   recoveryYearJuly: false,
   quotationValidDays: 0,
@@ -874,6 +879,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     keepSiteDocuments: null,
     siteSupplementEntry: null,
     siteTravelEntry: null,
+    hoursStatement: null,
     customerDefectPhotos: null,
     recoveryYear: null,
     quotationValidDays: null,
@@ -957,6 +963,7 @@ type Added = Pick<
   | 'keepSiteDocuments'
   | 'siteSupplementEntry'
   | 'siteTravelEntry'
+  | 'hoursStatement'
   | 'customerDefectPhotos'
   | 'recoveryYearJuly'
   | 'quotationValidDays'
@@ -1086,6 +1093,8 @@ function readAddedChoices(
   if (typeof siteSupplementEntry !== 'boolean') return { field: 'siteSupplementEntry' };
   const siteTravelEntry = sent('siteTravelEntry');
   if (typeof siteTravelEntry !== 'boolean') return { field: 'siteTravelEntry' };
+  const hoursStatement = sent('hoursStatement');
+  if (typeof hoursStatement !== 'boolean') return { field: 'hoursStatement' };
   const customerDefectPhotos = sent('customerDefectPhotos');
   if (typeof customerDefectPhotos !== 'boolean') return { field: 'customerDefectPhotos' };
   const recoveryYearJuly = sent('recoveryYearJuly');
@@ -1149,6 +1158,7 @@ function readAddedChoices(
       keepSiteDocuments,
       siteSupplementEntry,
       siteTravelEntry,
+      hoursStatement,
       customerDefectPhotos,
       recoveryYearJuly,
       quotationValidDays,
@@ -1567,6 +1577,7 @@ export function changedCards(
   if (differs('keepSiteDocuments')) changed.push('keepSiteDocuments');
   if (differs('siteSupplementEntry')) changed.push('siteSupplementEntry');
   if (differs('siteTravelEntry')) changed.push('siteTravelEntry');
+  if (differs('hoursStatement')) changed.push('hoursStatement');
   if (differs('customerDefectPhotos')) changed.push('customerDefectPhotos');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   if (differs('quotationValidDays')) changed.push('quotationValidDays');

@@ -66,7 +66,9 @@ import { PayrollMappingEditor } from './payroll-mapping';
           <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a> ·
           <a routerLink="weather-stops">{{ i18n.t('payroll.weatherLink') }}</a> ·
           <a routerLink="meal-days">{{ i18n.t('mealDays.title') }}</a> ·
-          <a routerLink="team-work">{{ i18n.t('teamWork.title') }}</a>
+          <a routerLink="team-work">{{ i18n.t('teamWork.title') }}</a> ·
+          <a routerLink="wage-deduction">{{ i18n.t('wageDeduction.title') }}</a> ·
+          <a routerLink="no-work">{{ i18n.t('noWork.title') }}</a>
           <flie-pay-record-links />
         </p>
         @if (mealCorrection; as date) {

@@ -72,6 +72,15 @@ import { RegisterPage } from './register-page';
                   <div class="row-main">
                     <span class="row-title">{{ label(item) }}</span>
                     <span class="row-meta">{{ details(item) }}</span>
+                    @if (item.returnedOn === null) {
+                      <a
+                        class="small"
+                        routerLink="/payroll/wage-deduction"
+                        [queryParams]="{ item: item.id }"
+                        [attr.aria-label]="i18n.t('wageDeduction.openLost') + ' ' + label(item)"
+                        >{{ i18n.t('wageDeduction.openLost') }}</a
+                      >
+                    }
                   </div>
                   <div class="row-actions">
                     @if (item.returnedOn === null) {
