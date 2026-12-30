@@ -13495,6 +13495,12 @@ export const pagesEn = {
     'the term ends on {day}. More time must be asked for before that day is over.',
   'publicTerm.reminder.ended':
     'the term ended on {day}. If the works are completed, note the day with the public contract.',
+  'publicTerm.authority': 'Public works where the authority is late or stopped the works:',
+  'publicTerm.authority.unpaid':
+    'a claim had to be paid by {day}. See your rights and the letters.',
+  'publicTerm.authority.stop': 'report the stop of the works to the authority by {day}.',
+  'publicTerm.authority.no-start':
+    'no start was ordered. Since {day} the end of the contract can be asked.',
   'publicTerm.open': 'Term: days used, delay and rights',
   'publicTerm.hint':
     'Flie counts the days of the term, and shows what you can do when the authority sets no start day, stops the works or pays late. Check your contract documents: they can differ. You decide and send. Flie leaves out the days off in your company calendar: only the sector’s holidays and rest days, set by royal decree or a binding agreement, belong there for this count.',

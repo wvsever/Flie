@@ -44,7 +44,36 @@ export interface RunningTerm {
   readonly term: SitePublicTerm['term'];
   readonly daysOff: PublicTermFacts['daysOff'];
 }
+/**
+ * What the Overview needs to say that an authority pays late, stopped the works or ordered no start
+ * (BC117, ADR 0221). No amount of a claim goes along.
+ */
+export interface WaitingContract {
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly valueCents: number | null;
+  readonly processingDays: number;
+  readonly verificationDays: number | null;
+  /** Null as well once the works are completed: a start is then no question any more. */
+  readonly concludedOn: LocalDate | null;
+  readonly term: Pick<
+    PublicTermFields,
+    'startLetterOn' | 'startOn' | 'largeWorks' | 'stoppages'
+  > | null;
+  /** Unpaid claims; none for a public undertaking, whose periods the decree does not set. */
+  readonly claims: readonly {
+    readonly label: string;
+    readonly receivedOn: LocalDate;
+    readonly recordOn: LocalDate | null;
+    readonly invoiceOn: LocalDate | null;
+    readonly suspendedDays: number;
+    readonly paidOn: null;
+    readonly slowNoticeOn: LocalDate | null;
+  }[];
+}
 export interface PublicTermStore {
+  /** Active projects with an unpaid claim, a stop or no start day. */
+  waiting(): Promise<readonly WaitingContract[]>;
   /** Active projects with a start day and a length, whose works are not noted as completed. */
   running(): Promise<readonly RunningTerm[]>;
   /** Null when the project is not marked as a public works contract. */
@@ -72,10 +101,13 @@ export async function getPublicTerm(
 export async function listRunningTerms(
   deps: PublicTermDeps,
   actor: Actor | null,
-): Promise<Result<{ readonly terms: readonly RunningTerm[] }>> {
+): Promise<
+  Result<{ readonly terms: readonly RunningTerm[]; readonly waiting: readonly WaitingContract[] }>
+> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  return ok({ terms: await deps.terms.running() });
+  const [terms, waiting] = await Promise.all([deps.terms.running(), deps.terms.waiting()]);
+  return ok({ terms, waiting });
 }
 
 /** Saves the facts against the version read; version 0 records them for the first time. */

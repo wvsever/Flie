@@ -191,6 +191,60 @@ describe('the term of a public contract', () => {
     expect(await running()).toHaveLength(1);
   });
 
+  it('lists contracts with an unpaid claim, a stop or no start day (BC117)', async () => {
+    const waiting = async (): Promise<Fields[]> =>
+      (await json<{ waiting: Fields[] }>(await call('/api/v1/public-terms', { cookie: admin })))
+        .waiting;
+    const set = (sql: string, ...values: unknown[]) =>
+      env.DB.prepare(`UPDATE ${sql}`)
+        .bind(...values)
+        .run();
+    await mark();
+    expect(await waiting()).toEqual([]);
+    await set('public_contracts SET concluded_on = ?', addDays(today, -130));
+    const contract = { projectId: PROJECT, processingDays: 30, verificationDays: null };
+    expect(await waiting()).toMatchObject([{ ...contract, term: null, claims: [] }]);
+    // Started and without a stop: nothing to say.
+    expect((await put(PATH, facts())).status).toBe(200);
+    expect(await waiting()).toEqual([]);
+    const from = addDays(today, -20);
+    expect((await put(PATH, facts({ version: 1, stoppages: [{ from }] }))).status).toBe(200);
+    expect(await waiting()).toMatchObject([
+      { concludedOn: addDays(today, -130), term: { stoppages: [{ from, restartedOn: null }] } },
+    ]);
+    // After the completion only a claim still counts.
+    await set('public_contracts SET completed_on = ?', today);
+    expect(await waiting()).toEqual([]);
+    await env.DB.prepare(
+      "INSERT INTO public_claims (id, project_id, label, amount_cents, received_on, updated_at) VALUES ('c1', ?, '1', 100, ?, ?)",
+    )
+      .bind(PROJECT, addDays(today, -90), today)
+      .run();
+    const [found] = await waiting();
+    expect(found).toMatchObject({ concludedOn: null, term: { stoppages: [] } });
+    // The claim's days, never its amount.
+    expect(found?.['claims']).toEqual([
+      {
+        label: '1',
+        receivedOn: addDays(today, -90),
+        recordOn: null,
+        invoiceOn: null,
+        suspendedDays: 0,
+        paidOn: null,
+        slowNoticeOn: null,
+      },
+    ]);
+    // The decree sets no payment period for a public undertaking.
+    await set("public_contracts SET buyer = 'undertaking'");
+    expect(await waiting()).toEqual([]);
+    await set("public_contracts SET buyer = 'authority'");
+    await set('public_claims SET paid_on = ?', today);
+    expect(await waiting()).toEqual([]);
+    await set('public_claims SET paid_on = NULL');
+    await set("projects SET state = 'archived'");
+    expect(await waiting()).toEqual([]);
+  });
+
   it('saves against the version read and writes no day in the audit', async () => {
     await mark();
     expect((await put(PATH, facts())).status).toBe(200);

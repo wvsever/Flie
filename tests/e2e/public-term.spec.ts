@@ -75,6 +75,20 @@ test('the office follows the term of a public contract and a stop', async ({ pag
   await expect(status).toContainText('The term ended on');
 });
 
+// BC117, ADR 0221: a contract concluded long ago without an order to start.
+test('the Overview says when the authority ordered no start', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  const label = name('No start');
+  await publicProject(page, label, { concludedOn: belgianDay(-200) });
+  await page.goto('/');
+  const line = page.locator('[data-authority-reminder] li').filter({ hasText: label });
+  await expect(line).toContainText('no start was ordered');
+  expect(await fits(page)).toBe(true);
+  await expectNoAxeViolations(page);
+  await line.getByRole('link', { name: label }).click();
+  await expect(page.getByRole('region', { name: 'When the authority is late' })).toBeVisible();
+});
+
 // BC118, ADR 0223: a levy is held against the tenth day before the last day for tenders.
 test('the office checks a new levy, and nothing of it is stored', async ({ page }) => {
   await signInAs(page, /Alex Admin/);

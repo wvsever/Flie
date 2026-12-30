@@ -7,7 +7,13 @@
 import { workingDay } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
 import { claimPeriods, type PaymentTerm, type PublicClaim } from './public-contract-rules';
-import { countedDays, daysBetween, type TermDays, type TermFacts } from './public-term-rules';
+import {
+  countedDays,
+  daysBetween,
+  type PublicTerm,
+  type TermDays,
+  type TermFacts,
+} from './public-term-rules';
 import { classFor } from './recognition-rules';
 
 /** Art. 70: days after the processing period without payment. */
@@ -188,4 +194,57 @@ export function noStart(
     open: today >= from && (until === null || today <= workingDay(until, 1)),
     until,
   };
+}
+
+/** How long before its last day the Overview asks to report a stop. */
+const REPORT_AHEAD_DAYS = 14;
+
+/** A contract as `GET /public-terms` gives it under `waiting`. */
+export interface WaitingContract extends PaymentTerm {
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly valueCents: number | null;
+  readonly concludedOn: string | null;
+  readonly term: Pick<PublicTerm, 'startLetterOn' | 'startOn' | 'largeWorks' | 'stoppages'> | null;
+  readonly claims: readonly LateClaimDays[];
+}
+export interface AuthorityLine {
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly kind: 'unpaid' | 'stop' | 'no-start';
+  /** The last day to pay, the last day to report, or the first day to ask for the end. */
+  readonly on: string;
+}
+
+/**
+ * What the Overview says about an authority: a claim it did not pay in time, a stop to report within
+ * two weeks and, while no start was ordered, the end of the contract that can be asked. Each at most
+ * once per contract, on its first day.
+ */
+export function authorityLines(
+  contracts: readonly WaitingContract[],
+  today: string,
+): AuthorityLine[] {
+  return contracts.flatMap((contract) => {
+    const { projectId, projectLabel, term, valueCents, concludedOn } = contract;
+    const line = (kind: AuthorityLine['kind'], days: readonly string[]): AuthorityLine[] => {
+      const [on] = [...days].sort();
+      return on === undefined ? [] : [{ projectId, projectLabel, kind, on }];
+    };
+    const start = noStart(concludedOn, term, valueCents, today);
+    return [
+      ...line(
+        'unpaid',
+        latePayments(contract.claims, contract, today).map(({ payBy }) => payBy),
+      ),
+      ...line(
+        'stop',
+        (term?.stoppages ?? [])
+          .map(({ from }) => reportBy(from))
+          .filter((by) => by >= today && by <= shiftDays(today, REPORT_AHEAD_DAYS)),
+      ),
+      // Once a start was ordered, late or not, its page says what is still possible.
+      ...line('no-start', start?.open === true && start.until === null ? [start.from] : []),
+    ];
+  });
 }
