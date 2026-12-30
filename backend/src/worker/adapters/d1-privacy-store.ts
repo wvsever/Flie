@@ -1358,7 +1358,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
           `DELETE FROM audit_events
            WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request', 'weather-notice-number',
              'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points', 'away-stay',
-             'competent-person')
+             'competent-person',
+             'contract-kind', 'long-service')
              AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
         )
         .bind(w),

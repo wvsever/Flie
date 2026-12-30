@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { OfficeService } from './office-service';
 import {
   OFFICE_LINES,
   PAPER_DAYS,
@@ -39,7 +40,7 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
  */
 @Component({
   selector: 'flie-office-year',
-  imports: [RouterLink, OfficeYearDays, RegisterForm],
+  imports: [OfficeService, RouterLink, OfficeYearDays, RegisterForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -80,6 +81,7 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
               }}
             </p>
           }
+          <flie-office-service [year]="year()" />
           <ul class="rows">
             @for (line of lines(); track line.key) {
               <li class="row">

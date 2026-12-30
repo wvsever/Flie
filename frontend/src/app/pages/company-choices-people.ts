@@ -49,6 +49,10 @@ export interface PeopleChoices {
   readonly competentPersons: boolean;
   /** Names and contact details of the prevention advisers, encrypted (ADR 0235). */
   readonly preventionContacts: boolean;
+  /** Kind, end and signing day of the company's own contracts, encrypted (ADR 0240). */
+  readonly temporaryContracts: boolean;
+  /** The day from which years of service count, encrypted (ADR 0241). */
+  readonly longService: boolean;
   /** Workers' recorded certificate numbers on a customer's premium sheet (ADR 0211). */
   readonly premiumCertificates: boolean;
   readonly workingPartners: boolean;
@@ -80,6 +84,8 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'awayStays', link: '/payroll/away-from-home' },
   { card: 'competentPersons', link: '/settings/competent-persons' },
   { card: 'preventionContacts', link: '/settings/prevention-notice' },
+  { card: 'temporaryContracts', link: '/plan/temporary-contracts' },
+  { card: 'longService', link: '/plan/long-service' },
   { card: 'premiumCertificates', link: '/invoices' },
   { card: 'workingPartners', link: '/dossier' },
   { card: 'companyContacts', link: '/dossier' },
@@ -218,6 +224,8 @@ export class CompanyChoicesPeople {
       awayStays: stored.awayStays ?? false,
       competentPersons: stored.competentPersons ?? false,
       preventionContacts: stored.preventionContacts ?? false,
+      temporaryContracts: stored.temporaryContracts ?? false,
+      longService: stored.longService ?? false,
       premiumCertificates: stored.premiumCertificates ?? false,
       workingPartners: stored.workingPartners ?? false,
       companyContacts: stored.companyContacts ?? false,

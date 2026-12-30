@@ -240,6 +240,40 @@ describe('AbsenceReview', () => {
     expect(button('Approve the request of Robin Worker')?.disabled).toBe(false);
   });
 
+  it('says quietly that a holiday uses days the building holiday needs', async () => {
+    const day = (date: string) => ({ date, startsAt: '00:00', endsAt: '24:00', minutes: 1440 });
+    const request = { ...PENDING, days: [day('2099-03-02')] };
+    await render([request]);
+    http.expectOne((req) => req.url.startsWith('/api/v1/calendar?from=')).flush({ entries: [] });
+    await settle(fixture);
+    http.expectOne('/api/v1/leave-allowances?year=2099').flush({
+      enabled: true,
+      year: 2099,
+      allowances: [
+        { id: 'l', version: 1, workerId: 'w1', year: 2099, halfDays: 10, correctionHalfDays: 0 },
+      ],
+      holidays: [],
+      engagements: [{ workerId: 'w1', startsOn: '2020-01-01', endsOn: null }],
+      apart: [],
+    });
+    await settle(fixture);
+    http.expectOne('/api/v1/calendar?from=2099-01-01&to=2099-12-31').flush({
+      entries: [
+        {
+          id: 'c',
+          kind: 'building-holiday',
+          name: 'Demo',
+          startsOn: '2099-07-13',
+          endsOn: '2099-07-17',
+          origin: null,
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelector('[data-closure]')?.textContent).toContain('building holiday: 1.');
+    expect(button('Approve the request of Robin Worker')?.disabled).toBe(false);
+  });
+
   it('shows the server’s refusal in words', async () => {
     await render([PENDING]);
     button('Approve the request of Robin Worker')?.click();

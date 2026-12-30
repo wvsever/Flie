@@ -311,3 +311,7 @@ Three more rows of `company_choice_values`, all off by default: `invoiceAnswerDa
 ## Amendment, 30 December 2026: prevention contacts and competent people
 
 Two more choices, off by default, each a row of `company_choice_values`: `preventionContacts` ([ADR 0235](0235-yearly-notice-company-doctor.md)) and `competentPersons` ([ADR 0237](0237-competent-person-and-scaffolds.md)). A body without the fields keeps the stored values.
+
+## Amendment, 30 December 2026: temporary contracts and long service
+
+Two more choices, off by default, rows of `company_choice_values`: `temporaryContracts` ([ADR 0240](0240-temporary-contracts.md)) and `longService` ([ADR 0241](0241-long-service.md)). A body without a field keeps the stored value.

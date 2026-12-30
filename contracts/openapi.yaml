@@ -16937,7 +16937,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [enabled, year, allowances, holidays, engagements]
+                required: [enabled, year, allowances, holidays, engagements, apart]
                 properties:
                   enabled: { type: boolean }
                   year: { type: integer }
@@ -16973,6 +16973,19 @@ paths:
                         workerId: { type: string, format: uuid }
                         startsOn: { type: string, format: date }
                         endsOn: { type: [string, 'null'], format: date }
+                  apart:
+                    type: array
+                    description: >-
+                      Who follows other rules during a closure (BC109, ADR 0239): agency workers, and own engagements
+                      recorded as a student contract or flexi-job while the company keeps those lists.
+                    items:
+                      type: object
+                      required: [workerId, startsOn, endsOn, kind]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        startsOn: { type: string, format: date }
+                        endsOn: { type: [string, 'null'], format: date }
+                        kind: { type: string, enum: [agency, student-contract, flexi-job] }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
     post:
@@ -17913,6 +17926,294 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /contract-kinds:
+    get:
+      operationId: listContractKinds
+      summary: Kind, last day and signing day of the company's own contracts (administrators, BC121, ADR 0240).
+      description: >-
+        While the company choice temporaryContracts is off, enabled is false and the lists are empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records, engagements]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/ContractKind' }
+                  engagements:
+                    type: array
+                    items: { $ref: '#/components/schemas/ContractEngagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addContractKind
+      summary: Record one (administrators).
+      description: >-
+        One per engagement with the company itself, otherwise 409 already-there or 422 other-employer. For a
+        replacement no field asks who is replaced or why. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice temporaryContracts is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ContractKindFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractKind' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractKind' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /contract-kinds/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateContractKind
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ContractKindFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContractKind' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeContractKind
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /long-service:
+    get:
+      operationId: getLongServiceYear
+      summary: What the browser needs to say who has extra leave or a bonus for long service (administrators, BC126, ADR 0241).
+      description: >-
+        The confirmed start days, every engagement with the company itself of the people who may do manual work that
+        year or have a record, and who has a start of work in the year before a bonus. While the company choice
+        longService is off, enabled is false and the lists are empty. The records are stored encrypted (ADR 0153); 503
+        personal-data-key-missing without a key.
+      parameters:
+        - name: year
+          in: query
+          description: This year when absent.
+          schema: { type: integer, minimum: 2020, maximum: 2100 }
+      responses:
+        '200':
+          description: The year.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, year, committee, records, engagements, worked, allowances]
+                properties:
+                  enabled: { type: boolean }
+                  year: { type: integer }
+                  committee:
+                    type: [string, 'null']
+                    description: The joint committee recorded for manual workers today.
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/LongService' }
+                  engagements:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, workerId, startsOn, endsOn, category]
+                      properties:
+                        id: { type: string, format: uuid }
+                        workerId: { type: string, format: uuid }
+                        startsOn: { type: string, format: date }
+                        endsOn: { type: [string, 'null'], format: date }
+                        category: { type: string, enum: [manual, other, unknown] }
+                  worked:
+                    type: array
+                    description: Engagements that reach 25 or 35 years in the year with a start of work in the year before.
+                    items: { type: string, format: uuid }
+                  allowances:
+                    type: [array, 'null']
+                    description: The leave figures of the year; null while the company choice leaveBalance is off.
+                    items:
+                      type: object
+                      required: [id, version, workerId, halfDays]
+                      properties:
+                        id: { type: string, format: uuid }
+                        version: { type: integer, minimum: 1 }
+                        workerId: { type: string, format: uuid }
+                        halfDays: { type: integer }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addLongService
+      summary: Record one (administrators).
+      description: >-
+        One per engagement with the company itself, otherwise 409 already-there or 422 other-employer. The day the
+        office confirmed; Flie does not decide what counts. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice longService is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/LongServiceFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LongService' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LongService' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /long-service/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateLongService
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/LongServiceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LongService' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeLongService
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /long-service/{id}/leave:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addServiceLeave
+      summary: Add the extra days of a year to the worker's leave figure, once (administrators).
+      description: >-
+        Changes the leave figure and notes the year in the record, both or neither. The same press again answers 200;
+        409 already-there when the year was added before, stale-version when one of the two changed, choice-off while
+        longService or leaveBalance is off. 422 required without a leave figure for the year.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [year, days, version, allowanceVersion]
+              properties:
+                year: { type: integer, minimum: 2020, maximum: 2100 }
+                days: { type: integer, minimum: 1, maximum: 3 }
+                version: { type: integer, minimum: 1 }
+                allowanceVersion: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LongService' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /contract-dates/due:
+    get:
+      operationId: listDueContractDates
+      summary: Temporary contracts that are not over, and days on which long service is reached soon, without the worker (administrators), for the Overview.
+      responses:
+        '200':
+          description: Each list is empty while its company choice, temporaryContracts or longService, is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contracts, service]
+                properties:
+                  contracts:
+                    type: array
+                    items:
+                      type: object
+                      required: [kind, endsOn, signedOn, startsOn, engagedUntil]
+                      properties:
+                        kind: { type: string, enum: [fixed-term, defined-work, replacement] }
+                        endsOn: { type: [string, 'null'], format: date }
+                        signedOn: { type: [string, 'null'], format: date }
+                        startsOn: { type: string, format: date }
+                        engagedUntil: { type: [string, 'null'], format: date }
+                  service:
+                    type: array
+                    description: Days in the next 30 days on which somebody reaches 15, 25, 30 or 35 years.
+                    items: { type: string, format: date }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /student-contracts:
     get:
       operationId: listStudentContracts
@@ -21501,6 +21802,8 @@ paths:
                 awayStays: { type: boolean }
                 competentPersons: { type: boolean }
                 preventionContacts: { type: boolean }
+                temporaryContracts: { type: boolean }
+                longService: { type: boolean }
                 premiumCertificates: { type: boolean }
                 workingPartners: { type: boolean }
                 companyContacts: { type: boolean }
@@ -27581,6 +27884,46 @@ components:
           properties:
             id: { type: string, format: uuid }
             version: { type: integer, minimum: 1 }
+    ContractKindFields:
+      type: object
+      required: [workerId, engagementId, kind]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        kind: { type: string, enum: [fixed-term, defined-work, replacement, no-end] }
+        endsOn:
+          type: [string, 'null']
+          format: date
+          description: The last day the contract names; required for fixed-term, refused for no-end.
+        signedOn: { type: [string, 'null'], format: date, description: Not after today. }
+    ContractKind:
+      allOf:
+        - $ref: '#/components/schemas/ContractKindFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    LongServiceFields:
+      type: object
+      required: [workerId, engagementId, seniorityFrom]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        seniorityFrom:
+          { type: string, format: date, description: 'From 1950-01-01, not after today.' }
+        leaveYears:
+          type: array
+          description: The years whose extra days were added to the leave figures.
+          items: { type: integer, minimum: 2020, maximum: 2100 }
+    LongService:
+      allOf:
+        - $ref: '#/components/schemas/LongServiceFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     StudentContractFields:
       type: object
       required: [workerId, engagementId]
@@ -30900,6 +31243,8 @@ components:
           awayStays,
           competentPersons,
           preventionContacts,
+          temporaryContracts,
+          longService,
           premiumCertificates,
           workingPartners,
           companyContacts,
@@ -31195,6 +31540,12 @@ components:
           type: boolean
           description: >-
             Whether the names and contact details of the prevention advisers are kept, encrypted (BC110, ADR 0235); off by default.
+        temporaryContracts:
+          type: boolean
+          description: Whether the kind, end and signing day of the company's own contracts are recorded, encrypted (BC121, ADR 0240); off by default.
+        longService:
+          type: boolean
+          description: Whether the day from which a worker's years of service count is recorded, encrypted (BC126, ADR 0241); off by default.
         premiumCertificates:
           type: boolean
           description: Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211); off by default.
@@ -31561,6 +31912,8 @@ components:
               awayStays,
               competentPersons,
               preventionContacts,
+              temporaryContracts,
+              longService,
               premiumCertificates,
               workingPartners,
               companyContacts,
@@ -31682,6 +32035,8 @@ components:
             awayStays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             competentPersons: { $ref: '#/components/schemas/CompanyChoiceChange' }
             preventionContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            temporaryContracts: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            longService: { $ref: '#/components/schemas/CompanyChoiceChange' }
             premiumCertificates: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workingPartners: { $ref: '#/components/schemas/CompanyChoiceChange' }
             companyContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }

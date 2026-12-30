@@ -310,6 +310,8 @@ export const AUDIT_RECORD_TYPES = [
   'competent-person',
   'scaffold-inspection',
   'prevention-contact',
+  'contract-kind',
+  'long-service',
   'working-partner',
   'company-contact',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the

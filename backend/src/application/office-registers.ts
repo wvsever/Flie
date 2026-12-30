@@ -104,6 +104,12 @@ export interface OfficeDue {
   readonly payDays: number;
   /** What to look at now the company nears 20 or 50 people (BC115); 0 while the choice is off. */
   readonly headcount: number;
+  /** 1 when the yearly notice about the company doctor is due (BC110). */
+  readonly doctorNotice: number;
+  /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
+  readonly workRules: number;
+  /** Kinds of dust whose last risk analysis is almost a year old, or older (BC94). */
+  readonly dust: number;
 }
 
 /** Counts only: never who. */
@@ -111,12 +117,6 @@ export interface HeadcountFound {
   /** Days in service over the last 365 days, twice for full time (`headcount.ts`). */
   readonly halfDays: number;
   readonly today: number;
-  /** 1 when the yearly notice about the company doctor is due (BC110). */
-  readonly doctorNotice: number;
-  /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
-  readonly workRules: number;
-  /** Kinds of dust whose last risk analysis is almost a year old, or older (BC94). */
-  readonly dust: number;
 }
 
 export interface OfficeRegisterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {

@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
+import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { localToday } from '../shared/today';
 import type { PeopleReminder } from './people-reminder-lines';
 
 /**
- * The Overview's lines about certificates still to send (ADR 0141) and written requests still to
- * answer (ADR 0156), for administrators: how many and the first day, never a person. A list that
+ * The Overview's lines about certificates still to send (ADR 0141), written requests still to
+ * answer (ADR 0156), temporary contracts and long service (ADRs 0240 and 0241), for administrators: how many and the first day, never a person. A list that
  * can't be read is left out. The rules for the dates load only when there is something to say,
  * since the Overview is in the first download.
  */
@@ -26,6 +28,7 @@ import type { PeopleReminder } from './people-reminder-lines';
 export class PeopleReminders implements OnInit {
   private readonly i18n = inject(I18n);
   private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
   protected readonly lines = signal<readonly PeopleReminder[]>([]);
 
   ngOnInit(): void {
@@ -34,13 +37,19 @@ export class PeopleReminders implements OnInit {
 
   private async read(): Promise<void> {
     const answers = await Promise.all(
-      ['/sick-pay-claims/due', '/worker-requests/due'].map((path) =>
+      ['/sick-pay-claims/due', '/worker-requests/due', '/contract-dates/due'].map((path) =>
         this.api.get<object>(path).catch(() => ({})),
       ),
     );
     if (!answers.some((answer) => Object.values(answer).some((list: unknown[]) => list.length > 0)))
       return;
     const { peopleReminders } = await import('./people-reminder-lines');
-    this.lines.set(peopleReminders(Object.assign({}, ...answers) as object, this.i18n));
+    this.lines.set(
+      peopleReminders(
+        Object.assign({}, ...answers) as object,
+        this.i18n,
+        localToday(this.company.timeZone()),
+      ),
+    );
   }
 }

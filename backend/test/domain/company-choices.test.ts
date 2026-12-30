@@ -123,6 +123,8 @@ describe('company choices', () => {
       headcountNotice: false,
       competentPersons: false,
       preventionContacts: false,
+      temporaryContracts: false,
+      longService: false,
       premiumCertificates: false,
       workingPartners: false,
       companyContacts: false,

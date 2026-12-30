@@ -25,6 +25,10 @@ const SCREENS: Readonly<
       '/plan/leave-balances',
       '/plan/trainings',
       '/plan/apprentices',
+      // BC109, BC121 and BC126 (ADRs 0239 to 0241).
+      '/plan/closure-days',
+      '/plan/temporary-contracts',
+      '/plan/long-service',
       '/part-time',
       '/payroll/team-work',
       '/obligations/inventory',

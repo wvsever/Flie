@@ -6,6 +6,7 @@ import {
 import type { EngagementPapers, EngagementPapersReader } from '../../application/ready-check';
 import { MissingRecordKey, openRecord, type RecordSealer } from '../../application/sealed-records';
 import { stayKeptFrom, type AwayStay } from '../../domain/away-stays';
+import type { ContractKind } from '../../domain/contract-kinds';
 import type { CompanyContact, WorkingPartner } from '../../domain/employer-people';
 import type { DimonaReference, PermitRenewal } from '../../domain/engagement-papers';
 import { asksForALook, type FitnessDecision } from '../../domain/fitness-decisions';
@@ -31,6 +32,8 @@ export const SEALED_REGISTERS = [
   'fitness-decision',
   'away-stay',
   'competent-person',
+  'contract-kind',
+  'long-service',
 ] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** The registers of people at a company (ADR 0203), in a table of their own. */
@@ -82,7 +85,7 @@ export class D1SealedRecordStore<F extends object> implements OfficeRecordStore<
   private readonly select: string;
 
   constructor(
-    private readonly db: D1Database,
+    protected readonly db: D1Database,
     private readonly key: () => Promise<RecordSealer | null>,
     private readonly register: SealedRegister | EmployerRegister | CompanyRegister,
     /** For a record that belongs to no engagement: from when its keeping period counts. */
@@ -123,13 +126,13 @@ export class D1SealedRecordStore<F extends object> implements OfficeRecordStore<
     return sealer;
   }
 
-  private async seal(id: string, fields: F): Promise<string> {
+  protected async seal(id: string, fields: F): Promise<string> {
     const outside = new Set(this.filing.ids.map(([, field]) => field));
     const facts = Object.fromEntries(Object.entries(fields).filter(([name]) => !outside.has(name)));
     return (await this.sealer()).seal(this.scope, id, facts);
   }
 
-  private audit(
+  protected audit(
     action: string,
     id: string,
     actorId: string,
@@ -277,6 +280,8 @@ export const competentPersonStore = (
   key: Key,
 ): OfficeRecordStore<CompetentPerson> =>
   new D1SealedRecordStore<CompetentPerson>(db, key, 'competent-person');
+export const contractKindStore = (db: D1Database, key: Key): D1SealedRecordStore<ContractKind> =>
+  new D1SealedRecordStore<ContractKind>(db, key, 'contract-kind');
 export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
   new D1SealedRecordStore<WorkingPartner>(
     db,
@@ -368,6 +373,8 @@ export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'fitness-decision': 'fitnessDecisions',
   'away-stay': 'awayStays',
   'competent-person': 'competentPersons',
+  'contract-kind': 'contractKinds',
+  'long-service': 'longService',
 };
 
 /**

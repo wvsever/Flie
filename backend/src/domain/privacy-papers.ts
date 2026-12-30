@@ -162,6 +162,8 @@ export const PRIVACY_CHOICES = {
   headcountNotice: false,
   competentPersons: true,
   preventionContacts: true,
+  temporaryContracts: true,
+  longService: true,
   premiumCertificates: true,
   workingPartners: true,
   companyContacts: true,

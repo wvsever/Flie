@@ -16070,4 +16070,176 @@ export const pagesNl: PageMessages = {
   'ready.dust.last':
     'er is stofwerk aangevinkt op een opdracht op {site}. Laatste stofinstructie genoteerd: {day}, een jaar geleden of langer. De Codex vraagt om dit elk jaar te herhalen.',
   'office.due.dust': 'Jaarlijkse risicoanalyse voor stof te herhalen: {count}',
+  'choices.temporaryContracts.title': 'Tijdelijke contracten',
+  'choices.temporaryContracts.question':
+    'Wil je dat Flie let op de soort, het einde en de ondertekening van je contracten?',
+  'choices.temporaryContracts.on': 'Ja, per contract, versleuteld',
+  'choices.temporaryContracts.what':
+    'De soort contract, de laatste dag en de dag van ondertekening. Bij een vervanging vraagt Flie geen naam en geen reden. Alleen beheerders zien dit en ze kunnen het altijd verwijderen. Uitzetten verbergt de lijnen en wist niets.',
+  'choices.temporaryContracts.law':
+    'Een tijdelijk contract staat ten laatste op papier wanneer de werknemer begint, en voor meerdere na elkaar zijn er grenzen (wet van 3 juli 1978, art. 9 tot 11quater). Flie vond geen regel die deze lijst verplicht. Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.temporaryContracts.link': 'Open de tijdelijke contracten',
+  'choices.longService.title': 'Lange dienst: extra verlof en premie',
+  'choices.longService.question': 'Wil je dat Flie toont wie 15, 25, 30 of 35 jaar dienst bereikt?',
+  'choices.longService.on': 'Ja, voor arbeiders',
+  'choices.longService.what':
+    'De dag vanaf wanneer de jaren tellen, zoals jij die bevestigt, en de jaren waarvoor je de extra dagen bij de verlofdagen telde. Versleuteld bewaard. Alleen beheerders zien dit en ze kunnen het altijd verwijderen. Uitzetten verbergt de lijst en wist niets.',
+  'choices.longService.law':
+    'Bouw-cao’s (paritair comité 124) van 26 juni 2023 en 14 mei 2009. Je bedrijf is het extra verlof en de premie verschuldigd en betaalt ze; laat je sociaal secretariaat ze berekenen.',
+  'choices.longService.link': 'Open lange dienst',
+  'officeRecords.error.range': 'Deze datum of dit getal is te hoog of te laag. Kijk het na.',
+  'tempContracts.title': 'Tijdelijke contracten',
+  'tempContracts.intro':
+    'Zie op tijd welk contract niet getekend is, welk binnenkort stopt, en wanneer er te veel of te lange contracten na elkaar komen.',
+  'tempContracts.add': 'Contract toevoegen',
+  'tempContracts.change': 'Contract wijzigen',
+  'tempContracts.kind': 'Soort contract',
+  'tempContracts.kindChoose': 'Kies de soort',
+  'tempContracts.kind.fixed-term': 'Bepaalde tijd',
+  'tempContracts.kind.defined-work': 'Duidelijk omschreven werk',
+  'tempContracts.kind.replacement': 'Vervanging',
+  'tempContracts.kind.no-end': 'Onbepaalde tijd',
+  'tempContracts.replacementHint':
+    'Het geschreven contract noemt zelf wie wordt vervangen, waarom en onder welke voorwaarden. Vul dat hier niet in. Een vervangingscontract kan niet voor wie afwezig is door gebrek aan werk, slecht weer, staking of lock-out.',
+  'tempContracts.endsOn': 'Laatste dag in het contract',
+  'tempContracts.endsHint': 'Nodig bij bepaalde tijd. Laat leeg als het contract geen dag noemt.',
+  'tempContracts.signedOn': 'Getekend op',
+  'tempContracts.signedHint': 'De dag waarop beiden getekend hadden.',
+  'tempContracts.list': 'Contracten',
+  'tempContracts.empty': 'Er staan nog geen contracten in.',
+  'tempContracts.ends': 'laatste dag {date}',
+  'tempContracts.signed': 'getekend op {date}',
+  'tempContracts.note.unsigned':
+    'Niet getekend. Het werk begint op {date}: laat het voor dan tekenen.',
+  'tempContracts.note.unsigned-late':
+    'Niet getekend, en het werk is begonnen. Vraag je sociaal secretariaat wat je moet doen.',
+  'tempContracts.note.signed-late':
+    'Na het begin getekend. Vraag je sociaal secretariaat wat dat betekent.',
+  'tempContracts.note.ends-soon': 'Stopt op {date}. Beslis nu wat erna komt.',
+  'tempContracts.note.runs-on':
+    'De laatste dag was {date}, en de tewerkstelling in Flie loopt door. Loopt het werk ook door, dan kan de wet de regels voor onbepaalde tijd toepassen. Vraag je sociaal secretariaat.',
+  'tempContracts.note.other-end':
+    'De tewerkstelling in Flie heeft een andere laatste dag, of geen. Kijk na welke juist is.',
+  'tempContracts.chain': '{count} contracten, {length}.',
+  'tempContracts.alone': 'Eén contract, {length}.',
+  'tempContracts.gap': 'Er liggen dagen tussen. Flie telt ze toch na elkaar.',
+  'tempContracts.ask': 'Vraag raad voor het volgende.',
+  'tempContracts.limit.four-contracts': 'De gewone grens is vier contracten van bepaalde tijd.',
+  'tempContracts.limit.two-years': 'De gewone grens is samen twee jaar.',
+  'tempContracts.limit.defined-work':
+    'Voor contracten voor omschreven werk na elkaar heb je een goede reden nodig.',
+  'tempContracts.counted':
+    'Flie telt alleen de contracten in deze lijst. Voeg ook de vroegere tijdelijke contracten van een werknemer toe, anders is het aantal te laag. Na een contract van onbepaalde tijd begint de telling opnieuw.',
+  'tempContracts.know.signed':
+    'Een tijdelijk contract wordt per werknemer getekend, ten laatste wanneer het werk begint. Voor bepaalde tijd of omschreven werk kan een bindende cao een uitzondering maken, nooit voor een vervanging.',
+  'tempContracts.know.chain':
+    'Meerdere contracten van bepaalde tijd na elkaar mogen gewoonlijk als het er hoogstens vier zijn, elk minstens drie maanden, en samen hoogstens twee jaar. Met toestemming vooraf: elk minstens zes maanden en samen hoogstens drie jaar. Een goede reden, zoals de aard van het werk, kan ook volstaan.',
+  'tempContracts.know.replacement':
+    'Vervangingscontracten, alleen of samen met contracten van bepaalde tijd, duren hoogstens twee jaar. Er zijn uitzonderingen: vraag je sociaal secretariaat.',
+  'tempContracts.know.sector':
+    'In de bouw telt de tijd in contracten van bepaalde tijd en vervangingscontracten bij jou mee voor de loonschaal en de opzegtermijn van een contract van onbepaalde tijd dat erop volgt.',
+  'tempContracts.know.others':
+    'Uitzendkrachten, studenten en flexi-jobbers volgen andere regels. Zet ze hier niet in.',
+  'tempContracts.source':
+    'Wet van 3 juli 1978, art. 9 tot 11quater; cao PC 124 van 13 september 2007, art. 2. Nagekeken door AI, niet door een jurist. Dit is een hulp: niets wordt tegengehouden.',
+  'tempContracts.reminder': 'Tijdelijke contracten om na te kijken: {count}.',
+  'tempContracts.open': 'Open de contracten',
+  'closureDays.title': 'Bouwverlof: wie heeft te weinig dagen',
+  'closureDays.intro':
+    'Per sluiting in de kalender zie je wiens verlofdagen niet volstaan, om af te drukken voor je sociaal secretariaat. Flie gebruikt de verlofdagen die je invulde.',
+  'closureDays.heading': '{name}, {from} tot en met {to}',
+  'closureDays.fund':
+    'Voor arbeiders kent het vakantiefonds de eerste dag van de hoofdvakantie uit de DmfA-aangifte van het vierde kwartaal. Het koninklijk besluit vraagt die zes weken vooraf: {date}. Is je sluiting verschoven? Vraag je sociaal secretariaat of het fonds dat moet weten.',
+  'closureDays.month':
+    'Na het einde van elke maand ({months}): de elektronische aangifte “ASR scenario 5” voor wie een uitkering vraagt. Bij het begin ook “ASR scenario 2” voor wie bij je bedrijf voor het eerst tijdelijk werkloos is, en in enkele andere gevallen. De sluiting vooraf melden aan de RVA hoeft niet.',
+  'closureDays.open': 'Dagen niet gedekt: {days}',
+  'closureDays.unknown': 'Niet bekend: geen verlofdagen ingevuld',
+  'closureDays.needed': 'Werkdagen in de sluiting: {days}',
+  'closureDays.ownChoice':
+    'Daarvan {days} omdat er op andere dagen verlof is genomen. Daarvoor betaalt de RVA normaal niets.',
+  'closureDays.nobody': 'Niemand was tijdens deze sluiting bij je bedrijf in dienst.',
+  'closureDays.apart': 'Andere regels gelden voor',
+  'closureDays.apartHint': 'Vraag het voor hen aan het uitzendkantoor of je sociaal secretariaat.',
+  'closureDays.kind.agency': 'uitzendkracht',
+  'closureDays.kind.student-contract': 'student',
+  'closureDays.kind.flexi-job': 'flexi-job',
+  'closureDays.none':
+    'Er staat geen bouwverlof in de kalender voor {year}. Voeg het daar eerst toe.',
+  'closureDays.know.count':
+    'Flie neemt de dagen die je invulde, min de correctie, min goedgekeurd verlof op andere dagen, min een vroegere sluiting. Weekends, feestdagen en rustdagen tellen niet mee.',
+  'closureDays.know.first':
+    'Betaald verlof, jeugdvakantie en seniorvakantie worden tijdens de sluiting eerst opgebruikt. Pas daarna kan er een uitkering zijn. Aanvullende vakantie moet niet eerst op: tel die niet mee in het aantal dat je invult.',
+  'closureDays.know.decide':
+    'Flie kent het wettelijke aantal dagen niet. De RVA beslist wie een uitkering krijgt. Een sluiting voor rustdagen volgt andere regels.',
+  'closureDays.source':
+    'Uitleg van de RVA over sluiting wegens jaarlijkse vakantie, en van de RJV over vakantiedata; wet van 3 juli 1978, art. 28; koninklijk besluit van 30 maart 1967, art. 23. Nagekeken door AI, niet door een jurist.',
+  'absenceReview.closure':
+    'Als je dit goedkeurt, zijn er dagen te weinig voor het bouwverlof: {days}.',
+  'longService.title': 'Lange dienst: extra verlof en premie',
+  'longService.intro':
+    'Zie welke arbeiders dit jaar extra verlof krijgen of een premie bereiken, om af te drukken voor je sociaal secretariaat.',
+  'longService.otherCommittee':
+    'Je legde paritair comité {committee} vast voor je arbeiders. Deze regels gelden alleen voor paritair comité 124, dus er is geen lijst.',
+  'longService.noCommittee':
+    'Alleen als je arbeiders onder paritair comité 124 vallen. Dat heb je in Flie nog niet vastgelegd.',
+  'longService.list': 'Lange dienst in {year}',
+  'longService.empty':
+    'Met de contracten en dagen in Flie heeft niemand in {year} 15 jaar dienst of meer.',
+  'longService.reach15': '15 jaar op {date}: recht op een extra verlofdag, te nemen vanaf die dag.',
+  'longService.reach25':
+    '25 jaar op {date}: recht op een tweede extra verlofdag, te nemen vanaf die dag, en een premie van € 500 bruto ten laatste op de volgende betaaldag.',
+  'longService.reach25leave':
+    '25 jaar op {date}: recht op een tweede extra verlofdag, te nemen vanaf die dag.',
+  'longService.reach30':
+    '30 jaar op {date}: recht op een derde extra verlofdag, te nemen vanaf die dag.',
+  'longService.reach35':
+    '35 jaar op {date}: premie van € 700 bruto ten laatste op de volgende betaaldag. De drie verlofdagen blijven.',
+  'longService.reach35leave': '35 jaar op {date}. De drie verlofdagen blijven.',
+  'longService.stays': '{years} jaar dienst. Extra verlofdagen dit jaar: {days}.',
+  'longService.noWork':
+    'Vraag je sociaal secretariaat over de premie: Flie ziet geen gewerkte dag in het jaar ervoor.',
+  'longService.categoryUnknown':
+    'Alleen als dit een arbeider is. Dat heb je bij de tewerkstelling nog niet vastgelegd.',
+  'longService.earlier':
+    'Er is een vroeger contract vanaf {date}. Of dat meetelt, weet je sociaal secretariaat.',
+  'longService.toConfirm': 'Geteld vanaf {date}, de eerste dag in Flie. Bevestig die dag.',
+  'longService.counts': 'Telt vanaf {date}, bevestigd.',
+  'longService.confirm': 'Bevestig de eerste dag',
+  'longService.confirmOne': 'Bevestig de eerste dag van {name}',
+  'longService.addDays': 'Tel {days} bij de verlofdagen',
+  'longService.addDaysOne': 'Tel de extra dagen bij de verlofdagen van {name}',
+  'longService.added': 'Bij de verlofdagen van {year} geteld.',
+  'longService.noFigure':
+    'Nog geen verlofdagen ingevuld voor {year}. Vul die eerst in als je deze wilt bijtellen.',
+  'longService.form': 'Een eerste dag bevestigen',
+  'longService.from': 'Dienst telt vanaf',
+  'longService.fromHint':
+    'Vroegere contracten bij je bedrijf kunnen meetellen. Voor de premie moet de dienst ononderbroken zijn; de cao over het verlof zegt dat niet. Vraag je sociaal secretariaat.',
+  'longService.confirmed': 'Bevestigde eerste dagen',
+  'longService.noneConfirmed': 'Nog geen eerste dag bevestigd.',
+  'longService.know.leave':
+    'Extra verlof per jaar: één dag vanaf 15 jaar, twee vanaf 25 en drie vanaf 30. Je bedrijf betaalt voor die dagen het normale loon, niet het vakantiefonds. Je neemt ze binnen het jaar; niet genomen dagen worden niet uitbetaald of verschoven.',
+  'longService.know.bonus':
+    'Je bedrijf betaalt de premie één keer bij 25 en één keer bij 35 jaar, als de arbeider in het jaar ervoor minstens één dag werkte. De bedragen dateren van 2009; het officiële register van 24 december 2026 toont geen latere cao.',
+  'longService.know.better':
+    'Voor het verlof: heeft je bedrijf al een betere regeling, dan blijft die gelden, en de twee worden niet opgeteld. Voor de premie: heeft je bedrijf zelf iets geregeld, vraag je sociaal secretariaat dan wat geldt.',
+  'longService.source':
+    'Cao’s PC 124 van 26 juni 2023 (181714) en 14 mei 2009 (93291). Nagekeken door AI, niet door een jurist.',
+  'longService.inYear': 'Lange dienst om na te kijken in {year}: {count}.',
+  'longService.reminder':
+    'Lange dienst om na te kijken in de komende weken: {count}. De eerste dag is {date}.',
+  'longService.open': 'Open lange dienst',
+  'tempContracts.note.two-years':
+    'Een vervanging mag hoogstens twee jaar duren, met weinig uitzonderingen: tot en met {date}. Vraag nu je sociaal secretariaat.',
+  'tempContracts.askNow': 'Boven de gewone grens. Vraag nu je sociaal secretariaat.',
+  'tempContracts.limit.short':
+    'Eén ervan is korter dan drie maanden. De gewone uitzondering geldt dan niet: je hebt een goede reden nodig.',
+  'closureDays.know.claim':
+    'De werknemer vult de elektronische kaart eC3.2 in en vraagt de uitkering aan bij de eigen uitbetalingsinstelling. Een eerste aanvraag moet bij de RVA zijn ten laatste op het einde van de tweede maand na de maand waarin de werkloosheid begint.',
+  'longService.maybe':
+    'Met een vroeger contract kan deze werknemer in {year} 15 jaar dienst of meer hebben. Bevestig eerst vanaf welke dag het telt.',
+  'longService.tooEarly':
+    'De extra dag kan vanaf {date}. Vanaf dan kan je hem bij de verlofdagen tellen.',
+  'longService.tooEarlyMore':
+    'De nieuwe dag kan vanaf {date}, de andere al eerder dit jaar. Vanaf dan kan je ze samen bij de verlofdagen tellen.',
 };

@@ -473,6 +473,16 @@ export type RouteId =
   | 'preventionContacts.add'
   | 'preventionContact.update'
   | 'preventionContact.remove'
+  | 'contractKinds.list'
+  | 'contractKinds.add'
+  | 'contractKind.update'
+  | 'contractKind.remove'
+  | 'longService.list'
+  | 'longService.add'
+  | 'longServiceOne.update'
+  | 'longServiceOne.remove'
+  | 'longServiceOne.addLeave'
+  | 'contractDates.due'
   | 'fitnessDecisions.list'
   | 'fitnessDecisions.add'
   | 'fitnessDecision.update'
@@ -1797,6 +1807,21 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/away-stays/:id',
     methods: { PUT: 'awayStay.update', DELETE: 'awayStay.remove' },
   },
+  {
+    path: '/contract-kinds',
+    methods: { GET: 'contractKinds.list', POST: 'contractKinds.add' },
+  },
+  {
+    path: '/contract-kinds/:id',
+    methods: { PUT: 'contractKind.update', DELETE: 'contractKind.remove' },
+  },
+  { path: '/long-service', methods: { GET: 'longService.list', POST: 'longService.add' } },
+  {
+    path: '/long-service/:id',
+    methods: { PUT: 'longServiceOne.update', DELETE: 'longServiceOne.remove' },
+  },
+  { path: '/long-service/:id/leave', methods: { POST: 'longServiceOne.addLeave' } },
+  { path: '/contract-dates/due', methods: { GET: 'contractDates.due' } },
   {
     path: '/fitness-decisions',
     methods: { GET: 'fitnessDecisions.list', POST: 'fitnessDecisions.add' },

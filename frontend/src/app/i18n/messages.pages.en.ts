@@ -15779,4 +15779,175 @@ export const pagesEn = {
   'ready.dust.last':
     'dust work is ticked on an order on {site}. Last dust instruction recorded: {day}, a year ago or longer. The Code asks to repeat it every year.',
   'office.due.dust': 'Yearly risk analysis for dust to repeat: {count}',
+  'choices.temporaryContracts.title': 'Temporary contracts',
+  'choices.temporaryContracts.question':
+    'Do you want Flie to watch the kind, the end and the signing of your contracts?',
+  'choices.temporaryContracts.on': 'Yes, per contract, encrypted',
+  'choices.temporaryContracts.what':
+    'The kind of contract, its last day and the day it was signed. For a replacement Flie asks no name and no reason. Only administrators see it, and they can always remove it. Switching off hides the lines and deletes nothing.',
+  'choices.temporaryContracts.law':
+    'A temporary contract is in writing at the latest when the worker starts, and several in a row have limits (Act of 3 July 1978, arts. 9 to 11quater). Flie found no rule that says you must keep this list. It only warns and blocks nothing.',
+  'choices.temporaryContracts.link': 'Open the temporary contracts',
+  'choices.longService.title': 'Long service: extra leave and bonus',
+  'choices.longService.question':
+    'Do you want Flie to show who reaches 15, 25, 30 or 35 years of service?',
+  'choices.longService.on': 'Yes, for manual workers',
+  'choices.longService.what':
+    'The day from which the years count, as you confirm it, and the years for which you added the extra days to the leave figures. Stored encrypted. Only administrators see it, and they can always remove it. Switching off hides the list and deletes nothing.',
+  'choices.longService.law':
+    'Construction agreements (joint committee 124) of 26 June 2023 and 14 May 2009. Your company owes the extra leave and the bonus and pays them; ask your payroll office to work them out.',
+  'choices.longService.link': 'Open long service',
+  'officeRecords.error.range': 'This date or number is too high or too low. Check it.',
+  'tempContracts.title': 'Temporary contracts',
+  'tempContracts.intro':
+    'See in time which contract is not signed, which one ends soon, and when several in a row get too many or too long.',
+  'tempContracts.add': 'Add a contract',
+  'tempContracts.change': 'Change the contract',
+  'tempContracts.kind': 'Kind of contract',
+  'tempContracts.kindChoose': 'Choose the kind',
+  'tempContracts.kind.fixed-term': 'Fixed term',
+  'tempContracts.kind.defined-work': 'Clearly defined work',
+  'tempContracts.kind.replacement': 'Replacement',
+  'tempContracts.kind.no-end': 'Without an end',
+  'tempContracts.replacementHint':
+    'The written contract itself names who is replaced, why, and on which terms. Do not type that here. A replacement contract is not for somebody who is away because of lack of work, bad weather, strike or lock-out.',
+  'tempContracts.endsOn': 'Last day in the contract',
+  'tempContracts.endsHint':
+    'Needed for a fixed term. Leave it empty when the contract names no day.',
+  'tempContracts.signedOn': 'Signed on',
+  'tempContracts.signedHint': 'The day on which both had signed.',
+  'tempContracts.list': 'Contracts',
+  'tempContracts.empty': 'There are no contracts on the list yet.',
+  'tempContracts.ends': 'last day {date}',
+  'tempContracts.signed': 'signed on {date}',
+  'tempContracts.note.unsigned':
+    'Not signed. The work starts on {date}: have it signed before then.',
+  'tempContracts.note.unsigned-late':
+    'Not signed, and the work has started. Ask your payroll office what to do.',
+  'tempContracts.note.signed-late':
+    'Signed after the start. Ask your payroll office what this means.',
+  'tempContracts.note.ends-soon': 'Ends on {date}. Decide now what comes after it.',
+  'tempContracts.note.runs-on':
+    'The last day was {date}, and the engagement in Flie goes on. If the work goes on too, the law can apply the rules for a contract without an end. Ask your payroll office.',
+  'tempContracts.note.other-end':
+    'The engagement in Flie has another last day, or none. Check which one is right.',
+  'tempContracts.chain': '{count} contracts, {length}.',
+  'tempContracts.alone': 'One contract, {length}.',
+  'tempContracts.gap': 'There are days between them. Flie still counts them in a row.',
+  'tempContracts.ask': 'Ask before the next one.',
+  'tempContracts.limit.four-contracts': 'The usual limit is four contracts for a fixed term.',
+  'tempContracts.limit.two-years': 'The usual limit is two years together.',
+  'tempContracts.limit.defined-work':
+    'For contracts for defined work in a row you need a good reason.',
+  'tempContracts.counted':
+    'Flie counts only the contracts on this list. Add the earlier temporary contracts of a worker too, or the number is too low. A contract without an end starts the count again.',
+  'tempContracts.know.signed':
+    'A temporary contract is signed for each worker, at the latest when the work starts. For a fixed term or defined work a binding collective agreement can make an exception, never for a replacement.',
+  'tempContracts.know.chain':
+    'Several contracts for a fixed term in a row are usually allowed when there are at most four, each at least three months, and together at most two years. With permission in advance: each at least six months and together at most three years. A good reason, such as the kind of work, can also be enough.',
+  'tempContracts.know.replacement':
+    'Replacement contracts, alone or together with contracts for a fixed term, last at most two years. There are exceptions: ask your payroll office.',
+  'tempContracts.know.sector':
+    'In construction the time on contracts for a fixed term and replacement contracts with you counts for the wage scale and the notice period of a contract without an end that follows.',
+  'tempContracts.know.others':
+    'Agency workers, students and flexi-jobs follow other rules. Leave them out here.',
+  'tempContracts.source':
+    'Act of 3 July 1978, arts. 9 to 11quater; PC 124 agreement of 13 September 2007, art. 2. Checked by an AI review, not by a lawyer. This is a help: nothing is blocked.',
+  'tempContracts.reminder': 'Temporary contracts that ask for a look: {count}.',
+  'tempContracts.open': 'Open the contracts',
+  'closureDays.title': 'Building holiday: who has too few days',
+  'closureDays.intro':
+    'For each closure in the calendar you see whose holiday days do not cover it, to print for your payroll office. Flie uses the holiday days you typed.',
+  'closureDays.heading': '{name}, {from} to {to}',
+  'closureDays.fund':
+    'For manual workers the holiday fund learns the first day of the main holiday from the DmfA declaration of the fourth quarter. The royal decree asks for it six weeks before: {date}. Did your closure move? Ask your payroll office whether to tell the fund.',
+  'closureDays.month':
+    'After the end of each month ({months}): the electronic declaration “ASR scenario 5” for whoever asks for benefits. At the start also “ASR scenario 2” for whoever is temporarily unemployed at your company for the first time, and in some other cases. You do not tell the unemployment office (RVA) about the closure beforehand.',
+  'closureDays.open': 'Days not covered: {days}',
+  'closureDays.unknown': 'Not known: no holiday days typed',
+  'closureDays.needed': 'Working days in the closure: {days}',
+  'closureDays.ownChoice':
+    'Of these, {days} because leave was taken on other days. For those the unemployment office (RVA) normally pays nothing.',
+  'closureDays.nobody': 'Nobody was engaged by your company in this closure.',
+  'closureDays.apart': 'Other rules apply to',
+  'closureDays.apartHint': 'Ask the agency or your payroll office about them.',
+  'closureDays.kind.agency': 'agency worker',
+  'closureDays.kind.student-contract': 'student',
+  'closureDays.kind.flexi-job': 'flexi-job',
+  'closureDays.none':
+    'There is no building holiday in the calendar for {year}. Add it there first.',
+  'closureDays.know.count':
+    'Flie takes the days you typed, less the correction, less approved leave on other days, less an earlier closure. Weekends, public holidays and rest days do not count.',
+  'closureDays.know.first':
+    'Paid holiday, youth holiday and senior holiday are used up first during the closure. Only then can there be unemployment benefits. Supplementary holiday does not have to be used first: leave it out of the number you type.',
+  'closureDays.know.decide':
+    'Flie does not know the legal number of days. The unemployment office (RVA) decides who gets benefits. A closure for rest days follows other rules.',
+  'closureDays.source':
+    'Guidance of the RVA on closure for annual holiday, and of the RJV on holiday dates; Act of 3 July 1978, art. 28; royal decree of 30 March 1967, art. 23. Checked by an AI review, not by a lawyer.',
+  'absenceReview.closure':
+    'If you approve this, days are missing for the building holiday: {days}.',
+  'longService.title': 'Long service: extra leave and bonus',
+  'longService.intro':
+    'See which manual workers get extra leave this year or reach a bonus, to print for your payroll office.',
+  'longService.otherCommittee':
+    'You recorded joint committee {committee} for your manual workers. These rules are for joint committee 124 only, so there is no list.',
+  'longService.noCommittee':
+    'Only if your manual workers are under joint committee 124. You have not recorded that in Flie yet.',
+  'longService.list': 'Long service in {year}',
+  'longService.empty':
+    'With the contracts and days in Flie, nobody has 15 years of service or more in {year}.',
+  'longService.reach15': '15 years on {date}: first leave day from that day.',
+  'longService.reach25':
+    '25 years on {date}: second leave day from that day, bonus of €500 gross by the next pay day.',
+  'longService.reach25leave': '25 years on {date}: second leave day from that day.',
+  'longService.reach30': '30 years on {date}: third leave day from that day.',
+  'longService.reach35':
+    '35 years on {date}: bonus of €700 gross by the next pay day. The three leave days stay.',
+  'longService.reach35leave': '35 years on {date}. The three leave days stay.',
+  'longService.stays': '{years} years of service. Extra leave days this year: {days}.',
+  'longService.noWork': 'Ask payroll about the bonus: Flie sees no day worked in the year before.',
+  'longService.categoryUnknown':
+    'Only if this is a manual worker. You have not recorded that with the engagement yet.',
+  'longService.earlier':
+    'There is an earlier contract from {date}. Whether it counts, your payroll office knows.',
+  'longService.toConfirm': 'Counted from {date}, the first day in Flie. Confirm this day.',
+  'longService.counts': 'Counts from {date}, confirmed.',
+  'longService.confirm': 'Confirm the start day',
+  'longService.confirmOne': 'Confirm the start day of {name}',
+  'longService.addDays': 'Add {days} to the leave figure',
+  'longService.addDaysOne': 'Add the extra days to the leave figure of {name}',
+  'longService.added': 'Added to the leave figure of {year}.',
+  'longService.noFigure':
+    'No holiday days typed for {year} yet. Type them first if you want to add these.',
+  'longService.form': 'Confirm a start day',
+  'longService.from': 'Service counts from',
+  'longService.fromHint':
+    'Earlier contracts with your company can count. For the bonus the service must be uninterrupted; the agreement on the leave does not say so. Ask your payroll office.',
+  'longService.confirmed': 'Confirmed start days',
+  'longService.noneConfirmed': 'No start day confirmed yet.',
+  'longService.know.leave':
+    'Extra leave each year: one day from 15 years, two from 25 and three from 30. Your company pays the normal wage for these days, not the holiday fund. They are taken within the year; days not taken are not paid out or moved.',
+  'longService.know.bonus':
+    'Your company pays the bonus once at 25 and once at 35 years, if the worker worked at least one day in the year before. The amounts date from 2009; the official register of 24 December 2026 shows no later agreement.',
+  'longService.know.better':
+    'For the leave: if your company already has a better scheme, that one stays, and the two are not added up. For the bonus: if your company arranged something of its own, ask your payroll office which one applies.',
+  'longService.source':
+    'PC 124 agreements of 26 June 2023 (181714) and 14 May 2009 (93291). Checked by an AI review, not by a lawyer.',
+  'longService.inYear': 'Long service to look at in {year}: {count}.',
+  'longService.reminder':
+    'Long service to look at in the coming weeks: {count}. The first day is {date}.',
+  'longService.open': 'Open long service',
+  'tempContracts.note.two-years':
+    'A replacement may last at most two years, with few exceptions: until {date}. Ask your payroll office now.',
+  'tempContracts.askNow': 'Over the usual limit. Ask your payroll office now.',
+  'tempContracts.limit.short':
+    'One of them is shorter than three months. The usual exception then does not apply: you need a good reason.',
+  'closureDays.know.claim':
+    'The worker fills in the electronic card eC3.2 and asks for benefits through their own payment body. For a first claim it has to reach the unemployment office by the end of the second month after the month in which the unemployment starts.',
+  'longService.maybe':
+    'With an earlier contract this worker could have 15 years of service or more in {year}. Confirm first from which day it counts.',
+  'longService.tooEarly':
+    'The extra day can be taken from {date}. You can add it to the leave figure from then.',
+  'longService.tooEarlyMore':
+    'The new day can be taken from {date}, the others already this year. You can add them together to the leave figure from then.',
 } as const;

@@ -184,6 +184,22 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         },
       },
       {
+        when: 'choice.temporaryContracts',
+        data: {
+          nl: 'soort contract, laatste dag en dag van ondertekening, zonder naam of reden bij een vervanging (versleuteld)',
+          fr: 'type de contrat, dernier jour et jour de signature, sans nom ni motif en cas de remplacement (chiffré)',
+          en: 'kind of contract, last day and signing day, without a name or reason for a replacement (encrypted)',
+        },
+      },
+      {
+        when: 'choice.longService',
+        data: {
+          nl: 'eerste dag die telt voor de anciënniteit, en voor welke jaren extra verlof is toegevoegd (versleuteld)',
+          fr: 'premier jour qui compte pour l’ancienneté, et années pour lesquelles le congé supplémentaire a été ajouté (chiffré)',
+          en: 'first day that counts for seniority, and the years for which extra leave was added (encrypted)',
+        },
+      },
+      {
         when: 'choice.workerRequests',
         data: {
           nl: 'schriftelijke vraag over tijdskrediet, voorspelbaarder werk of de redenen van een ontslag: dag, groepsgrootte en dag van het antwoord, zonder motief of reden (versleuteld)',
@@ -1564,6 +1580,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Studentencontracten',
     fr: 'Contrats d’étudiant',
     en: 'Student contracts',
+  },
+  'choice.temporaryContracts': {
+    nl: 'Tijdelijke contracten',
+    fr: 'Contrats temporaires',
+    en: 'Temporary contracts',
+  },
+  'choice.longService': {
+    nl: 'Lange dienst: extra verlof en premie',
+    fr: 'Longue ancienneté : congé supplémentaire et prime',
+    en: 'Long service: extra leave and bonus',
   },
   'choice.workerRequests': {
     nl: 'Schriftelijke vragen van werknemers',

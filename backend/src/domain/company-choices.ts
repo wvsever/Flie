@@ -348,6 +348,10 @@ export interface CompanyChoiceValues {
   readonly headcountNotice: boolean;
   readonly competentPersons: boolean;
   readonly preventionContacts: boolean;
+  /** Whether the kind, end and signing day of a contract are recorded, encrypted (BC121, ADR 0240). */
+  readonly temporaryContracts: boolean;
+  /** Whether years of service are followed from a confirmed day, encrypted (BC126, ADR 0241). */
+  readonly longService: boolean;
   /** Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211). */
   readonly premiumCertificates: boolean;
   /** Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203). */
@@ -565,6 +569,8 @@ export type ChoiceCard =
   | 'headcountNotice'
   | 'competentPersons'
   | 'preventionContacts'
+  | 'temporaryContracts'
+  | 'longService'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -646,6 +652,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'headcountNotice',
   'competentPersons',
   'preventionContacts',
+  'temporaryContracts',
+  'longService',
   'premiumCertificates',
   'workingPartners',
   'companyContacts',
@@ -796,6 +804,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   headcountNotice: false,
   competentPersons: false,
   preventionContacts: false,
+  temporaryContracts: false,
+  longService: false,
   premiumCertificates: false,
   workingPartners: false,
   companyContacts: false,
@@ -885,6 +895,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     headcountNotice: null,
     competentPersons: null,
     preventionContacts: null,
+    temporaryContracts: null,
+    longService: null,
     premiumCertificates: null,
     workingPartners: null,
     companyContacts: null,
@@ -973,6 +985,8 @@ type Added = Pick<
   | 'headcountNotice'
   | 'competentPersons'
   | 'preventionContacts'
+  | 'temporaryContracts'
+  | 'longService'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -1071,11 +1085,15 @@ function readAddedChoices(
   const headcountNotice = sent('headcountNotice');
   const competentPersons = sent('competentPersons');
   const preventionContacts = sent('preventionContacts');
+  const temporaryContracts = sent('temporaryContracts');
+  const longService = sent('longService');
   if (typeof fitnessDecisions !== 'boolean') return { field: 'fitnessDecisions' };
   if (typeof awayStays !== 'boolean') return { field: 'awayStays' };
   if (typeof headcountNotice !== 'boolean') return { field: 'headcountNotice' };
   if (typeof competentPersons !== 'boolean') return { field: 'competentPersons' };
   if (typeof preventionContacts !== 'boolean') return { field: 'preventionContacts' };
+  if (typeof temporaryContracts !== 'boolean') return { field: 'temporaryContracts' };
+  if (typeof longService !== 'boolean') return { field: 'longService' };
   const premiumCertificates = sent('premiumCertificates');
   if (typeof premiumCertificates !== 'boolean') return { field: 'premiumCertificates' };
   const workingPartners = sent('workingPartners');
@@ -1186,6 +1204,8 @@ function readAddedChoices(
       headcountNotice,
       competentPersons,
       preventionContacts,
+      temporaryContracts,
+      longService,
       premiumCertificates,
       workingPartners,
       companyContacts,
@@ -1613,6 +1633,8 @@ export function changedCards(
   if (differs('headcountNotice')) changed.push('headcountNotice');
   if (differs('competentPersons')) changed.push('competentPersons');
   if (differs('preventionContacts')) changed.push('preventionContacts');
+  if (differs('temporaryContracts')) changed.push('temporaryContracts');
+  if (differs('longService')) changed.push('longService');
   if (differs('premiumCertificates')) changed.push('premiumCertificates');
   if (differs('workingPartners')) changed.push('workingPartners');
   if (differs('companyContacts')) changed.push('companyContacts');

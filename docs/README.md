@@ -197,6 +197,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Dimona reference and permit renewal decision | [docs/adr/0202-papers-beside-an-engagement.md](adr/0202-papers-beside-an-engagement.md) |
 | Working partners and contact persons decision | [docs/adr/0203-people-at-a-company.md](adr/0203-people-at-a-company.md) |
 | Saved answers of the nine points decision | [docs/adr/0212-saved-nine-points-answers.md](adr/0212-saved-nine-points-answers.md) |
+| Building holiday, days not covered decision | [docs/adr/0239-closure-days-not-covered.md](adr/0239-closure-days-not-covered.md) |
+| Temporary contracts decision | [docs/adr/0240-temporary-contracts.md](adr/0240-temporary-contracts.md) |
+| Long service decision | [docs/adr/0241-long-service.md](adr/0241-long-service.md) |
 | Work away from home decision | [docs/adr/0214-work-away-from-home.md](adr/0214-work-away-from-home.md) |
 | When the authority is late on public works decision | [docs/adr/0221-authority-late-on-public-works.md](adr/0221-authority-late-on-public-works.md) |
 | Days of the contract term used decision | [docs/adr/0222-days-of-the-contract-term.md](adr/0222-days-of-the-contract-term.md) |

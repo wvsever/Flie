@@ -406,6 +406,7 @@ describe('PeopleReminders', () => {
     create(PeopleReminders);
     http.expectOne('/api/v1/sick-pay-claims/due').flush({ certificates });
     http.expectOne('/api/v1/worker-requests/due').flush({ requests });
+    http.expectOne('/api/v1/contract-dates/due').flush({ contracts: [], service: [] });
     await settle(fixture);
   };
   const request = {
