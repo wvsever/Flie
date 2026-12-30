@@ -39,6 +39,10 @@ export const SUPERVISOR_ROUTES: Routes = [
   // Pollution, signs and pumping on a site, company choices (BC84, BC87, BC88; ADRs 0150 to 0152).
   { path: 'sites/:id/pollution', loadComponent: () => import('./site-pollution') },
   { path: 'sites/:id/signs', loadComponent: () => import('./site-signs') },
+  // Letters to the neighbours and signs for parking places, company choices (BC103, BC123).
+  { path: 'sites/:id/street', loadComponent: () => import('./site-street') },
+  // The temporary electricity connection, a company choice (BC112, ADR 0247).
+  { path: 'sites/:id/power', loadComponent: () => import('./site-power') },
   { path: 'sites/:id/pumping', loadComponent: () => import('./site-pumping') },
   // What may cost time or money on public works, a company choice (BC43, ADR 0097).
   { path: 'sites/:id/public-events', loadComponent: () => import('./site-public-events') },
@@ -46,6 +50,8 @@ export const SUPERVISOR_ROUTES: Routes = [
   { path: 'sites/:id/report', loadComponent: () => import('./site-report') },
   { path: 'sites/:id/supplement-hours', loadComponent: () => import('./site-supplement-hours') },
   { path: 'sites/:id/travel-days', loadComponent: () => import('./site-travel-days') },
+  // When tachographs and drivers' cards are downloaded (BC119, ADR 0248).
+  { path: 'tachographs', loadComponent: () => import('./tachographs') },
   // Purchase requests, orders and deliveries (BC13, ADR 0086), linked from the overview.
   { path: 'purchases', loadComponent: () => import('./purchases') },
   // Subcontractors and suppliers who do not deliver (BC86, ADR 0146), linked from the site page.

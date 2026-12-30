@@ -56,6 +56,9 @@ import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id
 import { OfficialIdCipher } from './adapters/official-id-cipher';
 import * as siteFacilities from '../application/site-facilities';
 import * as siteLogs from '../application/site-logs';
+import * as sitePower from '../application/site-power';
+import * as streetRecords from '../application/street-records';
+import * as tachographs from '../application/tachographs';
 import { MissingRecordKey, UnreadableRecord } from '../application/sealed-records';
 import * as workerContracts from '../application/worker-contracts';
 import { contractEngagementStore } from './adapters/d1-contract-engagement-store';
@@ -65,6 +68,7 @@ import {
   dimonaStore,
   flexiJobStore,
   awayStayStore,
+  driverCardStore,
   ninePointsStore,
   noticeNumberStore,
   permitRenewalStore,
@@ -232,13 +236,18 @@ import * as invoices from '../application/invoices';
 import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { PERMIT_FILE_MAX_BYTES } from '../domain/site-permits';
+import type { SitePowerCard } from '../domain/site-power';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SiteFacilitiesStore } from './adapters/d1-site-facilities-store';
+import { D1TachographStore } from './adapters/d1-tachograph-store';
 import {
   D1LogPhotoStore,
   d1PollutionStores,
   d1PumpingStores,
+  d1ReadyPower,
   d1SignStores,
+  d1SitePowerStore,
+  d1StreetStores,
 } from './adapters/d1-site-log-store';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { REMINDERS_PER_NIGHT } from '../application/reminder-mail';
@@ -2121,6 +2130,7 @@ const SITE_PERMIT_HANDLERS = {
           condition: new D1SiteConditionStore(c.env.DB),
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
+          power: d1ReadyPower(c.env.DB),
           devices: new D1InstalledDeviceStore(c.env.DB),
           apprentices: apprenticeStore(c.env.DB),
           papers: new D1EngagementPapers(c.env.DB, () => recordSealer(c.env)),
@@ -2411,7 +2421,21 @@ function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
   };
 }
 
+const tachographDeps = (c: Context): tachographs.TachographDeps => ({
+  ...c.sites,
+  vehicles: new D1VehicleStore(c.env.DB),
+  tachographs: new D1TachographStore(c.env.DB),
+});
+
 const VEHICLE_PAPER_HANDLERS = {
+  // Tachographs (BC119, ADR 0248); drivers' cards are an encrypted register of their own.
+  'tachographs.list': siteRead(
+    (c) => tachographs.listTachographs(tachographDeps(c), c.actor),
+    (value) => value,
+  ),
+  'vehicle.tachograph.save': siteMutation((c, b) =>
+    tachographs.saveTachograph(tachographDeps(c), c.actor, id(c), b),
+  ),
   'vehiclePapers.list': siteRead(
     (c) => vehiclePapers.listVehiclePapers(vehiclePaperDeps(c), c.actor),
     (value) => value,
@@ -2502,6 +2526,7 @@ const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
 const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
 const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
 const vehicleCostsRoutes = registerRoutes(REGISTERS.vehicleCosts);
+const equipmentAbroadRoutes = registerRoutes(REGISTERS.equipmentAbroad);
 
 /** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
 const OFFICE_HANDLERS = {
@@ -2548,6 +2573,10 @@ const OFFICE_HANDLERS = {
   'vehicleLoads.add': vehicleLoadsRoutes.add,
   'vehicleLoad.update': vehicleLoadsRoutes.update,
   'vehicleLoad.remove': vehicleLoadsRoutes.remove,
+  'equipmentAbroad.list': equipmentAbroadRoutes.list,
+  'equipmentAbroad.add': equipmentAbroadRoutes.add,
+  'equipmentAbroad.update': equipmentAbroadRoutes.update,
+  'equipmentAbroad.remove': equipmentAbroadRoutes.remove,
   'vehicleCosts.list': vehicleCostsRoutes.list,
   'vehicleCosts.add': vehicleCostsRoutes.add,
   'vehicleCost.update': vehicleCostsRoutes.update,
@@ -2842,6 +2871,12 @@ const PEOPLE_PAPER_HANDLERS = {
     'permitRenewal',
     officeRecords.PERMIT_RENEWAL_REGISTER,
     permitRenewalStore,
+  ),
+  ...sealedRegister(
+    'driverCards',
+    'driverCard',
+    officeRecords.DRIVER_CARD_REGISTER,
+    driverCardStore,
   ),
   ...sealedRegister('awayStays', 'awayStay', officeRecords.AWAY_STAY_REGISTER, awayStayStore),
   ...sealedRegister('ninePoints', 'ninePoint', officeRecords.NINE_POINTS_REGISTER, ninePointsStore),
@@ -3262,6 +3297,14 @@ const signDeps = async (c: Context): Promise<siteLogs.SignDeps> => ({
   signs: d1SignStores(c.env.DB, await recordSealer(c.env)),
   permits: new D1SitePermitStore(c.env.DB),
 });
+const streetDeps = async (c: Context): Promise<streetRecords.StreetDeps> => ({
+  ...logDeps(c),
+  street: d1StreetStores(c.env.DB, await recordSealer(c.env)),
+  permits: new D1SitePermitStore(c.env.DB),
+  planning: c.sites.planning,
+});
+const powerLog = (c: Context): siteLogs.SiteLog<SitePowerCard> =>
+  sitePower.sitePowerLog(d1SitePowerStore(c.env.DB));
 const pollutionStores = (c: Context): siteLogs.PollutionStores => d1PollutionStores(c.env.DB);
 const pumpingStores = (c: Context): siteLogs.PumpingStores => d1PumpingStores(c.env.DB);
 
@@ -3322,6 +3365,10 @@ const pollutionPhotos = logPhotoHandlers((c) =>
 const signPhotos = logPhotoHandlers(async (c) => {
   const deps = await signDeps(c);
   return { deps, log: siteLogs.signLogs(deps).round };
+});
+const streetPhotos = logPhotoHandlers(async (c) => {
+  const deps = await streetDeps(c);
+  return { deps, log: streetRecords.streetLogs(deps).parking };
 });
 
 /** What stands on a site (BC80) and its logs: pollution, signs and pumping (BC84, BC87, BC88). */
@@ -3413,6 +3460,58 @@ const SITE_LOG_HANDLERS = {
   'signPhoto.get': signPhotos.get,
   'signPhoto.put': signPhotos.put,
   'signPhoto.remove': signPhotos.remove,
+  'worksite.street.get': siteRead(
+    async (c) => streetRecords.readStreetPage(await streetDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.street.remove': siteRead(
+    async (c) => streetRecords.removeStreetRecords(await streetDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.street.addLetter': added(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.addToLog(deps, streetRecords.streetLogs(deps).letter, c.actor, id(c), b);
+  }),
+  'worksite.street.addParking': added(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.addToLog(deps, streetRecords.streetLogs(deps).parking, c.actor, id(c), b);
+  }),
+  'neighbourLetter.update': siteMutation(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.changeInLog(deps, streetRecords.streetLogs(deps).letter, c.actor, id(c), b);
+  }),
+  'parkingSigns.update': siteMutation(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.changeInLog(deps, streetRecords.streetLogs(deps).parking, c.actor, id(c), b);
+  }),
+  'streetRecord.remove': siteRead(
+    async (c) => {
+      const deps = await streetDeps(c);
+      return siteLogs.removeFromLog(deps, streetRecords.anyStreet(deps), c.actor, id(c));
+    },
+    (value) => value,
+  ),
+  'streetPhoto.get': streetPhotos.get,
+  'streetPhoto.put': streetPhotos.put,
+  'streetPhoto.remove': streetPhotos.remove,
+  'streetReminders.get': siteRead(
+    async (c) => streetRecords.streetReminders(await streetDeps(c), c.actor),
+    (value) => value,
+  ),
+  'worksite.power.get': siteRead(
+    (c) => sitePower.readSitePowerPage(logDeps(c), d1SitePowerStore(c.env.DB), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.power.add': added((c, b) =>
+    siteLogs.addToLog(logDeps(c), powerLog(c), c.actor, id(c), b),
+  ),
+  'sitePower.update': siteMutation((c, b) =>
+    siteLogs.changeInLog(logDeps(c), powerLog(c), c.actor, id(c), b),
+  ),
+  'sitePower.remove': siteRead(
+    (c) => siteLogs.removeFromLog(logDeps(c), powerLog(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.pumping.get': siteRead(
     (c) => siteLogs.readPumpingLog(logDeps(c), pumpingStores(c), c.actor, id(c)),
     (value) => value,

@@ -18,6 +18,8 @@ import { SiteWasteRemovals } from './site-waste-removals';
 const LOGS: readonly { readonly path: string; readonly label: MessageKey }[] = [
   { path: 'pollution', label: 'pollution.title' },
   { path: 'signs', label: 'signs.title' },
+  { path: 'street', label: 'street.title' },
+  { path: 'power', label: 'power.title' },
   { path: 'pumping', label: 'pumping.title' },
   { path: 'public-events', label: 'publicEvents.site.title' },
 ];

@@ -40,7 +40,8 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
         <p class="muted">{{ i18n.t('tools.hint') }}</p>
         <p>
           <a routerLink="/worker-items">{{ i18n.t('workerItems.title') }}</a> ·
-          <a routerLink="/damage-files">{{ i18n.t('damage.title') }}</a>
+          <a routerLink="/damage-files">{{ i18n.t('damage.title') }}</a> ·
+          <a routerLink="/equipment-abroad">{{ i18n.t('abroadTools.title') }}</a>
         </p>
       </header>
       @if (message(); as message) {

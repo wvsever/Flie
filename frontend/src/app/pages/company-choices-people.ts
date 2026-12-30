@@ -45,6 +45,8 @@ export interface PeopleChoices {
   readonly fitnessDecisions: boolean;
   /** Days on which a worker could not go home, encrypted (ADR 0214). */
   readonly awayStays: boolean;
+  /** The days of drivers' tachograph cards (BC119, ADR 0248). */
+  readonly driverCards: boolean;
   /** Workers' recorded certificate numbers on a customer's premium sheet (ADR 0211). */
   readonly premiumCertificates: boolean;
   readonly workingPartners: boolean;
@@ -74,6 +76,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'ninePointsAnswers', link: '/workers' },
   { card: 'fitnessDecisions', link: '/dossier' },
   { card: 'awayStays', link: '/payroll/away-from-home' },
+  { card: 'driverCards', link: '/tachographs' },
   { card: 'premiumCertificates', link: '/invoices' },
   { card: 'workingPartners', link: '/dossier' },
   { card: 'companyContacts', link: '/dossier' },
@@ -210,6 +213,7 @@ export class CompanyChoicesPeople {
       ninePointsAnswers: stored.ninePointsAnswers ?? false,
       fitnessDecisions: stored.fitnessDecisions ?? false,
       awayStays: stored.awayStays ?? false,
+      driverCards: stored.driverCards ?? false,
       premiumCertificates: stored.premiumCertificates ?? false,
       workingPartners: stored.workingPartners ?? false,
       companyContacts: stored.companyContacts ?? false,

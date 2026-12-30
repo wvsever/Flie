@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import { EndDate } from '../shared/end-date';
 import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
+import { downloadFirst, type TachographList } from './tachograph-rules';
 import { LowEmissionZones } from './low-emission-zones';
 import { VehicleEmissions } from './vehicle-emissions';
 import { VehicleService } from './vehicle-service';
@@ -84,6 +85,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         <p>
           <a routerLink="/trips">{{ i18n.t('trips.title') }}</a> ·
           <a routerLink="/vehicle-costs">{{ i18n.t('vehicleCosts.title') }}</a> ·
+          <a routerLink="/tachographs">{{ i18n.t('tacho.title') }}</a> ·
           <a routerLink="/vehicle-letters">{{ i18n.t('vehicleLetters.title') }}</a> ·
           <a routerLink="/tools">{{ i18n.t('tools.title') }}</a> ·
           <a routerLink="/vehicle-loads">{{ i18n.t('loads.title') }}</a>
@@ -427,7 +429,22 @@ export class Vehicles implements OnInit {
     );
   }
 
+  /** Asks first when the vehicle's tachograph was not downloaded today (BC119, ADR 0248). */
+  private async mayArchive(vehicle: VehicleView): Promise<boolean> {
+    try {
+      const { today, vehicles } = await this.api.get<TachographList>('/vehicle-tachographs');
+      const line = vehicles.find(({ vehicleId }) => vehicleId === vehicle.id);
+      return (
+        !downloadFirst(line?.tachograph, today) ||
+        window.confirm(this.i18n.t('tacho.archiveFirst', { vehicle: vehicle.label }))
+      );
+    } catch {
+      return true; // A question only: without an answer the vehicle can still be archived.
+    }
+  }
+
   protected async setState(vehicle: VehicleView): Promise<void> {
+    if (vehicle.state === 'active' && !(await this.mayArchive(vehicle))) return;
     await this.run(vehicle.state === 'active' ? 'vehicles.archivedDone' : 'vehicles.restored', () =>
       this.api.send('PATCH', `/vehicles/${vehicle.id}`, {
         state: vehicle.state === 'active' ? 'archived' : 'active',

@@ -11,6 +11,7 @@ import type { DimonaReference, PermitRenewal } from '../../domain/engagement-pap
 import { asksForALook, type FitnessDecision } from '../../domain/fitness-decisions';
 import type { FlexiJob } from '../../domain/flexi-jobs';
 import type { NinePointsAnswers } from '../../domain/nine-points';
+import type { DriverCard } from '../../domain/tachographs';
 import type { StudentContract } from '../../domain/student-contracts';
 import {
   noticeNumberKeptFrom,
@@ -28,6 +29,7 @@ export const SEALED_REGISTERS = [
   'nine-points',
   'fitness-decision',
   'away-stay',
+  'driver-card',
 ] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** The registers of people at a company (ADR 0203), in a table of their own. */
@@ -259,6 +261,8 @@ export const fitnessStore = (db: D1Database, key: Key): OfficeRecordStore<Fitnes
   new D1SealedRecordStore<FitnessDecision>(db, key, 'fitness-decision');
 export const awayStayStore = (db: D1Database, key: Key): OfficeRecordStore<AwayStay> =>
   new D1SealedRecordStore<AwayStay>(db, key, 'away-stay', stayKeptFrom);
+export const driverCardStore = (db: D1Database, key: Key): OfficeRecordStore<DriverCard> =>
+  new D1SealedRecordStore<DriverCard>(db, key, 'driver-card');
 export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
   new D1SealedRecordStore<WorkingPartner>(
     db,
@@ -344,6 +348,7 @@ export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'nine-points': 'ninePointsAnswers',
   'fitness-decision': 'fitnessDecisions',
   'away-stay': 'awayStays',
+  'driver-card': 'driverCards',
 };
 
 /**

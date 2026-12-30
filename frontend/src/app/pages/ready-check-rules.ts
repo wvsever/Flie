@@ -129,6 +129,9 @@ export type ReadyCode =
   | 'early-start-never-informed'
   // BC80, ADR 0149: nobody planned holds a first-aid record and the card names nobody else.
   | 'first-aid-open'
+  // BC112, ADR 0247: a temporary electricity connection without a check, or with one too old.
+  | 'power-unchecked'
+  | 'power-check-past'
   // BC56, ADR 0122: installed equipment in Brussels of which no day the network operator was told
   // is recorded, or on a site without a region; administrators only.
   | 'operator-before-placing'
@@ -362,6 +365,10 @@ export interface PipelineWorks {
   readonly findingsSigned: boolean;
 }
 
+export interface ReadyPower {
+  readonly worksiteId: string;
+  readonly checkedOn: string | null;
+}
 /** Who gives first aid on a planned site and from which day (BC80, ADR 0149). */
 export interface ReadyFirstAid {
   readonly worksiteId: string;
@@ -408,6 +415,8 @@ export interface ReadyCheckAnswer {
   readonly products?: readonly ReadyProduct[];
   /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
   readonly firstAid?: readonly ReadyFirstAid[];
+  /** Site power without a check in the last year (BC112); absent while the choice is off. */
+  readonly power?: readonly ReadyPower[];
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
   readonly fireWorks?: readonly PlannedFireWork[];
@@ -520,6 +529,8 @@ export interface ReadyInputs {
   readonly products?: readonly ReadyProduct[];
   /** Who gives first aid at the planned sites (BC80); absent in an older answer. */
   readonly firstAid?: readonly ReadyFirstAid[];
+  /** Site power without a check in the last year (BC112); absent while the choice is off. */
+  readonly power?: readonly ReadyPower[];
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Work that can cause fire in a customer's business (BC61); absent in an older answer. */
   readonly fireWorks?: readonly PlannedFireWork[];
@@ -1028,6 +1039,24 @@ function firstAidItems(worksiteId: string, name: string, inputs: ReadyInputs): R
     : [{ subject: 'site', id: worksiteId, name, kind: 'unknown', code: 'first-aid-open' }];
 }
 
+/** The installation of a site's own connection is checked every year (AREI Book 1, 6.5.2; BC112). */
+function powerItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  if (countryOf(inputs, worksiteId) !== BELGIUM) return [];
+  const own = (inputs.power ?? []).filter((card) => card.worksiteId === worksiteId);
+  const [first] = own;
+  if (first === undefined) return [];
+  const never = own.some(({ checkedOn }) => checkedOn === null);
+  return [
+    {
+      subject: 'site',
+      id: worksiteId,
+      name,
+      kind: 'unknown',
+      code: never ? 'power-unchecked' : 'power-check-past',
+    },
+  ];
+}
+
 /** A product nobody recorded an answer for: the label or sheet says it (BC49, ADR 0114). */
 function productItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
   const label = productNames(inputs, worksiteId, 'unknown');
@@ -1268,6 +1297,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     const found = [
       ...siteItems(id, name, inputs),
       ...firstAidItems(id, name, inputs),
+      ...powerItems(id, name, inputs),
       ...productItems(id, name, inputs),
       ...chain.filter((item) => item.id === id),
       ...early.filter((item) => item.id === id),

@@ -44,6 +44,8 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   sickPay: ['sick_pay_claims'],
   fitness: ["sealed_worker_records WHERE register = 'fitness-decision'"],
   signs: ['sign_records'],
+  street: ['street_records'],
+  driverCards: ["sealed_worker_records WHERE register = 'driver-card'"],
   trainings: ['training_attendance'],
 };
 

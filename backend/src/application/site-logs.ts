@@ -79,7 +79,7 @@ export interface LogStore<F> {
 }
 
 /** What a photo belongs to. */
-export type PhotoOwner = 'pollution' | 'sign';
+export type PhotoOwner = 'pollution' | 'sign' | 'street';
 export interface LogPhoto {
   readonly id: string;
   readonly ownerId: string;
@@ -110,7 +110,8 @@ export interface SiteLogDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices
   readonly sha256Hex: (bytes: Uint8Array) => Promise<string>;
 }
 
-type LogChoice = 'pollutionLog' | 'signRounds' | 'pumpingLog';
+export type LogChoice =
+  'pollutionLog' | 'signRounds' | 'pumpingLog' | 'neighbourLetters' | 'parkingSigns' | 'sitePower';
 
 /** One kind of record. */
 export interface SiteLog<F extends object> {
@@ -125,7 +126,7 @@ export interface SiteLog<F extends object> {
   /** A reason not to take a new record on this site. */
   readonly refuse?: (worksiteId: string) => Promise<string | null>;
   /** The field that names something which does not exist, or null. */
-  readonly check?: (fields: F) => Promise<string | null>;
+  readonly check?: (fields: F, worksiteId: string) => Promise<string | null>;
 }
 
 interface Scope {
@@ -175,11 +176,12 @@ async function openSite<F extends object>(
 async function fieldsOf<F extends object>(
   deps: SiteLogDeps,
   log: SiteLog<F>,
+  worksiteId: string,
   body: Body,
 ): Promise<Result<F>> {
   const read = log.read(body, await today(deps));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
-  const unknown = (await log.check?.(read.fields)) ?? null;
+  const unknown = (await log.check?.(read.fields, worksiteId)) ?? null;
   return unknown === null
     ? ok(read.fields)
     : fail({ kind: 'invalid', field: unknown, reason: 'unknown' });
@@ -216,7 +218,7 @@ export async function addToLog<F extends object>(
   const existing = log.locked === true ? null : await log.store.get(id);
   if (existing !== null) return replay(existing);
   if (!open.ok) return open;
-  const fields = await fieldsOf(deps, log, body);
+  const fields = await fieldsOf(deps, log, worksiteId, body);
   if (!fields.ok) return fields;
   const refused = (await log.refuse?.(worksiteId)) ?? null;
   if (refused !== null) return fail({ kind: 'conflict', reason: refused });
@@ -256,7 +258,7 @@ export async function changeInLog<F extends object>(
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 1)
     return fail({ kind: 'invalid', field: 'version', reason: 'required' });
-  const fields = await fieldsOf(deps, log, body);
+  const fields = await fieldsOf(deps, log, links.worksiteId, body);
   if (!fields.ok) return fields;
   if (holds<F>(existing, fields.value)) return ok({ record: existing });
   const next: LogRecord<F> = { ...existing, ...fields.value, version };
@@ -294,7 +296,7 @@ export async function removeFromLog<F extends object>(
 type PhotoOutcome = Result<{ readonly id: string; readonly replayed: boolean }>;
 
 /** Set for records kept encrypted: their photos are too. Null without the installation's key. */
-interface PhotoFiles {
+export interface PhotoFiles {
   readonly sealer: FileSealer | null;
 }
 const PHOTO_SCOPE = 'site_log_photos.file';
@@ -456,7 +458,7 @@ export interface LogPage {
   readonly today: LocalDate;
 }
 
-async function logPage(
+export async function logPage(
   deps: SiteLogDeps,
   choice: LogChoice,
   actor: Actor | null,
@@ -481,8 +483,8 @@ async function logPage(
   });
 }
 
-type WithPhotos<F> = ShownRecord<F> & { readonly photos: readonly string[] };
-const withPhotos = <F>(
+export type WithPhotos<F> = ShownRecord<F> & { readonly photos: readonly string[] };
+export const withPhotos = <F>(
   records: readonly ShownRecord<F>[],
   photos: readonly Pick<LogPhoto, 'id' | 'ownerId'>[],
 ): WithPhotos<F>[] =>
@@ -963,6 +965,8 @@ export interface LogSweepLimits {
   readonly reservedBefore: string;
   /** Rounds, calls and contacts that count from before this day. */
   readonly signsBefore: LocalDate;
+  /** Letters and signs at a permit whose last day is before this day (BC103, BC123). */
+  readonly streetBefore: LocalDate;
   /** Records of sites archived before this day; null while ended records are kept for good. */
   readonly archivedBefore: LocalDate | null;
   /**
@@ -975,6 +979,7 @@ export interface SweptLogs {
   readonly photos: readonly Pick<LogPhoto, 'id' | 'objectKey'>[];
   readonly pollution: readonly string[];
   readonly signs: readonly string[];
+  readonly street: readonly string[];
   /** Permits whose file goes, with its key; the permit itself follows its own period. */
   readonly permitFiles: readonly Pick<LogPhoto, 'id' | 'objectKey'>[];
   /** Attached files nobody finished, whose record is gone, or past their period (ADR 0189). */
@@ -984,12 +989,13 @@ export interface SweptLogs {
 export const logSweepLimits = (
   at: string,
   day: LocalDate,
-  signRoundYears: number,
+  kept: { readonly signRoundYears: number; readonly streetRecordDays: number },
   archivedBefore: LocalDate | null,
   permitFilesBefore: LocalDate,
 ): LogSweepLimits => ({
   reservedBefore: new Date(Date.parse(at) - RESERVATION_TTL_MS).toISOString(),
-  signsBefore: checkCutoffDay(day, signRoundYears),
+  signsBefore: checkCutoffDay(day, kept.signRoundYears),
+  streetBefore: addDays(day, -kept.streetRecordDays),
   archivedBefore,
   permitFilesBefore,
 });

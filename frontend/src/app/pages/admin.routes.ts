@@ -121,6 +121,8 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'installer-notices', loadComponent: () => import('./installer-notices') },
   // What each vehicle costs per year (BC45, ADR 0215).
   { path: 'vehicle-costs', loadComponent: () => import('./vehicle-costs') },
+  // Own equipment sent to a site in another EU country (BC122, ADR 0249).
+  { path: 'equipment-abroad', loadComponent: () => import('./equipment-abroad') },
   // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
   {
     path: 'vehicle-letters',

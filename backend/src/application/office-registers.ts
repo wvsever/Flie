@@ -56,6 +56,17 @@ export interface SiteTool {
   readonly nextInspectionOn: LocalDate | null;
 }
 
+/** Own equipment on the VAT list for a site abroad (BC122), without its value or VAT number. */
+export interface SiteAbroad {
+  readonly id: string;
+  readonly number: number;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly quantity: number;
+  readonly leftOn: LocalDate;
+  readonly returnedOn: LocalDate | null;
+}
+
 export interface OfficeRegisterStore {
   list(spec: RegisterSpec): Promise<RegisterRecord[]>;
   get(spec: RegisterSpec, id: string): Promise<RegisterRecord | null>;
@@ -80,6 +91,7 @@ export interface OfficeRegisterStore {
   toolPlaces(id: string): Promise<ToolPlace[] | null>;
   /** What is at a site and not gone, by name. */
   siteTools(worksiteId: string): Promise<SiteTool[]>;
+  siteAbroad(worksiteId: string): Promise<SiteAbroad[]>;
   /** What a worker was handed and did not return, newest first. */
   itemsWith(workerId: string): Promise<OwnItem[]>;
   due(today: LocalDate): Promise<OfficeDue>;
@@ -234,6 +246,7 @@ export interface SiteToolList {
   readonly siteLabel: string;
   readonly today: LocalDate;
   readonly tools: readonly SiteTool[];
+  readonly abroad: readonly SiteAbroad[];
 }
 
 /** For administrators and the site's supervisors today (BC72); another site is "not found". */
@@ -257,6 +270,7 @@ export async function listSiteTools(
     siteLabel: site.label,
     today: day,
     tools: await deps.registers.siteTools(worksiteId),
+    abroad: await deps.registers.siteAbroad(worksiteId),
   });
 }
 

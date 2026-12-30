@@ -1,4 +1,4 @@
-import { SIGN_SCOPE } from './d1-site-log-store';
+import { SIGN_SCOPE, STREET_SCOPE } from './d1-site-log-store';
 import type {
   ErasureOutcome,
   ErasureStore,
@@ -348,13 +348,47 @@ const SECTIONS: readonly Section[] = [
           WHERE r.recorded_by = ?1 AND r.kind <> 'contact' ORDER BY r.created_at`,
   },
   {
+    // The person as the contact in a letter to the neighbours (BC103, ADR 0245); goes when erased.
+    name: 'neighbourLetterContact',
+    by: 'worker',
+    opens: STREET_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.sealed, r.updated_at AS updatedAt
+          FROM street_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.worker_id = ?1 ORDER BY r.updated_at`,
+  },
+  {
+    // Signs for parking places they recorded (BC123, ADR 0246); a letter names somebody else.
+    name: 'parkingSigns',
+    by: 'user',
+    opens: STREET_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.sealed, r.created_at AS recordedAt
+          FROM street_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 AND r.kind = 'parking' ORDER BY r.created_at`,
+  },
+  {
+    name: 'neighbourLettersRecorded',
+    by: 'user',
+    sql: `SELECT r.id, s.label AS worksite, r.created_at AS recordedAt
+          FROM street_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 AND r.kind = 'letter' ORDER BY r.created_at`,
+  },
+  {
+    // Temporary connections they recorded (BC112, ADR 0247).
+    name: 'sitePowerCards',
+    by: 'user',
+    sql: `SELECT c.id, s.label AS worksite, c.created_at AS recordedAt
+          FROM site_power_cards c JOIN worksites s ON s.id = c.worksite_id
+          WHERE c.recorded_by = ?1 ORDER BY c.created_at`,
+  },
+  {
     name: 'siteLogPhotos',
     by: 'user',
     sql: `SELECT id, content_type AS contentType, size_bytes AS sizeBytes, sha256, state,
             created_at AS createdAt,
-            CASE WHEN sign_record_id IS NULL
-              THEN '/api/v1/pollution-events/' || pollution_event_id
-              ELSE '/api/v1/sign-records/' || sign_record_id END || '/photos/' || id AS download
+            CASE WHEN pollution_event_id IS NOT NULL
+                THEN '/api/v1/pollution-events/' || pollution_event_id
+              WHEN sign_record_id IS NOT NULL THEN '/api/v1/sign-records/' || sign_record_id
+              ELSE '/api/v1/street-records/' || street_record_id END || '/photos/' || id AS download
           FROM site_log_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
@@ -1141,6 +1175,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM own_tools WHERE worker_id = ?1').bind(w),
       // Who answers for the signs of a site (BC87, ADR 0151).
       this.db.prepare('DELETE FROM sign_records WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM street_records WHERE worker_id = ?1').bind(w),
       // Things handed to them (BC72, ADR 0138).
       this.db.prepare('DELETE FROM worker_items WHERE worker_id = ?1').bind(w),
       // Their privacy requests stay as proof of the answer, by dates and type only (ADR 0119).
@@ -1310,7 +1345,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .prepare(
           `DELETE FROM audit_events
            WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request', 'weather-notice-number',
-             'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points', 'away-stay')
+             'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points', 'away-stay', 'driver-card')
              AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
         )
         .bind(w),

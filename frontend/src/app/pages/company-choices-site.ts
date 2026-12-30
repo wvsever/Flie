@@ -17,6 +17,13 @@ export interface SiteChoices {
   readonly signRounds: boolean;
   readonly signRoundYears: number;
   readonly pumpingLog: boolean;
+  /** Letters to the neighbours and signs for parking places (BC103, BC123; ADRs 0245, 0246). */
+  readonly neighbourLetters: boolean;
+  readonly parkingSigns: boolean;
+  /** Days both are kept after the permit's last day. */
+  readonly streetRecordDays: number;
+  /** The temporary electricity connection of a site (BC112, ADR 0247). */
+  readonly sitePower: boolean;
   /** The signal person's checklist beside a street permit (ADR 0167). */
   readonly signalChecklist: boolean;
   /** Photos of a signed fire permission (BC61, ADR 0189). */
@@ -28,7 +35,7 @@ export interface SiteChoices {
   /** The recovery year from 1 July instead of 1 April (ADR 0168). */
   readonly recoveryYearJuly: boolean;
 }
-type SiteChoiceField = Exclude<keyof SiteChoices, 'signRoundYears'>;
+type SiteChoiceField = Exclude<keyof SiteChoices, 'signRoundYears' | 'streetRecordDays'>;
 export type SiteChoiceCard = Exclude<SiteChoiceField, 'recoveryYearJuly'> | 'recoveryYear';
 
 const CARDS: readonly {
@@ -39,6 +46,9 @@ const CARDS: readonly {
   { card: 'pollutionLog', field: 'pollutionLog', off: 'choices.people.off' },
   { card: 'signRounds', field: 'signRounds', off: 'choices.people.off' },
   { card: 'pumpingLog', field: 'pumpingLog', off: 'choices.people.off' },
+  { card: 'neighbourLetters', field: 'neighbourLetters', off: 'choices.people.off' },
+  { card: 'parkingSigns', field: 'parkingSigns', off: 'choices.people.off' },
+  { card: 'sitePower', field: 'sitePower', off: 'choices.people.off' },
   { card: 'signalChecklist', field: 'signalChecklist', off: 'choices.people.off' },
   { card: 'signedPaperPhotos', field: 'signedPaperPhotos', off: 'choices.people.off' },
   { card: 'asbestosRemoval', field: 'asbestosRemoval', off: 'choices.people.off' },
@@ -47,8 +57,9 @@ const CARDS: readonly {
 ];
 
 /**
- * Eight cards of Company choices (ADR 0045), each on its default until an administrator changes it:
- * pollution, the signs around the work, pumping, the signal person's checklist, photos of
+ * Eleven cards of Company choices (ADR 0045), each on its default until an administrator changes it:
+ * pollution, the signs around the work, pumping, letters to the neighbours, kept parking places,
+ * site power, the signal person's checklist, photos of
  * signed papers, own asbestos removal, events on public works and the recovery year. The page reads `values()` when it saves.
  */
 @Component({
@@ -130,6 +141,19 @@ const CARDS: readonly {
             (valueChange)="years.set($event)"
           />
         }
+        @if (one.card === 'parkingSigns' && street()) {
+          <flie-text-field
+            fieldId="street-record-days"
+            type="number"
+            min="7"
+            max="730"
+            [label]="i18n.t('choices.parkingSigns.days')"
+            [hint]="i18n.t('choices.parkingSigns.daysHint')"
+            [required]="true"
+            [value]="streetDays()"
+            (valueChange)="streetDays.set($event)"
+          />
+        }
         <dl>
           <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
           <dd>{{ i18n.t(key(one.card, 'what')) }}</dd>
@@ -154,6 +178,9 @@ export class CompanyChoicesSite {
       pollutionLog: stored.pollutionLog ?? false,
       signRounds: stored.signRounds ?? false,
       pumpingLog: stored.pumpingLog ?? false,
+      neighbourLetters: stored.neighbourLetters ?? false,
+      parkingSigns: stored.parkingSigns ?? false,
+      sitePower: stored.sitePower ?? false,
       signalChecklist: stored.signalChecklist ?? false,
       signedPaperPhotos: stored.signedPaperPhotos ?? false,
       asbestosRemoval: stored.asbestosRemoval ?? false,
@@ -162,13 +189,29 @@ export class CompanyChoicesSite {
     };
   });
   protected readonly years = linkedSignal(() => String(this.stored().signRoundYears ?? 5));
+  protected readonly streetDays = linkedSignal(() => String(this.stored().streetRecordDays ?? 90));
+  /** The days matter while either is on, or was on until now. */
+  protected readonly street = computed(() =>
+    [this.draft(), this.stored()].some(
+      (one) => one.neighbourLetters === true || one.parkingSigns === true,
+    ),
+  );
   readonly values = computed((): SiteChoices => ({
     ...this.draft(),
     signRoundYears: Number(this.years()),
+    streetRecordDays: Number(this.streetDays()),
   }));
   readonly valid = computed(() => {
     const years = Number(this.years());
-    return Number.isInteger(years) && years >= 1 && years <= 10;
+    const days = Number(this.streetDays());
+    return (
+      Number.isInteger(years) &&
+      years >= 1 &&
+      years <= 10 &&
+      Number.isInteger(days) &&
+      days >= 7 &&
+      days <= 730
+    );
   });
 
   protected key<P extends 'title' | 'question' | 'on' | 'what' | 'law'>(

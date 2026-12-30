@@ -472,6 +472,9 @@ export class ReadyCheckSection {
             (item.devices ?? []).map((device) => this.i18n.t(`installed.device.${device}`)),
           ),
         });
+      case 'power-unchecked':
+      case 'power-check-past':
+        return this.i18n.t(`ready.code.${item.code}`, { site: item.name });
       case 'first-aid-open':
         return this.i18n.t('ready.code.first-aid-open', { site: item.name });
       case 'diisocyanate-training':

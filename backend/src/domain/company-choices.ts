@@ -6,6 +6,7 @@
  */
 import { isLocalDate, type LocalDate } from './dates';
 import { SIGN_ROUND_YEARS } from './site-logs';
+import { STREET_RECORD_DAYS } from './street-records';
 
 /** Who counts for the "one single subcontractor" exemption of the declaration of works. */
 export type SubcontractorCounting = 'every-level' | 'direct-only';
@@ -344,6 +345,8 @@ export interface CompanyChoiceValues {
   /** Whether the outcome of a worker's health assessment is recorded, encrypted (BC8, BC37, ADR 0210). */
   readonly fitnessDecisions: boolean;
   readonly awayStays: boolean;
+  /** Whether the days of drivers' tachograph cards are recorded, encrypted (BC119, ADR 0248). */
+  readonly driverCards: boolean;
   /** Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211). */
   readonly premiumCertificates: boolean;
   /** Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203). */
@@ -383,6 +386,14 @@ export interface CompanyChoiceValues {
   readonly signRoundYears: number;
   /** Whether they record pumping groundwater and its meter readings (BC88, ADR 0152). */
   readonly pumpingLog: boolean;
+  /** Whether the office makes and dates the letter to the neighbours at a street permit (BC103, ADR 0245). */
+  readonly neighbourLetters: boolean;
+  /** Whether the signs that keep parking places free are recorded, with a photo (BC123, ADR 0246). */
+  readonly parkingSigns: boolean;
+  /** Days those two are kept after the permit's last day, also while they are off. */
+  readonly streetRecordDays: number;
+  /** Whether a site's temporary electricity connection is recorded (BC112, ADR 0247). */
+  readonly sitePower: boolean;
   /**
    * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
    */
@@ -548,6 +559,7 @@ export type ChoiceCard =
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
   | 'awayStays'
+  | 'driverCards'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -557,6 +569,9 @@ export type ChoiceCard =
   | 'pollutionLog'
   | 'signRounds'
   | 'pumpingLog'
+  | 'neighbourLetters'
+  | 'parkingSigns'
+  | 'sitePower'
   | 'signalChecklist'
   | 'signedPaperPhotos'
   | 'asbestosRemoval'
@@ -624,6 +639,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'ninePointsAnswers',
   'fitnessDecisions',
   'awayStays',
+  'driverCards',
   'premiumCertificates',
   'workingPartners',
   'companyContacts',
@@ -633,6 +649,9 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'pollutionLog',
   'signRounds',
   'pumpingLog',
+  'neighbourLetters',
+  'parkingSigns',
+  'sitePower',
   'signalChecklist',
   'signedPaperPhotos',
   'asbestosRemoval',
@@ -769,6 +788,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   ninePointsAnswers: false,
   fitnessDecisions: false,
   awayStays: false,
+  driverCards: false,
   premiumCertificates: false,
   workingPartners: false,
   companyContacts: false,
@@ -781,6 +801,10 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signRounds: false,
   signRoundYears: 5,
   pumpingLog: false,
+  neighbourLetters: false,
+  parkingSigns: false,
+  streetRecordDays: 90,
+  sitePower: false,
   signalChecklist: false,
   signedPaperPhotos: false,
   asbestosRemoval: false,
@@ -852,6 +876,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     ninePointsAnswers: null,
     fitnessDecisions: null,
     awayStays: null,
+    driverCards: null,
     premiumCertificates: null,
     workingPartners: null,
     companyContacts: null,
@@ -861,6 +886,9 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     pollutionLog: null,
     signRounds: null,
     pumpingLog: null,
+    neighbourLetters: null,
+    parkingSigns: null,
+    sitePower: null,
     signalChecklist: null,
     signedPaperPhotos: null,
     asbestosRemoval: null,
@@ -908,7 +936,15 @@ const isLetterYears = (value: unknown): value is number =>
   Number.isInteger(value) &&
   value >= LETTER_YEARS[0] &&
   value <= LETTER_YEARS[1];
-type SiteLogField = 'pollutionLog' | 'signRounds' | 'signRoundYears' | 'pumpingLog';
+type SiteLogField =
+  | 'pollutionLog'
+  | 'signRounds'
+  | 'signRoundYears'
+  | 'pumpingLog'
+  | 'neighbourLetters'
+  | 'parkingSigns'
+  | 'streetRecordDays'
+  | 'sitePower';
 
 type Added = Pick<
   CompanyChoiceValues,
@@ -935,6 +971,7 @@ type Added = Pick<
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
   | 'awayStays'
+  | 'driverCards'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -1029,6 +1066,8 @@ function readAddedChoices(
   const awayStays = sent('awayStays');
   if (typeof fitnessDecisions !== 'boolean') return { field: 'fitnessDecisions' };
   if (typeof awayStays !== 'boolean') return { field: 'awayStays' };
+  const driverCards = sent('driverCards');
+  if (typeof driverCards !== 'boolean') return { field: 'driverCards' };
   const premiumCertificates = sent('premiumCertificates');
   if (typeof premiumCertificates !== 'boolean') return { field: 'premiumCertificates' };
   const workingPartners = sent('workingPartners');
@@ -1060,6 +1099,20 @@ function readAddedChoices(
     return { field: 'signRoundYears' };
   const pumpingLog = sent('pumpingLog');
   if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
+  const neighbourLetters = sent('neighbourLetters');
+  if (typeof neighbourLetters !== 'boolean') return { field: 'neighbourLetters' };
+  const parkingSigns = sent('parkingSigns');
+  if (typeof parkingSigns !== 'boolean') return { field: 'parkingSigns' };
+  const streetRecordDays = sent('streetRecordDays');
+  if (
+    typeof streetRecordDays !== 'number' ||
+    !Number.isInteger(streetRecordDays) ||
+    streetRecordDays < STREET_RECORD_DAYS[0] ||
+    streetRecordDays > STREET_RECORD_DAYS[1]
+  )
+    return { field: 'streetRecordDays' };
+  const sitePower = sent('sitePower');
+  if (typeof sitePower !== 'boolean') return { field: 'sitePower' };
   const signalChecklist = sent('signalChecklist');
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
   const signedPaperPhotos = sent('signedPaperPhotos');
@@ -1124,6 +1177,7 @@ function readAddedChoices(
       ninePointsAnswers,
       fitnessDecisions,
       awayStays,
+      driverCards,
       premiumCertificates,
       workingPartners,
       companyContacts,
@@ -1136,6 +1190,10 @@ function readAddedChoices(
       signRounds,
       signRoundYears,
       pumpingLog,
+      neighbourLetters,
+      parkingSigns,
+      streetRecordDays,
+      sitePower,
       signalChecklist,
       signedPaperPhotos,
       asbestosRemoval,
@@ -1545,6 +1603,7 @@ export function changedCards(
   if (differs('ninePointsAnswers')) changed.push('ninePointsAnswers');
   if (differs('fitnessDecisions')) changed.push('fitnessDecisions');
   if (differs('awayStays')) changed.push('awayStays');
+  if (differs('driverCards')) changed.push('driverCards');
   if (differs('premiumCertificates')) changed.push('premiumCertificates');
   if (differs('workingPartners')) changed.push('workingPartners');
   if (differs('companyContacts')) changed.push('companyContacts');
@@ -1554,6 +1613,10 @@ export function changedCards(
   if (differs('pollutionLog')) changed.push('pollutionLog');
   if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
   if (differs('pumpingLog')) changed.push('pumpingLog');
+  // One number of days for both: it is part of each answer.
+  if (differs('neighbourLetters', 'streetRecordDays')) changed.push('neighbourLetters');
+  if (differs('parkingSigns', 'streetRecordDays')) changed.push('parkingSigns');
+  if (differs('sitePower')) changed.push('sitePower');
   if (differs('signalChecklist')) changed.push('signalChecklist');
   if (differs('signedPaperPhotos')) changed.push('signedPaperPhotos');
   if (differs('asbestosRemoval')) changed.push('asbestosRemoval');

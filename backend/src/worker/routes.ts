@@ -284,6 +284,12 @@ export type RouteId =
   | 'damageFiles.add'
   | 'damageFile.update'
   | 'damageFile.remove'
+  | 'equipmentAbroad.list'
+  | 'equipmentAbroad.add'
+  | 'equipmentAbroad.update'
+  | 'equipmentAbroad.remove'
+  | 'tachographs.list'
+  | 'vehicle.tachograph.save'
   | 'vehicleCosts.list'
   | 'vehicleCosts.add'
   | 'vehicleCost.update'
@@ -379,6 +385,10 @@ export type RouteId =
   | 'ninePoints.add'
   | 'ninePoint.update'
   | 'ninePoint.remove'
+  | 'driverCards.list'
+  | 'driverCards.add'
+  | 'driverCard.update'
+  | 'driverCard.remove'
   | 'awayStays.list'
   | 'awayStays.add'
   | 'awayStay.update'
@@ -434,6 +444,21 @@ export type RouteId =
   | 'signPhoto.get'
   | 'signPhoto.put'
   | 'signPhoto.remove'
+  | 'worksite.street.get'
+  | 'worksite.street.remove'
+  | 'worksite.street.addLetter'
+  | 'worksite.street.addParking'
+  | 'neighbourLetter.update'
+  | 'parkingSigns.update'
+  | 'streetRecord.remove'
+  | 'streetPhoto.get'
+  | 'streetPhoto.put'
+  | 'streetPhoto.remove'
+  | 'streetReminders.get'
+  | 'worksite.power.get'
+  | 'worksite.power.add'
+  | 'sitePower.update'
+  | 'sitePower.remove'
   | 'worksite.pumping.get'
   | 'worksite.pumping.add'
   | 'pumpingJob.update'
@@ -1306,6 +1331,16 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
   { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },
   { path: '/damage-files/:id', methods: { PUT: 'damageFile.update', DELETE: 'damageFile.remove' } },
+  {
+    path: '/equipment-abroad',
+    methods: { GET: 'equipmentAbroad.list', POST: 'equipmentAbroad.add' },
+  },
+  {
+    path: '/equipment-abroad/:id',
+    methods: { PUT: 'equipmentAbroad.update', DELETE: 'equipmentAbroad.remove' },
+  },
+  { path: '/vehicle-tachographs', methods: { GET: 'tachographs.list' } },
+  { path: '/vehicles/:id/tachograph', methods: { PUT: 'vehicle.tachograph.save' } },
   { path: '/vehicle-costs', methods: { GET: 'vehicleCosts.list', POST: 'vehicleCosts.add' } },
   {
     path: '/vehicle-costs/:id',
@@ -1437,6 +1472,23 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/sign-records/:id/photos/:photoId',
     methods: { GET: 'signPhoto.get', PUT: 'signPhoto.put', DELETE: 'signPhoto.remove' },
   },
+  {
+    path: '/worksites/:id/street',
+    methods: { GET: 'worksite.street.get', DELETE: 'worksite.street.remove' },
+  },
+  { path: '/worksites/:id/neighbour-letters', methods: { POST: 'worksite.street.addLetter' } },
+  { path: '/worksites/:id/parking-signs', methods: { POST: 'worksite.street.addParking' } },
+  { path: '/neighbour-letters/:id', methods: { PUT: 'neighbourLetter.update' } },
+  { path: '/parking-signs/:id', methods: { PUT: 'parkingSigns.update' } },
+  { path: '/street-records/:id', methods: { DELETE: 'streetRecord.remove' } },
+  {
+    path: '/street-records/:id/photos/:photoId',
+    methods: { GET: 'streetPhoto.get', PUT: 'streetPhoto.put', DELETE: 'streetPhoto.remove' },
+  },
+  { path: '/street-reminders', methods: { GET: 'streetReminders.get' } },
+  { path: '/worksites/:id/power', methods: { GET: 'worksite.power.get' } },
+  { path: '/worksites/:id/power-cards', methods: { POST: 'worksite.power.add' } },
+  { path: '/power-cards/:id', methods: { PUT: 'sitePower.update', DELETE: 'sitePower.remove' } },
   { path: '/worksites/:id/pumping', methods: { GET: 'worksite.pumping.get' } },
   { path: '/worksites/:id/pumping-jobs', methods: { POST: 'worksite.pumping.add' } },
   {
@@ -1537,6 +1589,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/nine-points/:id',
     methods: { PUT: 'ninePoint.update', DELETE: 'ninePoint.remove' },
+  },
+  { path: '/driver-cards', methods: { GET: 'driverCards.list', POST: 'driverCards.add' } },
+  {
+    path: '/driver-cards/:id',
+    methods: { PUT: 'driverCard.update', DELETE: 'driverCard.remove' },
   },
   { path: '/away-stays', methods: { GET: 'awayStays.list', POST: 'awayStays.add' } },
   {
