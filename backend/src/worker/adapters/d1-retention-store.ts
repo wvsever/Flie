@@ -103,6 +103,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'damage-file': 'SELECT 1 FROM damage_files r WHERE r.id = a.resource_id',
   'vehicle-load': 'SELECT 1 FROM vehicle_loads r WHERE r.id = a.resource_id',
   'vehicle-cost': 'SELECT 1 FROM vehicle_costs r WHERE r.id = a.resource_id',
+  'project-reference': 'SELECT 1 FROM project_references r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   // The second table holds lines that were not sealed yet (ADR 0201).

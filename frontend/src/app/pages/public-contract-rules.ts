@@ -52,6 +52,8 @@ export interface PublicClaim {
   readonly invoiceOn: string | null;
   readonly suspendedDays: number;
   readonly paidOn: string | null;
+  /** The day the notice of slower or stopped works was sent (BC117); null for none. */
+  readonly slowNoticeOn: string | null;
   readonly version: number;
 }
 

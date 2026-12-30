@@ -21,6 +21,7 @@ const claim = (over: Partial<PublicClaim> = {}): PublicClaim => ({
   recordOn: '2026-03-20',
   invoiceOn: null,
   suspendedDays: 0,
+  slowNoticeOn: null,
   paidOn: null,
   version: 1,
   ...over,

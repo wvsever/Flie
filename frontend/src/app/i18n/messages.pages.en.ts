@@ -2246,7 +2246,7 @@ export const pagesEn = {
     'A draft. Complete it, have it checked if much is at stake, and send it yourself by registered post or an electronic sending that proves the day.',
   'publicEvents.removed': 'The event is removed.',
   'publicEvents.badOrder': 'A day lies before the day it happened.',
-  'publicEvents.keepsMarking': 'Remove the claims, the events and the advance first.',
+  'publicEvents.keepsMarking': 'Remove the claims, the events, the advance and the term first.',
   'publicEvents.fromSite': 'Recorded on site: {site}',
   'publicEvents.site.title': 'Record what may cost time or money',
   'publicEvents.site.hint':
@@ -12583,6 +12583,181 @@ export const pagesEn = {
     'This installation has no key to encrypt personal data, so nothing about a renovation loan can be recorded or read. The person who manages the installation can set the key.',
   'loan.personal-data-unreadable':
     'What is recorded here cannot be opened with this installation’s key. You can remove it and record it again.',
+  'publicTerm.title': 'Contract term and late authority',
+  'publicTerm.open': 'Term: days used, delay and rights',
+  'publicTerm.hint':
+    'Flie counts the days of the term, and shows what you can do when the authority sets no start day, stops the works or pays late. Check your contract documents: they can differ. You decide and send.',
+  'publicTerm.status': 'Where the term stands',
+  'publicTerm.none': 'Fill in the start day and the length of the term.',
+  'publicTerm.starts': 'The term starts on {day}.',
+  'publicTerm.day.working': 'Day {used} of {total} working days.',
+  'publicTerm.day.calendar': 'Day {used} of {total} calendar days.',
+  'publicTerm.ends': 'The term ends on {day}.',
+  'publicTerm.ended': 'The term ended on {day}.',
+  'publicTerm.endsLater':
+    'It ends on {day} if the authority also accepts the bad weather of {days}.',
+  'publicTerm.moreTime': 'Ask for more time in writing, with your figures, before {day} is over.',
+  'publicTerm.shortCalendar':
+    'In a term of up to {count} calendar days the sector’s holiday period is presumed not to count. Agree those days with the authority and fill them in as extra days.',
+  'publicTerm.stopsNotAdded':
+    'The stops below do not move this end by themselves. Fill in the extra days once the authority agrees to them.',
+  'publicTerm.delay': 'Late so far: {working} working days, or {calendar} calendar days.',
+  'publicTerm.delayDone': 'Completed late: {working} working days, or {calendar} calendar days.',
+  'publicTerm.fine':
+    'Estimated fine: {working} if working days count, {calendar} if calendar days count. The decree does not say which. It is never more than 5% of the contract. The authority decides the amount.',
+  'publicTerm.fineNone': 'By the formula the fine is below €75, and then none is charged.',
+  'publicTerm.fineDocuments': 'The term was an award criterion: your documents set the fine.',
+  'publicTerm.fineValue': 'Fill in the project’s value to see an estimate of the fine.',
+  'publicTerm.shortNotice':
+    'Only {count} days passed between the letter and the start day. The decree asks for {asked}, with a few exceptions.',
+  'publicTerm.fineBack': 'Ask for a fine back in writing by {day}.',
+  'publicTerm.fineBackPast': 'The last day to ask for a fine back was {day}.',
+  'publicTerm.decree.no': 'For this contract these rules apply only if your documents say so.',
+  'publicTerm.decree.unknown':
+    'Below an estimate of €30,000 these rules apply only if your documents say so. The estimate is not filled in.',
+  'publicTerm.law':
+    'Royal decree of 14 January 2013, arts. 38/16, 46, 50, 76 and 86. Advice only: an AI read it, no lawyer checked it.',
+  'publicTerm.facts': 'From the contract documents',
+  'publicTerm.count': 'Length of the term, in days',
+  'publicTerm.unit': 'Counted in',
+  'publicTerm.unit.working': 'Working days',
+  'publicTerm.unit.calendar': 'Calendar days',
+  'publicTerm.letterOn': 'Day of the letter that orders the start',
+  'publicTerm.startOn': 'Start day of the works',
+  'publicTerm.startHint': 'Flie counts it as day 1.',
+  'publicTerm.saturdays': 'Do you work on Saturdays on this contract?',
+  'publicTerm.extraDays': 'Extra days the authority agreed to',
+  'publicTerm.extraHint': 'In the same kind of days as the term.',
+  'publicTerm.criterion': 'Was the term an award criterion?',
+  'publicTerm.large': 'Do your documents give the authority 75 days to order the start?',
+  'publicTerm.largeHint':
+    'Possible for works in class 6 or higher and for special techniques. Otherwise it has 60 days.',
+  'publicTerm.balanceOn': 'Day of the last payment',
+  'publicTerm.badValue': 'Fill in whole days, up to 3650.',
+  'publicTerm.badLength': 'Fill in the length and the kind of days together.',
+  'publicTerm.confirmRemove': 'Remove the term, the accepted days and the stops of this contract?',
+  'publicTerm.weather': 'Bad-weather days',
+  'publicTerm.weatherHint':
+    'Tick a day once the authority has accepted it. These are the weather stops recorded on site; the authority can accept one of four hours or more. Hours include breaks.',
+  'publicTerm.weatherCalendar': 'Bad weather only changes a term in working days.',
+  'publicTerm.weatherNone': 'No weather stop recorded since the start day.',
+  'publicTerm.accepted': '{day} accepted',
+  'publicTerm.weather.hours': '{hours} hours',
+  'publicTerm.weather.whole': 'whole day',
+  'publicTerm.weather.unknown': 'hours not known',
+  'publicTerm.weather.short': 'under four hours',
+  'publicTerm.weather.manual': 'added by the office',
+  'publicTerm.weatherOther': 'Another accepted day',
+  'publicTerm.weatherAdd': 'Add this day',
+  'publicTerm.stops': 'Stops by the authority',
+  'publicTerm.stopsHint':
+    'Only when the authority ordered or caused the stop, not for bad weather.',
+  'publicTerm.stopFrom': 'First day without work',
+  'publicTerm.stopUntil': 'First day with work again',
+  'publicTerm.stopUntilHint': 'Leave empty while the works stand still.',
+  'publicTerm.stopSave': 'Save the stop',
+  'publicTerm.stopLine': 'Stopped from {from}, work again on {day}',
+  'publicTerm.stopLasts': 'Stopped since {from}',
+  'publicTerm.stopChange': 'Change the stop of {day}',
+  'publicTerm.stopRemove': 'Remove the stop of {day}',
+  'publicTerm.letters': 'Letters',
+  'publicTerm.lettersHint':
+    'Complete, sign and send the letter yourself. Flie stores and sends none.',
+  'publicTerm.letter': 'Letter',
+  'publicTerm.letter.weather': 'Accept bad-weather days',
+  'publicTerm.letter.more-time': 'More time',
+  'publicTerm.letter.fine-back': 'A fine back',
+  'publicTerm.letter.slow': 'Notice: works slow down or stop',
+  'publicTerm.letter.late-time': 'Extra time for late payment',
+  'publicTerm.letter.stop': 'Damages for a stop',
+  'publicTerm.letter.part-payment': 'Part payment after a stop',
+  'publicTerm.letter.end': 'End of the contract',
+  'publicRights.title': 'When the authority is late',
+  'publicRights.late':
+    'Claim {label} should have been paid by {payBy}. The thirty days after that end on {thirty}.',
+  'publicRights.noticeFrom':
+    'Still unpaid then: with a notice sent on {notice} the works may slow down or stop from {slow}. The notice must go out at least {count} days before.',
+  'publicRights.noticeSent':
+    'Your notice was sent: the works may slow down or stop from {slow}, as long as the claim is unpaid.',
+  'publicRights.extra':
+    'Extra time to ask for late payment: {count} days so far. Ask in writing before the term ends, also if the works went on.',
+  'publicRights.extraPast':
+    'Late payment gave {count} days of extra time, to be asked for before the term ended.',
+  'publicRights.stopped.working':
+    'Stopped by the authority: {days} working days within a term of {total}.',
+  'publicRights.stopped.calendar':
+    'Stopped by the authority: {days} calendar days within a term of {total}.',
+  'publicRights.damages':
+    'That is long enough to ask for damages, unless the weather or another cause outside the authority was behind it.',
+  'publicRights.report': 'Report the stop of {from} to the authority in writing by {day}.',
+  'publicRights.partPayment':
+    'One stop lasted thirty days or more: you can ask for a part payment for the work done.',
+  'publicRights.noStart':
+    'The authority set no start day by day {limit}, {day}. Since {from} you can ask for the end of the contract.',
+  'publicRights.noStartUntil':
+    'The order to start came after day {limit}, {day}. You can still ask for the end of the contract until {until}.',
+  'publicRights.noStartAssumed':
+    'Flie took the longer period because of the contract’s value. Check below whether your documents have it.',
+  'publicRights.lawyer':
+    'Slowing down or stopping the works, or ending the contract, is a serious step. Speak with a lawyer first. For late payment the unpaid amounts must be large enough to justify it.',
+  'publicRights.law':
+    'Royal decree of 14 January 2013, arts. 38/12 to 38/16, 66, 70 and 76, § 3. Advice only: an AI read it, no lawyer checked it.',
+  'publicRights.noticeOn': 'Day you sent the notice for claim {label}',
+  'publicRights.noticeHint': 'By registered post, or electronically with proof of the day.',
+  'publicRights.noticeSave': 'Save the notice for claim {label}',
+  'publicLevy.title': 'New levy or price shock',
+  'publicLevy.open': 'New levy or price shock: check the limits',
+  'publicLevy.hint':
+    'A public contract gives a right for some new levies and unforeseeable costs. This sheet checks the first test of each. Flie does not store what you type here.',
+  'publicLevy.private': 'Only for a public works contract. Mark the project as one first.',
+  'publicLevy.facts': 'What changed',
+  'publicLevy.kind': 'Which case is it?',
+  'publicLevy.kind.levy': 'A levy or tax changed',
+  'publicLevy.kind.cost': 'A cost jumped',
+  'publicLevy.item': 'What is it for?',
+  'publicLevy.itemHint': 'For example: diesel, or steel in tonnes.',
+  'publicLevy.oldCost': 'Old cost per unit, without VAT',
+  'publicLevy.newCost': 'New cost per unit, without VAT',
+  'publicLevy.quantity': 'Quantity on this contract',
+  'publicLevy.levyOn': 'Day the levy changed',
+  'publicLevy.tendersOn': 'Last day for tenders',
+  'publicLevy.inFormula': 'Is the levy in the revision formula?',
+  'publicLevy.inFormulaHint': 'Directly, or through an index.',
+  'publicLevy.mainlyPrice': 'Did price or cost weigh at least half in the award?',
+  'publicLevy.answer': 'The first test',
+  'publicLevy.waiting': 'Fill in the old and new cost and the quantity.',
+  'publicLevy.sum': 'From {before} to {after} per unit, for {quantity}: {extra} extra.',
+  'publicLevy.levy.days': 'Fill in the day the levy changed and the last day for tenders.',
+  'publicLevy.levy.after':
+    'The change of {levy} came after {day}, the tenth day before the last day for tenders. This test is met.',
+  'publicLevy.levy.before':
+    'The change of {levy} was not after {day}, the tenth day before the last day for tenders. This test is not met.',
+  'publicLevy.levy.formula':
+    'The levy is already in the revision formula, so this right does not add to it.',
+  'publicLevy.levy.noFormula': 'The levy is not in the revision formula. This test is met.',
+  'publicLevy.levy.checkFormula':
+    'Check that the levy is not in the revision formula of the contract, also not through an index.',
+  'publicLevy.levy.proof':
+    'You must show that you really bore the extra levy, and for this contract.',
+  'publicLevy.levy.lower':
+    'The levy went down: the authority can ask for a lower price, unless you prove that you paid the old rate.',
+  'publicLevy.cost.lower': 'The cost did not go up, so there is nothing to claim here.',
+  'publicLevy.cost.noValue':
+    'Fill in the project’s value to compare the extra cost with the limit.',
+  'publicLevy.cost.limit': 'The limit is {limit}: 2.5% of the original contract amount of {value}.',
+  'publicLevy.cost.fixed':
+    'The limit is {limit}: a fixed amount for a contract of {value} awarded mainly on price.',
+  'publicLevy.cost.reached': 'Limit reached; the other conditions still count.',
+  'publicLevy.cost.below': 'The extra cost is below the limit.',
+  'publicLevy.cost.checkPrice':
+    'A lower fixed limit can apply when price or cost weighed at least half in the award.',
+  'publicLevy.cost.conditions':
+    'You must show that you could not reasonably foresee it when you made your tender, nor avoid it. A price revision you already receive can lower the loss. For less than a very large loss the decree speaks only of more time.',
+  'publicLevy.law':
+    'Royal decree of 14 January 2013, arts. 38/8 and 38/9. Your documents can have their own clause. Advice only: an AI read it, no lawyer checked it.',
+  'publicLevy.report': 'Report it to the authority',
+  'publicLevy.reportHint':
+    'An unforeseeable cost must be reported in writing within thirty days. For a levy the decree names no such period, but reporting it at once is safe. Record it here for the day and a draft letter.',
   'publicAdvance.title': 'Advance',
   'publicAdvance.open': 'Advance: facts, amount and request',
   'publicAdvance.hint':

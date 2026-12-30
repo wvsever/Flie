@@ -60,6 +60,9 @@ export type RouteId =
   | 'project.publicAdvance.get'
   | 'project.publicAdvance.save'
   | 'project.publicAdvance.remove'
+  | 'project.publicTerm.get'
+  | 'project.publicTerm.save'
+  | 'project.publicTerm.remove'
   | 'worksite.worksDeclarations.get'
   | 'worksite.publicContract.get'
   | 'worksite.publicEvents.get'
@@ -288,6 +291,12 @@ export type RouteId =
   | 'vehicleCosts.add'
   | 'vehicleCost.update'
   | 'vehicleCost.remove'
+  | 'projectReferences.list'
+  | 'projectReferences.add'
+  | 'projectReference.update'
+  | 'projectReference.remove'
+  | 'projectReferences.finished'
+  | 'project.referenceAnswer.save'
   | 'vehicleLoads.list'
   | 'vehicleLoads.add'
   | 'vehicleLoad.update'
@@ -1311,6 +1320,19 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/vehicle-costs/:id',
     methods: { PUT: 'vehicleCost.update', DELETE: 'vehicleCost.remove' },
   },
+  {
+    path: '/project-references',
+    methods: { GET: 'projectReferences.list', POST: 'projectReferences.add' },
+  },
+  { path: '/project-references/finished', methods: { GET: 'projectReferences.finished' } },
+  {
+    path: '/project-references/:id',
+    methods: { PUT: 'projectReference.update', DELETE: 'projectReference.remove' },
+  },
+  {
+    path: '/projects/:id/reference-answer',
+    methods: { PUT: 'project.referenceAnswer.save' },
+  },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {
     path: '/vehicle-loads/:id',
@@ -1648,6 +1670,14 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'project.publicAdvance.get',
       PUT: 'project.publicAdvance.save',
       DELETE: 'project.publicAdvance.remove',
+    },
+  },
+  {
+    path: '/projects/:id/public-term',
+    methods: {
+      GET: 'project.publicTerm.get',
+      PUT: 'project.publicTerm.save',
+      DELETE: 'project.publicTerm.remove',
     },
   },
   { path: '/worksites/:id/works-declarations', methods: { GET: 'worksite.worksDeclarations.get' } },

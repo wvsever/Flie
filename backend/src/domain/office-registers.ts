@@ -1,11 +1,12 @@
 /**
  * The office's plain registers (ADRs 0137 to 0140): the company's papers and yearly tasks (BC67),
  * tools and things handed to workers (BC72), damage and theft files (BC73) and what is on board of
- * a vehicle (BC78). Each is a list of lines an administrator types, changes and removes, so each is
+ * a vehicle (BC78), and finished works kept as references (BC114). Each is a list of lines an administrator types, changes and removes, so each is
  * described once here: its table, its fields and what may stand in them. A rule that spans fields
  * is the register's `check`. Pure data and functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { RECOGNITION_CATEGORIES } from './recognitions';
 import { textLine } from './site-safety-records';
 
 export type RegisterValue = string | number | null;
@@ -341,6 +342,36 @@ export const REGISTERS = {
     audit: ['vehicleId', 'kind'],
     order: 'cost_on DESC, created_at DESC, id',
     max: 10_000,
+  },
+  projectReferences: {
+    table: 'project_references',
+    resource: 'project-reference',
+    fields: {
+      projectId: { column: 'project_id', type: 'id' },
+      title: { column: 'title', type: 'text', max: 120, required: true },
+      client: { column: 'client', type: 'text', max: 120 },
+      category: { column: 'category', type: 'choice', values: RECOGNITION_CATEGORIES },
+      amountCents: {
+        column: 'amount_cents',
+        type: 'number',
+        min: 1,
+        max: 100_000_000_000,
+        required: true,
+      },
+      shareBasisPoints: { column: 'share_basis_points', type: 'number', min: 1, max: 10_000 },
+      startedOn: { column: 'started_on', type: 'day', past: true },
+      endedOn: { column: 'ended_on', type: 'day', required: true, past: true },
+      certificateAskedOn: { column: 'certificate_asked_on', type: 'day', past: true },
+      certificateReceivedOn: { column: 'certificate_received_on', type: 'day', past: true },
+    },
+    audit: ['projectId'],
+    order: 'ended_on DESC, title, id',
+    max: 2000,
+    check: (fields) =>
+      ordered(fields, [
+        ['startedOn', 'endedOn'],
+        ['certificateAskedOn', 'certificateReceivedOn'],
+      ]),
   },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;

@@ -2294,7 +2294,7 @@ export const pagesNl: PageMessages = {
   'publicEvents.removed': 'De gebeurtenis is verwijderd.',
   'publicEvents.badOrder': 'Een dag ligt voor de dag waarop het gebeurde.',
   'publicEvents.keepsMarking':
-    'Verwijder eerst de schuldvorderingen, de gebeurtenissen en het voorschot.',
+    'Verwijder eerst de schuldvorderingen, de gebeurtenissen, het voorschot en de termijn.',
   'publicEvents.fromSite': 'Genoteerd op de werf: {site}',
   'publicEvents.site.title': 'Noteer wat tijd of geld kan kosten',
   'publicEvents.site.hint':
@@ -12800,6 +12800,190 @@ export const pagesNl: PageMessages = {
     'Deze installatie heeft geen sleutel om persoonsgegevens te versleutelen, dus over een verbouwlening kan niets genoteerd of gelezen worden. Wie de installatie beheert, kan de sleutel instellen.',
   'loan.personal-data-unreadable':
     'Wat hier genoteerd is, kan niet geopend worden met de sleutel van deze installatie. U kunt het verwijderen en opnieuw noteren.',
+  'publicTerm.title': 'Uitvoeringstermijn en laattijdig bestuur',
+  'publicTerm.open': 'Termijn: gebruikte dagen, vertraging en rechten',
+  'publicTerm.hint':
+    'Flie telt de dagen van de termijn en toont wat je kunt doen als het bestuur geen aanvangsdatum bepaalt, de werken stillegt of te laat betaalt. Kijk je opdrachtdocumenten na: ze kunnen afwijken. Jij beslist en verstuurt.',
+  'publicTerm.status': 'Stand van de termijn',
+  'publicTerm.none': 'Vul de aanvangsdatum en de duur van de termijn in.',
+  'publicTerm.starts': 'De termijn begint op {day}.',
+  'publicTerm.day.working': 'Dag {used} van {total} werkdagen.',
+  'publicTerm.day.calendar': 'Dag {used} van {total} kalenderdagen.',
+  'publicTerm.ends': 'De termijn eindigt op {day}.',
+  'publicTerm.ended': 'De termijn eindigde op {day}.',
+  'publicTerm.endsLater':
+    'Hij eindigt op {day} als het bestuur ook het slechte weer van {days} aanvaardt.',
+  'publicTerm.moreTime': 'Vraag meer tijd schriftelijk en met je cijfers, voor {day} voorbij is.',
+  'publicTerm.shortCalendar':
+    'In een termijn van hoogstens {count} kalenderdagen telt de verplichte vakantieperiode vermoedelijk niet mee. Spreek die dagen af met het bestuur en vul ze in als extra dagen.',
+  'publicTerm.stopsNotAdded':
+    'De schorsingen hieronder verschuiven dit einde niet vanzelf. Vul de extra dagen in zodra het bestuur ermee akkoord gaat.',
+  'publicTerm.delay': 'Vertraging tot nu: {working} werkdagen, of {calendar} kalenderdagen.',
+  'publicTerm.delayDone': 'Te laat voltooid: {working} werkdagen, of {calendar} kalenderdagen.',
+  'publicTerm.fine':
+    'Geschatte boete: {working} als werkdagen tellen, {calendar} als kalenderdagen tellen. Het besluit zegt niet welke. Ze is nooit meer dan 5% van de opdracht. Het bestuur bepaalt het bedrag.',
+  'publicTerm.fineNone':
+    'Volgens de formule is de boete minder dan € 75, en dan wordt er geen aangerekend.',
+  'publicTerm.fineDocuments':
+    'De termijn was een gunningscriterium: je documenten bepalen de boete.',
+  'publicTerm.fineValue': 'Vul de waarde van het project in voor een schatting van de boete.',
+  'publicTerm.shortNotice':
+    'Tussen de brief en de aanvangsdatum lagen maar {count} dagen. Het besluit vraagt er {asked}, op enkele uitzonderingen na.',
+  'publicTerm.fineBack': 'Vraag een boete schriftelijk terug uiterlijk op {day}.',
+  'publicTerm.fineBackPast': 'De laatste dag om een boete terug te vragen was {day}.',
+  'publicTerm.decree.no':
+    'Voor deze opdracht gelden deze regels alleen als je documenten dat zeggen.',
+  'publicTerm.decree.unknown':
+    'Onder een raming van € 30.000 gelden deze regels alleen als je documenten dat zeggen. De raming is niet ingevuld.',
+  'publicTerm.law':
+    'Koninklijk besluit van 14 januari 2013, art. 38/16, 46, 50, 76 en 86. Alleen advies: een AI las het, geen jurist keek het na.',
+  'publicTerm.facts': 'Uit de opdrachtdocumenten',
+  'publicTerm.count': 'Duur van de termijn, in dagen',
+  'publicTerm.unit': 'Geteld in',
+  'publicTerm.unit.working': 'Werkdagen',
+  'publicTerm.unit.calendar': 'Kalenderdagen',
+  'publicTerm.letterOn': 'Dag van de brief die de aanvang beveelt',
+  'publicTerm.startOn': 'Aanvangsdatum van de werken',
+  'publicTerm.startHint': 'Flie telt die als dag 1.',
+  'publicTerm.saturdays': 'Werk je op zaterdag aan deze opdracht?',
+  'publicTerm.extraDays': 'Extra dagen die het bestuur toestond',
+  'publicTerm.extraHint': 'In dezelfde soort dagen als de termijn.',
+  'publicTerm.criterion': 'Was de termijn een gunningscriterium?',
+  'publicTerm.large': 'Geven je documenten het bestuur 75 dagen om de aanvang te bevelen?',
+  'publicTerm.largeHint':
+    'Kan voor werken in klasse 6 of hoger en voor speciale technieken. Anders heeft het 60 dagen.',
+  'publicTerm.balanceOn': 'Dag van de laatste betaling',
+  'publicTerm.badValue': 'Vul hele dagen in, hoogstens 3650.',
+  'publicTerm.badLength': 'Vul de duur en de soort dagen samen in.',
+  'publicTerm.confirmRemove':
+    'De termijn, de aanvaarde dagen en de schorsingen van deze opdracht verwijderen?',
+  'publicTerm.weather': 'Dagen slecht weer',
+  'publicTerm.weatherHint':
+    'Vink een dag aan zodra het bestuur hem aanvaard heeft. Dit zijn de weerstops van de werf; het bestuur kan er een van vier uur of meer aanvaarden. Pauzes zitten in de uren.',
+  'publicTerm.weatherCalendar': 'Slecht weer verandert alleen een termijn in werkdagen.',
+  'publicTerm.weatherNone': 'Geen weerstop genoteerd sinds de aanvangsdatum.',
+  'publicTerm.accepted': '{day} aanvaard',
+  'publicTerm.weather.hours': '{hours} uur',
+  'publicTerm.weather.whole': 'hele dag',
+  'publicTerm.weather.unknown': 'uren niet gekend',
+  'publicTerm.weather.short': 'minder dan vier uur',
+  'publicTerm.weather.manual': 'toegevoegd door kantoor',
+  'publicTerm.weatherOther': 'Een andere aanvaarde dag',
+  'publicTerm.weatherAdd': 'Deze dag toevoegen',
+  'publicTerm.stops': 'Schorsingen door het bestuur',
+  'publicTerm.stopsHint':
+    'Alleen als het bestuur de stop beval of veroorzaakte, niet voor slecht weer.',
+  'publicTerm.stopFrom': 'Eerste dag zonder werk',
+  'publicTerm.stopUntil': 'Eerste dag dat er weer gewerkt wordt',
+  'publicTerm.stopUntilHint': 'Laat leeg zolang de werken stilliggen.',
+  'publicTerm.stopSave': 'Schorsing bewaren',
+  'publicTerm.stopLine': 'Stil vanaf {from}, weer gewerkt op {day}',
+  'publicTerm.stopLasts': 'Stil sinds {from}',
+  'publicTerm.stopChange': 'Schorsing van {day} wijzigen',
+  'publicTerm.stopRemove': 'Schorsing van {day} verwijderen',
+  'publicTerm.letters': 'Brieven',
+  'publicTerm.lettersHint':
+    'Vul de brief zelf aan, onderteken en verstuur hem. Flie bewaart en verstuurt niets.',
+  'publicTerm.letter': 'Brief',
+  'publicTerm.letter.weather': 'Dagen slecht weer aanvaarden',
+  'publicTerm.letter.more-time': 'Meer tijd',
+  'publicTerm.letter.fine-back': 'Een boete terug',
+  'publicTerm.letter.slow': 'Kennisgeving: werken vertragen of stoppen',
+  'publicTerm.letter.late-time': 'Extra tijd wegens late betaling',
+  'publicTerm.letter.stop': 'Schadevergoeding voor een schorsing',
+  'publicTerm.letter.part-payment': 'Betaling in mindering na een schorsing',
+  'publicTerm.letter.end': 'Verbreking van de opdracht',
+  'publicRights.title': 'Als het bestuur te laat is',
+  'publicRights.late':
+    'Schuldvordering {label} moest betaald zijn op {payBy}. De dertig dagen daarna eindigen op {thirty}.',
+  'publicRights.noticeFrom':
+    'Dan nog niet betaald: met een kennisgeving op {notice} mogen de werken vertragen of stoppen vanaf {slow}. De kennisgeving moet minstens {count} dagen vooraf vertrekken.',
+  'publicRights.noticeSent':
+    'Je kennisgeving is verstuurd: de werken mogen vertragen of stoppen vanaf {slow}, zolang de schuldvordering niet betaald is.',
+  'publicRights.extra':
+    'Extra tijd te vragen voor late betaling: {count} dagen tot nu. Vraag het schriftelijk voor de termijn eindigt, ook als de werken doorgingen.',
+  'publicRights.extraPast':
+    'Late betaling gaf {count} dagen extra tijd, te vragen voor de termijn eindigde.',
+  'publicRights.stopped.working':
+    'Stilgelegd door het bestuur: {days} werkdagen binnen een termijn van {total}.',
+  'publicRights.stopped.calendar':
+    'Stilgelegd door het bestuur: {days} kalenderdagen binnen een termijn van {total}.',
+  'publicRights.damages':
+    'Dat is lang genoeg om schadevergoeding te vragen, tenzij het weer of een andere oorzaak buiten het bestuur erachter zat.',
+  'publicRights.report':
+    'Meld de schorsing van {from} schriftelijk aan het bestuur uiterlijk op {day}.',
+  'publicRights.partPayment':
+    'Een schorsing duurde dertig dagen of langer: je kunt een betaling in mindering vragen voor het uitgevoerde werk.',
+  'publicRights.noStart':
+    'Het bestuur bepaalde geen aanvangsdatum tegen dag {limit}, {day}. Sinds {from} kun je de verbreking van de opdracht vragen.',
+  'publicRights.noStartUntil':
+    'Het bevel om te beginnen kwam na dag {limit}, {day}. Je kunt de verbreking van de opdracht nog vragen tot {until}.',
+  'publicRights.noStartAssumed':
+    'Flie nam de langere termijn wegens de waarde van de opdracht. Kijk hieronder na of je documenten die hebben.',
+  'publicRights.lawyer':
+    'De werken vertragen of stoppen, of de opdracht verbreken, is een zware stap. Spreek eerst met een advocaat. Bij late betaling moeten de onbetaalde bedragen groot genoeg zijn om dat te rechtvaardigen.',
+  'publicRights.law':
+    'Koninklijk besluit van 14 januari 2013, art. 38/12 tot 38/16, 66, 70 en 76, § 3. Alleen advies: een AI las het, geen jurist keek het na.',
+  'publicRights.noticeOn': 'Dag van je kennisgeving voor schuldvordering {label}',
+  'publicRights.noticeHint': 'Aangetekend, of elektronisch met bewijs van de dag.',
+  'publicRights.noticeSave': 'Kennisgeving voor schuldvordering {label} bewaren',
+  'publicLevy.title': 'Nieuwe heffing of prijsschok',
+  'publicLevy.open': 'Nieuwe heffing of prijsschok: de grenzen nakijken',
+  'publicLevy.hint':
+    'Een overheidsopdracht geeft een recht voor sommige nieuwe heffingen en onvoorzienbare kosten. Dit blad kijkt de eerste voorwaarde van elk na. Flie bewaart niet wat je hier typt.',
+  'publicLevy.private':
+    'Alleen voor een overheidsopdracht voor werken. Markeer het project eerst als zo een.',
+  'publicLevy.facts': 'Wat er veranderde',
+  'publicLevy.kind': 'Welk geval is het?',
+  'publicLevy.kind.levy': 'Een heffing of belasting veranderde',
+  'publicLevy.kind.cost': 'Een kost schoot omhoog',
+  'publicLevy.item': 'Waarvoor is het?',
+  'publicLevy.itemHint': 'Bijvoorbeeld: diesel, of staal in ton.',
+  'publicLevy.oldCost': 'Oude kost per eenheid, zonder btw',
+  'publicLevy.newCost': 'Nieuwe kost per eenheid, zonder btw',
+  'publicLevy.quantity': 'Hoeveelheid voor deze opdracht',
+  'publicLevy.levyOn': 'Dag waarop de heffing veranderde',
+  'publicLevy.tendersOn': 'Laatste dag voor offertes',
+  'publicLevy.inFormula': 'Zit de heffing in de herzieningsformule?',
+  'publicLevy.inFormulaHint': 'Rechtstreeks, of via een index.',
+  'publicLevy.mainlyPrice': 'Woog prijs of kost minstens de helft mee in de gunning?',
+  'publicLevy.answer': 'De eerste voorwaarde',
+  'publicLevy.waiting': 'Vul de oude en nieuwe kost en de hoeveelheid in.',
+  'publicLevy.sum': 'Van {before} naar {after} per eenheid, voor {quantity}: {extra} extra.',
+  'publicLevy.levy.days':
+    'Vul de dag in waarop de heffing veranderde en de laatste dag voor offertes.',
+  'publicLevy.levy.after':
+    'De wijziging van {levy} kwam na {day}, de tiende dag voor de laatste dag voor offertes. Aan deze voorwaarde is voldaan.',
+  'publicLevy.levy.before':
+    'De wijziging van {levy} kwam niet na {day}, de tiende dag voor de laatste dag voor offertes. Aan deze voorwaarde is niet voldaan.',
+  'publicLevy.levy.formula':
+    'De heffing zit al in de herzieningsformule, dus dit recht komt er niet bovenop.',
+  'publicLevy.levy.noFormula':
+    'De heffing zit niet in de herzieningsformule. Aan deze voorwaarde is voldaan.',
+  'publicLevy.levy.checkFormula':
+    'Kijk na dat de heffing niet in de herzieningsformule van de opdracht zit, ook niet via een index.',
+  'publicLevy.levy.proof':
+    'Je moet aantonen dat je de extra heffing echt droeg, en voor deze opdracht.',
+  'publicLevy.levy.lower':
+    'De heffing daalde: het bestuur kan een lagere prijs vragen, tenzij je bewijst dat je het oude tarief betaalde.',
+  'publicLevy.cost.lower': 'De kost steeg niet, dus is er hier niets te vragen.',
+  'publicLevy.cost.noValue':
+    'Vul de waarde van het project in om de extra kost met de grens te vergelijken.',
+  'publicLevy.cost.limit':
+    'De grens is {limit}: 2,5% van het oorspronkelijke opdrachtbedrag van {value}.',
+  'publicLevy.cost.fixed':
+    'De grens is {limit}: een vast bedrag voor een opdracht van {value} die vooral op prijs gegund is.',
+  'publicLevy.cost.reached': 'Grens bereikt; de andere voorwaarden tellen nog.',
+  'publicLevy.cost.below': 'De extra kost ligt onder de grens.',
+  'publicLevy.cost.checkPrice':
+    'Een lagere vaste grens kan gelden als prijs of kost minstens de helft meewoog in de gunning.',
+  'publicLevy.cost.conditions':
+    'Je moet aantonen dat je het bij je offerte redelijkerwijze niet kon voorzien, en ook niet kon vermijden. Een prijsherziening die je al krijgt, kan het nadeel verkleinen. Voor minder dan een zeer belangrijk nadeel spreekt het besluit alleen van meer tijd.',
+  'publicLevy.law':
+    'Koninklijk besluit van 14 januari 2013, art. 38/8 en 38/9. Je documenten kunnen een eigen clausule hebben. Alleen advies: een AI las het, geen jurist keek het na.',
+  'publicLevy.report': 'Meld het aan het bestuur',
+  'publicLevy.reportHint':
+    'Een onvoorzienbare kost moet je binnen dertig dagen schriftelijk melden. Voor een heffing noemt het besluit die termijn niet, maar meteen melden is veilig. Noteer het hier voor de dag en een ontwerpbrief.',
   'publicAdvance.title': 'Voorschot',
   'publicAdvance.open': 'Voorschot: gegevens, bedrag en verzoek',
   'publicAdvance.hint':

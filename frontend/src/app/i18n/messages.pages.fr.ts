@@ -2315,7 +2315,7 @@ export const pagesFr: PageMessages = {
   'publicEvents.removed': 'L’événement est supprimé.',
   'publicEvents.badOrder': 'Un jour précède le jour des faits.',
   'publicEvents.keepsMarking':
-    'Supprimez d’abord les déclarations de créance, les événements et l’avance.',
+    'Supprimez d’abord les déclarations de créance, les événements, l’avance et le délai.',
   'publicEvents.fromSite': 'Noté sur le chantier : {site}',
   'publicEvents.site.title': 'Noter ce qui peut coûter du temps ou de l’argent',
   'publicEvents.site.hint':
@@ -12928,6 +12928,194 @@ export const pagesFr: PageMessages = {
     'Cette installation n’a pas de clé pour chiffrer les données personnelles : rien ne peut être noté ni lu sur un prêt à la rénovation. La personne qui gère l’installation peut configurer la clé.',
   'loan.personal-data-unreadable':
     'Ce qui est noté ici ne peut pas être ouvert avec la clé de cette installation. Vous pouvez le supprimer et le noter à nouveau.',
+  'publicTerm.title': 'Délai d’exécution et retard de l’autorité',
+  'publicTerm.open': 'Délai : jours utilisés, retard et droits',
+  'publicTerm.hint':
+    'Flie compte les jours du délai et montre ce que vous pouvez faire si l’autorité ne fixe pas de date de début, arrête les travaux ou paie en retard. Vérifiez les documents du marché : ils peuvent différer. Vous décidez et envoyez.',
+  'publicTerm.status': 'Où en est le délai',
+  'publicTerm.none': 'Indiquez la date de début et la durée du délai.',
+  'publicTerm.starts': 'Le délai commence le {day}.',
+  'publicTerm.day.working': 'Jour {used} sur {total} jours ouvrables.',
+  'publicTerm.day.calendar': 'Jour {used} sur {total} jours de calendrier.',
+  'publicTerm.ends': 'Le délai se termine le {day}.',
+  'publicTerm.ended': 'Le délai s’est terminé le {day}.',
+  'publicTerm.endsLater':
+    'Il se termine le {day} si l’autorité accepte aussi les intempéries du {days}.',
+  'publicTerm.moreTime':
+    'Demandez une prolongation par écrit, chiffres à l’appui, avant la fin du {day}.',
+  'publicTerm.shortCalendar':
+    'Dans un délai de {count} jours de calendrier au plus, la période de congé obligatoire est présumée ne pas compter. Convenez de ces jours avec l’autorité et ajoutez-les comme jours supplémentaires.',
+  'publicTerm.stopsNotAdded':
+    'Les suspensions ci-dessous ne déplacent pas cette fin d’elles-mêmes. Indiquez les jours supplémentaires dès que l’autorité les accepte.',
+  'publicTerm.delay':
+    'Retard à ce jour : {working} jours ouvrables, ou {calendar} jours de calendrier.',
+  'publicTerm.delayDone':
+    'Achevé en retard : {working} jours ouvrables, ou {calendar} jours de calendrier.',
+  'publicTerm.fine':
+    'Amende estimée : {working} si les jours ouvrables comptent, {calendar} si les jours de calendrier comptent. L’arrêté ne le précise pas. Elle ne dépasse jamais 5 % du marché. L’autorité fixe le montant.',
+  'publicTerm.fineNone':
+    'Selon la formule, l’amende est inférieure à 75 €, et aucune n’est alors appliquée.',
+  'publicTerm.fineDocuments':
+    'Le délai était un critère d’attribution : vos documents fixent l’amende.',
+  'publicTerm.fineValue': 'Indiquez la valeur du projet pour voir une estimation de l’amende.',
+  'publicTerm.shortNotice':
+    'Seulement {count} jours séparent la lettre et la date de début. L’arrêté en demande {asked}, sauf quelques exceptions.',
+  'publicTerm.fineBack': 'Demandez la remise d’une amende par écrit au plus tard le {day}.',
+  'publicTerm.fineBackPast': 'Le dernier jour pour demander la remise d’une amende était le {day}.',
+  'publicTerm.decree.no':
+    'Pour ce marché, ces règles ne s’appliquent que si vos documents le prévoient.',
+  'publicTerm.decree.unknown':
+    'En dessous d’une estimation de 30 000 €, ces règles ne s’appliquent que si vos documents le prévoient. L’estimation n’est pas indiquée.',
+  'publicTerm.law':
+    'Arrêté royal du 14 janvier 2013, art. 38/16, 46, 50, 76 et 86. Simple conseil : lu par une IA, sans contrôle d’un juriste.',
+  'publicTerm.facts': 'Selon les documents du marché',
+  'publicTerm.count': 'Durée du délai, en jours',
+  'publicTerm.unit': 'Compté en',
+  'publicTerm.unit.working': 'Jours ouvrables',
+  'publicTerm.unit.calendar': 'Jours de calendrier',
+  'publicTerm.letterOn': 'Date de la lettre qui ordonne le début',
+  'publicTerm.startOn': 'Date de début des travaux',
+  'publicTerm.startHint': 'Flie la compte comme jour 1.',
+  'publicTerm.saturdays': 'Travaillez-vous le samedi sur ce marché ?',
+  'publicTerm.extraDays': 'Jours supplémentaires accordés par l’autorité',
+  'publicTerm.extraHint': 'Dans le même type de jours que le délai.',
+  'publicTerm.criterion': 'Le délai était-il un critère d’attribution ?',
+  'publicTerm.large': 'Vos documents donnent-ils 75 jours à l’autorité pour ordonner le début ?',
+  'publicTerm.largeHint':
+    'Possible pour les travaux de classe 6 ou plus et les techniques spéciales. Sinon, elle a 60 jours.',
+  'publicTerm.balanceOn': 'Date du dernier paiement',
+  'publicTerm.badValue': 'Indiquez des jours entiers, 3650 au plus.',
+  'publicTerm.badLength': 'Indiquez la durée et le type de jours ensemble.',
+  'publicTerm.confirmRemove':
+    'Supprimer le délai, les jours acceptés et les suspensions de ce marché ?',
+  'publicTerm.weather': 'Jours d’intempéries',
+  'publicTerm.weatherHint':
+    'Cochez un jour dès que l’autorité l’a accepté. Ce sont les arrêts pour intempéries du chantier ; l’autorité peut accepter ceux de quatre heures ou plus. Les heures comprennent les pauses.',
+  'publicTerm.weatherCalendar': 'Les intempéries ne changent qu’un délai en jours ouvrables.',
+  'publicTerm.weatherNone': 'Aucun arrêt pour intempéries depuis la date de début.',
+  'publicTerm.accepted': '{day} accepté',
+  'publicTerm.weather.hours': '{hours} heures',
+  'publicTerm.weather.whole': 'journée entière',
+  'publicTerm.weather.unknown': 'heures inconnues',
+  'publicTerm.weather.short': 'moins de quatre heures',
+  'publicTerm.weather.manual': 'ajouté par le bureau',
+  'publicTerm.weatherOther': 'Un autre jour accepté',
+  'publicTerm.weatherAdd': 'Ajouter ce jour',
+  'publicTerm.stops': 'Suspensions par l’autorité',
+  'publicTerm.stopsHint':
+    'Seulement si l’autorité a ordonné ou causé l’arrêt, pas pour les intempéries.',
+  'publicTerm.stopFrom': 'Premier jour sans travail',
+  'publicTerm.stopUntil': 'Premier jour de reprise',
+  'publicTerm.stopUntilHint': 'Laissez vide tant que les travaux sont arrêtés.',
+  'publicTerm.stopSave': 'Enregistrer la suspension',
+  'publicTerm.stopLine': 'Arrêt dès le {from}, reprise le {day}',
+  'publicTerm.stopLasts': 'Arrêt depuis le {from}',
+  'publicTerm.stopChange': 'Modifier la suspension du {day}',
+  'publicTerm.stopRemove': 'Supprimer la suspension du {day}',
+  'publicTerm.letters': 'Lettres',
+  'publicTerm.lettersHint':
+    'Complétez, signez et envoyez la lettre vous-même. Flie n’en garde ni n’en envoie aucune.',
+  'publicTerm.letter': 'Lettre',
+  'publicTerm.letter.weather': 'Accepter des jours d’intempéries',
+  'publicTerm.letter.more-time': 'Prolongation',
+  'publicTerm.letter.fine-back': 'Remise d’une amende',
+  'publicTerm.letter.slow': 'Avis : travaux ralentis ou arrêtés',
+  'publicTerm.letter.late-time': 'Prolongation pour retard de paiement',
+  'publicTerm.letter.stop': 'Dommages et intérêts pour une suspension',
+  'publicTerm.letter.part-payment': 'Acompte après une suspension',
+  'publicTerm.letter.end': 'Résiliation du marché',
+  'publicRights.title': 'Quand l’autorité est en retard',
+  'publicRights.late':
+    'La déclaration de créance {label} devait être payée le {payBy}. Les trente jours suivants se terminent le {thirty}.',
+  'publicRights.noticeFrom':
+    'Toujours impayée alors : avec un avis envoyé le {notice}, les travaux peuvent ralentir ou s’arrêter dès le {slow}. L’avis doit partir au moins {count} jours avant.',
+  'publicRights.noticeSent':
+    'Votre avis est envoyé : les travaux peuvent ralentir ou s’arrêter dès le {slow}, tant que la déclaration de créance est impayée.',
+  'publicRights.extra':
+    'Prolongation à demander pour retard de paiement : {count} jours à ce jour. Demandez-la par écrit avant la fin du délai, même si les travaux ont continué.',
+  'publicRights.extraPast':
+    'Le retard de paiement donnait {count} jours de prolongation, à demander avant la fin du délai.',
+  'publicRights.stopped.working':
+    'Arrêt par l’autorité : {days} jours ouvrables dans un délai de {total}.',
+  'publicRights.stopped.calendar':
+    'Arrêt par l’autorité : {days} jours de calendrier dans un délai de {total}.',
+  'publicRights.damages':
+    'C’est assez long pour demander des dommages et intérêts, sauf si les intempéries ou une autre cause étrangère à l’autorité en est la raison.',
+  'publicRights.report':
+    'Signalez par écrit la suspension du {from} à l’autorité au plus tard le {day}.',
+  'publicRights.partPayment':
+    'Une suspension a duré trente jours ou plus : vous pouvez demander un acompte pour les travaux exécutés.',
+  'publicRights.noStart':
+    'L’autorité n’a pas fixé de date de début au jour {limit}, le {day}. Depuis le {from}, vous pouvez demander la résiliation du marché.',
+  'publicRights.noStartUntil':
+    'L’ordre de commencer est arrivé après le jour {limit}, le {day}. Vous pouvez encore demander la résiliation jusqu’au {until}.',
+  'publicRights.noStartAssumed':
+    'Flie a pris la période longue en raison de la valeur du marché. Vérifiez ci-dessous si vos documents la prévoient.',
+  'publicRights.lawyer':
+    'Ralentir ou arrêter les travaux, ou résilier le marché, est une décision grave. Parlez-en d’abord à un avocat. Pour un retard de paiement, les montants impayés doivent être assez importants pour le justifier.',
+  'publicRights.law':
+    'Arrêté royal du 14 janvier 2013, art. 38/12 à 38/16, 66, 70 et 76, § 3. Simple conseil : lu par une IA, sans contrôle d’un juriste.',
+  'publicRights.noticeOn': 'Date de votre avis pour la déclaration de créance {label}',
+  'publicRights.noticeHint': 'Par recommandé, ou par voie électronique avec preuve de la date.',
+  'publicRights.noticeSave': 'Enregistrer l’avis pour la déclaration de créance {label}',
+  'publicLevy.title': 'Nouvelle taxe ou choc de prix',
+  'publicLevy.open': 'Nouvelle taxe ou choc de prix : vérifier les limites',
+  'publicLevy.hint':
+    'Un marché public donne un droit pour certaines nouvelles taxes et certains coûts imprévisibles. Cette feuille vérifie le premier critère de chacun. Flie ne garde pas ce que vous tapez ici.',
+  'publicLevy.private':
+    'Seulement pour un marché public de travaux. Marquez d’abord le projet comme tel.',
+  'publicLevy.facts': 'Ce qui a changé',
+  'publicLevy.kind': 'De quel cas s’agit-il ?',
+  'publicLevy.kind.levy': 'Une taxe ou un impôt a changé',
+  'publicLevy.kind.cost': 'Un coût a bondi',
+  'publicLevy.item': 'De quoi s’agit-il ?',
+  'publicLevy.itemHint': 'Par exemple : diesel, ou acier en tonnes.',
+  'publicLevy.oldCost': 'Ancien coût par unité, hors TVA',
+  'publicLevy.newCost': 'Nouveau coût par unité, hors TVA',
+  'publicLevy.quantity': 'Quantité pour ce marché',
+  'publicLevy.levyOn': 'Date du changement de la taxe',
+  'publicLevy.tendersOn': 'Dernier jour pour les offres',
+  'publicLevy.inFormula': 'La taxe est-elle dans la formule de révision ?',
+  'publicLevy.inFormulaHint': 'Directement, ou par un indice.',
+  'publicLevy.mainlyPrice':
+    'Le prix ou le coût comptait-il au moins pour moitié dans l’attribution ?',
+  'publicLevy.answer': 'Le premier critère',
+  'publicLevy.waiting': 'Indiquez l’ancien et le nouveau coût et la quantité.',
+  'publicLevy.sum': 'De {before} à {after} par unité, pour {quantity} : {extra} en plus.',
+  'publicLevy.levy.days':
+    'Indiquez la date du changement de la taxe et le dernier jour pour les offres.',
+  'publicLevy.levy.after':
+    'Le changement du {levy} est venu après le {day}, dixième jour avant le dernier jour pour les offres. Ce critère est rempli.',
+  'publicLevy.levy.before':
+    'Le changement du {levy} n’est pas venu après le {day}, dixième jour avant le dernier jour pour les offres. Ce critère n’est pas rempli.',
+  'publicLevy.levy.formula':
+    'La taxe est déjà dans la formule de révision ; ce droit ne s’y ajoute donc pas.',
+  'publicLevy.levy.noFormula':
+    'La taxe n’est pas dans la formule de révision. Ce critère est rempli.',
+  'publicLevy.levy.checkFormula':
+    'Vérifiez que la taxe n’est pas dans la formule de révision du marché, même par un indice.',
+  'publicLevy.levy.proof':
+    'Vous devez prouver que vous avez réellement supporté la taxe en plus, et pour ce marché.',
+  'publicLevy.levy.lower':
+    'La taxe a baissé : l’autorité peut demander un prix plus bas, sauf si vous prouvez avoir payé l’ancien taux.',
+  'publicLevy.cost.lower': 'Le coût n’a pas augmenté : il n’y a rien à demander ici.',
+  'publicLevy.cost.noValue':
+    'Indiquez la valeur du projet pour comparer le coût en plus avec la limite.',
+  'publicLevy.cost.limit':
+    'La limite est de {limit} : 2,5 % du montant initial du marché de {value}.',
+  'publicLevy.cost.fixed':
+    'La limite est de {limit} : un montant fixe pour un marché de {value} attribué surtout sur le prix.',
+  'publicLevy.cost.reached': 'Limite atteinte ; les autres conditions comptent encore.',
+  'publicLevy.cost.below': 'Le coût en plus est sous la limite.',
+  'publicLevy.cost.checkPrice':
+    'Une limite fixe plus basse peut valoir si le prix ou le coût comptait au moins pour moitié.',
+  'publicLevy.cost.conditions':
+    'Vous devez prouver que vous ne pouviez raisonnablement pas le prévoir lors de votre offre, ni l’éviter. Une révision de prix déjà reçue peut réduire la perte. Pour moins qu’un préjudice très important, l’arrêté ne parle que d’un délai plus long.',
+  'publicLevy.law':
+    'Arrêté royal du 14 janvier 2013, art. 38/8 et 38/9. Vos documents peuvent avoir leur propre clause. Simple conseil : lu par une IA, sans contrôle d’un juriste.',
+  'publicLevy.report': 'Le signaler à l’autorité',
+  'publicLevy.reportHint':
+    'Un coût imprévisible doit être signalé par écrit dans les trente jours. Pour une taxe, l’arrêté ne cite pas ce délai, mais un signalement immédiat est prudent. Notez-le ici pour la date et un projet de lettre.',
   'publicAdvance.title': 'Avance',
   'publicAdvance.open': 'Avance : données, montant et demande',
   'publicAdvance.hint':

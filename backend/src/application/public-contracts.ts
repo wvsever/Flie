@@ -39,6 +39,7 @@ import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { RecognitionStore } from './recognitions';
+import { siteTerm, type PublicTermStore, type SitePublicTerm } from './public-terms';
 import type { SiteStore } from './site-ports';
 
 export interface PublicContractStore {
@@ -72,6 +73,7 @@ export interface PublicContractStore {
 
 export interface PublicContractDeps {
   readonly contracts: PublicContractStore;
+  readonly terms: Pick<PublicTermStore, 'facts'>;
   readonly chain: Pick<ChainStore, 'list'>;
   readonly recognitions: Pick<RecognitionStore, 'ofChain'>;
   readonly choices: CompanyChoicesDeps['choices'];
@@ -152,6 +154,8 @@ export interface SitePublicContract {
       > & { readonly decree: 'yes' | 'no' | 'unknown' })
     | null;
   readonly claims: readonly Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>[];
+  /** The contract's term and stops (BC97 and BC117); null while the office typed none. */
+  readonly term: SitePublicTerm | null;
   readonly subcontractors: readonly SiteSubcontractor[];
   /** Whether the company lets the site record events (BC43). */
   readonly recordsEvents: boolean;
@@ -205,7 +209,7 @@ export async function getSitePublicContract(
   const { site, today } = scope.value;
   const contract = site.projectId === null ? null : await deps.contracts.contract(site.projectId);
   if (contract === null)
-    return ok({ contract: null, claims: [], subcontractors: [], recordsEvents: false });
+    return ok({ contract: null, claims: [], term: null, subcontractors: [], recordsEvents: false });
   const {
     authority,
     category,
@@ -231,15 +235,17 @@ export async function getSitePublicContract(
       decree: decreeByItself(contract),
     },
     claims: (await deps.contracts.claims(contract.projectId)).map(
-      ({ label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn }) => ({
+      ({ label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn, slowNoticeOn }) => ({
         label,
         receivedOn,
         recordOn,
         invoiceOn,
         suspendedDays,
         paidOn,
+        slowNoticeOn,
       }),
     ),
+    term: siteTerm(await deps.terms.facts(contract.projectId)),
     subcontractors: await siteSubcontractors(deps, contract.projectId, today),
     recordsEvents: (await currentChoices(deps.choices)).publicSiteEvents,
   });
