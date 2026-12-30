@@ -212,6 +212,11 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Own pay days decision | [docs/adr/0231-own-pay-days.md](adr/0231-own-pay-days.md) |
 | Nearing 20 or 50 people decision | [docs/adr/0232-near-20-or-50-people.md](adr/0232-near-20-or-50-people.md) |
 | Fire file decision | [docs/adr/0233-fire-file.md](adr/0233-fire-file.md) |
+| Damaged deliveries and the letter to the carrier decision | [docs/adr/0225-damaged-deliveries.md](adr/0225-damaged-deliveries.md) |
+| Contesting a supplier's invoice decision | [docs/adr/0226-contested-supplier-invoices.md](adr/0226-contested-supplier-invoices.md) |
+| Finished work not invoiced yet decision | [docs/adr/0227-work-not-invoiced-yet.md](adr/0227-work-not-invoiced-yet.md) |
+| Where a recalled product was installed decision | [docs/adr/0228-product-recalls.md](adr/0228-product-recalls.md) |
+| Recycled material on site decision | [docs/adr/0229-recycled-material-on-site.md](adr/0229-recycled-material-on-site.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |
 | Certificate numbers on the premium sheet decision | [docs/adr/0211-certificate-numbers-on-the-premium-sheet.md](adr/0211-certificate-numbers-on-the-premium-sheet.md) |

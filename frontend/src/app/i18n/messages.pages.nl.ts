@@ -6435,6 +6435,68 @@ export const pagesNl: PageMessages = {
   'ready.a1.link': 'RSZ: werken in het buitenland',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Aankopen',
+  'recalls.title': 'Product met een gebrek of teruggeroepen',
+  'recalls.hint':
+    'Vind elke werf waar een product kan zitten. U beslist welke werven er echt mee te maken hebben, en u verwittigt de klanten zelf.',
+  'recalls.search': 'Zoeken',
+  'recalls.query': 'Product, model of serienummer',
+  'recalls.queryHint':
+    'Flie vindt wat iemand getypt heeft: in bestellingen, geplaatste toestellen, toestellen in onderhoud, productlijsten van werven en materiaal op werkbonnen.',
+  'recalls.find': 'Werven zoeken',
+  'recalls.found': 'Werven waar {product} kan zitten: {count}',
+  'recalls.howFar':
+    'Afgewerkte aankopen die voor {day} afgesloten zijn, zijn verwijderd, en geplaatste toestellen {years} jaar na het jaar van plaatsing. Wat ouder is, kan hier ontbreken.',
+  'recalls.truncated': 'Er zijn meer resultaten dan Flie kan tonen. Zoek op meer woorden.',
+  'recalls.none':
+    'Geen werf gevonden met deze naam. Probeer een ander woord, zoals alleen het model.',
+  'recalls.closedSite': 'Afgesloten werf',
+  'recalls.customer': 'Klant: {name}',
+  'recalls.noCustomer': 'Klant niet gekend in Flie',
+  'recalls.kind.order': 'Bestelling: {name}',
+  'recalls.kind.device': 'Geplaatst toestel: {name}',
+  'recalls.kind.appliance': 'Toestel in onderhoud: {name}',
+  'recalls.kind.product': 'Op de productlijst: {name}',
+  'recalls.kind.material': 'Materiaal op een werkbon: {name}',
+  'recalls.delivered': 'geleverd {day}',
+  'recalls.ordered': 'besteld {day}, geen levering genoteerd',
+  'recalls.suppliedBy': 'leverancier {name}',
+  'recalls.noSupplier': 'leverancier niet gekend',
+  'recalls.similar': 'Namen die erop lijken',
+  'recalls.similarHint': 'Hierboven niet meegeteld. Kijk na of het om hetzelfde product gaat.',
+  'recalls.list': 'Lijst van werven',
+  'recalls.showList': 'Lijst om af te drukken of te kopiëren',
+  'recalls.concerned': 'Deze werf is betrokken',
+  'recalls.concernedNamed': 'Deze werf is betrokken: {site}',
+  'recalls.told': 'Wie u verwittigde',
+  'recalls.off': 'Flie houdt niet bij wie u verwittigde. Een beheerder kan dit aanzetten.',
+  'recalls.toldNone': 'Nog niemand genoteerd. Zoek het product en kies een werf.',
+  'recalls.formFor': 'Werf {site}',
+  'recalls.customerName': 'Klant',
+  'recalls.product': 'Product',
+  'recalls.supplier': 'Leverancier',
+  'recalls.note': 'Wat er mis is en wat de klant moet doen',
+  'recalls.noteHint': 'Komt in de brief zoals u het typt.',
+  'recalls.toldOn': 'Klant verwittigd op',
+  'recalls.solvedOn': 'Opgelost op',
+  'recalls.state.open': 'Nog niet verwittigd',
+  'recalls.state.told': 'Verwittigd {day}',
+  'recalls.state.solved': 'Opgelost {day}',
+  'recalls.letter': 'Brief',
+  'recalls.letterNamed': 'Brief aan {customer}',
+  'recalls.edit': 'Wijzigen',
+  'recalls.editNamed': '{customer} wijzigen',
+  'recalls.removeNamed': '{customer} verwijderen',
+  'recalls.confirmRemove': 'De lijn van {customer} verwijderen?',
+  'recalls.kept':
+    'Opgeloste lijnen worden {years} jaar na het jaar van de oplossing verwijderd. Open lijnen blijven.',
+  'recalls.letter.subject': 'Over {product}, werf {site}',
+  'recalls.letter.dear': 'Geachte klant,',
+  'recalls.letter.fact':
+    'Wij vernamen dat dit product een gebrek heeft: {product}. Volgens onze gegevens leverden of plaatsten wij het op {site}.',
+  'recalls.letter.supplier': 'Het werd ons geleverd door {name}.',
+  'recalls.letter.contact': 'Neem contact met ons op, zodat wij het samen met u kunnen nakijken.',
+  'recalls.law':
+    'Wie een gebrekkig product leverde en de producent (of de invoerder, bij een product van buiten de EU) niet kan noemen, kan in diens plaats aansprakelijk zijn, tenzij die op tijd de eigen leverancier noemt: binnen een redelijke termijn voor producten die vóór 9 december 2026 in de handel kwamen (Burgerlijk Wetboek, artikel 6.44), binnen één maand na de vraag voor latere producten (Richtlijn (EU) 2024/2853, artikel 8; de Kamer nam de Belgische wet aan op 15 december 2026). Consumenten die geïdentificeerd kunnen worden, moeten rechtstreeks verwittigd worden bij een terugroeping om veiligheidsredenen (Verordening (EU) 2023/988, artikel 35). Een schriftelijke terugroeping aan consumenten heeft een vaste vorm (artikel 36): de kop “Terugroeping in verband met de productveiligheid”, het product met foto en nummers, het gevaar, meteen stoppen met gebruiken, de oplossingen en een gratis contactpunt. Deze brief is dat bericht niet: vraag het aan uw leverancier en voeg het bij. Een distributeur verwittigt ook meteen de fabrikant of invoerder en de overheid (artikel 12). Of deze plichten ook voor u als plaatser gelden, staat hier niet vast: vraag het aan uw leverancier of een advocaat.',
   'purchases.intro':
     'Vraag materiaal aan, bestel het en zie wat er geleverd is. Flie stuurt niets naar een leverancier.',
   'purchases.askTitle': 'Materiaal aanvragen',
@@ -6539,6 +6601,7 @@ export const pagesNl: PageMessages = {
   'purchases.refused.too-many-deliveries': 'Deze bestelling heeft al 50 leveringen.',
   'purchases.refused.mutation-reused':
     'Er werd al iets anders in de plaats verstuurd. Probeer opnieuw.',
+  'purchases.refused.already-recorded': 'De schade bij deze levering is al gemeld.',
   'purchases.refused.http-404': 'Je was die dag niet op deze werf, of ze bestaat niet meer.',
   'purchases.refused.other': 'Het werd geweigerd. Kijk het na en probeer opnieuw.',
   'purchases.invoicesOpen': 'Nog niet goedgekeurde facturen',
@@ -6592,6 +6655,68 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.reason': 'Waarom keur je het toch goed?',
   'invoiceOrder.reasonNeeded': 'Er is een verschil. Zeg waarom je het toch goedkeurt.',
   'invoiceOrder.approve': 'Goedkeuren',
+  'contest.title': 'Een factuur betwisten',
+  'contest.hint':
+    'Flie stelt de brief op uit de bestelling, de leveringen en de factuur. Kijk hem na, pas hem aan en verstuur hem zelf.',
+  'contest.start': 'Betwisten',
+  'contest.startNamed': 'Factuur {number} betwisten',
+  'contest.open': 'De brief openen',
+  'contest.openNamed': 'De brief over factuur {number} openen',
+  'contest.amount': 'Betwist bedrag, met btw',
+  'contest.amountHint':
+    'Hoogstens de hele factuur. Tot dit opgelost is, zit dit deel niet in het totaal om te betalen.',
+  'contest.letter': 'Brief aan de leverancier',
+  'contest.letterHint':
+    'Zeg welke lijnen u betwist en waarom. Flie bewaart de tekst zoals u hem opslaat.',
+  'contest.again': 'Opnieuw opstellen uit de cijfers',
+  'contest.sentOn': 'Verstuurd op',
+  'contest.sentOnHint': 'Laat dit leeg tot u hem verstuurde. Bewaar het bewijs van verzending.',
+  'contest.solvedOn': 'Opgelost op',
+  'contest.solvedOnHint':
+    'De dag dat u en de leverancier het eens werden. Een creditnota die u verrekent, verlaagt ook het betwiste bedrag.',
+  'contest.remove': 'Dit antwoord verwijderen',
+  'contest.confirmRemove':
+    'Dit antwoord en de brief verwijderen? De factuur telt dan als niet beantwoord.',
+  'contest.savedDraft': 'Opgeslagen als ontwerp. Vul “Verstuurd op” in zodra u hem verstuurde.',
+  'contest.law':
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). Dit artikel noemt geen aantal dagen. Eén andere regel wel: klopt een factuur met verlegging van heffing niet omdat u geen periodieke btw-aangiften indient, betwist dat dan schriftelijk binnen één maand na ontvangst (koninklijk besluit nr. 1, artikel 20). De voorwaarden van de leverancier kunnen een termijn noemen: lees ze na.',
+  'contest.state.draft': 'Deze brief is een ontwerp: er is geen verzending genoteerd.',
+  'contest.state.sent': 'Betwist op {day}, voor {amount}.',
+  'contest.state.solved': 'Opgelost op {day}. De brief blijft hier staan.',
+  'contest.state.approved':
+    'De factuur is intussen goedgekeurd. De brief blijft hier staan, en er is niets meer betwist.',
+  'contest.state.agreed':
+    'Op {day} noteerde u dat er niets te betwisten is. Een brief die u hier opslaat, vervangt dat.',
+  'contest.listTitle': 'Facturen goedkeuren of betwisten',
+  'contest.listHint': 'Leveranciersfacturen die nog op een antwoord wachten, en wat u antwoordde.',
+  'contest.days': 'Ze staan hier na {days} dagen zonder goedkeuring of brief.',
+  'contest.daysOff': 'Flie noemt geen wachtende facturen, omdat uw bedrijf geen aantal dagen koos.',
+  'contest.none': 'Hier wacht geen factuur.',
+  'contest.part.waiting': 'Wachten op een antwoord',
+  'contest.part.draft': 'Brieven die nog niet weg zijn',
+  'contest.part.contested': 'Betwist',
+  'contest.part.done': 'Beantwoord',
+  'contest.recorded': 'in Flie sinds {day}',
+  'contest.inDispute': '{amount} betwist',
+  'contest.contestedOn': 'betwist op {day}',
+  'contest.agreedOn': 'niets te betwisten, {day}',
+  'contest.solved': 'opgelost op {day}',
+  'contest.agree': 'Niets te betwisten',
+  'contest.agreeNamed': 'Niets te betwisten aan factuur {number}',
+  'contest.doc.to': 'Aan: {name}',
+  'contest.doc.subject': 'Uw factuur {number} van {date}, {amount} met btw',
+  'contest.doc.part': 'Wij betwisten deze factuur gedeeltelijk, voor {amount} met btw:',
+  'contest.doc.whole': 'Wij betwisten deze hele factuur, {amount} met btw:',
+  'contest.doc.tooMany':
+    '{item}: {invoiced} gefactureerd, {received} ontvangen. {quantity} te veel.',
+  'contest.doc.tooManyPriced':
+    '{item}: {invoiced} gefactureerd, {received} ontvangen. {quantity} te veel, {amount} zonder btw.',
+  'contest.doc.price':
+    'De factuur vraagt {amount} zonder btw meer dan de prijzen waaraan wij bestelden.',
+  'contest.doc.rest': 'De rest van de factuur, {amount} met btw, aanvaarden wij.',
+  'contest.doc.ask':
+    'Bezorg ons een creditnota voor het betwiste deel. Ziet u dit anders, stuur ons dan de stukken waaruit dat blijkt.',
+  'contest.doc.sign': 'Naam en handtekening',
   'invoiceOrder.reopen': 'Goedkeuring intrekken',
   'invoiceOrder.clear': 'Loskoppelen van de bestellingen',
   'invoiceOrder.saved': 'Bewaard.',
@@ -6626,6 +6751,134 @@ export const pagesNl: PageMessages = {
   'deliveries.withdrawConfirm': 'Deze levering intrekken',
   'deliveries.withdrawn': 'De levering telt niet meer mee.',
   'deliveries.wasWithdrawn': 'ingetrokken: {reason}',
+  'deliveries.damageTick': 'Er is iets beschadigd of het ontbreekt',
+  'deliveries.damageWhat': 'Wat is er beschadigd of ontbreekt er? (optioneel)',
+  'deliveries.damageOnPaper':
+    'Schrijf zichtbare schade ook op het papier van de chauffeur, voor je tekent.',
+  'deliveries.damagePhoto': 'Foto van de schade, zonder mensen',
+  'deliveries.damageTake': 'De schade fotograferen',
+  'deliveries.damageFound': 'Ontdekt op',
+  'deliveries.damageReport': 'Schade melden',
+  'deliveries.damageSave': 'Naar het kantoor sturen',
+  'deliveries.damageLabel': 'Schade: {supplier}',
+  'deliveries.damageKept': 'Bewaard op deze telefoon. Het kantoor krijgt het zodra er bereik is.',
+  'deliveries.damaged': 'beschadigd of onvolledig',
+  'damages.title': 'Beschadigde leveringen',
+  'damages.open': 'Brief aan de vervoerder',
+  'damages.hint':
+    'Goederen die beschadigd of onvolledig aankwamen. Bracht een vervoerder ze, noteer zichtbare schade dan bij de levering op het vervoerdocument en schrijf de vervoerder meteen: anders kan het bedrijf zijn vordering misschien niet bewijzen, of ze verliezen.',
+  'damages.none': 'Er is bij geen enkele levering schade gemeld.',
+  'damages.found': 'ontdekt op {date}',
+  'damages.whoFirst':
+    'Was het de eigen vrachtwagen van de leverancier? Dan geldt deze dag niet. Kies wie de goederen bracht.',
+  'damages.state.write': 'Schrijf de vervoerder meteen, en voor de zekerheid ten laatste op {by}.',
+  'damages.state.passed':
+    'De voorzichtige laatste dag ({by}) is voorbij. De vordering kan nog bestaan: schrijf de vervoerder nu, verwittig de leverancier en vraag advies.',
+  'damages.state.own-lorry':
+    'De eigen vrachtwagen van de leverancier: de dagen voor een vervoerder gelden niet. Meld het nu aan de leverancier; diens voorwaarden kunnen een termijn bepalen.',
+  'damages.state.inspected':
+    'De vervoerder stelde bij de levering voor de goederen te bekijken. Dat kan een vordering voor verborgen schade verzwakken: schrijf dus meteen en vraag advies.',
+  'damages.state.sent': 'Brief verstuurd op {sent}; de voorzichtige laatste dag was {by}.',
+  'damages.state.sent-late':
+    'Brief verstuurd op {sent}, na de voorzichtige laatste dag ({by}). Hij kan nog tellen. Verwittig ook de leverancier.',
+  'damages.broughtBy': 'Wie bracht de goederen?',
+  'damages.broughtByHint': 'Kijk naar de naam op het vervoerdocument of de vrachtwagen.',
+  'damages.by.carrier': 'Een vervoerder',
+  'damages.by.supplier': 'De eigen vrachtwagen van de leverancier',
+  'damages.carrier': 'Vervoerder',
+  'damages.kind': 'Wat was er mis?',
+  'damages.kind.visible': 'Zichtbare schade of ontbrekende goederen',
+  'damages.kind.hidden': 'Schade of een tekort dat bij de levering niet zichtbaar was',
+  'damages.kind.delay': 'Te laat aangekomen',
+  'damages.foundOn': 'Ontdekt op',
+  'damages.inspection': 'Stelde de chauffeur voor de goederen samen te bekijken?',
+  'damages.inspectionHint': 'Dat telt voor schade die niet zichtbaar was.',
+  'damages.inspection.no': 'Nee, of niet geweten',
+  'damages.inspection.yes': 'Ja',
+  'damages.sentOn': 'Brief verstuurd op',
+  'damages.sentOnHint': 'Vul dit in nadat u hem verstuurde.',
+  'damages.what': 'Wat er beschadigd is of ontbreekt',
+  'damages.photo': 'De foto tonen',
+  'damages.letter': 'Brief aan de vervoerder',
+  'damages.letterHint':
+    'Een ontwerp: kijk het na, voeg de foto’s toe en verstuur het zelf, met een bewijs van verzending. Meld het ook aan de leverancier.',
+  'damages.law':
+    'Vervoer over de weg, ook binnen België, volgt het CMR-verdrag (wet van 15 juli 2013, artikel 51): voorbehoud bij de levering voor zichtbare schade; schriftelijk binnen zeven dagen, zonder zon- en feestdagen, voor niet zichtbare schade; schriftelijk binnen 21 dagen voor vertraging. Voor ander vervoer, en uit voorzichtigheid, telt Flie de kortere dagen van het Wetboek van economisch recht, artikel X.47: twee dagen voor zichtbare schade en verlies, zeven voor de rest, weekends inbegrepen. Een vordering verjaart na één jaar, of na zes maanden voor ander vervoer binnen België. Wie de vordering heeft als de leverancier het vervoer bestelde, staat hier niet vast. Een AI-review keek deze tekst na, geen jurist.',
+  'recycled.title': 'Gerecycleerd materiaal op de werf',
+  'recycled.hint':
+    'Het bewijsstuk van elke gerecycleerde vracht die u aanduidde, en de tijdelijke lagen die er nog liggen. Wilt u er een toevoegen, open dan Aankopen en kies "Gerecycleerd materiaal" naast de levering.',
+  'recycled.open': 'Gerecycleerd materiaal',
+  'recycled.mark': 'Gerecycleerd of hergebruikt materiaal',
+  'recycled.unmark': 'Geen gerecycleerd materiaal',
+  'recycled.none': 'Geen enkele levering is aangeduid als gerecycleerd materiaal.',
+  'recycled.summary':
+    'Vrachten zonder bewijsstuk: {papers}. Tijdelijke lagen die er nog liggen: {layers}.',
+  'recycled.paper': 'Bewijsstuk bij de vracht',
+  'recycled.paperHint':
+    'In Vlaanderen: een grondstofverklaring, of voor gecertificeerde gerecycleerde granulaten een afleveringsbon met de vermelding "met certificaat volgens het eenheidsreglement" of "In toelatingsperiode certificatie". Bij een grondstofverklaring tekent elke gebruiker ook een schriftelijke overeenkomst met de voorwaarden (VLAREMA, artikel 2.4.2.6).',
+  'recycled.paper.delivery-note': 'Afleveringsbon met certificaat',
+  'recycled.paper.declaration': 'Grondstofverklaring',
+  'recycled.reference': 'Nummer op het bewijsstuk',
+  'recycled.usedFor': 'Waarvoor het dient',
+  'recycled.use.access': 'Werfweg of werkplatform',
+  'recycled.use.foundation': 'Fundering of onderfundering',
+  'recycled.use.fill': 'Een bouwput aanvullen',
+  'recycled.use.raise': 'Het terrein ophogen',
+  'recycled.use.other': 'Iets anders',
+  'recycled.temporary': 'Is dit een tijdelijke laag?',
+  'recycled.temporaryHint': 'Bijvoorbeeld een weg die er alleen tijdens de werken ligt.',
+  'recycled.temporary.no': 'Nee',
+  'recycled.temporary.yes': 'Ja',
+  'recycled.isTemporary': 'Tijdelijke laag',
+  'recycled.place': 'Waar het ligt',
+  'recycled.laidOn': 'Gelegd op',
+  'recycled.acceptanceOn': 'Geplande oplevering of einde van de werf',
+  'recycled.acceptanceHint': 'Het overzicht herinnert u eraan vanaf 30 dagen ervoor.',
+  'recycled.outcome': 'Wat er met de tijdelijke laag gebeurde',
+  'recycled.outcomeHint':
+    'Laat leeg zolang ze er nog ligt. In Brussel moet een tijdelijke laag volledig weg; hergebruik op de werf is geen uitzondering.',
+  'recycled.outcome.removed': 'Weggehaald',
+  'recycled.outcome.reused': 'Opnieuw gebruikt op deze werf',
+  'recycled.outcomeOn': 'Sinds',
+  'recycled.done.removed': 'Weggehaald op {date}',
+  'recycled.done.reused': 'Opnieuw gebruikt op deze werf op {date}',
+  'recycled.note.noPaper':
+    'Voor deze vracht is geen bewijsstuk genoteerd. Vraag het aan de leverancier.',
+  'recycled.note.noPaperBrussels':
+    'Voor deze vracht is geen bewijsstuk genoteerd. Flie kent geen Brussels bewijsstuk dat vóór 13 augustus 2027 verplicht is; bewaar de leverbon.',
+  'recycled.note.checkUse':
+    'Een terrein ophogen of een bouwput aanvullen mag alleen als dat in de grondstofverklaring staat. Kijk na of de verklaring dit toelaat.',
+  'recycled.note.lying':
+    'Tijdelijke laag die er volgens Flie nog ligt. Vul de geplande oplevering in om een herinnering te krijgen.',
+  'recycled.note.lyingBy':
+    'Tijdelijke laag die er volgens Flie nog ligt. Haal ze weg voor de oplevering die gepland is op {date}, of noteer dat ze op deze werf gebruikt wordt.',
+  'recycled.note.lyingUntil':
+    'Tijdelijke laag die er volgens Flie nog ligt. Haal ze weg tegen {date}: het einde van de werf of drie jaar na het leggen, wat het eerst komt.',
+  'recycled.note.lyingPassed':
+    'Tijdelijke laag die er volgens Flie nog ligt, en {date} is voorbij. Noteer wanneer ze weggehaald is, of pas de geplande dag aan.',
+  'recycled.note.noText':
+    'Flie las de Waalse regels hierover nog niet, zoals het besluit van 14 juni 2001 over het gebruik van bepaalde afvalstoffen, en noemt hier dus geen regel. Vraag het uw leverancier of het gewest.',
+  'recycled.note.noRegion':
+    'Noteer eerst het gewest van deze werf: de regels verschillen per gewest.',
+  'recycled.law':
+    'Gebaseerd op VLAREMA, art. 5.3.3.5 (Vlaanderen) en Brudalex, art. 4.8.1, § 5 (Brussel, waar het tijdelijke gebruik ook beschreven moet zijn in de vergunningsaanvraag). Nagekeken door een AI-review, niet door een jurist. Zand en grind uit een groeve vallen buiten deze regels. In Vlaanderen moet het materiaal ook een bouwtechnische functie hebben, duidelijk te onderscheiden blijven van de bodem en alleen dienen voor de toepassingen van VLAREBO, artikel 171, tenzij het bewijsstuk anders bepaalt.',
+  'damages.doc.to': 'Aan: {name}',
+  'damages.doc.subject':
+    'Voorbehoud bij de goederen die u op {date} leverde op {site}, verzonden door {supplier}',
+  'damages.doc.note': 'Leverbon: {number}',
+  'damages.doc.order': 'Onze bestelling: {reference}',
+  'damages.doc.items': 'Geleverd:',
+  'damages.doc.visible':
+    'Bij de levering waren de goederen zichtbaar beschadigd of onvolledig. Vastgesteld op {date}: {text}',
+  'damages.doc.hidden':
+    'Op {date} stelden wij schade of een tekort vast dat bij de levering niet zichtbaar was en er al vóór de levering was: {text}',
+  'damages.doc.delay': 'De goederen kwamen later aan dan afgesproken: {text}',
+  'damages.doc.reserve':
+    'Met deze brief maken wij voor deze punten schriftelijk voorbehoud (CMR-verdrag, artikel 30, en Wetboek van economisch recht, artikel X.47). Wij stellen u aansprakelijk voor de schade en behouden al onze rechten.',
+  'damages.doc.inspect':
+    'U kunt de goederen komen bekijken. Bevestig deze brief en laat ons weten hoe u de schade regelt.',
+  'damages.doc.photo': 'Bijlage: foto van de schade.',
+  'damages.doc.sign': 'Naam en handtekening',
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',
   'expenseReceipts.cardHint':
@@ -8478,6 +8731,56 @@ export const pagesNl: PageMessages = {
     'Koninklijk besluit van 14 november 2011, art. 1bis. Als je zeker weet dat het werk stilvalt, mag het ook op de werkdag ervoor. De volgende werkdag slaat zondagen, feestdagen en de rustdagen in je kalender over, zoals RVA-infoblad E21 telt voor economische redenen; op de eerste dag zelf ben je in elk geval op tijd. Er is geen mededeling nodig voor een arbeider die die maand al gemeld is wegens technische stoornis of economische redenen (wet van 3 juli 1978, art. 50). De eigen werkgever van de arbeider doet de mededeling. Ander personeel en dagen met geregistreerde tijd staan er niet bij. Niet gevalideerd door een specialist.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
+  'uninvoiced.title': 'Nog niet gefactureerd werk',
+  'uninvoiced.hint':
+    'Afgewerkt werk van alle projecten dat op geen uitgereikte factuur staat. Een ontwerp telt niet als factuur.',
+  'uninvoiced.rule':
+    'Een factuur vertrekt ten laatste op de 15e van de maand na de maand van het werk of de levering (koninklijk besluit nr. 1 over de btw, artikel 4). Flie telt vanaf de dag die het kent, de werkdatum. Wanneer de btw op dat werk verschuldigd is, beoordeelt u of uw boekhouder. Een koninklijk besluit van 18 december 2026 wijzigt dit besluit; Flie houdt daar nog geen rekening mee. Een andere dag kan gelden als de btw op een ander moment verschuldigd wordt, of als u per afrekening factureert: dan de 15e na die periode. Uren tellen vanaf de maandag van hun week, dus de getoonde dag kan een maand te vroeg zijn.',
+  'uninvoiced.from': 'Flie kijkt terug tot {day}.',
+  'uninvoiced.none': 'Flie vond geen afgewerkt werk zonder factuur.',
+  'uninvoiced.archived': 'Afgesloten project',
+  'uninvoiced.make': 'Factuur maken',
+  'uninvoiced.makeNamed': 'Factuur maken voor {project}',
+  'uninvoiced.kind.hours': 'Goedgekeurde uren: {hours} u',
+  'uninvoiced.kind.work-orders': 'Aanvaarde werkbonnen: {count}',
+  'uninvoiced.kind.material': 'Geboekt materiaal: {count} regels',
+  'uninvoiced.kind.maintenance': 'Afgelopen periodes van onderhoudscontracten: {count}',
+  'uninvoiced.kind.extras': 'Meerwerk dat de klant goedkeurde: {count} regels',
+  'uninvoiced.kind.contract': 'Rest van de contractwaarde',
+  'uninvoiced.contractNote': 'Flie weet niet hoeveel daarvan afgewerkt is.',
+  'uninvoiced.extrasNote':
+    'Geteld vanaf de dag van goedkeuring. Flie weet niet wanneer het werk uitgevoerd is.',
+  'uninvoiced.amount': '{amount} zonder btw',
+  'uninvoiced.day': 'Werkdatum {day}',
+  'uninvoiced.days': 'Werkdata {from} tot {to}',
+  'uninvoiced.week': 'Week van {day}',
+  'uninvoiced.weeks': 'Weken van {from} tot {to}',
+  'uninvoiced.by': 'Factureer ten laatste op {day}',
+  'uninvoiced.late': 'Geteld vanaf de werkdatum was {day} de uiterste dag om te factureren',
+  'uninvoiced.onDraft': 'Op een ontwerpfactuur: {count}',
+  'uninvoiced.shared':
+    'Sommige weken hebben ook tijd op een ander project. Flie kan de goedgekeurde uren niet verdelen en toont ze dus bij elk van die projecten.',
+  'uninvoiced.dismiss': 'Wordt niet gefactureerd',
+  'uninvoiced.dismissNamed': 'Wordt niet gefactureerd: {line}, {project}',
+  'uninvoiced.reason': 'Reden',
+  'uninvoiced.reasonHint': 'Bijvoorbeeld: in de prijs inbegrepen, of onze eigen fout.',
+  'uninvoiced.through': 'Voor werk tot en met',
+  'uninvoiced.throughHint':
+    'Laat leeg als dit ook voor later werk van deze soort op dit project geldt.',
+  'uninvoiced.save': 'Reden opslaan',
+  'uninvoiced.dismissed': 'Wordt niet gefactureerd: {reason}',
+  'uninvoiced.restore': 'Toch factureren',
+  'uninvoiced.restoreNamed': 'Toch factureren: {line}, {project}',
+  'uninvoiced.withoutProject':
+    'Aanvaarde werkbonnen op een werf zonder project: {count}. Flie kan die pas factureren als de werf een project heeft.',
+  'uninvoiced.orders': 'Geleverd, geen factuur van de leverancier',
+  'uninvoiced.ordersHint':
+    'Bestellingen met een levering waaraan in Flie geen leveranciersfactuur gekoppeld is. Uw leverancier heeft dezelfde uiterste dag om te factureren. Bent u zelf de btw verschuldigd (verlegging, zoals bij werk aan gebouwen) en is de factuur er die dag nog niet, dan moet u uiterlijk op diezelfde dag zelf een stuk opmaken (koninklijk besluit nr. 1, artikel 9). Vraag het uw boekhouder.',
+  'uninvoiced.delivered': 'Laatste levering {day}',
+  'officeReminder.uninvoiced':
+    '{count} projecten hebben afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
+  'officeReminder.uninvoiced.one':
+    '1 project heeft afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
   'invoices.hint':
     'Maak facturen en creditnota’s voor je klanten op basis van goedgekeurde uren, geboekt materiaal, aanvaarde werkbonnen en offertelijnen, en vordering op de contractwaarde. Flie drukt ze af en maakt een CSV voor je boekhouding; het verstuurt niets.',
   'invoices.list': 'Facturen en creditnota’s',
@@ -10552,8 +10855,18 @@ export const pagesNl: PageMessages = {
   'officeReminder.overpaid.one': 'Op 1 klantfactuur is te veel betaald',
   'officeReminder.supplier': '{count} leveranciersfacturen zijn deze week of eerder te betalen',
   'officeReminder.supplier.one': '1 leveranciersfactuur is deze week of eerder te betalen',
+  'officeReminder.unanswered': '{count} leveranciersfacturen zijn niet goedgekeurd en niet betwist',
+  'officeReminder.unanswered.one': '1 leveranciersfactuur is niet goedgekeurd en niet betwist',
   'officeReminder.inbox':
     'Al een week keek niemand naar de facturen die bij de Peppol-provider wachten',
+  'officeReminder.damages.one':
+    'Er kwamen beschadigde goederen aan: kijk tegen wanneer u de vervoerder moet schrijven',
+  'officeReminder.damages':
+    'Beschadigde goederen bij {count} leveringen: kijk tegen wanneer u de vervoerders moet schrijven',
+  'officeReminder.layers.one':
+    'Een tijdelijke laag gerecycleerd materiaal: kijk tegen wanneer ze weg moet',
+  'officeReminder.layers':
+    '{count} tijdelijke lagen gerecycleerd materiaal: kijk tegen wanneer ze weg moeten',
   'officeReminder.ask': '{count} offertes zonder antwoord om vandaag naar te vragen',
   'officeReminder.ask.one': '1 offerte zonder antwoord om vandaag naar te vragen',
   'officeReminder.claim': 'Faillissement: geef je schuldvordering aan ten laatste op {day}',
@@ -10718,6 +11031,7 @@ export const pagesNl: PageMessages = {
   'toPay.group.later': 'Later',
   'toPay.group.no-day': 'Zonder vervaldag',
   'toPay.group.held': 'Alleen geld dat je inhoudt',
+  'toPay.group.disputed': 'Alleen geld dat u betwist',
   'toPay.group.credit': 'Creditnota’s om te verrekenen',
   'toPay.group.settled': 'Betaald',
   'toPay.noDayHint':
@@ -10728,6 +11042,7 @@ export const pagesNl: PageMessages = {
   'toPay.obligation':
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
   'toPay.heldBack': 'Je houdt hiervan {amount} in tot de vrijgave.',
+  'toPay.disputed': 'U betwistte hiervan {amount}; dat zit niet in het totaal.',
   'toPay.openCredit':
     'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor je de rest betaalt. Betaalde de leverancier ze terug? Noteer ook dat daar.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',
@@ -13532,6 +13847,13 @@ export const pagesNl: PageMessages = {
     'Aantal dagen dat de prijs geldt nadat u een offerte verstuurt',
   'choices.quotationValidDays.hint':
     'Flie vult de laatste dag in wanneer u ze verstuurt, en het exemplaar van de klant toont die. U kunt de dag per offerte nog wijzigen. 0 (de standaardwaarde) vult niets in.',
+  'choices.invoiceAnswerDays.title': 'Leveranciersfacturen zonder antwoord',
+  'choices.invoiceAnswerDays.question':
+    'Aantal dagen voor Flie een factuur noemt die niet goedgekeurd en niet betwist is',
+  'choices.invoiceAnswerDays.hint':
+    'Geteld vanaf de dag dat de factuur in Flie kwam, 0 tot 90. Het Overzicht en de wekelijkse kantoormail tellen ze dan mee. 0 (de standaardwaarde) noemt er geen.',
+  'choices.invoiceAnswerDays.law':
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). Dit artikel noemt geen aantal dagen, dus kiest uw bedrijf zelf.',
   'choices.companySize.title': 'Grootte van je bedrijf',
   'choices.companySize.question': 'Hoe groot is je bedrijf voor overheidsopdrachten?',
   'choices.companySize.none': 'Niet gekozen',
@@ -13553,6 +13875,15 @@ export const pagesNl: PageMessages = {
   'choices.paymentHolds.law':
     'Na zo’n brief mag je niet meer betalen wat je schuldt en moet je binnen vijftien dagen aangifte doen (Gerechtelijk Wetboek, art. 1451 en 1452). Hoe lang je het bewaart, kies je zelf; vraag het aan je adviseur.',
   'choices.paymentHolds.link': 'Open de brieven',
+  'choices.productRecalls.title': 'Wie u verwittigde over een product met een gebrek',
+  'choices.productRecalls.question':
+    'Wilt u per werf noteren welke klant u verwittigde, en wanneer het opgelost was?',
+  'choices.productRecalls.on': 'Ja, versleuteld',
+  'choices.productRecalls.what':
+    'De naam van de klant, het product, de leverancier, de dag van verwittiging, de dag van oplossing en uw opmerking. Een product zoeken werkt ook zonder dit en bewaart niets.',
+  'choices.productRecalls.law':
+    'Geen gevonden tekst vraagt u deze lijst bij te houden. Ze helpt om later te tonen wie u verwittigde.',
+  'choices.productRecalls.link': 'Open de pagina',
   'choices.inspectionVisits.title': 'Bezoeken van een inspecteur',
   'choices.inspectionVisits.question':
     'Wil je bijhouden wat een inspecteur vroeg, de brieven en een stakingsbevel?',

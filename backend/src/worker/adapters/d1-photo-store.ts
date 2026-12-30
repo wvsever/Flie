@@ -81,6 +81,8 @@ const FILE_TABLES = [
   'expense_receipts',
   // Delivery notes (BC13, ADR 0086).
   'purchase_deliveries',
+  // Damage on a delivery (BC116, ADR 0225).
+  'delivery_damages',
   // Safety data sheets (BC49, ADR 0114).
   'hazardous_products',
   // Waste receipts (BC52, ADR 0115).

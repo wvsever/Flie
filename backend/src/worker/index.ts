@@ -170,8 +170,12 @@ import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
 import * as expenseReceipts from '../application/expense-receipts';
+import * as deliveryDamages from '../application/delivery-damages';
 import * as purchases from '../application/purchases';
 import { D1PurchaseInvoiceStore } from './adapters/d1-purchase-invoice-store';
+import * as recycledLoads from '../application/recycled-loads';
+import { D1RecycledLoadStore } from './adapters/d1-recycled-load-store';
+import { D1DeliveryDamageStore } from './adapters/d1-delivery-damage-store';
 import { D1PurchaseStore } from './adapters/d1-purchase-store';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
 import {
@@ -282,13 +286,16 @@ import * as officeRegisters from '../application/office-registers';
 import { REGISTERS, type RegisterSpec } from '../domain/office-registers';
 import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
 import { sealOlderPermits } from './adapters/d1-work-permits';
+import { D1InvoiceAnswerStore } from './adapters/d1-invoice-answer-store';
 import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
 import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
 import * as handoverShares from '../application/handover-shares';
 import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
+import * as uninvoicedWork from '../application/uninvoiced-work';
 import { getProjectCosts, listProjectCosts } from '../application/project-costs';
+import { D1UninvoicedStore } from './adapters/d1-uninvoiced-store';
 import { D1ProjectCostStore } from './adapters/d1-project-cost-store';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
@@ -360,6 +367,7 @@ import * as withholdingChecks from '../application/withholding-checks';
 import { consultRetainment } from '../application/bill-retainment';
 import { billRetainmentReader } from './bill-retainment-reader';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as invoiceAnswers from '../application/invoice-answers';
 import * as purchaseInvoices from '../application/purchase-invoices';
 import * as supplierInvoices from '../application/supplier-invoices';
 import * as supplierSettlements from '../application/supplier-settlements';
@@ -381,6 +389,8 @@ import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
 import * as quotationFollowUps from '../application/quotation-follow-ups';
 import { D1FollowUpStore } from './adapters/d1-follow-up-store';
 import * as paymentHolds from '../application/payment-holds';
+import * as productRecalls from '../application/product-recalls';
+import { D1ProductSearchStore, D1RecallNoticeStore } from './adapters/d1-product-recall-store';
 import { D1PaymentHoldStore } from './adapters/d1-payment-hold-store';
 import * as inspectionVisits from '../application/inspection-visits';
 import { photoSealer } from './adapters/photo-cipher';
@@ -4118,6 +4128,21 @@ async function supplierInvoiceDeps(c: Context): Promise<supplierInvoices.Supplie
 }
 
 /** Matching a received invoice to its purchase order (BC13, ADR 0086 amendment). */
+const uninvoicedDeps = (c: Context): uninvoicedWork.UninvoicedDeps => ({
+  ...c.sites,
+  uninvoiced: new D1UninvoicedStore(c.env.DB),
+});
+
+/** What the company answers to a supplier's invoice (BC124, ADR 0226). */
+function invoiceAnswerDeps(c: Context): invoiceAnswers.InvoiceAnswerDeps {
+  return {
+    ...c.sites,
+    invoiceAnswers: new D1InvoiceAnswerStore(c.env.DB),
+    supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
+    choices: new D1CompanyChoicesStore(c.env.DB),
+  };
+}
+
 function purchaseInvoiceDeps(c: Context): purchaseInvoices.PurchaseInvoiceDeps {
   return {
     purchaseInvoices: new D1PurchaseInvoiceStore(c.env.DB),
@@ -4128,6 +4153,40 @@ function purchaseInvoiceDeps(c: Context): purchaseInvoices.PurchaseInvoiceDeps {
 }
 
 const SUPPLIER_INVOICE_HANDLERS = {
+  /** Finished work without an invoice (BC96, ADR 0227). */
+  'uninvoicedWork.list': siteRead(
+    (c) => uninvoicedWork.listUninvoiced(uninvoicedDeps(c), c.actor),
+    (value) => value,
+  ),
+  'uninvoicedWork.dismiss': siteMutation((c, b) =>
+    uninvoicedWork.dismissWork(uninvoicedDeps(c), c.actor, id(c), b),
+  ),
+  'uninvoicedWork.restore': siteRead(
+    (c) =>
+      uninvoicedWork.restoreWork(uninvoicedDeps(c), c.actor, id(c), c.url.searchParams.get('kind')),
+    (value) => value,
+  ),
+  'supplierInvoiceAnswers.list': siteRead(
+    (c) => invoiceAnswers.listInvoiceAnswers(invoiceAnswerDeps(c), c.actor),
+    (value) => value,
+  ),
+  'supplierInvoice.answer.read': siteRead(
+    (c) => invoiceAnswers.readInvoiceAnswer(invoiceAnswerDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'supplierInvoice.answer': siteMutation((c, b) =>
+    invoiceAnswers.answerInvoice(invoiceAnswerDeps(c), c.actor, id(c), b),
+  ),
+  'supplierInvoice.answer.remove': siteRead(
+    (c) =>
+      invoiceAnswers.removeInvoiceAnswer(
+        invoiceAnswerDeps(c),
+        c.actor,
+        id(c),
+        Number(c.url.searchParams.get('version')),
+      ),
+    (value) => value,
+  ),
   'supplierInvoice.order': siteRead(
     (c) => purchaseInvoices.readInvoiceOrder(purchaseInvoiceDeps(c), c.actor, id(c)),
     (value) => value,
@@ -4214,6 +4273,11 @@ function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
     quotations: new D1QuotationStore(c.env.DB),
     clock: c.sites.clock,
   };
+}
+
+async function recallNoticeDeps(c: Context): Promise<productRecalls.RecallNoticeDeps> {
+  const recallNotices = new D1RecallNoticeStore(c.env.DB, await recordSealer(c.env));
+  return { ...c.sites, recallNotices };
 }
 
 async function paymentHoldDeps(c: Context): Promise<paymentHolds.PaymentHoldDeps> {
@@ -4453,6 +4517,29 @@ const OFFICE_MONEY_HANDLERS = {
   ),
   'supplierPaymentFile.remove': siteRead(
     (c) => supplierSettlements.removePaymentFile(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  productSearch: siteRead(
+    (c) =>
+      productRecalls.searchProduct(
+        { ...c.sites, productSearch: new D1ProductSearchStore(c.env.DB) },
+        c.actor,
+        c.url.searchParams.get('q'),
+      ),
+    (value) => value,
+  ),
+  'recallNotices.list': siteRead(
+    async (c) => productRecalls.listRecallNotices(await recallNoticeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'recallNotices.add': added(async (c, b) =>
+    productRecalls.addRecallNotice(await recallNoticeDeps(c), c.actor, b),
+  ),
+  'recallNotice.update': siteMutation(async (c, b) =>
+    productRecalls.updateRecallNotice(await recallNoticeDeps(c), c.actor, id(c), b),
+  ),
+  'recallNotice.remove': siteRead(
+    async (c) => productRecalls.removeRecallNotice(await recallNoticeDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'paymentHolds.list': siteRead(
@@ -5777,6 +5864,16 @@ const EXPENSE_RECEIPT_HANDLERS = {
   ),
 };
 
+const recycledDeps = (c: Context): recycledLoads.RecycledLoadDeps => ({
+  ...c.sites,
+  recycledLoads: new D1RecycledLoadStore(c.env.DB),
+});
+
+const deliveryDamageDeps = (c: Context): deliveryDamages.DeliveryDamageDeps => ({
+  ...c.sites,
+  damages: new D1DeliveryDamageStore(c.env.DB),
+});
+
 /** Purchase requests, orders and deliveries (BC13, ADR 0086). */
 const PURCHASE_HANDLERS = {
   'purchases.list': siteRead(
@@ -5827,6 +5924,57 @@ const PURCHASE_HANDLERS = {
   },
   'purchaseDelivery.withdraw': siteMutation((c, b) =>
     purchases.withdrawDelivery(c.sites, c.actor, id(c), b),
+  ),
+  /** Damage on a delivery (BC116, ADR 0225), with a photo or without, like the delivery itself. */
+  'recycledLoads.list': siteRead(
+    (c) =>
+      recycledLoads.listRecycledLoads(recycledDeps(c), c.actor, c.url.searchParams.get('delivery')),
+    (value) => value,
+  ),
+  'recycledLoad.save': siteMutation((c, b) =>
+    recycledLoads.saveRecycledLoad(recycledDeps(c), c.actor, id(c), b),
+  ),
+  'recycledLoad.remove': siteRead(
+    (c) => recycledLoads.removeRecycledLoad(recycledDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'purchaseDelivery.damage.report': async (c: Context): Promise<Response> => {
+    if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const read = await readReceiptForm(c, true);
+    if (read instanceof Response) return read;
+    if (read.image !== null) {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+    }
+    const result = await deliveryDamages.reportDamage(
+      deliveryDamageDeps(c),
+      c.actor,
+      id(c),
+      read.fields,
+      read.image,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'purchaseDelivery.damage.remove': siteRead(
+    (c) => deliveryDamages.removeDamage(deliveryDamageDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'purchaseDelivery.damageImage': async (c: Context): Promise<Response> => {
+    const result = await deliveryDamages.readDamageImage(deliveryDamageDeps(c), c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.contentType,
+      result.value.sizeBytes,
+      result.value.object.body,
+    );
+  },
+  'deliveryDamages.list': siteRead(
+    (c) => deliveryDamages.listDamages(deliveryDamageDeps(c), c.actor),
+    (records) => ({ enabled: true, records }),
+  ),
+  'deliveryDamage.update': siteMutation((c, b) =>
+    deliveryDamages.decideDamage(deliveryDamageDeps(c), c.actor, id(c), b),
   ),
   'purchaseDelivery.image': async (c: Context): Promise<Response> => {
     const result = await purchases.readDeliveryImage(c.sites, c.actor, id(c));

@@ -91,6 +91,49 @@ describe('Deliveries (BC13)', () => {
     expect(root.textContent).toContain('No orders are expected.');
   });
 
+  it('sends damage after the delivery, and takes it along when a refused one is sent again', async () => {
+    await render([purchaseOrder()], 'o1');
+    type('#delivery-line-0', '8');
+    must(root.querySelector<HTMLInputElement>('#delivery-damaged')).click();
+    fixture.detectChanges();
+    type('#delivery-damage-what', 'Broken pane');
+    await save();
+    const outbox = TestBed.inject(Outbox);
+    const [first, second] = outbox.actions();
+    expect(second?.path).toBe(`/purchase-deliveries/${String(first?.body['id'])}/damage`);
+    expect(second?.body).toMatchObject({ note: 'Broken pane' });
+    const refuse = { status: 409, statusText: 'Conflict' };
+    http
+      .expectOne('/api/v1/purchase-orders/o1/deliveries')
+      .flush({ status: 409, reason: 'too-many-deliveries' }, refuse);
+    await settle(fixture);
+    http
+      .expectOne(`/api/v1${String(second?.path)}`)
+      .flush({ status: 404 }, { status: 404, statusText: 'Not Found' });
+    await settle(fixture);
+    for (const each of http.match('/api/v1/purchase-orders/expected')) each.flush({ orders: [] });
+    await settle(fixture);
+    const again = [...root.querySelectorAll('button')].find(
+      (each) => each.textContent.trim() === 'Try again',
+    );
+    must(again).click();
+    await settle(fixture);
+    const actions = outbox.actions();
+    expect(actions).toHaveLength(2);
+    expect(actions[1]?.path).toBe(`/purchase-deliveries/${String(actions[0]?.body['id'])}/damage`);
+    expect(actions[0]?.body['id']).not.toBe(first?.body['id']);
+    http
+      .expectOne('/api/v1/purchase-orders/o1/deliveries')
+      .flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http
+      .expectOne(`/api/v1${String(actions[1]?.path)}`)
+      .flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    for (const each of http.match('/api/v1/purchase-orders/expected')) each.flush({ orders: [] });
+    expect(outbox.actions()).toHaveLength(0);
+  });
+
   it('asks for every line and refuses a delivery of nothing', async () => {
     await render([purchaseOrder()], 'o1');
     await save();

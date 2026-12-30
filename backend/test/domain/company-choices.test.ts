@@ -149,6 +149,9 @@ describe('company choices', () => {
       customerDefectPhotos: false,
       recoveryYearJuly: false,
       quotationValidDays: 0,
+      invoiceAnswerDays: 0,
+      productRecalls: false,
+      productRecallYears: 10,
     });
   });
 

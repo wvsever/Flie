@@ -8,6 +8,7 @@ import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
 import { GUARANTEE_DAYS_AHEAD } from '../../application/handover-reminders';
 import { PLANNED_SITES, STARTERS } from './crew-dates';
+import { INVOICES_UNANSWERED } from './d1-invoice-answer-store';
 import { DATED_HELD } from './d1-held-amount-store';
 import { DATED_CONTRACTS } from './d1-maintenance-contract-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
@@ -31,6 +32,8 @@ import {
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
 import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
+import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
+import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
@@ -90,7 +93,9 @@ const PAPERS_DUE = `SELECT
   (SELECT count(*) FROM ${CLAIMS_DUE}) AS claims,
   ${RECEIPTS_TO_REPAY} AS repayments,
   ${INBOX_UNREAD} AS inbox,
-  ${SERVICES_DUE} AS services`;
+  ${SERVICES_DUE} AS services,
+  ${INVOICES_UNANSWERED} AS unanswered,
+  ${LAYERS_TO_REMOVE} AS layers`;
 
 /**
  * The categories of each worker who may be starting out, and the people planned per site: only what
@@ -174,7 +179,13 @@ export class D1OfficeMailLog implements OfficeMailLog {
     return this.select(week).first<Row>();
   }
 
-  async open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen> {
+  async open(
+    week: LocalDate,
+    today: LocalDate,
+    invoicesSince: LocalDate,
+    answerBefore = '',
+    timeZone = 'Europe/Brussels',
+  ): Promise<OfficeMailOpen> {
     const [
       mail,
       due,
@@ -191,10 +202,11 @@ export class D1OfficeMailLog implements OfficeMailLog {
       handed,
       requests,
       permits,
+      ...dated
     ] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
-      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
+      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince, answerBefore),
       ...paperworkStatements(this.db, today),
       this.db.prepare(TENDERS),
       this.db.prepare(LETTERS),
@@ -206,6 +218,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.db.prepare(HANDED_OVER).bind(today),
       this.requests.listStatement(),
       this.db.prepare(SEALED_PERMITS),
+      ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
     const after = handed?.results[0] as
       | { guarantees: number; repairs: number; notices: number; held: string; agreements: string }
@@ -221,6 +234,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       counts: {
         ...counts,
         dossier: counts.dossier + (await this.permitsDue(permits?.results ?? [], today)),
+        uninvoiced: uninvoicedCount(dated, today, timeZone),
         guarantees: after?.guarantees ?? 0,
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,

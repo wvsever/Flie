@@ -302,3 +302,8 @@
 | [EV-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3](evidence/ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3.md#ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3) | Days of the contract term used (BC97) |
 | [EV-8919feab-0e8b-4e9f-abf9-9033f2460d50](evidence/ev-8919feab-0e8b-4e9f-abf9-9033f2460d50.md#ev-8919feab-0e8b-4e9f-abf9-9033f2460d50) | A new levy or a price shock (BC118) |
 | [EV-c7749182-8736-4613-b154-f3fc2323695e](evidence/ev-c7749182-8736-4613-b154-f3fc2323695e.md#ev-c7749182-8736-4613-b154-f3fc2323695e) | Finished works as references (BC114) |
+| [EV-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db](evidence/ev-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db.md#ev-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db) | Damaged deliveries and the letter to the carrier (BC116) |
+| [EV-950aff28-37de-43fa-a81c-7bc649130fa0](evidence/ev-950aff28-37de-43fa-a81c-7bc649130fa0.md#ev-950aff28-37de-43fa-a81c-7bc649130fa0) | Contesting a supplier's invoice (BC124) |
+| [EV-16bc886a-55c3-406f-989e-87de600905dd](evidence/ev-16bc886a-55c3-406f-989e-87de600905dd.md#ev-16bc886a-55c3-406f-989e-87de600905dd) | Finished work not invoiced yet (BC96) |
+| [EV-d5d1d33d-28eb-4b70-8356-0054c06a5e23](evidence/ev-d5d1d33d-28eb-4b70-8356-0054c06a5e23.md#ev-d5d1d33d-28eb-4b70-8356-0054c06a5e23) | Where a recalled product was installed (BC106) |
+| [EV-357dd01e-fab4-4ba8-ab49-020bb1f04b6c](evidence/ev-357dd01e-fab4-4ba8-ab49-020bb1f04b6c.md#ev-357dd01e-fab4-4ba8-ab49-020bb1f04b6c) | Recycled material on site (BC104) |

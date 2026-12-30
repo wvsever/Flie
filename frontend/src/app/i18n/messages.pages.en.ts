@@ -6316,6 +6316,67 @@ export const pagesEn = {
   'ready.a1.link': 'RSZ: working abroad (in Dutch)',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Purchases',
+  'recalls.title': 'Faulty or recalled product',
+  'recalls.hint':
+    'Find every site where a product may be. You decide which sites are really concerned, and you tell the customers yourself.',
+  'recalls.search': 'Search',
+  'recalls.query': 'Product, model or serial number',
+  'recalls.queryHint':
+    'Flie finds what somebody typed: in orders, installed devices, maintained appliances, product lists of sites and material on work orders.',
+  'recalls.find': 'Find the sites',
+  'recalls.found': 'Sites where {product} may be: {count}',
+  'recalls.howFar':
+    'Finished purchases closed before {day} are deleted, and installed devices {years} years after the year they were installed. Something older may be missing here.',
+  'recalls.truncated': 'There are more results than Flie can show. Search for more words.',
+  'recalls.none': 'No site found with this name. Try another word, such as the model alone.',
+  'recalls.closedSite': 'Closed site',
+  'recalls.customer': 'Customer: {name}',
+  'recalls.noCustomer': 'Customer not known in Flie',
+  'recalls.kind.order': 'Order: {name}',
+  'recalls.kind.device': 'Installed device: {name}',
+  'recalls.kind.appliance': 'Appliance in service: {name}',
+  'recalls.kind.product': 'On the product list: {name}',
+  'recalls.kind.material': 'Material on a work order: {name}',
+  'recalls.delivered': 'delivered {day}',
+  'recalls.ordered': 'ordered {day}, no delivery recorded',
+  'recalls.suppliedBy': 'supplier {name}',
+  'recalls.noSupplier': 'supplier not known',
+  'recalls.similar': 'Names that look like it',
+  'recalls.similarHint': 'Not counted above. Check whether one of them is the same product.',
+  'recalls.list': 'List of sites',
+  'recalls.showList': 'List to print or copy',
+  'recalls.concerned': 'This site is concerned',
+  'recalls.concernedNamed': 'This site is concerned: {site}',
+  'recalls.told': 'Whom you told',
+  'recalls.off': 'Flie does not keep whom you told. An administrator can switch this on.',
+  'recalls.toldNone': 'Nobody noted yet. Search for the product and choose a site.',
+  'recalls.formFor': 'Site {site}',
+  'recalls.customerName': 'Customer',
+  'recalls.product': 'Product',
+  'recalls.supplier': 'Supplier',
+  'recalls.note': 'What is wrong and what the customer should do',
+  'recalls.noteHint': 'Stands in the letter as you type it.',
+  'recalls.toldOn': 'Customer told on',
+  'recalls.solvedOn': 'Solved on',
+  'recalls.state.open': 'Not told yet',
+  'recalls.state.told': 'Told {day}',
+  'recalls.state.solved': 'Solved {day}',
+  'recalls.letter': 'Letter',
+  'recalls.letterNamed': 'Letter to {customer}',
+  'recalls.edit': 'Change',
+  'recalls.editNamed': 'Change {customer}',
+  'recalls.removeNamed': 'Remove {customer}',
+  'recalls.confirmRemove': 'Remove the line of {customer}?',
+  'recalls.kept':
+    'Solved lines are deleted {years} years after the year they were solved. Open ones stay.',
+  'recalls.letter.subject': 'About {product}, site {site}',
+  'recalls.letter.dear': 'Dear customer,',
+  'recalls.letter.fact':
+    'We learned that this product has a defect: {product}. According to our records we supplied or installed it at {site}.',
+  'recalls.letter.supplier': 'It was supplied to us by {name}.',
+  'recalls.letter.contact': 'Please contact us, so that we can check it with you.',
+  'recalls.law':
+    'Whoever supplied a faulty product and cannot name its producer (or importer, for a product from outside the EU) may be liable in their place, unless they name their own supplier in time: within a reasonable time for products put on the market before 9 December 2026 (Civil Code, article 6.44), within one month of the request for later ones (Directive (EU) 2024/2853, article 8; the Chamber adopted the Belgian act on 15 December 2026). Consumers who can be identified must be told directly about a safety recall (Regulation (EU) 2023/988, article 35). A written recall to consumers has a fixed form (article 36): the heading “Product safety recall”, the product with a picture and its numbers, the danger, to stop using it at once, the remedies and a free contact point. This letter is not that notice: ask your supplier for it and enclose it. A distributor also informs the manufacturer or importer and the authority at once (article 12). Whether these duties are yours as an installer is not settled here: ask your supplier or a lawyer.',
   'purchases.intro':
     'Ask for material, order it and see what arrived. Flie sends nothing to a supplier.',
   'purchases.askTitle': 'Ask for material',
@@ -6416,6 +6477,7 @@ export const pagesEn = {
   'purchases.refused.too-many-requests': 'You have 50 open requests. Withdraw some first.',
   'purchases.refused.too-many-deliveries': 'This order already has 50 deliveries.',
   'purchases.refused.mutation-reused': 'Something else was already sent in its place. Try again.',
+  'purchases.refused.already-recorded': 'Damage on this delivery was already reported.',
   'purchases.refused.http-404': 'You were not on this site that day, or it no longer exists.',
   'purchases.refused.other': 'It was refused. Check it and try again.',
   'purchases.invoicesOpen': 'Invoices not approved yet',
@@ -6467,6 +6529,66 @@ export const pagesEn = {
   'invoiceOrder.reason': 'Why do you approve it anyway?',
   'invoiceOrder.reasonNeeded': 'Something differs. Say why you approve it anyway.',
   'invoiceOrder.approve': 'Approve',
+  'contest.title': 'Contest an invoice',
+  'contest.hint':
+    'Flie drafts the letter from the order, the deliveries and the invoice. Check it, change it and send it yourself.',
+  'contest.start': 'Contest',
+  'contest.startNamed': 'Contest invoice {number}',
+  'contest.open': 'Open the letter',
+  'contest.openNamed': 'Open the letter about invoice {number}',
+  'contest.amount': 'Amount in dispute, with VAT',
+  'contest.amountHint':
+    'At most the whole invoice. Until this is solved, this part is not in the total to pay.',
+  'contest.letter': 'Letter to the supplier',
+  'contest.letterHint': 'Say which lines you dispute and why. Flie keeps the text as you save it.',
+  'contest.again': 'Draft it again from the figures',
+  'contest.sentOn': 'Sent on',
+  'contest.sentOnHint': 'Leave this empty until you sent it. Keep the proof of sending.',
+  'contest.solvedOn': 'Solved on',
+  'contest.solvedOnHint':
+    'The day you and the supplier agreed. A credit note you set off also lowers the amount in dispute.',
+  'contest.remove': 'Remove this answer',
+  'contest.confirmRemove':
+    'Remove this answer and its letter? The invoice then counts as not answered.',
+  'contest.savedDraft': 'Saved as a draft. Fill in “Sent on” once you sent it.',
+  'contest.law':
+    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). This article gives no number of days. One other rule does: if a reverse-charge invoice is wrong because you file no periodic VAT returns, contest that in writing within one month of receiving it (royal decree no. 1, article 20). The supplier’s conditions may name a period: read them.',
+  'contest.state.draft': 'This letter is a draft: nothing is recorded as sent.',
+  'contest.state.sent': 'Contested on {day}, for {amount}.',
+  'contest.state.solved': 'Solved on {day}. The letter stays here.',
+  'contest.state.approved':
+    'The invoice was approved since. The letter stays here, and nothing is in dispute.',
+  'contest.state.agreed':
+    'On {day} you noted that there is nothing to object. A letter you save here replaces that.',
+  'contest.listTitle': 'Approve or contest invoices',
+  'contest.listHint': 'Supplier invoices that still wait for an answer, and what you answered.',
+  'contest.days': 'Named here after {days} days without approval or letter.',
+  'contest.daysOff':
+    'Flie does not name waiting invoices, because your company chose no number of days.',
+  'contest.none': 'No invoice waits here.',
+  'contest.part.waiting': 'Waiting for an answer',
+  'contest.part.draft': 'Letters not sent yet',
+  'contest.part.contested': 'In dispute',
+  'contest.part.done': 'Answered',
+  'contest.recorded': 'in Flie since {day}',
+  'contest.inDispute': '{amount} in dispute',
+  'contest.contestedOn': 'contested on {day}',
+  'contest.agreedOn': 'nothing to object, {day}',
+  'contest.solved': 'solved on {day}',
+  'contest.agree': 'Nothing to object',
+  'contest.agreeNamed': 'Nothing to object to invoice {number}',
+  'contest.doc.to': 'To: {name}',
+  'contest.doc.subject': 'Your invoice {number} of {date}, {amount} with VAT',
+  'contest.doc.part': 'We dispute this invoice in part, for {amount} with VAT:',
+  'contest.doc.whole': 'We dispute this whole invoice, {amount} with VAT:',
+  'contest.doc.tooMany': '{item}: {invoiced} invoiced, {received} received. {quantity} too much.',
+  'contest.doc.tooManyPriced':
+    '{item}: {invoiced} invoiced, {received} received. {quantity} too much, {amount} without VAT.',
+  'contest.doc.price': 'The invoice asks {amount} without VAT more than the prices we ordered at.',
+  'contest.doc.rest': 'We accept the rest of the invoice, {amount} with VAT.',
+  'contest.doc.ask':
+    'Please send us a credit note for the disputed part. If you see it differently, send us the documents that show it.',
+  'contest.doc.sign': 'Name and signature',
   'invoiceOrder.reopen': 'Take the approval back',
   'invoiceOrder.clear': 'Take off its orders',
   'invoiceOrder.saved': 'Saved.',
@@ -6501,6 +6623,130 @@ export const pagesEn = {
   'deliveries.withdrawConfirm': 'Withdraw this delivery',
   'deliveries.withdrawn': 'The delivery no longer counts.',
   'deliveries.wasWithdrawn': 'withdrawn: {reason}',
+  'deliveries.damageTick': 'Something is damaged or missing',
+  'deliveries.damageWhat': 'What is damaged or missing? (optional)',
+  'deliveries.damageOnPaper': 'Write visible damage on the driver’s paper too, before you sign.',
+  'deliveries.damagePhoto': 'Photo of the damage, without people',
+  'deliveries.damageTake': 'Photograph the damage',
+  'deliveries.damageFound': 'Found on',
+  'deliveries.damageReport': 'Report damage',
+  'deliveries.damageSave': 'Send to the office',
+  'deliveries.damageLabel': 'Damage: {supplier}',
+  'deliveries.damageKept': 'Saved on this phone. The office gets it as soon as there is a signal.',
+  'deliveries.damaged': 'damaged or incomplete',
+  'damages.title': 'Damaged deliveries',
+  'damages.open': 'Letter to the carrier',
+  'damages.hint':
+    'Goods that arrived damaged or incomplete. When a carrier brought them, note visible damage on the transport document at delivery and write to the carrier at once: without that, the company may be unable to prove its claim, or may lose it.',
+  'damages.none': 'No damage was reported on a delivery.',
+  'damages.found': 'found on {date}',
+  'damages.whoFirst':
+    'Was it the supplier’s own lorry? Then this day does not apply. Choose who brought the goods.',
+  'damages.state.write': 'Write to the carrier at once, and to be careful by {by}.',
+  'damages.state.passed':
+    'The careful last day ({by}) has passed. The claim may still exist: write to the carrier now, tell the supplier, and ask for advice.',
+  'damages.state.own-lorry':
+    'The supplier’s own lorry: the days for a carrier do not apply. Tell the supplier now; its conditions may set a period.',
+  'damages.state.inspected':
+    'The carrier offered to inspect the goods at delivery. That can weaken a claim for hidden damage, so write at once and ask for advice.',
+  'damages.state.sent': 'Letter sent on {sent}; the careful last day was {by}.',
+  'damages.state.sent-late':
+    'Letter sent on {sent}, after the careful last day ({by}). It may still count. Tell the supplier too.',
+  'damages.broughtBy': 'Who brought the goods?',
+  'damages.broughtByHint': 'Look at the name on the transport document or the lorry.',
+  'damages.by.carrier': 'A carrier',
+  'damages.by.supplier': 'The supplier’s own lorry',
+  'damages.carrier': 'Carrier',
+  'damages.kind': 'What was wrong?',
+  'damages.kind.visible': 'Damage you could see, or goods missing',
+  'damages.kind.hidden': 'Damage or a shortage you could not see at delivery',
+  'damages.kind.delay': 'Arrived too late',
+  'damages.foundOn': 'Found on',
+  'damages.inspection': 'Did the driver offer to inspect the goods together?',
+  'damages.inspectionHint': 'It matters for damage you could not see.',
+  'damages.inspection.no': 'No, or not known',
+  'damages.inspection.yes': 'Yes',
+  'damages.sentOn': 'Letter sent on',
+  'damages.sentOnHint': 'Fill this in after you sent it.',
+  'damages.what': 'What is damaged or missing',
+  'damages.photo': 'Show the photo',
+  'damages.letter': 'Letter to the carrier',
+  'damages.letterHint':
+    'A draft: check it, add the photos and send it yourself, with proof that you sent it. Tell the supplier too.',
+  'damages.law':
+    'Transport by road, also inside Belgium, follows the CMR convention (Act of 15 July 2013, article 51): reservations at delivery for damage you could see; in writing within seven days, without Sundays and public holidays, for damage you could not see; in writing within 21 days for delay. For other transport, and to be careful, Flie counts the shorter days of the Economic Law Code, article X.47: two days for damage you could see and for loss, seven for the rest, weekends included. A claim lapses after one year, or six months for other transport inside Belgium. Who may claim when the supplier ordered the transport is not settled here. An AI review checked this text, no lawyer.',
+  'recycled.title': 'Recycled material on site',
+  'recycled.hint':
+    'The paper of each recycled load you marked, and the temporary layers that still lie there. To add one, open Purchases and choose “Recycled material” beside the delivery.',
+  'recycled.open': 'Recycled material',
+  'recycled.mark': 'Recycled or reused material',
+  'recycled.unmark': 'Not recycled material',
+  'recycled.none': 'No delivery is marked as recycled material.',
+  'recycled.summary': 'Loads without a paper: {papers}. Temporary layers still there: {layers}.',
+  'recycled.paper': 'Paper that came with it',
+  'recycled.paperHint':
+    'In Flanders: a raw-material declaration, or for certified recycled granulates a delivery note that says “met certificaat volgens het eenheidsreglement” or “In toelatingsperiode certificatie”. With a declaration, each user also signs a written agreement with its conditions (VLAREMA, article 2.4.2.6).',
+  'recycled.paper.delivery-note': 'Delivery note with certificate',
+  'recycled.paper.declaration': 'Raw-material declaration',
+  'recycled.reference': 'Number on the paper',
+  'recycled.usedFor': 'What it is used for',
+  'recycled.use.access': 'Road or hard standing for the site',
+  'recycled.use.foundation': 'Foundation or sub-base',
+  'recycled.use.fill': 'Filling an excavation',
+  'recycled.use.raise': 'Raising the ground',
+  'recycled.use.other': 'Something else',
+  'recycled.temporary': 'Is this a temporary layer?',
+  'recycled.temporaryHint': 'For example a road that is only there during the works.',
+  'recycled.temporary.no': 'No',
+  'recycled.temporary.yes': 'Yes',
+  'recycled.isTemporary': 'Temporary layer',
+  'recycled.place': 'Where it lies',
+  'recycled.laidOn': 'Laid on',
+  'recycled.acceptanceOn': 'Planned acceptance or end of the site',
+  'recycled.acceptanceHint': 'The Overview reminds you from 30 days before.',
+  'recycled.outcome': 'What became of the temporary layer',
+  'recycled.outcomeHint':
+    'Leave empty while it still lies there. In Brussels a temporary layer must be removed completely; using it again on the site is no exception.',
+  'recycled.outcome.removed': 'Taken away',
+  'recycled.outcome.reused': 'Used again on this site',
+  'recycled.outcomeOn': 'Since',
+  'recycled.done.removed': 'Taken away on {date}',
+  'recycled.done.reused': 'Used again on this site on {date}',
+  'recycled.note.noPaper': 'No paper noted for this load. Ask the supplier for it.',
+  'recycled.note.noPaperBrussels':
+    'No paper noted for this load. Flie knows no Brussels paper that is required before 13 August 2027; keep the delivery note.',
+  'recycled.note.checkUse':
+    'Raising ground or filling an excavation is only allowed when the raw-material declaration says so. Check whether the declaration allows this.',
+  'recycled.note.lying':
+    'Temporary layer still marked as lying there. Fill in the planned acceptance to be reminded.',
+  'recycled.note.lyingBy':
+    'Temporary layer still marked as lying there. Take it away before the acceptance planned on {date}, or note that it is used on this site.',
+  'recycled.note.lyingUntil':
+    'Temporary layer still marked as lying there. Take it away by {date}: the end of the site or three years after it was laid, whichever comes first.',
+  'recycled.note.lyingPassed':
+    'Temporary layer still marked as lying there, and {date} has passed. Note when it was taken away, or change the planned day.',
+  'recycled.note.noText':
+    'Flie has not read the Walloon rules about this, such as the decree of 14 June 2001 on the use of certain waste, so it names no rule here. Ask your supplier or the region.',
+  'recycled.note.noRegion': 'Record the region of this site first: the rules differ per region.',
+  'recycled.law':
+    'Based on VLAREMA, art. 5.3.3.5 (Flanders) and Brudalex, art. 4.8.1, § 5 (Brussels, where the temporary use must also be described in the application for the permit). Checked by an AI review, not by a lawyer. Sand and gravel from a quarry are outside these rules. In Flanders the material must also serve a construction purpose, stay visibly separate from the soil and be used only as listed in VLAREBO, article 171, unless its paper says otherwise.',
+  'damages.doc.to': 'To: {name}',
+  'damages.doc.subject':
+    'Reservation about the goods you delivered on {date} at {site}, sent by {supplier}',
+  'damages.doc.note': 'Delivery note: {number}',
+  'damages.doc.order': 'Our order: {reference}',
+  'damages.doc.items': 'Delivered:',
+  'damages.doc.visible':
+    'At delivery the goods were visibly damaged or incomplete. Found on {date}: {text}',
+  'damages.doc.hidden':
+    'On {date} we found damage or a shortage that could not be seen at delivery and that was there before it: {text}',
+  'damages.doc.delay': 'The goods arrived later than agreed: {text}',
+  'damages.doc.reserve':
+    'With this letter we make written reservations about these points (CMR convention, article 30, and Economic Law Code, article X.47). We hold you liable for the damage and keep all our rights.',
+  'damages.doc.inspect':
+    'You can come and inspect the goods. Please confirm this letter and tell us how you will settle the damage.',
+  'damages.doc.photo': 'Enclosed: photo of the damage.',
+  'damages.doc.sign': 'Name and signature',
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',
   'expenseReceipts.cardHint': 'Paid for parking, fuel or a small purchase? Photograph the receipt.',
@@ -8319,6 +8565,56 @@ export const pagesEn = {
     'Royal decree of 14 November 2011, art. 1bis. If you are sure the work will stop, the working day before is allowed too. The next working day skips Sundays, public holidays and the rest days in your calendar, as RVA leaflet E21 counts for economic reasons; sending on the first day itself is in time either way. No notice is needed for a worker already reported that month for a technical breakdown or economic reasons (Act of 3 July 1978, art. 50). The worker’s own employer makes the notice. Other staff and days with recorded time are left out. Not validated by a specialist.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
+  'uninvoiced.title': 'Work not invoiced yet',
+  'uninvoiced.hint':
+    'Finished work of all projects that no issued invoice bills. A draft does not count as an invoice.',
+  'uninvoiced.rule':
+    'An invoice goes out at the latest on the 15th of the month after the month of the work or delivery (royal decree no. 1 on VAT, article 4). Flie counts from the day it has recorded, the work date. When VAT is due on that work is for you or your accountant to judge. A royal decree of 18 December 2026 changes this decree; Flie does not take it into account yet. Another day can apply when VAT becomes due at another moment, or when you bill per statement: then the 15th after that period. Hours count from the Monday of their week, so the day shown can be a month early.',
+  'uninvoiced.from': 'Flie looks back to {day}.',
+  'uninvoiced.none': 'Flie found no finished work without an invoice.',
+  'uninvoiced.archived': 'Closed project',
+  'uninvoiced.make': 'Make an invoice',
+  'uninvoiced.makeNamed': 'Make an invoice for {project}',
+  'uninvoiced.kind.hours': 'Approved hours: {hours} h',
+  'uninvoiced.kind.work-orders': 'Accepted work orders: {count}',
+  'uninvoiced.kind.material': 'Booked material: {count} lines',
+  'uninvoiced.kind.maintenance': 'Maintenance contract periods that ended: {count}',
+  'uninvoiced.kind.extras': 'Extra work the customer approved: {count} lines',
+  'uninvoiced.kind.contract': 'Rest of the contract value',
+  'uninvoiced.contractNote': 'Flie does not know how much of it is finished.',
+  'uninvoiced.extrasNote':
+    'Counted from the day of approval. Flie does not know when the work was done.',
+  'uninvoiced.amount': '{amount} without VAT',
+  'uninvoiced.day': 'Work date {day}',
+  'uninvoiced.days': 'Work dates {from} to {to}',
+  'uninvoiced.week': 'Week of {day}',
+  'uninvoiced.weeks': 'Weeks of {from} to {to}',
+  'uninvoiced.by': 'Invoice at the latest on {day}',
+  'uninvoiced.late': 'Counted from the work date, the day to invoice by was {day}',
+  'uninvoiced.onDraft': 'On a draft invoice: {count}',
+  'uninvoiced.shared':
+    'Some weeks also have time on another project. Flie cannot split the approved hours, so they are listed with each of those projects.',
+  'uninvoiced.dismiss': 'Will not be invoiced',
+  'uninvoiced.dismissNamed': 'Will not be invoiced: {line}, {project}',
+  'uninvoiced.reason': 'Reason',
+  'uninvoiced.reasonHint': 'For example: included in the price, or our own mistake.',
+  'uninvoiced.through': 'For work up to and including',
+  'uninvoiced.throughHint':
+    'Leave empty if this also holds for later work of this kind on this project.',
+  'uninvoiced.save': 'Save the reason',
+  'uninvoiced.dismissed': 'Will not be invoiced: {reason}',
+  'uninvoiced.restore': 'Invoice it after all',
+  'uninvoiced.restoreNamed': 'Invoice it after all: {line}, {project}',
+  'uninvoiced.withoutProject':
+    'Accepted work orders on a site without a project: {count}. Flie cannot invoice those until the site has a project.',
+  'uninvoiced.orders': 'Delivered, no invoice from the supplier',
+  'uninvoiced.ordersHint':
+    'Orders with a delivery that no supplier invoice in Flie is linked to. Your supplier has the same last day to invoice by. When you owe the VAT yourself (reverse charge, as for work on buildings) and the invoice has not come by that day, you must make a document yourself by that same day (royal decree no. 1, article 9). Ask your accountant.',
+  'uninvoiced.delivered': 'Last delivery {day}',
+  'officeReminder.uninvoiced':
+    '{count} projects have finished work of an earlier month that is not invoiced yet.',
+  'officeReminder.uninvoiced.one':
+    '1 project has finished work of an earlier month that is not invoiced yet.',
   'invoices.hint':
     'Draft invoices and credit notes for your customers from approved hours, booked material, accepted work orders and quotation lines, and progress on the contract value. Flie prints them and exports a CSV for your accounting; it sends nothing.',
   'invoices.list': 'Invoices and credit notes',
@@ -10363,8 +10659,16 @@ export const pagesEn = {
   'officeReminder.overpaid.one': '1 customer’s invoice was paid too much',
   'officeReminder.supplier': '{count} supplier invoices are due this week or overdue',
   'officeReminder.supplier.one': '1 supplier invoice is due this week or overdue',
+  'officeReminder.unanswered': '{count} supplier invoices are neither approved nor contested',
+  'officeReminder.unanswered.one': '1 supplier invoice is neither approved nor contested',
   'officeReminder.inbox':
     'Nobody has looked for a week at the invoices waiting at the Peppol provider',
+  'officeReminder.damages.one': 'Damaged goods arrived: see by when to write to the carrier',
+  'officeReminder.damages':
+    'Damaged goods arrived in {count} deliveries: see by when to write to the carriers',
+  'officeReminder.layers.one': 'A temporary layer of recycled material: see by when it must go',
+  'officeReminder.layers':
+    '{count} temporary layers of recycled material: see by when they must go',
   'officeReminder.ask': '{count} quotations without an answer to ask about today',
   'officeReminder.ask.one': '1 quotation without an answer to ask about today',
   'officeReminder.claim': 'Bankruptcy: enter your claim by {day}',
@@ -10527,6 +10831,7 @@ export const pagesEn = {
   'toPay.group.later': 'Later',
   'toPay.group.no-day': 'Without a due day',
   'toPay.group.held': 'Only money you hold back',
+  'toPay.group.disputed': 'Only money in dispute',
   'toPay.group.credit': 'Credit notes to set off',
   'toPay.group.settled': 'Paid',
   'toPay.noDayHint':
@@ -10537,6 +10842,7 @@ export const pagesEn = {
   'toPay.obligation':
     'The last check reported a duty to withhold. Open “Before you pay” for the amounts.',
   'toPay.heldBack': 'You hold back {amount} of this until its release.',
+  'toPay.disputed': 'You contested {amount} of this; it is not in the total.',
   'toPay.openCredit':
     'Credit note {number} of this supplier still has {amount} to set off. Choose “Paid” under Supplier invoices to pay and link it before you pay the rest. Did the supplier pay it back? Record that there too.',
   'toPay.notApproved': 'Not approved against its order yet.',
@@ -13298,6 +13604,13 @@ export const pagesEn = {
   'choices.quotationValidDays.question': 'Days the price holds after you send a quotation',
   'choices.quotationValidDays.hint':
     'Flie fills in the last day when you send it, and the customer’s copy shows it. You can still change it per quotation. 0 (the default) fills in nothing.',
+  'choices.invoiceAnswerDays.title': 'Supplier invoices nobody answered',
+  'choices.invoiceAnswerDays.question':
+    'Days before Flie names an invoice that is neither approved nor contested',
+  'choices.invoiceAnswerDays.hint':
+    'Counted from the day the invoice was recorded in Flie, 0 to 90. The Overview and the weekly office e-mail then count it. 0 (the default) names none.',
+  'choices.invoiceAnswerDays.law':
+    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). This article gives no number of days, so your company chooses its own.',
   'choices.companySize.title': 'Size of your company',
   'choices.companySize.question': 'How large is your company for public contracts?',
   'choices.companySize.none': 'Not chosen',
@@ -13317,6 +13630,15 @@ export const pagesEn = {
   'choices.paymentHolds.law':
     'After such a letter you may not pay what you owe, and must declare it within fifteen days (Judicial Code, arts. 1451 and 1452). How long to keep it is your choice; ask your adviser.',
   'choices.paymentHolds.link': 'Open the letters',
+  'choices.productRecalls.title': 'Whom you told about a faulty product',
+  'choices.productRecalls.question':
+    'Do you want to note per site which customer you told, and when it was solved?',
+  'choices.productRecalls.on': 'Yes, encrypted',
+  'choices.productRecalls.what':
+    'The customer’s name, the product, the supplier, the day they were told, the day it was solved and your remark. Searching for a product works without this and stores nothing.',
+  'choices.productRecalls.law':
+    'No text found asks you to keep this list. It helps to show later whom you told.',
+  'choices.productRecalls.link': 'Open the page',
   'choices.inspectionVisits.title': 'Visits by an inspector',
   'choices.inspectionVisits.question':
     'Do you want to keep what an inspector asked, the letters and a stop order?',

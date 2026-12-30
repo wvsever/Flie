@@ -6490,6 +6490,69 @@ export const pagesFr: PageMessages = {
   'ready.a1.link': 'ONSS : travailler à l’étranger',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Achats',
+  'recalls.title': 'Produit défectueux ou rappelé',
+  'recalls.hint':
+    'Trouvez chaque chantier où un produit peut se trouver. Vous décidez quels chantiers sont vraiment concernés et vous avertissez vous-même les clients.',
+  'recalls.search': 'Rechercher',
+  'recalls.query': 'Produit, modèle ou numéro de série',
+  'recalls.queryHint':
+    'Flie trouve ce que quelqu’un a saisi : dans les commandes, les appareils installés, les appareils en entretien, les listes de produits des chantiers et le matériel des bons de travail.',
+  'recalls.find': 'Trouver les chantiers',
+  'recalls.found': 'Chantiers où {product} peut se trouver : {count}',
+  'recalls.howFar':
+    'Les achats terminés clôturés avant le {day} sont supprimés, et les appareils installés {years} ans après l’année de l’installation. Ce qui est plus ancien peut manquer ici.',
+  'recalls.truncated':
+    'Il y a plus de résultats que Flie ne peut en afficher. Cherchez avec plus de mots.',
+  'recalls.none':
+    'Aucun chantier trouvé avec ce nom. Essayez un autre mot, par exemple le modèle seul.',
+  'recalls.closedSite': 'Chantier clôturé',
+  'recalls.customer': 'Client : {name}',
+  'recalls.noCustomer': 'Client inconnu dans Flie',
+  'recalls.kind.order': 'Commande : {name}',
+  'recalls.kind.device': 'Appareil installé : {name}',
+  'recalls.kind.appliance': 'Appareil en entretien : {name}',
+  'recalls.kind.product': 'Sur la liste des produits : {name}',
+  'recalls.kind.material': 'Matériel sur un bon de travail : {name}',
+  'recalls.delivered': 'livré le {day}',
+  'recalls.ordered': 'commandé le {day}, aucune livraison notée',
+  'recalls.suppliedBy': 'fournisseur {name}',
+  'recalls.noSupplier': 'fournisseur inconnu',
+  'recalls.similar': 'Noms qui y ressemblent',
+  'recalls.similarHint': 'Pas comptés ci-dessus. Vérifiez s’il s’agit du même produit.',
+  'recalls.list': 'Liste des chantiers',
+  'recalls.showList': 'Liste à imprimer ou à copier',
+  'recalls.concerned': 'Ce chantier est concerné',
+  'recalls.concernedNamed': 'Ce chantier est concerné : {site}',
+  'recalls.told': 'Qui vous avez averti',
+  'recalls.off': 'Flie ne note pas qui vous avez averti. Un administrateur peut l’activer.',
+  'recalls.toldNone': 'Personne pour l’instant. Cherchez le produit et choisissez un chantier.',
+  'recalls.formFor': 'Chantier {site}',
+  'recalls.customerName': 'Client',
+  'recalls.product': 'Produit',
+  'recalls.supplier': 'Fournisseur',
+  'recalls.note': 'Quel est le problème et ce que le client doit faire',
+  'recalls.noteHint': 'Figure dans la lettre tel que vous l’écrivez.',
+  'recalls.toldOn': 'Client averti le',
+  'recalls.solvedOn': 'Résolu le',
+  'recalls.state.open': 'Pas encore averti',
+  'recalls.state.told': 'Averti le {day}',
+  'recalls.state.solved': 'Résolu le {day}',
+  'recalls.letter': 'Lettre',
+  'recalls.letterNamed': 'Lettre à {customer}',
+  'recalls.edit': 'Modifier',
+  'recalls.editNamed': 'Modifier {customer}',
+  'recalls.removeNamed': 'Supprimer {customer}',
+  'recalls.confirmRemove': 'Supprimer la ligne de {customer} ?',
+  'recalls.kept':
+    'Les lignes résolues sont supprimées {years} ans après l’année de la résolution. Les lignes ouvertes restent.',
+  'recalls.letter.subject': 'Concerne {product}, chantier {site}',
+  'recalls.letter.dear': 'Madame, Monsieur,',
+  'recalls.letter.fact':
+    'Nous avons appris que ce produit présente un défaut : {product}. Selon nos données, nous l’avons fourni ou installé à {site}.',
+  'recalls.letter.supplier': 'Il nous a été fourni par {name}.',
+  'recalls.letter.contact': 'Contactez-nous pour que nous puissions le vérifier avec vous.',
+  'recalls.law':
+    'Celui qui a fourni un produit défectueux et ne peut pas nommer le producteur (ou l’importateur, pour un produit venu de hors de l’UE) peut être responsable à sa place, sauf s’il nomme à temps son propre fournisseur : dans un délai raisonnable pour les produits mis sur le marché avant le 9 décembre 2026 (Code civil, article 6.44), dans le mois de la demande pour les suivants (directive (UE) 2024/2853, article 8 ; la Chambre a adopté la loi belge le 15 décembre 2026). Les consommateurs identifiables doivent être avertis directement d’un rappel pour raison de sécurité (règlement (UE) 2023/988, article 35). Un rappel écrit aux consommateurs a une forme fixe (article 36) : le titre « Rappel de produit pour des raisons de sécurité », le produit avec photo et numéros, le danger, l’arrêt immédiat de l’utilisation, les solutions et un point de contact gratuit. Cette lettre n’est pas cet avis : demandez-le à votre fournisseur et joignez-le. Un distributeur avertit aussi immédiatement le fabricant ou l’importateur et l’autorité (article 12). Il n’est pas établi ici que ces obligations vous incombent comme installateur : demandez à votre fournisseur ou à un avocat.',
   'purchases.intro':
     'Demandez du matériel, commandez-le et voyez ce qui est arrivé. Flie n’envoie rien au fournisseur.',
   'purchases.askTitle': 'Demander du matériel',
@@ -6595,6 +6658,7 @@ export const pagesFr: PageMessages = {
   'purchases.refused.too-many-requests': 'Vous avez 50 demandes ouvertes. Retirez-en d’abord.',
   'purchases.refused.too-many-deliveries': 'Cette commande a déjà 50 livraisons.',
   'purchases.refused.mutation-reused': 'Autre chose a déjà été envoyé à sa place. Réessayez.',
+  'purchases.refused.already-recorded': 'Le dégât de cette livraison est déjà signalé.',
   'purchases.refused.http-404': 'Vous n’étiez pas sur ce chantier ce jour-là, ou il n’existe plus.',
   'purchases.refused.other': 'C’est refusé. Vérifiez et réessayez.',
   'purchases.invoicesOpen': 'Factures pas encore approuvées',
@@ -6648,6 +6712,71 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.reason': 'Pourquoi l’approuvez-vous quand même ?',
   'invoiceOrder.reasonNeeded': 'Il y a une différence. Dites pourquoi vous l’approuvez quand même.',
   'invoiceOrder.approve': 'Approuver',
+  'contest.title': 'Contester une facture',
+  'contest.hint':
+    'Flie rédige la lettre à partir de la commande, des livraisons et de la facture. Vérifiez-la, adaptez-la et envoyez-la vous-même.',
+  'contest.start': 'Contester',
+  'contest.startNamed': 'Contester la facture {number}',
+  'contest.open': 'Ouvrir la lettre',
+  'contest.openNamed': 'Ouvrir la lettre sur la facture {number}',
+  'contest.amount': 'Montant contesté, TVA comprise',
+  'contest.amountHint':
+    'Au plus la facture entière. Jusqu’à la solution, cette partie n’est pas dans le total à payer.',
+  'contest.letter': 'Lettre au fournisseur',
+  'contest.letterHint':
+    'Indiquez les lignes que vous contestez et pourquoi. Flie garde le texte tel que vous l’enregistrez.',
+  'contest.again': 'La rédiger à nouveau à partir des chiffres',
+  'contest.sentOn': 'Envoyée le',
+  'contest.sentOnHint':
+    'Laissez vide tant que vous ne l’avez pas envoyée. Gardez la preuve de l’envoi.',
+  'contest.solvedOn': 'Réglé le',
+  'contest.solvedOnHint':
+    'Le jour où vous et le fournisseur êtes tombés d’accord. Une note de crédit imputée diminue aussi le montant contesté.',
+  'contest.remove': 'Supprimer cette réponse',
+  'contest.confirmRemove':
+    'Supprimer cette réponse et sa lettre ? La facture compte alors comme sans réponse.',
+  'contest.savedDraft':
+    'Enregistrée comme projet. Remplissez « Envoyée le » dès que vous l’avez envoyée.',
+  'contest.law':
+    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). Cet article ne donne pas de nombre de jours. Une autre règle en donne un : si une facture avec autoliquidation est erronée parce que vous ne déposez pas de déclarations TVA périodiques, contestez-le par écrit dans le mois de sa réception (arrêté royal n° 1, article 20). Les conditions du fournisseur peuvent prévoir un délai : lisez-les.',
+  'contest.state.draft': 'Cette lettre est un projet : aucun envoi n’est noté.',
+  'contest.state.sent': 'Contestée le {day}, pour {amount}.',
+  'contest.state.solved': 'Réglé le {day}. La lettre reste ici.',
+  'contest.state.approved':
+    'La facture a été approuvée depuis. La lettre reste ici, et plus rien n’est contesté.',
+  'contest.state.agreed':
+    'Le {day}, vous avez noté qu’il n’y a rien à contester. Une lettre enregistrée ici remplace cela.',
+  'contest.listTitle': 'Approuver ou contester des factures',
+  'contest.listHint':
+    'Les factures de fournisseurs qui attendent encore une réponse, et ce que vous avez répondu.',
+  'contest.days': 'Signalées ici après {days} jours sans approbation ni lettre.',
+  'contest.daysOff':
+    'Flie ne signale pas les factures en attente, car votre entreprise n’a pas choisi de nombre de jours.',
+  'contest.none': 'Aucune facture n’attend ici.',
+  'contest.part.waiting': 'En attente d’une réponse',
+  'contest.part.draft': 'Lettres pas encore envoyées',
+  'contest.part.contested': 'Contestées',
+  'contest.part.done': 'Avec réponse',
+  'contest.recorded': 'dans Flie depuis le {day}',
+  'contest.inDispute': '{amount} contestés',
+  'contest.contestedOn': 'contestée le {day}',
+  'contest.agreedOn': 'rien à contester, {day}',
+  'contest.solved': 'réglé le {day}',
+  'contest.agree': 'Rien à contester',
+  'contest.agreeNamed': 'Rien à contester sur la facture {number}',
+  'contest.doc.to': 'À : {name}',
+  'contest.doc.subject': 'Votre facture {number} du {date}, {amount} TVA comprise',
+  'contest.doc.part': 'Nous contestons cette facture en partie, pour {amount} TVA comprise :',
+  'contest.doc.whole': 'Nous contestons cette facture entière, {amount} TVA comprise :',
+  'contest.doc.tooMany': '{item} : {invoiced} facturés, {received} reçus. {quantity} en trop.',
+  'contest.doc.tooManyPriced':
+    '{item} : {invoiced} facturés, {received} reçus. {quantity} en trop, {amount} hors TVA.',
+  'contest.doc.price':
+    'La facture demande {amount} hors TVA de plus que les prix de notre commande.',
+  'contest.doc.rest': 'Nous acceptons le reste de la facture, {amount} TVA comprise.',
+  'contest.doc.ask':
+    'Merci de nous envoyer une note de crédit pour la partie contestée. Si vous n’êtes pas d’accord, envoyez-nous les documents qui le montrent.',
+  'contest.doc.sign': 'Nom et signature',
   'invoiceOrder.reopen': 'Retirer l’approbation',
   'invoiceOrder.clear': 'Détacher des commandes',
   'invoiceOrder.saved': 'Enregistré.',
@@ -6683,6 +6812,136 @@ export const pagesFr: PageMessages = {
   'deliveries.withdrawConfirm': 'Retirer cette livraison',
   'deliveries.withdrawn': 'La livraison ne compte plus.',
   'deliveries.wasWithdrawn': 'retirée : {reason}',
+  'deliveries.damageTick': 'Quelque chose est endommagé ou manque',
+  'deliveries.damageWhat': 'Qu’est-ce qui est endommagé ou manque ? (facultatif)',
+  'deliveries.damageOnPaper':
+    'Notez aussi le dégât visible sur le document du chauffeur, avant de signer.',
+  'deliveries.damagePhoto': 'Photo du dégât, sans personnes',
+  'deliveries.damageTake': 'Photographier le dégât',
+  'deliveries.damageFound': 'Découvert le',
+  'deliveries.damageReport': 'Signaler un dégât',
+  'deliveries.damageSave': 'Envoyer au bureau',
+  'deliveries.damageLabel': 'Dégât : {supplier}',
+  'deliveries.damageKept':
+    'Enregistré sur ce téléphone. Le bureau le reçoit dès qu’il y a du réseau.',
+  'deliveries.damaged': 'endommagé ou incomplet',
+  'damages.title': 'Livraisons endommagées',
+  'damages.open': 'Lettre au transporteur',
+  'damages.hint':
+    'Marchandises arrivées endommagées ou incomplètes. Si un transporteur les a apportées, notez le dégât visible sur le document de transport à la livraison et écrivez tout de suite au transporteur : sinon, l’entreprise risque de ne pas pouvoir prouver son recours, ou de le perdre.',
+  'damages.none': 'Aucun dégât n’a été signalé sur une livraison.',
+  'damages.found': 'découvert le {date}',
+  'damages.whoFirst':
+    'C’était le camion du fournisseur lui-même ? Alors ce jour ne s’applique pas. Choisissez qui a apporté les marchandises.',
+  'damages.state.write':
+    'Écrivez tout de suite au transporteur et, par prudence, au plus tard le {by}.',
+  'damages.state.passed':
+    'Le dernier jour, calculé avec prudence ({by}), est passé. Le recours peut encore exister : écrivez maintenant au transporteur, prévenez le fournisseur et demandez conseil.',
+  'damages.state.own-lorry':
+    'Le camion du fournisseur lui-même : les jours prévus pour un transporteur ne s’appliquent pas. Prévenez le fournisseur maintenant ; ses conditions peuvent fixer un délai.',
+  'damages.state.inspected':
+    'Le transporteur a proposé d’examiner les marchandises à la livraison. Cela peut affaiblir un recours pour un dégât caché : écrivez donc tout de suite et demandez conseil.',
+  'damages.state.sent':
+    'Lettre envoyée le {sent} ; le dernier jour, calculé avec prudence, était le {by}.',
+  'damages.state.sent-late':
+    'Lettre envoyée le {sent}, après le dernier jour calculé avec prudence ({by}). Elle peut encore compter. Prévenez aussi le fournisseur.',
+  'damages.broughtBy': 'Qui a apporté les marchandises ?',
+  'damages.broughtByHint': 'Regardez le nom sur le document de transport ou le camion.',
+  'damages.by.carrier': 'Un transporteur',
+  'damages.by.supplier': 'Le camion du fournisseur lui-même',
+  'damages.carrier': 'Transporteur',
+  'damages.kind': 'Quel était le problème ?',
+  'damages.kind.visible': 'Dégât visible ou marchandises manquantes',
+  'damages.kind.hidden': 'Dégât ou manque invisible à la livraison',
+  'damages.kind.delay': 'Arrivé en retard',
+  'damages.foundOn': 'Découvert le',
+  'damages.inspection': 'Le chauffeur a-t-il proposé d’examiner ensemble les marchandises ?',
+  'damages.inspectionHint': 'Cela compte pour un dégât invisible.',
+  'damages.inspection.no': 'Non, ou inconnu',
+  'damages.inspection.yes': 'Oui',
+  'damages.sentOn': 'Lettre envoyée le',
+  'damages.sentOnHint': 'À remplir après l’envoi.',
+  'damages.what': 'Ce qui est endommagé ou manque',
+  'damages.photo': 'Afficher la photo',
+  'damages.letter': 'Lettre au transporteur',
+  'damages.letterHint':
+    'Un projet : vérifiez-le, joignez les photos et envoyez-le vous-même, avec une preuve d’envoi. Prévenez aussi le fournisseur.',
+  'damages.law':
+    'Le transport par route, même à l’intérieur de la Belgique, suit la convention CMR (loi du 15 juillet 2013, article 51) : réserves à la livraison pour un dégât visible ; par écrit dans les sept jours, dimanches et jours fériés non compris, pour un dégât invisible ; par écrit dans les 21 jours pour un retard. Pour les autres transports, et par prudence, Flie compte les jours plus courts du Code de droit économique, article X.47 : deux jours pour un dégât visible et une perte, sept pour le reste, week-ends compris. Le recours se prescrit par un an, ou par six mois pour un autre transport à l’intérieur de la Belgique. Qui a le recours quand le fournisseur a commandé le transport n’est pas tranché ici. Une revue IA a vérifié ce texte, pas un juriste.',
+  'recycled.title': 'Matériaux recyclés sur chantier',
+  'recycled.hint':
+    'Le document de chaque livraison recyclée que vous avez marquée, et les couches temporaires encore en place. Pour en ajouter une, ouvrez Achats et choisissez « Matériaux recyclés » à côté de la livraison.',
+  'recycled.open': 'Matériaux recyclés',
+  'recycled.mark': 'Matériau recyclé ou réutilisé',
+  'recycled.unmark': 'Pas un matériau recyclé',
+  'recycled.none': 'Aucune livraison n’est marquée comme matériau recyclé.',
+  'recycled.summary':
+    'Livraisons sans document : {papers}. Couches temporaires encore en place : {layers}.',
+  'recycled.paper': 'Document reçu avec la livraison',
+  'recycled.paperHint':
+    'En Flandre : une déclaration de matière première (grondstofverklaring) ou, pour des granulats recyclés certifiés, un bon de livraison avec la mention « met certificaat volgens het eenheidsreglement » ou « In toelatingsperiode certificatie ». Avec une déclaration, chaque utilisateur signe aussi un accord écrit reprenant les conditions (VLAREMA, article 2.4.2.6).',
+  'recycled.paper.delivery-note': 'Bon de livraison avec certificat',
+  'recycled.paper.declaration': 'Déclaration de matière première',
+  'recycled.reference': 'Numéro du document',
+  'recycled.usedFor': 'Utilisation',
+  'recycled.use.access': 'Voie d’accès ou plateforme de chantier',
+  'recycled.use.foundation': 'Fondation ou sous-fondation',
+  'recycled.use.fill': 'Remblayer une fouille',
+  'recycled.use.raise': 'Rehausser le terrain',
+  'recycled.use.other': 'Autre chose',
+  'recycled.temporary': 'Est-ce une couche temporaire ?',
+  'recycled.temporaryHint': 'Par exemple une voie qui ne sert que pendant les travaux.',
+  'recycled.temporary.no': 'Non',
+  'recycled.temporary.yes': 'Oui',
+  'recycled.isTemporary': 'Couche temporaire',
+  'recycled.place': 'Emplacement',
+  'recycled.laidOn': 'Posé le',
+  'recycled.acceptanceOn': 'Réception prévue ou fin du chantier',
+  'recycled.acceptanceHint': 'L’aperçu vous le rappelle à partir de 30 jours avant.',
+  'recycled.outcome': 'Ce que la couche temporaire est devenue',
+  'recycled.outcomeHint':
+    'Laissez vide tant qu’elle est en place. À Bruxelles, une couche temporaire doit être entièrement enlevée ; la réutiliser sur le chantier n’est pas une exception.',
+  'recycled.outcome.removed': 'Enlevée',
+  'recycled.outcome.reused': 'Réutilisée sur ce chantier',
+  'recycled.outcomeOn': 'Depuis le',
+  'recycled.done.removed': 'Enlevée le {date}',
+  'recycled.done.reused': 'Réutilisée sur ce chantier le {date}',
+  'recycled.note.noPaper': 'Aucun document noté pour cette livraison. Demandez-le au fournisseur.',
+  'recycled.note.noPaperBrussels':
+    'Aucun document noté pour cette livraison. Flie ne connaît pas de document bruxellois obligatoire avant le 13 août 2027 ; gardez le bon de livraison.',
+  'recycled.note.checkUse':
+    'Rehausser un terrain ou remblayer une fouille n’est permis que si la déclaration de matière première le prévoit. Vérifiez si la déclaration le permet.',
+  'recycled.note.lying':
+    'Couche temporaire encore notée comme en place. Indiquez la réception prévue pour recevoir un rappel.',
+  'recycled.note.lyingBy':
+    'Couche temporaire encore notée comme en place. Enlevez-la avant la réception prévue le {date}, ou notez qu’elle est utilisée sur ce chantier.',
+  'recycled.note.lyingUntil':
+    'Couche temporaire encore notée comme en place. Enlevez-la au plus tard le {date} : la fin du chantier ou trois ans après la pose, selon ce qui arrive en premier.',
+  'recycled.note.lyingPassed':
+    'Couche temporaire encore notée comme en place, et le {date} est passé. Notez quand elle a été enlevée, ou modifiez le jour prévu.',
+  'recycled.note.noText':
+    'Flie n’a pas encore lu les règles wallonnes à ce sujet, comme l’arrêté du 14 juin 2001 favorisant la valorisation de certains déchets, et n’indique donc aucune règle ici. Demandez à votre fournisseur ou à la Région.',
+  'recycled.note.noRegion':
+    'Indiquez d’abord la région de ce chantier : les règles diffèrent selon la région.',
+  'recycled.law':
+    'Basé sur le VLAREMA, art. 5.3.3.5 (Flandre) et le Brudalex, art. 4.8.1, § 5 (Bruxelles, où l’usage temporaire doit aussi être décrit dans la demande de permis). Vérifié par une revue IA, pas par un juriste. Le sable et le gravier de carrière ne relèvent pas de ces règles. En Flandre, le matériau doit aussi avoir une fonction de construction, rester visiblement distinct du sol et ne servir qu’aux usages du VLAREBO, article 171, sauf si son document prévoit autre chose.',
+  'damages.doc.to': 'À : {name}',
+  'damages.doc.subject':
+    'Réserve concernant les marchandises que vous avez livrées le {date} à {site}, expédiées par {supplier}',
+  'damages.doc.note': 'Bon de livraison : {number}',
+  'damages.doc.order': 'Notre commande : {reference}',
+  'damages.doc.items': 'Livré :',
+  'damages.doc.visible':
+    'À la livraison, les marchandises étaient visiblement endommagées ou incomplètes. Constaté le {date} : {text}',
+  'damages.doc.hidden':
+    'Le {date}, nous avons constaté un dégât ou un manque invisible à la livraison et qui existait avant celle-ci : {text}',
+  'damages.doc.delay': 'Les marchandises sont arrivées plus tard que convenu : {text}',
+  'damages.doc.reserve':
+    'Par la présente, nous formulons par écrit des réserves sur ces points (convention CMR, article 30, et Code de droit économique, article X.47). Nous vous tenons responsables du dommage et réservons tous nos droits.',
+  'damages.doc.inspect':
+    'Vous pouvez venir examiner les marchandises. Veuillez confirmer cette lettre et nous dire comment vous réglerez le dommage.',
+  'damages.doc.photo': 'Annexe : photo du dégât.',
+  'damages.doc.sign': 'Nom et signature',
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
   'expenseReceipts.cardHint':
@@ -8561,6 +8820,57 @@ export const pagesFr: PageMessages = {
     'Arrêté royal du 14 novembre 2011, art. 1bis. Si vous êtes certain que le travail s’arrêtera, le jour ouvrable précédent est aussi permis. Le jour ouvrable suivant saute les dimanches, les jours fériés et les jours de repos de votre calendrier, comme la feuille info E21 de l’ONEM compte pour les causes économiques ; le premier jour même, vous êtes à temps dans tous les cas. Aucune communication n’est nécessaire pour un ouvrier déjà signalé ce mois-là pour accident technique ou causes économiques (loi du 3 juillet 1978, art. 50). C’est l’employeur de l’ouvrier qui fait la communication. Le personnel autre qu’ouvrier et les jours avec du temps enregistré ne sont pas repris. Non validé par un spécialiste.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
+  'uninvoiced.title': 'Travail pas encore facturé',
+  'uninvoiced.hint':
+    'Travail terminé de tous les projets qui ne figure sur aucune facture émise. Un brouillon ne compte pas comme facture.',
+  'uninvoiced.rule':
+    'Une facture part au plus tard le 15 du mois qui suit celui du travail ou de la livraison (arrêté royal n° 1 sur la TVA, article 4). Flie compte à partir du jour qu’il connaît, la date du travail. C’est à vous ou à votre comptable de juger quand la TVA est due sur ce travail. Un arrêté royal du 18 décembre 2026 modifie cet arrêté ; Flie n’en tient pas encore compte. Un autre jour peut s’appliquer si la TVA devient due à un autre moment, ou si vous facturez par décompte : alors le 15 après cette période. Les heures comptent à partir du lundi de leur semaine ; le jour affiché peut donc être un mois trop tôt.',
+  'uninvoiced.from': 'Flie remonte jusqu’au {day}.',
+  'uninvoiced.none': 'Flie n’a trouvé aucun travail terminé sans facture.',
+  'uninvoiced.archived': 'Projet clôturé',
+  'uninvoiced.make': 'Faire une facture',
+  'uninvoiced.makeNamed': 'Faire une facture pour {project}',
+  'uninvoiced.kind.hours': 'Heures approuvées : {hours} h',
+  'uninvoiced.kind.work-orders': 'Bons de travail acceptés : {count}',
+  'uninvoiced.kind.material': 'Matériel imputé : {count} lignes',
+  'uninvoiced.kind.maintenance': 'Périodes écoulées de contrats d’entretien : {count}',
+  'uninvoiced.kind.extras': 'Travaux supplémentaires approuvés par le client : {count} lignes',
+  'uninvoiced.kind.contract': 'Reste de la valeur du contrat',
+  'uninvoiced.contractNote': 'Flie ne sait pas quelle part est terminée.',
+  'uninvoiced.extrasNote':
+    'Compté à partir du jour de l’approbation. Flie ne sait pas quand le travail a été fait.',
+  'uninvoiced.amount': '{amount} hors TVA',
+  'uninvoiced.day': 'Date du travail {day}',
+  'uninvoiced.days': 'Dates du travail du {from} au {to}',
+  'uninvoiced.week': 'Semaine du {day}',
+  'uninvoiced.weeks': 'Semaines du {from} au {to}',
+  'uninvoiced.by': 'Facturez au plus tard le {day}',
+  'uninvoiced.late':
+    'Compté à partir de la date du travail, le dernier jour pour facturer était le {day}',
+  'uninvoiced.onDraft': 'Sur une facture en brouillon : {count}',
+  'uninvoiced.shared':
+    'Certaines semaines comptent aussi du temps sur un autre projet. Flie ne peut pas répartir les heures approuvées et les affiche donc pour chacun de ces projets.',
+  'uninvoiced.dismiss': 'Ne sera pas facturé',
+  'uninvoiced.dismissNamed': 'Ne sera pas facturé : {line}, {project}',
+  'uninvoiced.reason': 'Raison',
+  'uninvoiced.reasonHint': 'Par exemple : compris dans le prix, ou notre propre erreur.',
+  'uninvoiced.through': 'Pour le travail jusqu’au (inclus)',
+  'uninvoiced.throughHint':
+    'Laissez vide si cela vaut aussi pour le travail ultérieur de ce type sur ce projet.',
+  'uninvoiced.save': 'Enregistrer la raison',
+  'uninvoiced.dismissed': 'Ne sera pas facturé : {reason}',
+  'uninvoiced.restore': 'Facturer quand même',
+  'uninvoiced.restoreNamed': 'Facturer quand même : {line}, {project}',
+  'uninvoiced.withoutProject':
+    'Bons de travail acceptés sur un chantier sans projet : {count}. Flie ne peut les facturer que lorsque le chantier a un projet.',
+  'uninvoiced.orders': 'Livré, sans facture du fournisseur',
+  'uninvoiced.ordersHint':
+    'Commandes livrées auxquelles aucune facture de fournisseur n’est liée dans Flie. Votre fournisseur a le même dernier jour pour facturer. Si vous devez vous-même la TVA (autoliquidation, comme pour des travaux immobiliers) et que la facture n’est pas arrivée ce jour-là, vous devez établir vous-même un document au plus tard ce même jour (arrêté royal n° 1, article 9). Demandez à votre comptable.',
+  'uninvoiced.delivered': 'Dernière livraison le {day}',
+  'officeReminder.uninvoiced':
+    '{count} projets ont du travail terminé d’un mois précédent qui n’est pas encore facturé.',
+  'officeReminder.uninvoiced.one':
+    '1 projet a du travail terminé d’un mois précédent qui n’est pas encore facturé.',
   'invoices.hint':
     'Préparez des factures et des notes de crédit pour vos clients à partir des heures approuvées, du matériel enregistré, des bons de travail et lignes de devis acceptés, et de l’avancement sur la valeur du contrat. Flie les imprime et exporte un CSV pour votre comptabilité ; il n’envoie rien.',
   'invoices.list': 'Factures et notes de crédit',
@@ -10657,8 +10967,19 @@ export const pagesFr: PageMessages = {
   'officeReminder.supplier':
     '{count} factures fournisseurs sont à payer cette semaine ou en retard',
   'officeReminder.supplier.one': '1 facture fournisseur est à payer cette semaine ou en retard',
+  'officeReminder.unanswered':
+    '{count} factures de fournisseurs ne sont ni approuvées ni contestées',
+  'officeReminder.unanswered.one': '1 facture de fournisseur n’est ni approuvée ni contestée',
   'officeReminder.inbox':
     'Personne n’a consulté depuis une semaine les factures en attente chez le prestataire Peppol',
+  'officeReminder.damages.one':
+    'Des marchandises endommagées sont arrivées : voyez jusqu’à quand écrire au transporteur',
+  'officeReminder.damages':
+    'Marchandises endommagées dans {count} livraisons : voyez jusqu’à quand écrire aux transporteurs',
+  'officeReminder.layers.one':
+    'Une couche temporaire de matériaux recyclés : voyez pour quand l’enlever',
+  'officeReminder.layers':
+    '{count} couches temporaires de matériaux recyclés : voyez pour quand les enlever',
   'officeReminder.ask': '{count} devis sans réponse à relancer aujourd’hui',
   'officeReminder.ask.one': '1 devis sans réponse à relancer aujourd’hui',
   'officeReminder.claim': 'Faillite : déclarez votre créance au plus tard le {day}',
@@ -10823,6 +11144,7 @@ export const pagesFr: PageMessages = {
   'toPay.group.later': 'Plus tard',
   'toPay.group.no-day': 'Sans échéance',
   'toPay.group.held': 'Uniquement de l’argent que vous retenez',
+  'toPay.group.disputed': 'Uniquement de l’argent contesté',
   'toPay.group.credit': 'Notes de crédit à imputer',
   'toPay.group.settled': 'Payées',
   'toPay.noDayHint':
@@ -10833,6 +11155,7 @@ export const pagesFr: PageMessages = {
   'toPay.obligation':
     'Le dernier contrôle signalait une obligation de retenue. Ouvrez « Avant de payer » pour les montants.',
   'toPay.heldBack': 'Vous retenez {amount} de ce montant jusqu’à la libération.',
+  'toPay.disputed': 'Vous avez contesté {amount} de ce montant ; il n’est pas dans le total.',
   'toPay.openCredit':
     'La note de crédit {number} de ce fournisseur a encore {amount} à déduire. Choisissez « Payée » sous Factures fournisseurs à payer et liez-la avant de payer le reste. Le fournisseur l’a remboursée ? Notez-le aussi là.',
   'toPay.notApproved': 'Pas encore approuvée par rapport à la commande.',
@@ -13668,6 +13991,13 @@ export const pagesFr: PageMessages = {
     'Nombre de jours pendant lesquels le prix reste valable après l’envoi d’un devis',
   'choices.quotationValidDays.hint':
     'Flie remplit le dernier jour quand vous envoyez le devis, et l’exemplaire du client l’indique. Vous pouvez encore le modifier pour chaque devis. 0 (la valeur par défaut) ne remplit rien.',
+  'choices.invoiceAnswerDays.title': 'Factures de fournisseurs sans réponse',
+  'choices.invoiceAnswerDays.question':
+    'Nombre de jours avant que Flie signale une facture ni approuvée ni contestée',
+  'choices.invoiceAnswerDays.hint':
+    'Comptés à partir du jour où la facture a été encodée dans Flie, de 0 à 90. L’Aperçu et l’e-mail hebdomadaire du bureau la comptent alors. 0 (la valeur par défaut) n’en signale aucune.',
+  'choices.invoiceAnswerDays.law':
+    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). Cet article ne donne pas de nombre de jours ; votre entreprise choisit donc le sien.',
   'choices.companySize.title': 'Taille de votre entreprise',
   'choices.companySize.question':
     'Quelle est la taille de votre entreprise pour les marchés publics ?',
@@ -13689,6 +14019,15 @@ export const pagesFr: PageMessages = {
   'choices.paymentHolds.law':
     'Après une telle lettre, vous ne pouvez plus payer ce que vous devez et devez le déclarer dans les quinze jours (Code judiciaire, art. 1451 et 1452). La durée de conservation est votre choix ; demandez à votre conseiller.',
   'choices.paymentHolds.link': 'Ouvrir les lettres',
+  'choices.productRecalls.title': 'Qui vous avez averti d’un produit défectueux',
+  'choices.productRecalls.question':
+    'Voulez-vous noter par chantier quel client vous avez averti et quand c’était résolu ?',
+  'choices.productRecalls.on': 'Oui, chiffré',
+  'choices.productRecalls.what':
+    'Le nom du client, le produit, le fournisseur, le jour de l’avertissement, le jour de la résolution et votre remarque. La recherche d’un produit fonctionne sans cela et ne conserve rien.',
+  'choices.productRecalls.law':
+    'Aucun texte trouvé ne vous demande de tenir cette liste. Elle aide à montrer plus tard qui vous avez averti.',
+  'choices.productRecalls.link': 'Ouvrir la page',
   'choices.inspectionVisits.title': 'Visites d’un inspecteur',
   'choices.inspectionVisits.question':
     'Voulez-vous suivre ce qu’un inspecteur a demandé, les lettres et un ordre d’arrêt ?',

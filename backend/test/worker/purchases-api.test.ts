@@ -1,6 +1,8 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
+import { D1PrivacyStore } from '../../src/worker/adapters/d1-privacy-store';
+import { D1PurchaseStore } from '../../src/worker/adapters/d1-purchase-store';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
@@ -538,5 +540,181 @@ describe('keeping and erasing', () => {
       { note: null, hasImage: false, lines: [{ orderLine: 1, quantityThousandths: 8000 }] },
     ]);
     expect(after?.deliveries[0]?.recordedByName).not.toContain('Former Member');
+  });
+});
+
+// BC116, ADR 0225.
+describe('damage on a delivery', () => {
+  const report = (
+    cookie: string,
+    deliveryId: string,
+    fields: Fields = {},
+    image: Uint8Array | null = JPEG,
+    envOverrides = {},
+  ): Promise<Response> => {
+    const path = `/api/v1/purchase-deliveries/${deliveryId}/damage`;
+    const body = { id: crypto.randomUUID(), foundOn: today(), note: 'Broken pane', ...fields };
+    if (image === null) return call(path, { method: 'POST', cookie, body, env: envOverrides });
+    const form = new FormData();
+    form.set('receipt', JSON.stringify(body));
+    form.set('image', new Blob([image], { type: 'image/jpeg' }), 'damage.jpg');
+    return call(path, { method: 'POST', cookie, body: form, env: envOverrides });
+  };
+  const listed = async (cookie = admin): Promise<Record<string, unknown>[]> =>
+    (
+      await json<{ records: Record<string, unknown>[] }>(
+        await call('/api/v1/delivery-damages', { cookie }),
+      )
+    ).records;
+  async function delivered(cookie = robin): Promise<{ orderId: string; id: string }> {
+    const placed = await order();
+    const fields = eight();
+    expect((await deliver(cookie, placed.id, fields, null)).status).toBe(201);
+    return { orderId: placed.id, id: String(fields['id']) };
+  }
+  const waiting = async (): Promise<number> =>
+    (
+      await json<{ damagesToReport: number }>(
+        await call('/api/v1/office-reminders', { cookie: admin }),
+      )
+    ).damagesToReport;
+
+  it('is reported once by the worker, with a photo, and the office fills in the rest', async () => {
+    const { id } = await delivered();
+    const mutation = { id: crypto.randomUUID() };
+    expect((await report(robin, id, mutation)).status).toBe(201);
+    expect((await report(robin, id, mutation)).status).toBe(200);
+    expect(await reasonOf(await report(robin, id, { note: 'Other' }))).toEqual([
+      409,
+      'already-recorded',
+    ]);
+    const [line] = await listed();
+    expect(line).toMatchObject({
+      id,
+      kind: 'visible',
+      foundOn: today(),
+      note: 'Broken pane',
+      broughtBy: null,
+      hasImage: true,
+      items: [{ item: 'Cement (demo)', quantityThousandths: 8000, unit: 'bag' }],
+    });
+    expect(JSON.stringify(line)).not.toContain('645');
+    const image = await call(`/api/v1/purchase-deliveries/${id}/damage-image`, { cookie: robin });
+    expect(new Uint8Array(await image.arrayBuffer())).toEqual(JPEG);
+    expect(await waiting()).toBe(1);
+
+    const put = (cookie: string, fields: Fields): Promise<Response> =>
+      call(`/api/v1/delivery-damages/${id}`, {
+        method: 'PUT',
+        cookie,
+        body: {
+          kind: 'hidden',
+          foundOn: today(),
+          note: 'Pane 2',
+          broughtBy: 'carrier',
+          carrierName: 'Example Transport (demo)',
+          inspectionOffered: true,
+          sentOn: today(),
+          version: 1,
+          ...fields,
+        },
+      });
+    expect((await put(sam, {})).status).toBe(403);
+    expect((await put(admin, { sentOn: '2020-01-01' })).status).toBe(422);
+    expect((await put(admin, {})).status).toBe(200);
+    expect(await reasonOf(await put(admin, {}))).toEqual([409, 'stale-version']);
+    expect((await listed())[0]).toMatchObject({
+      kind: 'hidden',
+      inspectionOffered: true,
+      carrierName: 'Example Transport (demo)',
+      sentOn: today(),
+      version: 2,
+    });
+    expect(await waiting()).toBe(0);
+    const audit = await env.DB.prepare(
+      "SELECT action, metadata FROM audit_events WHERE action LIKE '%damage%' ORDER BY action",
+    ).all();
+    expect(audit.results).toEqual([
+      { action: 'purchase-delivery.damage-changed', metadata: '{}' },
+      { action: 'purchase-delivery.damage-reported', metadata: '{}' },
+    ]);
+  });
+
+  it('is for whoever may see the delivery; the list is the administrator’s', async () => {
+    const { id } = await delivered();
+    expect((await report(lee, id)).status).toBe(404);
+    expect((await report(alex, id)).status).toBe(404);
+    expect((await report(robin, id, { foundOn: '2020-01-01' })).status).toBe(422);
+    expect((await report(sam, id, {}, null)).status).toBe(201);
+    expect((await call('/api/v1/delivery-damages', { cookie: sam })).status).toBe(403);
+    expect((await call('/api/v1/delivery-damages', { cookie: robin })).status).toBe(403);
+    // Reported by somebody else: the worker cannot take it back, the office can.
+    const remove = (cookie: string): Promise<Response> =>
+      call(`/api/v1/purchase-deliveries/${id}/damage`, { method: 'DELETE', cookie });
+    expect((await remove(robin)).status).toBe(403);
+    expect((await remove(sam)).status).toBe(200);
+    expect(await listed()).toEqual([]);
+    expect((await remove(sam)).status).toBe(404);
+  });
+
+  it('is refused with a photo on a demo, and counts in the storage budget', async () => {
+    const { id } = await delivered();
+    expect(
+      (await report(robin, id, {}, JPEG, { DEMO_MODE: 'public-demo', DEV_SIGN_IN: undefined }))
+        .status,
+    ).toBe(403);
+    expect((await report(robin, id)).status).toBe(201);
+    const usage = await env.DB.prepare('SELECT size_bytes AS n FROM delivery_damages').first();
+    expect(usage).toEqual({ n: JPEG.byteLength });
+  });
+
+  it('goes with its photo when the order goes, and the note and photo when the person goes', async () => {
+    const { id, orderId } = await delivered();
+    expect((await report(robin, id)).status).toBe(201);
+    const key = await env.DB.prepare('SELECT object_key FROM delivery_damages').first<string>(
+      'object_key',
+    );
+    const store = new D1PurchaseStore(env.DB);
+    await env.DB.prepare(
+      "UPDATE purchase_orders SET state = 'closed', closed_at = '2020-01-01T00:00:00Z', closed_by = ordered_by WHERE id = ?",
+    )
+      .bind(orderId)
+      .run();
+    const due = await store.maintenanceDue('2021-01-01', '2020-01-01', 10);
+    expect(due.orders).toEqual([{ id: orderId, objectKeys: [key] }]);
+    const privacy = new D1PrivacyStore(env.DB);
+    const reporter = await env.DB.prepare('SELECT reported_by AS u FROM delivery_damages').first<{
+      u: string;
+    }>();
+    expect((await privacy.uploadedPhotos(reporter?.u ?? '')).map((file) => file.objectKey)).toEqual(
+      [key],
+    );
+    await store.deleteOrders([orderId]);
+    expect(await env.DB.prepare('SELECT count(*) AS n FROM delivery_damages').first()).toEqual({
+      n: 0,
+    });
+  });
+
+  it('leaves no note or photo of a person who was erased', async () => {
+    const former = 'c1d2e3f4-0000-4000-8000-0000000000a4';
+    const at = '2026-01-05T08:00:00Z';
+    const { id } = await delivered();
+    expect((await report(robin, id)).status).toBe(201);
+    const key = await env.DB.prepare('SELECT object_key FROM delivery_damages').first<string>(
+      'object_key',
+    );
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO users (id, display_name, role, status, created_at, updated_at) VALUES (?, 'Former Two (demo)', 'supervisor', 'deactivated', ?, ?)",
+      ).bind(former, at, at),
+      env.DB.prepare('UPDATE delivery_damages SET reported_by = ?').bind(former),
+    ]);
+    const erased = await post(admin, '/privacy/erase', {
+      userId: former,
+      confirmName: 'Former Two (demo)',
+    });
+    expect(erased.status, await erased.clone().text()).toBe(200);
+    expect(await env.FILES.head(key ?? '')).toBeNull();
+    expect((await listed())[0]).toMatchObject({ id, note: null, hasImage: false });
   });
 });

@@ -13,6 +13,8 @@ export default [
   },
   // Every issued document of a year, in the order of its numbers (BC10, ADR 0068).
   { path: 'register', loadComponent: () => import('./invoice-register') },
+  // Finished work and deliveries without an invoice (BC96, ADR 0227).
+  { path: 'uninvoiced', loadComponent: () => import('./uninvoiced-work') },
   {
     path: 'price-revision',
     loadComponent: () => import('./price-revision').then((m) => m.PriceRevisionPage),

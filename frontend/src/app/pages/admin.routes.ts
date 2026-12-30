@@ -143,6 +143,7 @@ export const ADMIN_ROUTES: Routes = [
   // What each vehicle costs per year (BC45, ADR 0215).
   // Finished works kept as references (BC114, ADR 0224).
   { path: 'references', loadComponent: () => import('./project-references') },
+  { path: 'delivery-damages', loadComponent: () => import('./delivery-damages') },
   { path: 'vehicle-costs', loadComponent: () => import('./vehicle-costs') },
   // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
   {
@@ -167,6 +168,9 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
   // Creditors' claims on what the company owes, a company choice (BC82, ADR 0158).
+  // Where a faulty product is, and whom the company told (BC106, ADR 0228).
+  { path: 'recycled-loads', loadComponent: () => import('./recycled-loads') },
+  { path: 'product-recalls', loadComponent: () => import('./product-recalls') },
   {
     path: 'payment-holds',
     loadComponent: () => import('./payment-holds').then((m) => m.PaymentHoldsPage),
@@ -205,6 +209,15 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'withholding-checks/supplier-invoices/bank-file',
     loadComponent: () => import('./supplier-bank-file').then((m) => m.SupplierBankFile),
+  },
+  // Which of them to approve or contest, and the letter (BC124, ADR 0226).
+  {
+    path: 'withholding-checks/supplier-invoices/answers',
+    loadComponent: () => import('./invoice-answers'),
+  },
+  {
+    path: 'withholding-checks/supplier-invoices/:id/contest',
+    loadComponent: () => import('./invoice-contest'),
   },
   // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
   {

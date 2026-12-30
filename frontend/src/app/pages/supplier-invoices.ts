@@ -30,7 +30,7 @@ import {
   type SupplierInvoiceFile,
 } from './supplier-invoice-file';
 import { readCompanyNumber, type WithholdingListing } from './withholding-check-rules';
-import { proposedCents, type ToPay } from './supplier-to-pay-rules';
+import { payNowCents, type ToPay } from './supplier-to-pay-rules';
 
 interface SupplierInvoice {
   readonly id: string;
@@ -74,6 +74,10 @@ interface SupplierInvoiceListing {
         <p>
           <a routerLink="/withholding-checks/supplier-invoices/to-pay">{{
             i18n.t('toPay.title')
+          }}</a>
+          ·
+          <a routerLink="/withholding-checks/supplier-invoices/answers">{{
+            i18n.t('contest.listTitle')
           }}</a>
         </p>
       </header>
@@ -330,6 +334,18 @@ interface SupplierInvoiceListing {
                     [attr.aria-label]="i18n.t('invoiceOrder.openNamed', { number: invoice.number })"
                     >{{ i18n.t('invoiceOrder.open') }}</a
                   >
+                  @if (invoice.kind === 'invoice') {
+                    <a
+                      class="btn btn-secondary"
+                      [routerLink]="[
+                        '/withholding-checks/supplier-invoices',
+                        invoice.id,
+                        'contest',
+                      ]"
+                      [attr.aria-label]="i18n.t('contest.startNamed', { number: invoice.number })"
+                      >{{ i18n.t('contest.start') }}</a
+                    >
+                  }
                   @if (known().has(invoice.companyNumber)) {
                     <button
                       type="button"
@@ -587,7 +603,7 @@ export class SupplierInvoicesPage implements OnInit {
     try {
       const { documents } = await this.api.get<ToPay>('/supplier-invoices-to-pay');
       const listed = documents.find((document) => document.id === id);
-      return listed === undefined ? null : proposedCents(listed);
+      return listed === undefined ? null : payNowCents(listed);
     } catch {
       return null;
     }

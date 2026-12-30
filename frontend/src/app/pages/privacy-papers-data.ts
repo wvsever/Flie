@@ -89,6 +89,7 @@ export const KIND_IDS = [
   'bankruptcies',
   'renovation-loans',
   'payment-holds',
+  'recall-notices',
   'inspection-visits',
   'messages',
   'agents',
@@ -1078,6 +1079,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Three whole calendar years after the last change',
     },
   },
+  'recall-notices': {
+    name: {
+      nl: 'Wie u verwittigde over een product met een gebrek',
+      fr: 'Qui a été averti d’un produit défectueux',
+      en: 'Who was told about a faulty product',
+    },
+    data: {
+      nl: 'Per werf de naam van de klant, het product, de leverancier, de dag waarop de klant verwittigd werd en wanneer het opgelost was; versleuteld bewaard',
+      fr: 'Par chantier, le nom du client, le produit, le fournisseur, le jour où le client a été averti et celui où c’était résolu ; conservés chiffrés',
+      en: 'Per site the customer’s name, the product, the supplier, the day the customer was told and when it was solved; stored encrypted',
+    },
+    purpose: {
+      nl: 'Klanten verwittigen over een product met een gebrek en het oplossen',
+      fr: 'Avertir les clients d’un produit défectueux et y remédier',
+      en: 'Telling customers about a faulty product and solving it',
+    },
+    groups: ['customers'],
+    when: ['choice.productRecalls'],
+    periods: [
+      {
+        setting: 'choice.productRecallYears',
+        unit: 'years',
+        from: {
+          nl: 'nadat het opgelost was',
+          fr: 'après la résolution',
+          en: 'after it was solved',
+        },
+      },
+    ],
+  },
   'payment-holds': {
     name: {
       nl: 'Brieven dat een schuldeiser beslag legt',
@@ -1647,6 +1678,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Verbouwleningen van klanten op offertes',
     fr: 'Prêts à la rénovation des clients sur les devis',
     en: 'Customers’ renovation loans on quotations',
+  },
+  'choice.productRecalls': {
+    nl: 'Wie u verwittigde over een product met een gebrek',
+    fr: 'Qui a été averti d’un produit défectueux',
+    en: 'Who was told about a faulty product',
+  },
+  'choice.productRecallYears': {
+    nl: 'Bewaartermijn van verwittigingen over een product',
+    fr: 'Conservation des avertissements sur un produit',
+    en: 'How long notes on a faulty product are kept',
   },
   'choice.paymentHolds': {
     nl: 'Brieven dat een schuldeiser beslag legt',

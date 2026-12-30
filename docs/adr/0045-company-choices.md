@@ -303,3 +303,7 @@ One more choice, off by default, a row of `company_choice_values`: `awayStays` (
 ## Amendment, 30 December 2026: nearing 20 or 50 people
 
 One more choice, off by default, a row of `company_choice_values`: `headcountNotice` ([ADR 0232](0232-near-20-or-50-people.md)). A body without the field keeps the stored value.
+
+## Amendment, 30 December 2026: answers to supplier invoices and recalled products
+
+Three more rows of `company_choice_values`, all off by default: `invoiceAnswerDays`, the days after which a supplier invoice without an answer is named ([ADR 0226](0226-contested-supplier-invoices.md)); `productRecalls`, keeping who was told about a faulty product, and `productRecallYears`, how long solved ones stay, 10 unless changed ([ADR 0228](0228-product-recalls.md)). A body without a field keeps the stored value.

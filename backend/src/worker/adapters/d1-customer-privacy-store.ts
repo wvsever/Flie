@@ -6,6 +6,7 @@ import type {
 import { RENOVATION_LOAN_SCOPE } from '../../application/renovation-loans';
 import { SUPPLIED_PRODUCT_SCOPE } from '../../application/supplied-products';
 import type { RecordSealer } from '../../application/sealed-records';
+import { RECALL_NOTICE_SCOPE } from './d1-product-recall-store';
 import { ERASED_CUSTOMER_PREFIX, ERASED_EMAIL } from '../../domain/customers';
 
 /**
@@ -134,6 +135,10 @@ const THEIR_COMPLAINTS = `SELECT f.id FROM after_sales_files f WHERE f.id IN
   OR f.worksite_id IN (SELECT s.id FROM worksites s
     JOIN customer_project_access a ON a.project_id = s.project_id WHERE a.customer_id = ?1)`;
 
+/** Sites of those projects. */
+const THEIR_SITES = `SELECT s.id FROM worksites s WHERE s.project_id IN
+  (SELECT a.project_id FROM customer_project_access a WHERE a.customer_id = ?1)`;
+
 /** D1 implementation of a customer's export and erasure. */
 export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
   constructor(
@@ -181,14 +186,21 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
            ORDER BY p.created_at, p.file_id`,
         )
         .bind(customerId),
+      this.db
+        .prepare(
+          `SELECT n.id, n.sealed, n.solved_on AS solvedOn, n.created_at AS createdAt
+           FROM recall_notices n WHERE n.worksite_id IN (${THEIR_SITES}) ORDER BY n.created_at, n.id`,
+        )
+        .bind(customerId),
     ]);
+    const notices = (results.at(-1)?.results ?? []) as { id: string; sealed: string }[];
     interface Sealed {
       readonly sealed: string;
       readonly createdAt: string;
       readonly updatedAt: string;
     }
-    const loans = (results.at(-2)?.results ?? []) as (Sealed & { quotationId: string })[];
-    const products = (results.at(-1)?.results ?? []) as (Sealed & { fileId: string })[];
+    const loans = (results.at(-3)?.results ?? []) as (Sealed & { quotationId: string })[];
+    const products = (results.at(-2)?.results ?? []) as (Sealed & { fileId: string })[];
     /** A record that does not open is named, never left out. */
     const open = async (
       scope: string,
@@ -206,6 +218,14 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
           section.name,
           (results[index]?.results ?? []) as Record<string, unknown>[],
         ]),
+      ),
+      recallNotices: await Promise.all(
+        notices.map(async ({ sealed, ...row }) => {
+          const facts = await this.sealer?.open(RECALL_NOTICE_SCOPE, row.id, sealed);
+          return typeof facts === 'object' && facts !== null
+            ? { ...row, ...facts }
+            : { ...row, unreadable: true };
+        }),
       ),
       renovationLoans: await Promise.all(
         loans.map((loan) => open(RENOVATION_LOAN_SCOPE, loan.quotationId, loan)),
@@ -279,6 +299,9 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
            AND action LIKE 'after-sales-file.supplied-product-%'
            AND resource_id IN (${THEIR_COMPLAINTS}) AND ${erased}`,
         `DELETE FROM supplied_products WHERE file_id IN (${THEIR_COMPLAINTS}) AND ${erased}`,
+        `DELETE FROM audit_events WHERE resource_type = 'recall-notice' AND resource_id IN
+           (SELECT id FROM recall_notices WHERE worksite_id IN (${THEIR_SITES})) AND ${erased}`,
+        `DELETE FROM recall_notices WHERE worksite_id IN (${THEIR_SITES}) AND ${erased}`,
         // Nobody can read a signed copy from here on; the nightly run deletes it (ADR 0067).
         `UPDATE quotation_signed_copies SET revision_id = NULL WHERE revision_id IN
            (SELECT r.id FROM quotation_revisions r WHERE r.quotation_id IN (${THEIR_QUOTATIONS}))

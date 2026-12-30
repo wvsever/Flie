@@ -13,7 +13,7 @@ import {
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { Outbox, type OutboxAction } from '../offline/outbox';
-import { deliveredOrder, REQUESTS_PATH } from '../shared/purchases';
+import { damagedDelivery, damagePath, deliveredOrder, REQUESTS_PATH } from '../shared/purchases';
 
 /** Refusals explained in their own words; any other shows a general sentence. */
 const KNOWN_REFUSALS = [
@@ -26,6 +26,7 @@ const KNOWN_REFUSALS = [
   'too-many-requests',
   'too-many-deliveries',
   'mutation-reused',
+  'already-recorded',
   'http-404',
 ];
 
@@ -81,7 +82,7 @@ export class PurchaseOutbox implements OnInit, OnDestroy {
       .filter((action) =>
         this.kind() === 'requests'
           ? action.path === REQUESTS_PATH
-          : deliveredOrder(action.path) !== null,
+          : deliveredOrder(action.path) !== null || damagedDelivery(action.path) !== null,
       ),
   );
 
@@ -128,16 +129,29 @@ export class PurchaseOutbox implements OnInit, OnDestroy {
 
   /** Sends a refused one again as a new one, after the reason was dealt with. */
   protected async retry(action: OutboxAction): Promise<void> {
+    const id = crypto.randomUUID();
+    const damage = this.damageOf(action);
     await this.outbox.discard(action.id);
-    await this.outbox.add(
-      action.path,
-      { ...action.body, id: crypto.randomUUID() },
-      { ...action.meta },
-    );
+    await this.outbox.add(action.path, { ...action.body, id }, { ...action.meta });
+    // The damage found at that delivery follows it under its new id.
+    for (const each of damage) {
+      await this.outbox.discard(each.id);
+      await this.outbox.add(
+        damagePath(id),
+        { ...each.body, id: crypto.randomUUID() },
+        { ...each.meta },
+      );
+    }
     void this.outbox.sync();
   }
 
+  /** The damage reported with a delivery that is still on this phone (BC116). */
+  private damageOf(action: OutboxAction): readonly OutboxAction[] {
+    if (deliveredOrder(action.path) === null) return [];
+    return this.waiting().filter((each) => damagedDelivery(each.path) === action.body['id']);
+  }
+
   protected async discard(action: OutboxAction): Promise<void> {
-    await this.outbox.discard(action.id);
+    for (const each of [action, ...this.damageOf(action)]) await this.outbox.discard(each.id);
   }
 }

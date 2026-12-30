@@ -140,6 +140,14 @@ export type RouteId =
   | 'bankruptcyFiles.add'
   | 'bankruptcyFile.update'
   | 'bankruptcyFile.remove'
+  | 'recycledLoads.list'
+  | 'recycledLoad.save'
+  | 'recycledLoad.remove'
+  | 'productSearch'
+  | 'recallNotices.list'
+  | 'recallNotices.add'
+  | 'recallNotice.update'
+  | 'recallNotice.remove'
   | 'paymentHolds.list'
   | 'paymentHolds.add'
   | 'paymentHolds.companies'
@@ -216,6 +224,9 @@ export type RouteId =
   | 'project.stopHours.get'
   | 'project.costs.get'
   | 'project.costs.list'
+  | 'uninvoicedWork.list'
+  | 'uninvoicedWork.dismiss'
+  | 'uninvoicedWork.restore'
   | 'shortcomings.list'
   | 'shortcomings.add'
   | 'shortcoming.update'
@@ -875,6 +886,10 @@ export type RouteId =
   | 'supplierInvoice.match'
   | 'supplierInvoice.unmatch'
   | 'supplierInvoice.decide'
+  | 'supplierInvoice.answer.read'
+  | 'supplierInvoice.answer'
+  | 'supplierInvoice.answer.remove'
+  | 'supplierInvoiceAnswers.list'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -897,6 +912,11 @@ export type RouteId =
   | 'purchaseOrder.deliver'
   | 'purchaseDelivery.withdraw'
   | 'purchaseDelivery.image'
+  | 'purchaseDelivery.damage.report'
+  | 'purchaseDelivery.damage.remove'
+  | 'purchaseDelivery.damageImage'
+  | 'deliveryDamages.list'
+  | 'deliveryDamage.update'
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   | 'readyCheck.get'
   // The company's agents (ADR 0071), managed by administrators.
@@ -1142,6 +1162,19 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/letter-mails/:id/retry', methods: { POST: 'letterMails.retry' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
   // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).
+  // Recycled material on site: its paper, and a temporary layer to take away (BC104, ADR 0229).
+  { path: '/recycled-loads', methods: { GET: 'recycledLoads.list' } },
+  {
+    path: '/recycled-loads/:id',
+    methods: { PUT: 'recycledLoad.save', DELETE: 'recycledLoad.remove' },
+  },
+  // Where a faulty product is, and whom the company told (BC106, ADR 0228).
+  { path: '/product-search', methods: { GET: 'productSearch' } },
+  { path: '/recall-notices', methods: { GET: 'recallNotices.list', POST: 'recallNotices.add' } },
+  {
+    path: '/recall-notices/:id',
+    methods: { PUT: 'recallNotice.update', DELETE: 'recallNotice.remove' },
+  },
   { path: '/payment-holds', methods: { GET: 'paymentHolds.list', POST: 'paymentHolds.add' } },
   { path: '/payment-holds/companies', methods: { GET: 'paymentHolds.companies' } },
   {
@@ -1272,6 +1305,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/projects/:id/stop-hours', methods: { GET: 'project.stopHours.get' } },
   // The estimate against what was recorded (BC10, ADR 0191): administrators only.
   { path: '/projects/:id/costs', methods: { GET: 'project.costs.get' } },
+  { path: '/uninvoiced-work', methods: { GET: 'uninvoicedWork.list' } },
+  {
+    path: '/uninvoiced-work/:id',
+    methods: { PUT: 'uninvoicedWork.dismiss', DELETE: 'uninvoicedWork.restore' },
+  },
   { path: '/project-costs', methods: { GET: 'project.costs.list' } },
   // A subcontractor or supplier who does not deliver (BC86, ADR 0146).
   { path: '/shortcomings', methods: { GET: 'shortcomings.list', POST: 'shortcomings.add' } },
@@ -2357,6 +2395,15 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/supplier-invoices/:id/approval', methods: { POST: 'supplierInvoice.decide' } },
   // What is still to pay, and which payment settled which document (BC70, ADR 0135).
+  {
+    path: '/supplier-invoices/:id/answer',
+    methods: {
+      GET: 'supplierInvoice.answer.read',
+      PUT: 'supplierInvoice.answer',
+      DELETE: 'supplierInvoice.answer.remove',
+    },
+  },
+  { path: '/supplier-invoice-answers', methods: { GET: 'supplierInvoiceAnswers.list' } },
   { path: '/supplier-invoices-to-pay', methods: { GET: 'supplierInvoices.toPay' } },
   { path: '/supplier-invoices/:id/settlements', methods: { POST: 'supplierInvoice.settle' } },
   {
@@ -2396,6 +2443,19 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/purchase-orders/:id/deliveries', methods: { POST: 'purchaseOrder.deliver' } },
   { path: '/purchase-deliveries/:id/withdrawal', methods: { POST: 'purchaseDelivery.withdraw' } },
   { path: '/purchase-deliveries/:id/image', methods: { GET: 'purchaseDelivery.image' } },
+  {
+    path: '/purchase-deliveries/:id/damage',
+    methods: { POST: 'purchaseDelivery.damage.report', DELETE: 'purchaseDelivery.damage.remove' },
+  },
+  {
+    path: '/purchase-deliveries/:id/damage-image',
+    methods: { GET: 'purchaseDelivery.damageImage' },
+  },
+  { path: '/delivery-damages', methods: { GET: 'deliveryDamages.list' } },
+  {
+    path: '/delivery-damages/:id',
+    methods: { PUT: 'deliveryDamage.update', DELETE: 'purchaseDelivery.damage.remove' },
+  },
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   { path: '/ready-check', methods: { GET: 'readyCheck.get' } },
 ];
