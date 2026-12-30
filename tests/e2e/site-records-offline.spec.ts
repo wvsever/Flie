@@ -186,10 +186,15 @@ test('somebody else wrote the day meanwhile: the supervisor chooses which text s
   await page.goto(`/sites/${HARBOUR}/diary`);
   const day = page.getByLabel('Note for the day');
   await expect(day).toBeVisible();
+  const shown = page.getByLabel('Day', { exact: true });
+  const latest = await shown.inputValue();
   await page.getByRole('button', { name: /Day before/ }).click();
+  // Today's note is empty too, so only the date tells that the page moved on. Read too early, it
+  // would make the office write another day than the supervisor.
+  await expect(shown).not.toHaveValue(latest);
   await expect(day).toHaveValue('');
   await expect(page.getByRole('region', { name: 'Work', exact: true })).toBeVisible();
-  const date = await page.getByLabel('Day', { exact: true }).inputValue();
+  const date = await shown.inputValue();
   await context.setOffline(true);
   await day.fill('Written on site (synthetic)');
   await page.getByRole('button', { name: 'Save' }).click();
