@@ -186,3 +186,4 @@
 | [D-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93](decisions/d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93.md#d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93) | The owner agrees to encrypting the older accident log and work permits |
 | [D-81ae49ad-f1af-4c91-84be-f6629c4a31ac](decisions/d-81ae49ad-f1af-4c91-84be-f6629c4a31ac.md#d-81ae49ad-f1af-4c91-84be-f6629c4a31ac) | The answers of the nine points may be saved, as a company setting (BC85) |
 | [D-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65](decisions/d-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65.md#d-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65) | The company chooses whether to record fitness for work and to use certificate numbers on a premium sheet |
+| [D-0c618740-d822-4e87-9ce8-ade309c3c1ae](decisions/d-0c618740-d822-4e87-9ce8-ade309c3c1ae.md#d-0c618740-d822-4e87-9ce8-ade309c3c1ae) | BC94 to BC126 are accepted, and the faults in BC40 and BC21 are to be fixed |
