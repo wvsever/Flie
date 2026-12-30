@@ -6714,7 +6714,7 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.approve': 'Approuver',
   'contest.title': 'Contester une facture',
   'contest.hint':
-    'Flie rédige la lettre à partir de la commande, des livraisons et de la facture. Vérifiez-la, adaptez-la et envoyez-la vous-même.',
+    'Flie rédige la lettre à partir de la commande, des livraisons et de la facture. Vérifiez-la et adaptez-la. Rien ne part tout seul.',
   'contest.start': 'Contester',
   'contest.startNamed': 'Contester la facture {number}',
   'contest.open': 'Ouvrir la lettre',
@@ -6723,6 +6723,7 @@ export const pagesFr: PageMessages = {
   'contest.amountHint':
     'Au plus la facture entière. Jusqu’à la solution, cette partie n’est pas dans le total à payer.',
   'contest.letter': 'Lettre au fournisseur',
+  'contest.mailFirst': 'Pour envoyer cette lettre d’ici, enregistrez-la d’abord.',
   'contest.letterHint':
     'Indiquez les lignes que vous contestez et pourquoi. Flie garde le texte tel que vous l’enregistrez.',
   'contest.again': 'La rédiger à nouveau à partir des chiffres',
@@ -6864,8 +6865,10 @@ export const pagesFr: PageMessages = {
   'damages.what': 'Ce qui est endommagé ou manque',
   'damages.photo': 'Afficher la photo',
   'damages.letter': 'Lettre au transporteur',
+  'damages.mailFirst':
+    'Pour envoyer cette lettre d’ici, notez d’abord sous Modifier qui a apporté les marchandises.',
   'damages.letterHint':
-    'Un projet : vérifiez-le, joignez les photos et envoyez-le vous-même, avec une preuve d’envoi. Prévenez aussi le fournisseur.',
+    'Un projet : vérifiez-le, joignez les photos et envoyez-le, avec une preuve d’envoi. Un e-mail envoyé depuis Flie ne contient pas de photo. Prévenez aussi le fournisseur.',
   'damages.law':
     'Le transport par route, même à l’intérieur de la Belgique, suit la convention CMR (loi du 15 juillet 2013, article 51) : réserves à la livraison pour un dégât visible ; par écrit dans les sept jours, dimanches et jours fériés non compris, pour un dégât invisible ; par écrit dans les 21 jours pour un retard. Pour les autres transports, et par prudence, Flie compte les jours plus courts du Code de droit économique, article X.47 : deux jours pour un dégât visible et une perte, sept pour le reste, week-ends compris. Le recours se prescrit par un an, ou par six mois pour un autre transport à l’intérieur de la Belgique. Qui a le recours quand le fournisseur a commandé le transport n’est pas tranché ici. Une revue IA a vérifié ce texte, pas un juriste.',
   'recycled.title': 'Matériaux recyclés sur chantier',
@@ -6941,6 +6944,7 @@ export const pagesFr: PageMessages = {
   'damages.doc.inspect':
     'Vous pouvez venir examiner les marchandises. Veuillez confirmer cette lettre et nous dire comment vous réglerez le dommage.',
   'damages.doc.photo': 'Annexe : photo du dégât.',
+  'damages.doc.photoLater': 'Nous avons une photo du dégât et vous l’envoyons sur demande.',
   'damages.doc.sign': 'Nom et signature',
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
@@ -15455,6 +15459,12 @@ export const pagesFr: PageMessages = {
   'letterMail.error.not-waiting': 'Cette version du devis n’attend plus de réponse.',
   'letterMail.error.not-renewing':
     'Ce contrat n’est plus reconduit tacitement, ou le dernier jour pour s’y opposer est passé.',
+  'letterMail.off':
+    'Pour envoyer cette lettre d’ici, un administrateur active d’abord « Lettres par e-mail » dans les choix de l’entreprise.',
+  'letterMail.error.no-carrier':
+    'Le bureau n’a pas noté de transporteur pour cette livraison : aucun e-mail ne part.',
+  'letterMail.error.not-contested':
+    'Aucune contestation n’est enregistrée pour cette facture, ou elle est réglée ou approuvée. Aucun e-mail ne part.',
   'letterMail.none': 'Aucun e-mail n’a été envoyé.',
   'letterMail.error.order-closed': 'Cette commande est clôturée ou annulée : aucun e-mail ne part.',
   'letterMail.error.no-snags':
@@ -15516,7 +15526,7 @@ export const pagesFr: PageMessages = {
   'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
   'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
   'choices.letterMails.what':
-    'L’invitation à regarder la rue, la notification d’accès que votre client signe, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, un devis et la question à son sujet, le rappel qu’un contrat d’entretien sera reconduit, une commande à un fournisseur et les réserves d’un sous-traitant sur un chantier. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures, les invitations et les notifications aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+    'L’invitation à regarder la rue, la notification d’accès que votre client signe, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, un devis et la question à son sujet, le rappel qu’un contrat d’entretien sera reconduit, une commande à un fournisseur, les réserves d’un sous-traitant sur un chantier, la lettre à un transporteur sur des marchandises abîmées et la lettre qui conteste la facture d’un fournisseur. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures, les invitations et les notifications aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
   'choices.letterMails.law':
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',

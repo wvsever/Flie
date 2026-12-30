@@ -87,6 +87,7 @@ describe('DeliveryDamages (BC116)', () => {
     expect(letter).toContain('Example Transport (demo)');
     expect(letter).toContain('Broken pane (demo)');
     expect(letter).toContain('X.47');
+    expect(root.textContent).toContain('first note under Change who brought the goods');
     button('Change').click();
     fixture.detectChanges();
     const by = must(root.querySelector<HTMLSelectElement>('#damage-broughtBy'));
@@ -107,6 +108,50 @@ describe('DeliveryDamages (BC116)', () => {
     http.expectOne('/api/v1/delivery-damages').flush({ enabled: true, records: [] });
     await settle(fixture);
     expect(root.textContent).toContain('No damage was reported');
+    http.verify();
+  });
+
+  it('e-mails the letter without a place to sign or an enclosure, and reads the day again', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    await TestBed.inject(I18n).loadPages();
+    const fixture = TestBed.createComponent(DeliveryDamages);
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne('/api/v1/delivery-damages').flush({ enabled: true, records: [damage()] });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const press = async (text: string): Promise<void> => {
+      must(
+        [...root.querySelectorAll('button')].find((one) => one.textContent.trim() === text),
+      ).click();
+      await settle(fixture);
+    };
+    await press('Letter to the carrier');
+    const mails = '/api/v1/letter-mails?kind=carrier-reservation&subjectId=d1';
+    const state = { enabled: true, from: 'office@example.invalid', suggested: 'a@example.invalid' };
+    http.expectOne(mails).flush({ ...state, mails: [] });
+    await settle(fixture);
+    await press('Send by e-mail');
+    const text = must(root.querySelector<HTMLTextAreaElement>('#carrier-reservation-text')).value;
+    expect(text).toContain('Broken pane (demo)');
+    expect(text).toContain('send it when you ask');
+    expect(text).not.toMatch(/Enclosed|signature|…/);
+    must(root.querySelector('[data-letter-mail] form')).dispatchEvent(new Event('submit'));
+    fixture.detectChanges();
+    await press('Yes, send it');
+    const sent = http.expectOne('/api/v1/letter-mails');
+    expect(sent.request.body).toMatchObject({ kind: 'carrier-reservation', subjectId: 'd1' });
+    sent.flush({ mail: { state: 'sent', failure: null }, replayed: false });
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/delivery-damages')
+      .flush({ enabled: true, records: [damage({ sentOn: '2027-03-03', version: 2 })] });
+    http.expectOne(mails).flush({ ...state, mails: [] });
+    await settle(fixture);
+    expect(root.querySelector('[data-deadline]')?.textContent).toContain('Letter sent on');
     http.verify();
   });
 });

@@ -22,7 +22,7 @@ An AI review of 30 December 2026 checked these rules against the official texts 
 - A Worker rolled back to the previous version ignores the answers and asks the whole invoice again.
 - Recording a payment of a contested invoice stays possible: nothing is blocked.
 
-Not built: contesting several invoices in one letter, sending it by e-mail or Peppol, and reading the supplier's reply.
+Not built: contesting several invoices in one letter, sending it by Peppol, and reading the supplier's reply. Since 30 December 2026 the office can e-mail the letter ([ADR 0190](0190-letters-by-email.md), last amendment).
 
 ## Alternatives considered
 

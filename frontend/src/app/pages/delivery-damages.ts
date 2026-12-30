@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import type { MessageKey } from '../i18n/messages';
 import { lineText } from '../shared/purchases';
 import { letterState, type DeliveryDamage } from './delivery-damage-rules';
+import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
@@ -12,11 +13,12 @@ const BLANK = '…………………………';
 
 /**
  * Goods that arrived damaged (BC116, ADR 0225), for administrators: who brought them, the last day
- * to write to a carrier, and the letter to print or copy. Flie sends nothing.
+ * to write to a carrier, and the letter to print, copy or e-mail.
+ * Nothing goes out by itself.
  */
 @Component({
   selector: 'flie-delivery-damages',
-  imports: [OfficePaper, RegisterForm, RouterLink],
+  imports: [LetterMail, OfficePaper, RegisterForm, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -108,6 +110,19 @@ const BLANK = '…………………………';
                   [label]="i18n.t('damages.letter')"
                   [paragraphs]="paragraphs(damage)"
                 />
+                @if (damage.broughtBy === null) {
+                  <p class="muted small">{{ i18n.t('damages.mailFirst') }}</p>
+                } @else {
+                  <flie-letter-mail
+                    kind="carrier-reservation"
+                    whenOff="letterMail.off"
+                    [subjectId]="damage.id"
+                    [title]="subject(damage)"
+                    [paragraphs]="mailParagraphs()"
+                    [writtenOn]="today()"
+                    (sent)="refresh()"
+                  />
+                }
               }
             </li>
           } @empty {
@@ -213,16 +228,34 @@ export default class DeliveryDamages extends RegisterPage<DeliveryDamage> {
     }).format(new Date(`${day}T00:00:00Z`));
   }
 
+  protected refresh(): void {
+    void this.run(() => Promise.resolve(null));
+  }
+  protected subject(damage: DeliveryDamage): string {
+    return this.i18n.t('damages.doc.subject', {
+      date: this.date(damage.deliveredOn),
+      site: damage.worksiteLabel,
+      supplier: damage.supplierName,
+    });
+  }
+  /** The same letter without what only paper has: an enclosure, and a place to sign. */
+  protected readonly mailParagraphs = computed((): readonly string[] => {
+    // One list until the report changes: a new one would undo what the office typed.
+    const damage = this.records().find((record) => record.id === this.letter());
+    if (damage === undefined) return [];
+    return [
+      ...this.paragraphs({ ...damage, hasImage: false }).slice(0, -1),
+      ...(damage.hasImage ? [this.i18n.t('damages.doc.photoLater')] : []),
+      this.company.name(),
+    ];
+  });
+
   protected paragraphs(damage: DeliveryDamage): string[] {
     const t = this.i18n.t.bind(this.i18n);
     return [
       `${this.company.name()}\n${this.date(this.today())}`,
       t('damages.doc.to', { name: damage.carrierName ?? BLANK }),
-      t('damages.doc.subject', {
-        date: this.date(damage.deliveredOn),
-        site: damage.worksiteLabel,
-        supplier: damage.supplierName,
-      }),
+      this.subject(damage),
       ...(damage.noteNumber === null ? [] : [t('damages.doc.note', { number: damage.noteNumber })]),
       ...(damage.reference === null
         ? []

@@ -6657,7 +6657,7 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.approve': 'Goedkeuren',
   'contest.title': 'Een factuur betwisten',
   'contest.hint':
-    'Flie stelt de brief op uit de bestelling, de leveringen en de factuur. Kijk hem na, pas hem aan en verstuur hem zelf.',
+    'Flie stelt de brief op uit de bestelling, de leveringen en de factuur. Kijk hem na, pas hem aan. Er vertrekt niets vanzelf.',
   'contest.start': 'Betwisten',
   'contest.startNamed': 'Factuur {number} betwisten',
   'contest.open': 'De brief openen',
@@ -6666,8 +6666,9 @@ export const pagesNl: PageMessages = {
   'contest.amountHint':
     'Hoogstens de hele factuur. Tot dit opgelost is, zit dit deel niet in het totaal om te betalen.',
   'contest.letter': 'Brief aan de leverancier',
+  'contest.mailFirst': 'Om deze brief van hieruit te mailen, sla je hem eerst op.',
   'contest.letterHint':
-    'Zeg welke lijnen u betwist en waarom. Flie bewaart de tekst zoals u hem opslaat.',
+    'Zeg welke lijnen je betwist en waarom. Flie bewaart de tekst zoals je hem opslaat.',
   'contest.again': 'Opnieuw opstellen uit de cijfers',
   'contest.sentOn': 'Verstuurd op',
   'contest.sentOnHint': 'Laat dit leeg tot u hem verstuurde. Bewaar het bewijs van verzending.',
@@ -6800,8 +6801,10 @@ export const pagesNl: PageMessages = {
   'damages.what': 'Wat er beschadigd is of ontbreekt',
   'damages.photo': 'De foto tonen',
   'damages.letter': 'Brief aan de vervoerder',
+  'damages.mailFirst':
+    'Om deze brief van hieruit te mailen, noteer je eerst bij Wijzigen wie de goederen bracht.',
   'damages.letterHint':
-    'Een ontwerp: kijk het na, voeg de foto’s toe en verstuur het zelf, met een bewijs van verzending. Meld het ook aan de leverancier.',
+    'Een ontwerp: kijk het na, voeg de foto’s toe en verstuur het, met een bewijs van verzending. Bij een e-mail uit Flie zit geen foto. Meld het ook aan de leverancier.',
   'damages.law':
     'Vervoer over de weg, ook binnen België, volgt het CMR-verdrag (wet van 15 juli 2013, artikel 51): voorbehoud bij de levering voor zichtbare schade; schriftelijk binnen zeven dagen, zonder zon- en feestdagen, voor niet zichtbare schade; schriftelijk binnen 21 dagen voor vertraging. Voor ander vervoer, en uit voorzichtigheid, telt Flie de kortere dagen van het Wetboek van economisch recht, artikel X.47: twee dagen voor zichtbare schade en verlies, zeven voor de rest, weekends inbegrepen. Een vordering verjaart na één jaar, of na zes maanden voor ander vervoer binnen België. Wie de vordering heeft als de leverancier het vervoer bestelde, staat hier niet vast. Een AI-review keek deze tekst na, geen jurist.',
   'recycled.title': 'Gerecycleerd materiaal op de werf',
@@ -6878,6 +6881,7 @@ export const pagesNl: PageMessages = {
   'damages.doc.inspect':
     'U kunt de goederen komen bekijken. Bevestig deze brief en laat ons weten hoe u de schade regelt.',
   'damages.doc.photo': 'Bijlage: foto van de schade.',
+  'damages.doc.photoLater': 'We hebben een foto van de schade en sturen die op uw vraag.',
   'damages.doc.sign': 'Naam en handtekening',
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',
@@ -15288,6 +15292,12 @@ export const pagesNl: PageMessages = {
   'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
   'letterMail.error.not-renewing':
     'Dit contract verlengt niet meer vanzelf, of de laatste dag om zich te verzetten is voorbij.',
+  'letterMail.off':
+    'Om deze brief van hieruit te mailen, zet een beheerder eerst ‘Brieven per e-mail’ aan bij Keuzes van het bedrijf.',
+  'letterMail.error.no-carrier':
+    'Het kantoor noteerde geen vervoerder voor deze levering, dus er vertrekt geen e-mail.',
+  'letterMail.error.not-contested':
+    'Voor deze factuur is geen betwisting opgeslagen, of ze is opgelost of goedgekeurd. Er vertrekt dus geen e-mail.',
   'letterMail.none': 'Er is geen e-mail verstuurd.',
   'letterMail.error.order-closed':
     'Deze bestelling is afgesloten of geannuleerd, dus er vertrekt geen e-mail.',
@@ -15348,7 +15358,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, een offerte en de vraag erover, de verwittiging dat een onderhoudscontract verlengt, een bestelling bij een leverancier en de opleverpunten van een onderaannemer op een werf. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, een offerte en de vraag erover, de verwittiging dat een onderhoudscontract verlengt, een bestelling bij een leverancier, de opleverpunten van een onderaannemer op een werf, de brief aan een vervoerder over beschadigde goederen en de brief die een factuur van een leverancier betwist. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',

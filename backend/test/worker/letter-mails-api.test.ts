@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// ADR 0190: letters an administrator e-mails from Flie (BC13, BC19, BC54, BC64, BC66, BC69, BC76). Synthetic records
+// ADR 0190: letters an administrator e-mails from Flie (BC13, BC19, BC54, BC64, BC66, BC69, BC76, BC116, BC124). Synthetic records
 // and addresses; the mock provider sends nothing.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -27,7 +27,9 @@ type Kind =
   | 'purchase-order'
   | 'snag-list'
   | 'company-snags'
-  | 'quotation';
+  | 'quotation'
+  | 'carrier-reservation'
+  | 'invoice-contest';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -515,6 +517,157 @@ describe('letters by e-mail', () => {
     // What went out can still be read, until the order itself is deleted.
     expect((await read('purchase-order', first)).mails).toHaveLength(1);
     await run('DELETE FROM purchase_orders WHERE id = ?', first);
+    expect(await count('letter_mails')).toBe(1);
+  });
+
+  it('sends the reservation to a carrier, records the first day and proposes its address', async () => {
+    const damage = async (broughtBy: string | null, sentOn: string | null = null) => {
+      const order = crypto.randomUUID();
+      const id = crypto.randomUUID();
+      const at = `${today}T09:00:00.000Z`;
+      await run(
+        `INSERT INTO purchase_orders (id, worksite_id, supplier_name, ordered_on, request_sha256,
+           state, ordered_by, created_at)
+         SELECT ?1, ?2, 'Windows (synthetic)', ?3, ?4, 'ordered', id, ?5 FROM users ORDER BY id LIMIT 1`,
+        order,
+        SITE,
+        today,
+        'a'.repeat(64),
+        at,
+      );
+      await run(
+        `INSERT INTO purchase_deliveries (id, order_id, delivered_on, request_sha256, state,
+           recorded_by, recorded_at)
+         SELECT ?1, ?2, ?3, ?4, 'recorded', id, ?5 FROM users ORDER BY id LIMIT 1`,
+        id,
+        order,
+        today,
+        'b'.repeat(64),
+        at,
+      );
+      await run(
+        `INSERT INTO delivery_damages (delivery_id, found_on, reported_by, reported_at, kind,
+           brought_by, carrier_name, sent_on, updated_at)
+         SELECT ?1, ?2, id, ?3, 'visible', ?4, 'Transport (synthetic)', ?5, ?3
+         FROM users ORDER BY id LIMIT 1`,
+        id,
+        today,
+        at,
+        broughtBy,
+        sentOn,
+      );
+      return id;
+    };
+    const stored = (id: string) =>
+      env.DB.prepare('SELECT sent_on, version FROM delivery_damages WHERE delivery_id = ?')
+        .bind(id)
+        .first();
+    const id = await damage('carrier');
+    expect((await send(letter('carrier-reservation', SITE))).status).toBe(404);
+    for (const by of [null, 'supplier'])
+      expect(await reason(send(letter('carrier-reservation', await damage(by))))).toEqual([
+        409,
+        'no-carrier',
+      ]);
+    expect((await read('carrier-reservation', id)).suggested).toBeNull();
+    // The same request twice is one letter.
+    const body = letter('carrier-reservation', id);
+    expect((await send(body)).status).toBe(201);
+    expect((await send(body)).status).toBe(200);
+    expect(await stored(id)).toEqual({ sent_on: today, version: 2 });
+    expect(await count("audit_events WHERE action = 'purchase-delivery.damage-changed'")).toBe(1);
+    const earlier = await damage('carrier', addDays(today, -1));
+    expect((await read('carrier-reservation', earlier)).suggested).toBe('ann@example.invalid');
+    expect((await send(letter('carrier-reservation', earlier))).status).toBe(201);
+    expect(await stored(earlier)).toEqual({ sent_on: addDays(today, -1), version: 1 });
+    // The letter goes with the report.
+    const removed = await call(`/api/v1/delivery-damages/${id}`, {
+      method: 'DELETE',
+      cookie: admin,
+    });
+    expect(removed.status).toBe(200);
+    expect(await count('letter_mails')).toBe(1);
+  });
+
+  it('sends the letter that contests a supplier invoice, and its words become the answer', async () => {
+    const supplierInvoice = async (): Promise<string> => {
+      const id = crypto.randomUUID();
+      const saved = await call('/api/v1/supplier-invoices', {
+        method: 'POST',
+        cookie: admin,
+        body: {
+          id,
+          kind: 'invoice',
+          companyNumber: '0876543270',
+          supplierName: 'Timber (synthetic)',
+          number: `SYNTH-${id.slice(0, 8)}`,
+          issuedOn: addDays(today, -30),
+          dueOn: today,
+          netCents: 100_000,
+          vatCents: 21_000,
+        },
+      });
+      expect(saved.status).toBe(201);
+      return id;
+    };
+    const contest = async (id: string, over: Fields = {}): Promise<void> => {
+      const saved = await call(`/api/v1/supplier-invoices/${id}/answer`, {
+        method: 'PUT',
+        cookie: admin,
+        body: {
+          version: 0,
+          answer: 'contested',
+          answeredOn: null,
+          disputedCents: 24_200,
+          letter: 'A draft (synthetic).',
+          solvedOn: null,
+          ...over,
+        },
+      });
+      expect(saved.status).toBe(200);
+    };
+    const answer = async (id: string) =>
+      (
+        await json<{ answer: Fields | null }>(
+          await call(`/api/v1/supplier-invoices/${id}/answer`, { cookie: admin }),
+        )
+      ).answer;
+    const id = await supplierInvoice();
+    const refused = [409, 'not-contested'];
+    expect((await send(letter('invoice-contest', SITE))).status).toBe(404);
+    expect(await reason(send(letter('invoice-contest', id)))).toEqual(refused);
+    await contest(id);
+    expect((await send(letter('invoice-contest', id, { text: 'What went out.' }))).status).toBe(
+      201,
+    );
+    expect(await answer(id)).toMatchObject({
+      answeredOn: today,
+      letter: 'What went out.',
+      disputedCents: 24_200,
+      version: 2,
+    });
+    expect(await count('supplier_invoice_answers WHERE contested_at IS NOT NULL')).toBe(1);
+    // A second letter changes nothing on the answer.
+    expect((await send(letter('invoice-contest', id, { text: 'Again.' }))).status).toBe(201);
+    expect(await answer(id)).toMatchObject({ letter: 'What went out.', version: 2 });
+    await contest(id, { version: 2, answeredOn: today, solvedOn: today });
+    expect(await reason(send(letter('invoice-contest', id)))).toEqual(refused);
+
+    // Longer than an answer holds: the day is recorded, the saved draft stays.
+    const other = await supplierInvoice();
+    expect((await read('invoice-contest', other)).suggested).toBe('ann@example.invalid');
+    await contest(other);
+    const long = 'x'.repeat(6_001);
+    expect((await send(letter('invoice-contest', other, { text: long }))).status).toBe(201);
+    expect(await answer(other)).toMatchObject({
+      answeredOn: today,
+      letter: 'A draft (synthetic).',
+    });
+    const removed = await call(`/api/v1/supplier-invoices/${id}`, {
+      method: 'DELETE',
+      cookie: admin,
+    });
+    expect(removed.ok).toBe(true);
     expect(await count('letter_mails')).toBe(1);
   });
 
