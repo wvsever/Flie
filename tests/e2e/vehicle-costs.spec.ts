@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { syntheticUbl } from '../../frontend/src/app/testing/synthetic-ubl';
 import { expect, test } from './fixtures';
 import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
 
@@ -45,5 +46,49 @@ test('vehicle costs: two invoices, the total, the file and a removal', async ({ 
     .getByRole('button', { name: /^Remove/ })
     .click();
   await expect(total).toContainText('84.50');
+  expect(problems).toEqual([]);
+});
+
+// ADR 0215 amendment of 30 December 2026: a supplier invoice already in Flie starts the line.
+test('a vehicle cost taken over from a supplier invoice', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/withholding-checks/supplier-invoices');
+  await page.getByLabel('Invoice file (optional)').setInputFiles({
+    name: 'synthetic.xml',
+    mimeType: 'application/xml',
+    buffer: Buffer.from(
+      syntheticUbl({ number: 'SYNTH-GARAGE-1', replace: [['2026-12-01', belgianDay()]] }),
+    ),
+  });
+  await expect(page.getByLabel('Amount without VAT (€)')).toHaveValue('1000.00');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('SYNTH-GARAGE-1 saved.');
+
+  await page.goto('/vehicles');
+  const van = 'Cost van (demo)';
+  await page.getByLabel('Name', { exact: true }).fill(van);
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.getByText(van).first()).toBeVisible();
+  await page.getByRole('link', { name: 'What vehicles cost' }).click();
+  const form = page.getByRole('region', { name: 'Add a cost' });
+  await form.getByRole('button', { name: 'Start from an invoice or receipt in Flie' }).click();
+  const list = form.getByLabel('Invoice or receipt', { exact: true });
+  const line = list.locator('option', { hasText: 'SYNTH-GARAGE-1' });
+  await expect(line).toHaveCount(1);
+  await list.selectOption((await line.getAttribute('value')) ?? '');
+  await expect(form.getByLabel('Amount (€)')).toHaveValue('1000.00');
+  await expect(form.getByText(/^Filled in below: .*SYNTH-GARAGE-1/)).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  // One van's share of the invoice.
+  await form.getByLabel('Vehicle', { exact: true }).selectOption({ label: van });
+  await form.getByLabel('Kind').selectOption({ label: 'Servicing and repairs' });
+  await form.getByLabel('Amount (€)').fill('400');
+  await form.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(line).toContainText('looks recorded already');
+  await expect(page.locator('[data-cost]').filter({ hasText: 'SYNTH-GARAGE-1' })).toContainText(
+    '400.00',
+  );
   expect(problems).toEqual([]);
 });

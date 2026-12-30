@@ -87,6 +87,58 @@ describe('VehicleCosts (BC45)', () => {
     });
   });
 
+  it('starts from a supplier invoice, and sends nothing by itself', async () => {
+    const { http, root, fixture } = await open(
+      [van('v1')],
+      [{ ...cost('c1', `${YEAR}-01-01`), note: 'Garage Example G-1' }],
+    );
+    root.querySelector<HTMLButtonElement>('flie-vehicle-cost-source button')?.click();
+    await settle(fixture);
+    http.expectOne('/api/v1/supplier-invoices').flush({
+      invoices: [
+        {
+          id: 'i1',
+          kind: 'invoice',
+          number: 'G-1',
+          supplierName: 'Garage Example',
+          issuedOn: `${YEAR}-01-01`,
+          netCents: 32_000,
+        },
+      ],
+    });
+    http
+      .expectOne(({ url }) => url.startsWith('/api/v1/expense-receipts?from='))
+      .flush({ receipts: [], complete: false });
+    await settle(fixture);
+    expect(root.textContent).toContain('Not every receipt is shown');
+    const list = root.querySelector<HTMLSelectElement>('#cost-source');
+    if (list === null) throw new Error('list');
+    expect(list.querySelectorAll('optgroup')).toHaveLength(1);
+    expect(list.options[1]?.textContent).toContain('looks recorded already');
+    list.value = 'i1';
+    list.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(root.querySelector<HTMLInputElement>('#cost-amountCents')?.value).toBe('320.00');
+    expect(root.querySelector<HTMLInputElement>('#cost-note')?.value).toBe('Garage Example G-1');
+    expect(root.textContent).toContain('Filled in below');
+    // Nothing is sent before the office saves.
+    http.verify();
+  });
+
+  it('says so when the lists cannot be read, and can try again', async () => {
+    const { http, root, fixture } = await open([van('v1')], []);
+    const button = () => root.querySelector<HTMLButtonElement>('flie-vehicle-cost-source button');
+    button()?.click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/supplier-invoices')
+      .flush(null, { status: 500, statusText: 'Synthetic' });
+    http.expectOne(({ url }) => url.startsWith('/api/v1/expense-receipts?from='));
+    await settle(fixture);
+    expect(root.querySelector('flie-vehicle-cost-source [aria-live]')?.textContent).not.toBe('');
+    expect(button()?.disabled).toBe(false);
+  });
+
   it('asks for a vehicle first', async () => {
     const { root } = await open([], []);
     expect(root.textContent).toContain('Add a vehicle first.');

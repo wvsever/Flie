@@ -13,6 +13,8 @@ import {
   vehicleTotals,
   type VehicleCost,
 } from './vehicle-cost-rules';
+import { VehicleCostSource } from './vehicle-cost-source';
+import type { CostSource } from './vehicle-cost-source-rules';
 
 /**
  * What each vehicle costs per year (BC45, ADR 0215), for administrators: one line per invoice or
@@ -20,7 +22,7 @@ import {
  */
 @Component({
   selector: 'flie-vehicle-costs',
-  imports: [RouterLink, RegisterForm],
+  imports: [RouterLink, RegisterForm, VehicleCostSource],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -48,6 +50,13 @@ import {
             <h2 id="cost-form">
               {{ i18n.t(editing() === null ? 'vehicleCosts.add' : 'vehicleCosts.changing') }}
             </h2>
+            @if (editing() === null) {
+              <flie-vehicle-cost-source
+                [today]="today()"
+                [costs]="records()"
+                (chosen)="start($event)"
+              />
+            }
             <flie-register-form
               prefix="cost"
               [fields]="fields()"
@@ -221,6 +230,12 @@ export default class VehicleCosts extends RegisterPage<VehicleCost> {
   protected override reset(): void {
     super.reset();
     this.value.set({ costOn: this.today() });
+  }
+  /** Fills in the form from an invoice or receipt; the office chooses the vehicle and the kind. */
+  protected start({ costOn, amountCents, note, kind }: CostSource): void {
+    this.message.set(null);
+    this.value.set({ costOn, amountCents, note, ...(kind === null ? {} : { kind }) });
+    this.focusForm();
   }
   private vehicle(id: string): VehicleView | undefined {
     return this.vehicles().find((one) => one.id === id);

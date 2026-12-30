@@ -21,7 +21,7 @@ Flie knows a company's vehicles, their papers, trips, loads and fines, but not w
 - At most 10,000 lines; the page says so when it is full.
 - A Worker rolled back to the previous version ignores the table; deleting a vehicle still takes its lines along.
 
-Not built: taking a line over from a supplier invoice or a worker's receipt (the same cost can stand in both, and Flie does not compare them), a credit below zero, and reading a fuel card's file.
+Not built: a credit below zero, and reading a fuel card's file. Taking a line over from an invoice or receipt: see the amendment of 30 December 2026.
 
 ## Alternatives considered
 
@@ -39,3 +39,14 @@ It is a reminder only: nothing blocks a trip or an assignment, workers and super
 The **weekly office e-mail** ([ADR 0137](0137-office-registers.md)), where the company switched it on, counts these vehicles by the same rules: a number only, no vehicle. The count joins the statement that reads the others, so the nightly run makes no extra call.
 
 Not built: a service history apart from the costs, and using the readings typed with costs.
+
+## Amendment, 30 December 2026: a line taken over from an invoice or receipt
+
+On **What vehicles cost** an administrator can start a line from what Flie already holds: supplier invoices ([ADR 0080](0080-supplier-invoices.md)) and approved receipts ([ADR 0037](0037-expense-receipts.md)) of the last year. The two lists are read only when asked for. Choosing one fills in the day, the amount and the supplier with the invoice number; the administrator chooses the vehicle and the kind, and saves.
+
+- An invoice gives its amount **without VAT**. A receipt gives what was **paid**, and the page asks to take off the VAT the company gets back. Credit notes are not offered.
+- A worker's name and the words they typed with a receipt are **never copied**.
+- **Nothing is linked**, on purpose: one invoice can cover several vehicles, so it can be chosen again for the next one, with that vehicle's share. A choice that has a line of the same day with the same supplier and number says it looks recorded already; a receipt without a supplier is compared by its amount. It is a hint, and blocks nothing.
+- No migration, no new route and no new personal data.
+
+Not built: dividing an invoice over vehicles in one action, and comparing a receipt with a supplier invoice here (**Supplier invoices** does that).

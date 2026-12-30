@@ -11568,6 +11568,20 @@ export const pagesNl: PageMessages = {
   'vehicleCosts.kind.inspection': 'Autokeuring',
   'vehicleCosts.kind.lease': 'Leasing of huur',
   'vehicleCosts.kind.other': 'Andere',
+  'vehicleCosts.source.open': 'Vertrekken van een factuur of bonnetje in Flie',
+  'vehicleCosts.source.label': 'Factuur of bonnetje',
+  'vehicleCosts.source.hint':
+    'Van het laatste jaar. Dit vult het formulier hieronder in; jij kiest het voertuig en de soort, en kijkt het bedrag na. Geldt een factuur voor meer voertuigen, typ dan het deel van elk.',
+  'vehicleCosts.source.invoices': 'Leveranciersfacturen, zonder btw',
+  'vehicleCosts.source.receipts': 'Goedgekeurde bonnetjes, zoals betaald',
+  'vehicleCosts.source.none':
+    'Geen leveranciersfactuur of goedgekeurd bonnetje van het laatste jaar.',
+  'vehicleCosts.source.noSupplier': 'geen leverancier genoteerd',
+  'vehicleCosts.source.recorded': 'lijkt al genoteerd',
+  'vehicleCosts.source.incomplete': 'Niet elk bonnetje staat hier: het zijn er te veel.',
+  'vehicleCosts.source.filled': 'Hieronder ingevuld: {source}.',
+  'vehicleCosts.source.filledReceipt':
+    'Hieronder ingevuld: {source}. Dit is wat betaald werd: trek de btw af die je terugkrijgt.',
   'loads.title': 'Gevaarlijke producten in de bestelwagen',
   'loads.hint': 'Wat er in elk voertuig ligt, met een lijst om af te drukken en erin te leggen.',
   'loads.never':

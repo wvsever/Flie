@@ -11677,6 +11677,20 @@ export const pagesFr: PageMessages = {
   'vehicleCosts.kind.inspection': 'Contrôle technique',
   'vehicleCosts.kind.lease': 'Leasing ou location',
   'vehicleCosts.kind.other': 'Autre',
+  'vehicleCosts.source.open': 'Partir d’une facture ou d’un ticket dans Flie',
+  'vehicleCosts.source.label': 'Facture ou ticket',
+  'vehicleCosts.source.hint':
+    'De la dernière année. Cela remplit le formulaire ci-dessous ; vous choisissez le véhicule et le type, et vérifiez le montant. Pour une facture qui couvre plusieurs véhicules, indiquez la part de chacun.',
+  'vehicleCosts.source.invoices': 'Factures de fournisseurs, sans TVA',
+  'vehicleCosts.source.receipts': 'Tickets approuvés, montant payé',
+  'vehicleCosts.source.none':
+    'Aucune facture de fournisseur ni ticket approuvé de la dernière année.',
+  'vehicleCosts.source.noSupplier': 'aucun fournisseur noté',
+  'vehicleCosts.source.recorded': 'semble déjà noté',
+  'vehicleCosts.source.incomplete': 'Tous les tickets ne sont pas affichés : il y en a trop.',
+  'vehicleCosts.source.filled': 'Rempli ci-dessous : {source}.',
+  'vehicleCosts.source.filledReceipt':
+    'Rempli ci-dessous : {source}. C’est le montant payé : déduisez la TVA que vous récupérez.',
   'loads.title': 'Produits dangereux dans la camionnette',
   'loads.hint': 'Ce qui se trouve dans chaque véhicule, avec une liste à imprimer et à y garder.',
   'loads.never':

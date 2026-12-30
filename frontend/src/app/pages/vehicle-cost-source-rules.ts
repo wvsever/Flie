@@ -1,0 +1,84 @@
+/**
+ * Supplier invoices and approved receipts already in Flie, as a start for a vehicle's cost (BC45,
+ * ADR 0215 amendment of 30 December 2026). Pure functions; the office chooses the vehicle and
+ * checks the line before it is saved.
+ */
+import type { ExpenseReceipt } from '../api/models';
+import type { CostKind, VehicleCost } from './vehicle-cost-rules';
+
+/** The longest note the server keeps. */
+const NOTE_MAX = 100;
+
+/** What this page reads of a recorded supplier invoice. */
+export interface ReceivedInvoice {
+  readonly id: string;
+  readonly kind: 'invoice' | 'credit-note';
+  readonly number: string;
+  readonly supplierName: string;
+  readonly issuedOn: string;
+  readonly netCents: number;
+}
+
+export interface CostSource {
+  readonly id: string;
+  readonly from: 'invoice' | 'receipt';
+  readonly costOn: string;
+  /** Without VAT for an invoice; as paid for a receipt. */
+  readonly amountCents: number;
+  /** The supplier and the invoice number; never a worker's name or their own words. */
+  readonly note: string | null;
+  /** Known for a fuel receipt only. */
+  readonly kind: CostKind | null;
+}
+
+const noteOf = (...parts: readonly (string | null)[]): string | null => {
+  const text = parts
+    .filter((part) => part !== null && part.trim() !== '')
+    .join(' ')
+    .slice(0, NOTE_MAX)
+    .trim();
+  return text === '' ? null : text;
+};
+const newestFirst = (a: CostSource, b: CostSource): number =>
+  b.costOn.localeCompare(a.costOn) || (a.note ?? '').localeCompare(b.note ?? '');
+
+/** Invoices since a day; a credit note is no cost and stays out. */
+export const invoiceSources = (invoices: readonly ReceivedInvoice[], since: string): CostSource[] =>
+  invoices
+    .filter(
+      ({ kind, issuedOn, netCents }) => kind === 'invoice' && issuedOn >= since && netCents > 0,
+    )
+    .map((invoice): CostSource => ({
+      id: invoice.id,
+      from: 'invoice',
+      costOn: invoice.issuedOn,
+      amountCents: invoice.netCents,
+      note: noteOf(invoice.supplierName, invoice.number),
+      kind: null,
+    }))
+    .sort(newestFirst);
+
+/** Receipts somebody approved. */
+export const receiptSources = (receipts: readonly ExpenseReceipt[]): CostSource[] =>
+  receipts
+    .filter(({ state }) => state === 'approved')
+    .map((receipt): CostSource => ({
+      id: receipt.id,
+      from: 'receipt',
+      costOn: receipt.spentOn,
+      amountCents: receipt.amountCents,
+      note: noteOf(receipt.supplierName, receipt.invoiceNumber),
+      kind: receipt.category === 'fuel' ? 'fuel' : null,
+    }))
+    .sort(newestFirst);
+
+/**
+ * Whether a line of that day looks like this one: the same note, or the same amount where the
+ * receipt names no supplier. A hint only, because one invoice can cover several vehicles.
+ */
+export const looksRecorded = (source: CostSource, costs: readonly VehicleCost[]): boolean =>
+  costs.some(
+    ({ costOn, note, amountCents }) =>
+      costOn === source.costOn &&
+      (source.note === null ? amountCents === source.amountCents : note === source.note),
+  );
