@@ -5291,6 +5291,10 @@ const PUBLIC_CONTRACT_HANDLERS = {
     (c) => publicTerms.getPublicTerm(publicTermDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'publicTerms.list': siteRead(
+    (c) => publicTerms.listRunningTerms(publicTermDeps(c), c.actor),
+    (value) => value,
+  ),
   'project.publicTerm.save': siteMutation((c, b) =>
     publicTerms.savePublicTerm(publicTermDeps(c), c.actor, id(c), b),
   ),

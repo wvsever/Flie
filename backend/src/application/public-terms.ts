@@ -37,7 +37,16 @@ export interface PublicTermFacts {
   /** The company's calendar: days off for the whole company or a region of the project's sites. */
   readonly daysOff: readonly { readonly from: LocalDate; readonly to: LocalDate }[];
 }
+/** A contract under way with a known term, for the Overview (BC97). */
+export interface RunningTerm {
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly term: SitePublicTerm['term'];
+  readonly daysOff: PublicTermFacts['daysOff'];
+}
 export interface PublicTermStore {
+  /** Active projects with a start day and a length, whose works are not noted as completed. */
+  running(): Promise<readonly RunningTerm[]>;
   /** Null when the project is not marked as a public works contract. */
   facts(projectId: string): Promise<PublicTermFacts | null>;
   /** Writes version `value.version`; false when the stored one is not the version before it. */
@@ -57,6 +66,16 @@ export async function getPublicTerm(
   if (!allowed.ok) return allowed;
   const facts = UUID.test(projectId) ? await deps.terms.facts(projectId) : null;
   return facts === null ? fail({ kind: 'not-found' }) : ok(facts);
+}
+
+/** What the Overview counts the end of each running term from; the browser counts, as on the page. */
+export async function listRunningTerms(
+  deps: PublicTermDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly terms: readonly RunningTerm[] }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  return ok({ terms: await deps.terms.running() });
 }
 
 /** Saves the facts against the version read; version 0 records them for the first time. */

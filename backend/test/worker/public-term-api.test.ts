@@ -134,6 +134,63 @@ describe('the term of a public contract', () => {
     });
   });
 
+  it('lists the running terms with their days off, for administrators', async () => {
+    const running = async (): Promise<Fields[]> =>
+      (await json<{ terms: Fields[] }>(await call('/api/v1/public-terms', { cookie: admin })))
+        .terms;
+    await mark();
+    expect(await running()).toEqual([]);
+    const { termCount, termUnit, saturdays, startOn, extraDays, acceptedDays, stoppages } = facts();
+    expect((await put(PATH, facts({ termCount: null, termUnit: null }))).status).toBe(200);
+    expect(await running()).toEqual([]);
+    expect((await put(PATH, facts({ version: 1 }))).status).toBe(200);
+    // The same days off as on the contract's own page: two entries of one day count once.
+    const day = addDays(today, 3);
+    const entries = ['a', 'b'].map((name) => ({
+      id: crypto.randomUUID(),
+      kind: 'rest-day',
+      name,
+      origin: null,
+      startsOn: day,
+      endsOn: day,
+    }));
+    const added = await call('/api/v1/calendar/entries', {
+      method: 'POST',
+      cookie: admin,
+      body: { entries },
+    });
+    expect(added.ok).toBe(true);
+    const expected = {
+      projectId: PROJECT,
+      term: { termCount, termUnit, saturdays, startOn, extraDays, acceptedDays, stoppages },
+      daysOff: [{ from: day, to: day }],
+    };
+    expect(await running()).toMatchObject([expected]);
+    expect((await read())['daysOff']).toEqual(expected.daysOff);
+    expect(Object.keys((await running())[0] ?? {}).sort()).toEqual([
+      'daysOff',
+      'projectId',
+      'projectLabel',
+      'term',
+    ]);
+    for (const demo of [DEMO.supervisor, DEMO.employee])
+      expect((await call('/api/v1/public-terms', { cookie: await signIn(demo) })).status).toBe(403);
+    expect((await call('/api/v1/public-terms')).status).toBe(401);
+    // Completed works, and an archived project, ask for nothing.
+    for (const [set, undo] of [
+      [
+        "public_contracts SET completed_on = '2026-12-01'",
+        'public_contracts SET completed_on = NULL',
+      ],
+      ["projects SET state = 'archived'", "projects SET state = 'active'"],
+    ] as const) {
+      await env.DB.prepare(`UPDATE ${set}`).run();
+      expect(await running()).toEqual([]);
+      await env.DB.prepare(`UPDATE ${undo}`).run();
+    }
+    expect(await running()).toHaveLength(1);
+  });
+
   it('saves against the version read and writes no day in the audit', async () => {
     await mark();
     expect((await put(PATH, facts())).status).toBe(200);

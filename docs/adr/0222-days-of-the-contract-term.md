@@ -22,6 +22,18 @@ A public contract gives a number of working or calendar days. Somebody counted t
 
 ## Consequences
 
-Not built: parts of a contract with their own term, private contracts, and a reminder on the Overview or in the weekly e-mail. Planned hours include breaks, so a stop near four hours needs a look. Only the sector's holidays and rest days belong in the company calendar for this count; the page says so. The holiday period in a calendar term of up to eighty days is named, not counted. Saturdays count all or none, the earlier end. Flie uses the project's one value as the original contract amount. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
+Not built: parts of a contract with their own term, private contracts, and a count in the weekly e-mail (the Overview: amendment below). Planned hours include breaks, so a stop near four hours needs a look. Only the sector's holidays and rest days belong in the company calendar for this count; the page says so. The holiday period in a calendar term of up to eighty days is named, not counted. Saturdays count all or none, the earlier end. Flie uses the project's one value as the original contract amount. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3](../evidence/ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3.md).
+
+## Amendment: the end of the term on the Overview (30 December 2026)
+
+Status: accepted by the agent on 30 December 2026, within [BC97](../belgian-construction/bc97.md). No migration and no personal data.
+
+- **What.** Administrators see on the Overview which running terms end within 30 days, and which ended while no completion is noted. A request for more time is lost once the term is over, and nobody opened the page to see the day. The 30 days are the agent's choice.
+- **The browser counts,** with the rules of the contract's own page. `GET /public-terms` gives the terms and the company's days off, without an amount, a payment or the authority.
+- **The day is the earliest:** recorded bad weather the authority has not accepted does not move it. The page itself shows both days.
+- **A line goes** when the office notes the completion or the provisional acceptance, or archives the project.
+- **Not in the weekly e-mail.** The server would need its own copy of the count, with holidays, days off and accepted days; a second copy can drift from the page.
+
+Evidence: [EV-ec64acc2-bc1a-4202-95da-26861a0913ed](../evidence/ev-ec64acc2-bc1a-4202-95da-26861a0913ed.md#ev-ec64acc2-bc1a-4202-95da-26861a0913ed).

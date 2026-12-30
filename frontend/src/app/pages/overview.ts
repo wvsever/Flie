@@ -21,6 +21,7 @@ import { ObligationsSummary } from './obligations-summary';
 import { InstallerNoticesReminder } from './installer-notices-reminder';
 import { RecognitionReminder } from './recognition-reminder';
 import { HandoverReminder } from './handover-reminder';
+import { PublicTermReminder } from './public-term-reminder';
 import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { PumpingReminder } from './pumping-reminder';
@@ -52,6 +53,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     InstallerNoticesReminder,
     RecognitionReminder,
     TenderReminder,
+    PublicTermReminder,
     HandoverReminder,
     RouterLink,
     SitePermitReminder,
@@ -204,6 +206,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-recognition-reminder />
         <flie-installer-notices-reminder />
         <flie-tender-reminder />
+        <flie-public-term-reminder />
         <flie-handover-reminder />
       }
       <flie-ready-reminder />

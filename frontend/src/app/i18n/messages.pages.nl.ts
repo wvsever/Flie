@@ -13725,6 +13725,12 @@ export const pagesNl: PageMessages = {
   'loan.personal-data-unreadable':
     'Wat hier genoteerd is, kan niet geopend worden met de sleutel van deze installatie. U kunt het verwijderen en opnieuw noteren.',
   'publicTerm.title': 'Uitvoeringstermijn en laattijdig bestuur',
+  'publicTerm.reminder':
+    'Uitvoeringstermijnen van overheidsopdrachten die binnenkort eindigen of voorbij zijn:',
+  'publicTerm.reminder.ends':
+    'de termijn eindigt op {day}. Meer tijd moet je vragen voordat die dag voorbij is.',
+  'publicTerm.reminder.ended':
+    'de termijn eindigde op {day}. Zijn de werken voltooid, noteer dan de dag bij de overheidsopdracht.',
   'publicTerm.open': 'Termijn: gebruikte dagen, vertraging en rechten',
   'publicTerm.hint':
     'Flie telt de dagen van de termijn en toont wat je kunt doen als het bestuur geen aanvangsdatum bepaalt, de werken stillegt of te laat betaalt. Kijk je opdrachtdocumenten na: ze kunnen afwijken. Jij beslist en verstuurt. Flie telt de vrije dagen in je bedrijfskalender niet mee: voor deze telling horen daar alleen de vakantie- en rustdagen van de sector in, bepaald bij koninklijk besluit of bindende cao.',
