@@ -8,7 +8,8 @@ import type { PeopleReminder } from './people-reminder-lines';
 
 /**
  * The Overview's lines about certificates still to send (ADR 0141), written requests still to
- * answer (ADR 0156), temporary contracts and long service (ADRs 0240 and 0241), for administrators: how many and the first day, never a person. A list that
+ * answer (ADR 0156), temporary contracts, long service
+ * and a building holiday to look at (ADRs 0239 to 0241), for administrators: how many and the first day, never a person. A list that
  * can't be read is left out. The rules for the dates load only when there is something to say,
  * since the Overview is in the first download.
  */
@@ -20,7 +21,7 @@ import type { PeopleReminder } from './people-reminder-lines';
     @for (line of lines(); track line.link) {
       <p class="notice" role="status" [attr.data-reminder]="line.link">
         {{ line.text }}
-        <a [routerLink]="line.link">{{ line.open }}</a>
+        <a [routerLink]="line.link" [queryParams]="line.query">{{ line.open }}</a>
       </p>
     }
   `,

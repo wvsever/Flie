@@ -18790,15 +18790,15 @@ paths:
   /contract-dates/due:
     get:
       operationId: listDueContractDates
-      summary: Temporary contracts that are not over, and days on which long service is reached soon, without the worker (administrators), for the Overview.
+      summary: Temporary contracts that are not over, and days on which long service is reached soon, without the worker, and building holidays to look at (administrators), for the Overview.
       responses:
         '200':
-          description: Each list is empty while its company choice, temporaryContracts or longService, is off.
+          description: Each list is empty while its company choice, temporaryContracts, longService or leaveBalance, is off.
           content:
             application/json:
               schema:
                 type: object
-                required: [contracts, service]
+                required: [contracts, service, closures]
                 properties:
                   contracts:
                     type: array
@@ -18814,6 +18814,10 @@ paths:
                   service:
                     type: array
                     description: Days in the next 30 days on which somebody reaches 15, 25, 30 or 35 years.
+                    items: { type: string, format: date }
+                  closures:
+                    type: array
+                    description: First days of the company's building holidays that start in 42 to 56 days (BC109, ADR 0239).
                     items: { type: string, format: date }
         '403': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }

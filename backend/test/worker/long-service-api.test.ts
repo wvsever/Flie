@@ -226,7 +226,7 @@ describe('the Overview’s dates (BC121, BC126)', () => {
   });
 
   it('names no person, and only what is not over', async () => {
-    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [] });
+    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [], closures: [] });
     await choose({ temporaryContracts: true, longService: true });
     await category('other', SAMS);
     const soon = addDays(today, 5);
@@ -245,9 +245,10 @@ describe('the Overview’s dates (BC121, BC126)', () => {
         },
       ],
       service: [anniversary(from, 25)],
+      closures: [],
     });
     await run('UPDATE engagements SET ends_on = ? WHERE id = ?', addDays(today, -1), ENGAGEMENT);
-    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [] });
+    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [], closures: [] });
   });
 
   it('names the day of an earlier contract until the office confirms a day', async () => {
@@ -265,10 +266,11 @@ describe('the Overview’s dates (BC121, BC126)', () => {
     expect(await get('contract-dates/due')).toEqual({
       contracts: [],
       service: [anniversary(from, 15)],
+      closures: [],
     });
     const one = service({ seniorityFrom: addDays(from, 4000) });
     expect((await send('POST', 'long-service', one)).status).toBe(201);
-    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [] });
+    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [], closures: [] });
   });
 
   it('leaves out a contract without an end and another committee, and is for administrators', async () => {
@@ -280,11 +282,39 @@ describe('the Overview’s dates (BC121, BC126)', () => {
       "INSERT INTO joint_committees (id, staff_group, committee, starts_on, created_at) VALUES (?, 'manual', '121', '2020-01-01', '2020-01-01T00:00:00Z')",
       crypto.randomUUID(),
     );
-    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [] });
+    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [], closures: [] });
     for (const member of [DEMO.supervisor, DEMO.employee])
       expect(
         (await send('GET', 'contract-dates/due', undefined, await signIn(member))).status,
       ).toBe(403);
+  });
+
+  it('gives the first day of a building holiday in the two weeks before the six-week day (BC109)', async () => {
+    const closed = (from: number, to: number, over: Fields = {}) =>
+      run(
+        "INSERT INTO calendar_entries (id, kind, name, starts_on, ends_on, worksite_id, region, created_at) VALUES (?, ?, 'Closure (demo)', ?, ?, ?, ?, '2026-01-01T00:00:00Z')",
+        crypto.randomUUID(),
+        over['kind'] ?? 'building-holiday',
+        addDays(today, from),
+        addDays(today, to),
+        over['site'] ?? null,
+        over['region'] ?? null,
+      );
+    const listed = async () => (await get<{ closures: string[] }>('contract-dates/due')).closures;
+    await run('DELETE FROM calendar_entries');
+    await closed(41, 43);
+    await closed(57, 60);
+    await closed(47, 47, { kind: 'rest-day' });
+    await closed(48, 48, { region: 'flanders' });
+    await closed(48, 48, { site: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01' });
+    await choose({ leaveBalance: true });
+    expect(await listed()).toEqual([]);
+    // The second week goes on after a weekend, so it is the same closure.
+    await closed(49, 53);
+    await closed(56, 56);
+    expect(await listed()).toEqual([addDays(today, 49)]);
+    await choose({ leaveBalance: false, temporaryContracts: true });
+    expect(await listed()).toEqual([]);
   });
 
   it('refuses the engagement of another company', async () => {

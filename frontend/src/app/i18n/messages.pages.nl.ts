@@ -16438,6 +16438,9 @@ export const pagesNl: PageMessages = {
   'tempContracts.reminder': 'Tijdelijke contracten om na te kijken: {count}.',
   'tempContracts.open': 'Open de contracten',
   'closureDays.title': 'Bouwverlof: wie heeft te weinig dagen',
+  'closureDays.reminder':
+    'Het bouwverlof begint op {from}. Kijk vóór {date}, zes weken vooraf, wie te weinig verlofdagen heeft.',
+  'closureDays.show': 'Bekijk wie te weinig dagen heeft',
   'closureDays.intro':
     'Per sluiting in de kalender zie je wiens verlofdagen niet volstaan, om af te drukken voor je sociaal secretariaat. Flie gebruikt de verlofdagen die je invulde.',
   'closureDays.heading': '{name}, {from} tot en met {to}',

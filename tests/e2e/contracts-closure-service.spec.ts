@@ -97,6 +97,43 @@ test('the building holiday: who has too few days', async ({ page, baseURL }) => 
   await expectFits(page);
 });
 
+test('the building holiday is named on the Overview two weeks before the six-week day', async ({
+  page,
+  baseURL,
+}) => {
+  await setCompanyChoices(baseURL, { leaveBalance: true });
+  // A Monday between 44 and 50 days ahead, so the closure always holds working days.
+  const ahead = [44, 45, 46, 47, 48, 49, 50].find(
+    (days) => new Date(`${belgianDay(days)}T00:00:00Z`).getUTCDay() === 1,
+  );
+  const startsOn = belgianDay(ahead ?? 44);
+  await asAdmin(baseURL, async (api, headers) => {
+    const saved = await api.post('/api/v1/calendar/entries', {
+      headers,
+      data: {
+        entries: [
+          {
+            id: crypto.randomUUID(),
+            kind: 'building-holiday',
+            name: 'Closure soon (demo)',
+            startsOn,
+            endsOn: belgianDay((ahead ?? 44) + 4),
+            origin: null,
+          },
+        ],
+      },
+    });
+    expect(saved.ok(), await saved.text()).toBe(true);
+  });
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/');
+  await expect(page.getByText('The building holiday starts on')).toBeVisible();
+  await expectFits(page);
+  await page.getByRole('link', { name: 'See who has too few days' }).click();
+  await expect(page).toHaveURL(new RegExp(`/plan/closure-days\\?year=${startsOn.slice(0, 4)}$`));
+  await expect(page.getByText('Closure soon (demo)')).toBeVisible();
+});
+
 test('long service: a start day confirmed and the extra days added once', async ({
   page,
   baseURL,

@@ -34,6 +34,7 @@ import {
 import type { RunningContract } from '../../domain/contract-kinds';
 import { ENERGY_DECLARATIONS_OPEN } from './energy-declarations-due';
 import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
+import { CLOSURES_DUE } from './d1-closure-days';
 import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
 import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
@@ -97,7 +98,8 @@ const PAPERS_DUE = `SELECT
   ${INBOX_UNREAD} AS inbox,
   ${SERVICES_DUE} AS services,
   ${INVOICES_UNANSWERED} AS unanswered,
-  ${LAYERS_TO_REMOVE} AS layers`;
+  ${LAYERS_TO_REMOVE} AS layers,
+  ${CLOSURES_DUE} AS closures`;
 
 /**
  * The categories of each worker who may be starting out, and the people planned per site: only what

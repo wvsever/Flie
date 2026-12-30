@@ -16626,6 +16626,9 @@ export const pagesFr: PageMessages = {
   'tempContracts.reminder': 'Contrats temporaires à vérifier : {count}.',
   'tempContracts.open': 'Ouvrir les contrats',
   'closureDays.title': 'Congés du bâtiment : qui a trop peu de jours',
+  'closureDays.reminder':
+    'Les congés du bâtiment commencent le {from}. Vérifiez avant le {date}, six semaines avant, qui a trop peu de jours de congé.',
+  'closureDays.show': 'Voir qui a trop peu de jours',
   'closureDays.intro':
     'Pour chaque fermeture du calendrier, voyez à qui il manque des jours de congé, à imprimer pour votre secrétariat social. Flie utilise les jours que vous avez saisis.',
   'closureDays.heading': '{name}, du {from} au {to}',

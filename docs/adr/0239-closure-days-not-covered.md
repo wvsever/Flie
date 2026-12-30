@@ -22,7 +22,9 @@ During the yearly closure some workers, mostly recent starters, have too few pai
 - Flie counts for a five-day week, as in ADR 0142, so part-time work needs the office's correction.
 - No reason for an absence is shown or read.
 
-Not built: a line in the weekly e-mail or on the Overview, a closure of one site or region, and a reminder on the six-week day.
+Not built: a closure of one site or region.
+
+A reminder was added on 30 December 2026, see the amendment below.
 
 **Unknown:** what the construction holiday fund wants when a closure moves, whether extra leave for long service must be used first, and how a flexi-job counts in a closure. The page sends the first to payroll. Supplementary holiday does not have to be used first (RVA guidance), so the page asks to leave it out.
 
@@ -30,3 +32,14 @@ Not built: a line in the weekly e-mail or on the Overview, a closure of one site
 
 - **Working out the legal number of days.** Flie knows no earlier employer, equal days or status.
 - **Counting only holiday before the closure.** The office would then promise the same day twice.
+
+## Amendment, 30 December 2026: a reminder before the six-week day
+
+Accepted by the agent. While `leaveBalance` is on, the Overview names a building holiday in the two weeks before its six-week day, that is when it starts in 42 to 56 days, and links to the page in the year of the closure (`?year=`). The weekly office e-mail counts the same closures ([ADR 0137](0137-office-registers.md)).
+
+- **From the calendar only**, so no worker's figures are read for it and nobody is named. It does not say whether anybody falls short; the page does.
+- **An entry that goes on where an earlier one stops**, at most a weekend apart, is the same closure. Days of one site or region are left out, as on the page.
+- **It goes away after the six-week day**, without a tick: Flie does not know whether the fund was told. The two weeks are the agent's choice; the six weeks are the royal decree's.
+- `GET /contract-dates/due` carries the days in `closures`; no migration and no new choice.
+
+Evidence: [EV-f08f8d81-7aa2-470e-bdd4-9bd1006e1052](../evidence/ev-f08f8d81-7aa2-470e-bdd4-9bd1006e1052.md).

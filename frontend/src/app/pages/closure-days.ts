@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal, type OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import type { CalendarList, DayOff } from '../shared/calendar';
 import { PrintPaper } from '../shared/print-paper';
 import { closures, type ClosureLine } from './closure-rules';
@@ -93,6 +100,8 @@ import { RegisterHead, RegisterPage } from './people-register-page';
 export class ClosureDaysPage extends RegisterPage<LeaveAllowance> implements OnInit {
   protected readonly path = '/leave-allowances';
   protected readonly year = signal(0);
+  /** The Overview links to the year of the closure, which can be the next one. */
+  private readonly route = inject(ActivatedRoute);
   private readonly data = signal<LeaveYear | null>(null);
   private readonly daysOff = signal<readonly DayOff[]>([]);
 
@@ -141,7 +150,8 @@ export class ClosureDaysPage extends RegisterPage<LeaveAllowance> implements OnI
   });
 
   ngOnInit(): void {
-    this.year.set(Number(this.today().slice(0, 4)));
+    const asked = this.route.snapshot.queryParamMap.get('year') ?? '';
+    this.year.set(Number(/^20[2-9]\d$/.test(asked) ? asked : this.today().slice(0, 4)));
     this.start();
   }
 
