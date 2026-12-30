@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { localToday, shiftDays } from '../shared/today';
+import { extensionHorizon } from '../shared/derogations-ending';
 import { settle } from '../testing/settle';
 import { VehiclePaperReminder } from './vehicle-paper-reminder';
 
@@ -12,13 +13,21 @@ describe('VehiclePaperReminder', () => {
   let http: HttpTestingController;
   const today = localToday('Europe/Brussels');
 
-  async function answer(vehicle: object): Promise<HTMLElement> {
+  async function answer(vehicle: object, derogations: object[] = []): Promise<HTMLElement> {
     http.expectOne('/api/v1/vehicle-papers').flush({ papers: [], reminderDays: 14 });
     await settle(fixture);
     http
-      .expectOne(`/api/v1/low-emission-derogations?from=${today}&to=${shiftDays(today, 15)}`)
-      .flush({ derogations: [] });
+      .expectOne(`/api/v1/low-emission-derogations?from=${today}&to=${extensionHorizon(today, 14)}`)
+      .flush({ derogations });
     await settle(fixture);
+    if (derogations.length > 0)
+      http.expectOne('/api/v1/low-emission-zones').flush({
+        zones: [
+          { id: 'bru', name: 'Brussels (demo)', region: 'brussels' },
+          { id: 'bru2', name: 'Brussels, second record (demo)', region: 'brussels' },
+          { id: 'ghent', name: 'Ghent (demo)', region: 'flanders' },
+        ],
+      });
     http.expectOne('/api/v1/vehicles').flush({
       vehicles: [
         {
@@ -58,5 +67,20 @@ describe('VehiclePaperReminder', () => {
   it('says nothing when no service is near', async () => {
     const root = await answer({ serviceDueOn: shiftDays(today, 60), serviceDueReading: 90_000 });
     expect(root.textContent.trim()).toBe('');
+  });
+
+  // BC21: in Brussels an extension must be asked three months before the derogation ends.
+  it('names the day to ask for an extension in Brussels, once', async () => {
+    const derogation = { vehicleId: 'v1', firstDay: shiftDays(today, -900), reference: null };
+    const root = await answer({}, [
+      { ...derogation, id: 'd1', zoneId: 'bru', lastDay: shiftDays(today, 95) },
+      { ...derogation, id: 'd2', zoneId: 'bru2', lastDay: shiftDays(today, 10) },
+      { ...derogation, id: 'd3', zoneId: 'ghent', lastDay: shiftDays(today, 95) },
+    ]);
+    const notice = root.querySelector('[data-extension-reminder]');
+    expect(notice?.querySelectorAll('li')).toHaveLength(2);
+    expect(notice?.textContent).toContain('An extension had to be asked by');
+    expect(notice?.textContent).toContain('Ask for the extension by');
+    expect(root.querySelectorAll('.notice')).toHaveLength(1);
   });
 });

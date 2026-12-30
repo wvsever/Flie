@@ -316,7 +316,9 @@ import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
 import * as acceptanceRecords from '../application/acceptance-records';
 import { D1AcceptanceRecordStore } from './adapters/d1-acceptance-record-store';
+import * as energyDeclarations from '../application/energy-declarations';
 import * as projectAcceptances from '../application/project-acceptances';
+import { D1EnergyDeclarationStore } from './adapters/d1-energy-declaration-store';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as serviceJobs from '../application/service-jobs';
 import { D1ServiceJobStore } from './adapters/d1-service-job-store';
@@ -3227,6 +3229,10 @@ const acceptanceDeps = (c: Context): projectAcceptances.ProjectAcceptanceDeps =>
   ...c.sites,
   acceptances: new D1ProjectAcceptanceStore(c.env.DB),
 });
+const energyDeclarationDeps = (c: Context): energyDeclarations.EnergyDeclarationDeps => ({
+  ...c.sites,
+  declarations: new D1EnergyDeclarationStore(c.env.DB),
+});
 const acceptanceRecordDeps = async (
   c: Context,
 ): Promise<acceptanceRecords.AcceptanceRecordDeps> => ({
@@ -3561,6 +3567,17 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.acceptance.remove': siteRead(
     (c) => projectAcceptances.removeAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.energyDeclaration.get': siteRead(
+    (c) => energyDeclarations.getEnergyDeclaration(energyDeclarationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.energyDeclaration.save': siteMutation((c, b) =>
+    energyDeclarations.saveEnergyDeclaration(energyDeclarationDeps(c), c.actor, id(c), b),
+  ),
+  'project.energyDeclaration.remove': siteRead(
+    (c) => energyDeclarations.removeEnergyDeclaration(energyDeclarationDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'project.acceptanceRecords.list': siteRead(

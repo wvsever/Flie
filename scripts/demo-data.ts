@@ -1442,6 +1442,17 @@ async function projectCertificates(): Promise<void> {
       id: randomUUID(),
       ...line,
     });
+  // The company builds the flats to sell, and the deed alone does not pass the duty on (BC101).
+  await api('admin', 'PUT', `/projects/${projectIds.flats}/energy-declaration`, {
+    version: 0,
+    toSell: true,
+    newBuilding: true,
+    permitOn: addDays(today, -500),
+    reporterOn: addDays(today, -520),
+    startDeclaredOn: addDays(today, -420),
+    deedClauseOn: addDays(today, -60),
+    interimReportOn: addDays(today, -60),
+  });
 }
 
 /**

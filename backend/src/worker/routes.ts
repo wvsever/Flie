@@ -198,6 +198,9 @@ export type RouteId =
   | 'project.acceptance.get'
   | 'project.acceptance.save'
   | 'project.acceptance.remove'
+  | 'project.energyDeclaration.get'
+  | 'project.energyDeclaration.save'
+  | 'project.energyDeclaration.remove'
   | 'project.acceptanceRecords.list'
   | 'project.acceptanceRecords.add'
   | 'acceptanceRecord.remove'
@@ -1212,6 +1215,15 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'project.acceptance.get',
       PUT: 'project.acceptance.save',
       DELETE: 'project.acceptance.remove',
+    },
+  },
+  // Who owes the Flemish energy declaration when the company builds to sell (BC101).
+  {
+    path: '/projects/:id/energy-declaration',
+    methods: {
+      GET: 'project.energyDeclaration.get',
+      PUT: 'project.energyDeclaration.save',
+      DELETE: 'project.energyDeclaration.remove',
     },
   },
   // The records of the whole works or one phase, also signed on the screen (ADR 0194).

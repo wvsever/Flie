@@ -61,3 +61,7 @@ Status: accepted by the agent on the terms of [ADR 0093](0093-regional-rules-as-
 - **Brussels** (`brussels-air-climate-energy-code-2013`, arts. 2.2.8, 2.2.9 and 2.2.11): access for the PEB adviser, changes in writing, notice eight days before, and the declaration within two months.
 - **Who owes what.** The declaration is the client's duty in all three regions; the card says so and puts the contractor's part first where the text gives the contractor one. The Brussels articles read name the declarant, not the contractor, so the card claims no separate contractor's duty there.
 - **What stays open:** which works need a declaration, simple renovations, exceptions, fines, and the implementing decrees. Flie counts no term, because it does not know the permit date or the first use.
+
+## Correction, 30 December 2026: who owes the declaration in Flanders
+
+"The declaration is the client's duty in all three regions" above is too wide. In Flanders a builder that sells, or that works under the Breyne Act, normally owes it. The card says so and links to a page that works it out ([ADR 0217](0217-energy-declaration-builder.md)).

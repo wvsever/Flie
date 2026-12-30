@@ -7,6 +7,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { Project } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
@@ -58,6 +59,7 @@ interface Line {
  */
 @Component({
   selector: 'flie-project-certificates',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -178,6 +180,13 @@ interface Line {
               <p>
                 {{ i18n.t(energyKey(region)) }}
                 <span class="muted">{{ i18n.t(energySource(region)) }}</span>
+              </p>
+            }
+            @if (regions.includes('flanders')) {
+              <p>
+                <a [routerLink]="['/projects', project().id, 'energy-declaration']">{{
+                  i18n.t('energyDeclaration.open')
+                }}</a>
               </p>
             }
             <p class="muted">{{ i18n.t('certificates.energy.note') }}</p>

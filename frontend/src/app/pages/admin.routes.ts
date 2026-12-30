@@ -37,6 +37,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/acceptance',
     loadComponent: () => import('./project-acceptance').then((m) => m.ProjectAcceptance),
   },
+  // Who owes the Flemish energy declaration (BC101, ADR 0217).
+  { path: 'projects/:id/energy-declaration', loadComponent: () => import('./energy-declaration') },
   // The advance on a public works contract (BC81, ADR 0157).
   {
     path: 'projects/:id/public-advance',

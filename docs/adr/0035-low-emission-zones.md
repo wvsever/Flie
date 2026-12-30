@@ -174,3 +174,11 @@ Accepted by the agent within [BC21](../belgian-construction/bc21.md), under the 
 - **In a zone** they count as at least Euro 6d. No saved zone text says so, and the form tells the administrator. The estimate from the first registration date stays as it was: it never gives 6e.
 
 This is an AI reading of Dutch consolidations that are not legally binding; no lawyer checked it. Still unknown: where the Belgian registration certificate shows the standard.
+
+## Implementation note: asking for an extension in Brussels, 30 December 2026
+
+A correction to the reminder of 24 December, asked for by the project owner on 30 December 2026. In Brussels "De aanvraag om de afwijking te verlengen, moet minstens drie maanden vóór het verstrijken van de afwijking ingediend worden" (`brussels-lez-decree-2018-consolidated-2026-11`, art. 8). A reminder 14 days before the end came too late.
+
+- **For a zone recorded in Brussels** the Overview names the derogation from the company's reminder period before those three months, with the last day to ask, and after that day says that it has passed. It then leaves the ordinary reminder. A derogation of three months or less, or one that another continues, is left out.
+- **A zone without a region** keeps the ordinary reminder, because Flie does not know that it is in Brussels.
+- Some Brussels derogations are given without a request; Flie does not record which, and the notice says so. No migration. This is an AI reading; no lawyer checked it.
