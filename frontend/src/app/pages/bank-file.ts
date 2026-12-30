@@ -11,11 +11,15 @@ import { Api, ApiError } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { BankFileList, type BankPart } from './bank-file-list';
+import type { BankInvoice } from './bank-file-rules';
 import { customerBankInvoice, type CustomerPayments } from './customer-payment-rules';
+import { settlementRefusal, supplierBankInvoices } from './supplier-bank-file-rules';
+import type { ToPay } from './supplier-to-pay-rules';
 
 /**
  * Finds the invoice of each payment in a bank's statement file (BC66, ADR 0178), for administrators.
- * Only a payment the office confirms is stored, as its day and amount.
+ * Only a payment the office confirms is stored, as its day and amount. Money that a supplier paid
+ * back closes the supplier's credit note (BC70, ADR 0135).
  */
 @Component({
   selector: 'flie-bank-file',
@@ -28,6 +32,11 @@ import { customerBankInvoice, type CustomerPayments } from './customer-payment-r
         <p class="muted">{{ i18n.t('bankFile.hint') }}</p>
         <p>
           <a routerLink="/invoices/payments">{{ i18n.t('customerPayments.title') }}</a>
+        </p>
+        <p>
+          <a routerLink="/withholding-checks/supplier-invoices/bank-file">{{
+            i18n.t('bankPaid.title')
+          }}</a>
         </p>
       </header>
       @if (listed(); as listed) {
@@ -42,6 +51,7 @@ import { customerBankInvoice, type CustomerPayments } from './customer-payment-r
             [invoices]="invoices()"
             [truncated]="listed.truncated ? i18n.t('customerPayments.truncated') : ''"
             [store]="store"
+            [noteFor]="noteFor"
           />
         }
       }
@@ -58,9 +68,15 @@ export class BankFilePage implements OnInit {
   /** Null until the server answered. */
   protected readonly listed = signal<CustomerPayments | null>(null);
   protected readonly failed = signal(false);
-  protected readonly invoices = computed(() =>
-    (this.listed()?.invoices ?? []).map(customerBankInvoice),
-  );
+  /** Credit notes of suppliers, who can pay the money back instead of setting it off. */
+  private readonly refunds = signal<readonly BankInvoice[]>([]);
+  protected readonly invoices = computed(() => [
+    ...(this.listed()?.invoices ?? []).map(customerBankInvoice),
+    ...this.refunds().map((note) => ({
+      ...note,
+      label: this.i18n.t('bankFile.creditNote', { number: note.number }),
+    })),
+  ]);
 
   ngOnInit(): void {
     void this.load().catch(() => {
@@ -69,26 +85,48 @@ export class BankFilePage implements OnInit {
   }
 
   private async load(): Promise<void> {
-    this.listed.set(await this.api.get<CustomerPayments>('/customer-payments'));
+    const listed = await this.api.get<CustomerPayments>('/customer-payments');
+    if (listed.enabled)
+      this.refunds.set(
+        supplierBankInvoices(await this.api.get<ToPay>('/supplier-invoices-to-pay'), 'credit-note'),
+      );
+    this.listed.set(listed);
   }
 
-  protected readonly store = async ({
-    id,
-    invoiceId,
-    day,
-    amountCents,
-  }: BankPart): Promise<{ key: MessageKey; error: boolean }> => {
-    let said: { key: MessageKey; error: boolean } = { key: 'customerPayments.saved', error: false };
+  private isRefund({ invoiceId }: Pick<BankPart, 'invoiceId'>): boolean {
+    return this.refunds().some(({ id }) => id === invoiceId);
+  }
+  protected readonly noteFor = (part: Omit<BankPart, 'id'>): string =>
+    this.isRefund(part) ? this.i18n.t('bankFile.refund') : '';
+
+  protected readonly store = async (
+    part: BankPart,
+  ): Promise<{ key: MessageKey; error: boolean }> => {
+    const { id, invoiceId, day, amountCents } = part;
+    const refund = this.isRefund(part);
+    let said: { key: MessageKey; error: boolean } = {
+      key: refund ? 'toPay.refund.saved' : 'customerPayments.saved',
+      error: false,
+    };
     try {
-      await this.api.send('POST', `/invoices/${invoiceId}/payment-entries`, {
-        id,
-        kind: 'payment',
-        happenedOn: day,
-        amountCents,
-        channel: null,
-      });
+      if (refund)
+        await this.api.send('POST', `/supplier-invoices/${invoiceId}/settlements`, {
+          id,
+          paymentId: null,
+          creditNoteId: null,
+          paidOn: day,
+          amountCents,
+        });
+      else
+        await this.api.send('POST', `/invoices/${invoiceId}/payment-entries`, {
+          id,
+          kind: 'payment',
+          happenedOn: day,
+          amountCents,
+          channel: null,
+        });
     } catch (error: unknown) {
-      said = { key: this.refusal(error), error: true };
+      said = { key: refund ? settlementRefusal(error) : this.refusal(error), error: true };
     }
     try {
       await this.load();

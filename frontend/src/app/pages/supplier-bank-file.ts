@@ -7,12 +7,16 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Api, ApiError } from '../api/api';
+import { Api } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { BankFileList, type BankPart } from './bank-file-list';
-import { recordedPaymentFor, supplierBankInvoices } from './supplier-bank-file-rules';
-import { SETTLEMENT_REFUSALS, type ToPay } from './supplier-to-pay-rules';
+import {
+  recordedPaymentFor,
+  settlementRefusal,
+  supplierBankInvoices,
+} from './supplier-bank-file-rules';
+import type { ToPay } from './supplier-to-pay-rules';
 
 /**
  * Which supplier invoices the bank paid, by its statement file (BC70, ADR 0178), for
@@ -32,6 +36,9 @@ import { SETTLEMENT_REFUSALS, type ToPay } from './supplier-to-pay-rules';
           <a routerLink="/withholding-checks/supplier-invoices/to-pay">{{
             i18n.t('toPay.title')
           }}</a>
+        </p>
+        <p>
+          <a routerLink="/invoices/bank-file">{{ i18n.t('bankPaid.cameIn') }}</a>
         </p>
       </header>
       @if (listed(); as listed) {
@@ -97,7 +104,7 @@ export class SupplierBankFile implements OnInit {
         amountCents: part.amountCents,
       });
     } catch (error: unknown) {
-      said = { key: this.refusal(error), error: true };
+      said = { key: settlementRefusal(error), error: true };
     }
     try {
       await this.load();
@@ -106,13 +113,4 @@ export class SupplierBankFile implements OnInit {
     }
     return said;
   };
-
-  private refusal(error: unknown): MessageKey {
-    const reason = error instanceof ApiError ? (error.reason ?? '') : '';
-    // Somebody recorded this payment meanwhile, on another invoice or for another amount.
-    if (reason === 'mutation-reused') return 'bankFile.reused';
-    return SETTLEMENT_REFUSALS.has(reason)
-      ? (`toPay.error.${reason}` as MessageKey)
-      : 'toPay.failed';
-  }
 }

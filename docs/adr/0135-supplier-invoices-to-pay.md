@@ -87,7 +87,7 @@ Accepted by the agent. A supplier's credit note could only be set off against an
 - **"Paid back" on a credit note,** on the list of invoices to pay: the day and the amount. It may be a part; what is left can still be set off. Set-offs and refunds together never exceed the credit note.
 - **Stored as the link that a typed day already was,** with the credit note itself as the settled document. No migration. It is undone, deleted and kept as long as every other link.
 - **Only a day.** A payment recorded in Flie goes to a supplier, so it cannot say that money came back.
-- **By hand.** The page that reads the bank's file looks only at money that went out, so it does not find a refund.
+- **By hand,** or from the bank's file since the [amendment of ADR 0178](0178-matching-a-bank-file.md#amendment-money-a-supplier-paid-back-30-december-2026) of the same day.
 - **Administrators only,** who see both already. No new personal data and no company choice.
 
 Evidence: [EV-cf23dafc-1a32-4b03-a648-f9c5ff6dc10c](../evidence/ev-cf23dafc-1a32-4b03-a648-f9c5ff6dc10c.md).

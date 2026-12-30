@@ -10613,6 +10613,9 @@ export const pagesNl: PageMessages = {
   'bankFile.recordNamed': 'Betaling noteren: {payment}',
   'bankFile.recorded': '{amount} genoteerd bij {number}',
   'bankFile.typed': 'Misschien typte iemand deze betaling al in: zie {number}.',
+  'bankFile.creditNote': 'creditnota {number}',
+  'bankFile.refund':
+    'Dit is een creditnota van een leverancier. Je noteert dat de leverancier ze terugbetaalde.',
   'bankFile.reused': 'Iemand noteerde deze betaling intussen. De lijst is weer bijgewerkt.',
   'bankFile.problem.not-a-statement':
     'Dit is geen CODA-, camt.053- of CSV-bestand met kolomnamen. Vraag je bank om een van deze.',
@@ -10651,6 +10654,7 @@ export const pagesNl: PageMessages = {
     'Open het afschriftbestand van je bank en zie voor welke leveranciersfactuur elke betaling was.',
   'bankPaid.withheld':
     'Ging een deel van een factuur naar de RSZ of de fiscus? Kies dan zelf die factuur bij die betaling. Flie noteert alleen wat je bevestigt; het zegt niet dat een betaling mocht.',
+  'bankPaid.cameIn': 'Betalingen van klanten, en geld dat een leverancier terugbetaalde',
   'bankPaid.withPayment': 'Dit hoort bij de betaling van {day} die je in Flie noteerde.',
   'paymentFile.title': 'Betaalbestand voor de bank',
   'paymentFile.hint':

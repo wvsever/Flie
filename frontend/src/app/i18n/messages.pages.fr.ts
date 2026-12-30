@@ -10715,6 +10715,9 @@ export const pagesFr: PageMessages = {
   'bankFile.recordNamed': 'Noter le paiement {payment}',
   'bankFile.recorded': '{amount} notés sur {number}',
   'bankFile.typed': 'Quelqu’un a peut-être déjà saisi ce paiement : voir {number}.',
+  'bankFile.creditNote': 'note de crédit {number}',
+  'bankFile.refund':
+    'C’est la note de crédit d’un fournisseur. Vous notez que le fournisseur l’a remboursée.',
   'bankFile.reused': 'Quelqu’un a noté ce paiement entre-temps. La liste est de nouveau à jour.',
   'bankFile.problem.not-a-statement':
     'Ce n’est pas un fichier CODA, camt.053 ou CSV avec des noms de colonnes. Demandez l’un d’eux à votre banque.',
@@ -10754,6 +10757,7 @@ export const pagesFr: PageMessages = {
     'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture fournisseur correspond chaque paiement.',
   'bankPaid.withheld':
     'Une partie d’une facture est allée à l’ONSS ou au fisc ? Choisissez alors vous-même cette facture pour ce paiement. Flie note seulement ce que vous confirmez ; il ne dit pas qu’un paiement était permis.',
+  'bankPaid.cameIn': 'Paiements des clients, et argent remboursé par un fournisseur',
   'bankPaid.withPayment': 'Ceci correspond au paiement du {day} que vous avez noté dans Flie.',
   'paymentFile.title': 'Fichier de paiement pour la banque',
   'paymentFile.hint':

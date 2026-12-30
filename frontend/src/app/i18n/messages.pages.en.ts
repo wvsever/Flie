@@ -10426,6 +10426,8 @@ export const pagesEn = {
   'bankFile.recordNamed': 'Record the payment {payment}',
   'bankFile.recorded': '{amount} recorded on {number}',
   'bankFile.typed': 'Somebody may have typed this payment already: see {number}.',
+  'bankFile.creditNote': 'credit note {number}',
+  'bankFile.refund': 'This is a supplier’s credit note. You record that the supplier paid it back.',
   'bankFile.reused': 'Somebody recorded this payment meanwhile. The list is up to date again.',
   'bankFile.problem.not-a-statement':
     'This is not a CODA, camt.053 or CSV file with column names. Ask your bank for one of these.',
@@ -10464,6 +10466,7 @@ export const pagesEn = {
     'Open the statement file of your bank and see which supplier invoice each payment was for.',
   'bankPaid.withheld':
     'Did part of an invoice go to RSZ or the tax service? Choose that invoice yourself for that payment. Flie only notes what you confirm; it does not say that a payment was allowed.',
+  'bankPaid.cameIn': 'Payments by customers, and money a supplier paid back',
   'bankPaid.withPayment': 'This goes with the payment of {day} that you recorded in Flie.',
   'paymentFile.title': 'Payment file for the bank',
   'paymentFile.hint': 'Tick the invoices you want to pay and make one file with all the transfers.',
