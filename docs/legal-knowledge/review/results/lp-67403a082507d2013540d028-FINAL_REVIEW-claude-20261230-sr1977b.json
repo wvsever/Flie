@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-67403a082507d2013540d028",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261230-sr1977b"
+  },
+  "baseCommit": "f4ef07686f33e0a90f9b7b175e56fc3b5cb4bb75",
+  "startedAt": "2026-12-30T01:04:05Z",
+  "completedAt": "2026-12-30T01:09:14Z",
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "programme-act-2025-07-18",
+      "sourceSha256": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+    "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "lk-937c97f3-e841-4a4e-b3d9-45da22573db5",
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+    "lk-b866936d-26aa-483b-8ea6-ac63317874f1",
+    "lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+      "inputSha256": "d0f2bd562bc17494f1cb65bbbd04194bbdd65db5df6b122015523056d0931767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record says that landfill bans under the materials decree and its implementing decrees were not checked. Art. 4.5.1 of VLAREMA is in the archive. It bans the landfilling of waste that may not be incinerated under art. 4.5.2, of old medicines and of other combustible waste, and does not name asbestos. Art. 4.5.2 covers, among others, waste collected separately for recycling, so whether a given waste is banned still depends on the facts.",
+          "evidenceIds": ["e7"],
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Cite VLAREMA, arts. 4.5.1 and 4.5.2, and keep UNKNOWN only for the application to a particular waste.",
+          "resolutionNote": "The record keeps this point as an explicit UNKNOWN.",
+          "resolutionEvidence": ["e7", "p-bc6957d7fe149e803d4f172f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3e2f212336cc5af7e07b22e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6443a96caf29a84e5a5ab3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f02881cb7e193e00903a65d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5e99f929dde18c628d0a9cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51a84a939bb93ef0be6dd53e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d19519476fa43ea7b7859d92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f04d32729cf3b375c9e2131",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dccb79e114de04d02ebf69f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b28ba3ea2baaf66e46bc1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24292b5f03511cb97089a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b3fbbe5cbf3bdf1f9459557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "All three conditions for the waste and all seven requirements for the landfill of § 5 are in the record. The text of art. 5.2.4.1.9 is identical in both archived copies. § 5 itself quotes the rule of Directive 1999/31/EC, so the directive was not needed for this reading.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d0f2bd562bc17494f1cb65bbbd04194bbdd65db5df6b122015523056d0931767",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator of a landfill for non-hazardous waste whose permit expressly allows this waste; it gives a contractor no right to deposit waste.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "inputSha256": "892637d2cc0f3776434ef925ac4a1c1248ece1526f4501c4448a0b6bfa57e9a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says without reservation that these frost days do not count for the monthly extension of art. 114, § 1. The exception in the record rightly adds that a day with a temporary unemployment benefit is an equated day under art. 38, § 1, 10°, and can count on that ground. That may well be so for many frost days, so the title alone can mislead.",
+          "evidenceIds": ["e8", "e10"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Say in the title that the days do not count on this ground for the extension of art. 114, § 1."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/quantities",
+          "explanation": "Art. 70, § 3, 2°, adds two years for a worker who received a transitional pension benefit for the maximum period. The record gives the other calculation rules but not this one. It does not concern frost days.",
+          "evidenceIds": ["e19"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae12658753ef3822b16ec9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dab4a68efc9e4d5fc654a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ca336f898d1309dc37b3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145af015f50c2b846f46d071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0248fbfe8e85f927a8679e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b57b28b333082b4f6a0453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcefec435d2d09b2eda84faa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ed59383bf658213a657120",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6345d95e8a5b729bbece2fc0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Not read, and marked UNKNOWN or as a limitation in the record: Constitutional Court judgment 96/2026 (only the note in the archived text) and the calculation rules before 1 March 2026, to which art. 214 of the Programme Act refers. Neither changes the stated rule of art. 70, § 2, 7°. The frost agreement of 5 February 2026 was read: it pays a supplement on top of frost allowances already received and does not mention the professional past, so UNKNOWN is right.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "892637d2cc0f3776434ef925ac4a1c1248ece1526f4501c4448a0b6bfa57e9a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to workers whose frost days the construction subsistence fund compensated and who apply for benefits under art. 30 or 33 from 1 March 2026; it puts no duty on an employer. Art. 70 of the ministerial decree and art. 114 of the royal decree were read in full.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+      "inputSha256": "69869c81d25cd85cf3dd1ae89f2c2f02e271a31a0189b2e90bdfa6433b620aed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Besides art. 6, § 1, 6°, also art. 5bis, § 2, asks every employer under the joint committee for agency work for the start and end time of its occasional workers, a term that § 1 defines so that it includes those of art. 31ter. § 3 is the more specific rule. The record does not mention § 2; its warning that an agency cannot leave out the end time already covers the practical result.",
+          "evidenceIds": ["e1", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Name art. 5bis, § 2 (lk-792fda42), next to art. 6, § 1, 6°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71dd376c2bb5f7468353ed45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ec6ae27090d7d094a5af1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57812c220f75e7d72eb72edd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8995a7bce270b7d6df18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Checked the two options, the six hours of a day block, the user data, the dates of 1 July 2006, 1 July 2007 and 1 October 2013, and the register in art. 31ter, fourth paragraph. The conflict with art. 6, § 1, 6°, is real in the text and is rightly left UNKNOWN. The Dimona instructions of the National Social Security Office were not read.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "69869c81d25cd85cf3dd1ae89f2c2f02e271a31a0189b2e90bdfa6433b620aed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers under the joint committee for the hotel sector and to agencies with a user in that sector, for occasional workers under art. 31ter. It does not apply to a PC 124 employer for its own construction workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "inputSha256": "4b5321bec3b67dad75458d090ff91d77179e7e1591b28cc2ebeb85bc95c807ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence/2/quote",
+          "explanation": "The quotation for workers without a fixed wage stops at \"het aantal betaalde uren\". The exclusion of overtime hours and the factor Q/6 in the action therefore stand in the cited passage but not in the quotation. Successor lk-b866936d quotes the whole sentence.",
+          "evidenceIds": ["e3"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Successor lk-b866936d quotes the complete paragraph.",
+          "resolutionEvidence": ["p-873a4c4b5be6bfdd6850d57d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read together with lk-efb707ef, lk-b866936d and lk-937c97f3. Every rule has a successor: fixed monthly wage and fixed hourly wage (lk-efb707ef), wage of the work cycle without overtime for workers without a fixed wage (lk-b866936d), voluntary part-time worker (lk-937c97f3). The divisor 26, Q/6, S/6, the overtime exclusion for both wage and hours, the definitions of Q and S and the ban on calculating official benefits are all kept. No rule was lost.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4b5321bec3b67dad75458d090ff91d77179e7e1591b28cc2ebeb85bc95c807ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The record is SPLIT and kept as history. Its three successors carry the current statements.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-937c97f3-e841-4a4e-b3d9-45da22573db5",
+      "inputSha256": "69b9ae7bed06af6f15e69dbb00f0089c24adaafa74cdb9138ed77469edf1cbe2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The rule on which wage counts leaves out art. 65, § 2, second paragraph: a worker who receives career-interruption benefits when becoming fully unemployed is treated as if the career had not been interrupted or the work not reduced. The formula itself is not affected.",
+          "evidenceIds": ["e6", "e7"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 65, § 2, second paragraph, to the rule on which wage counts, or name it in the limitations."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 111 of the royal decree takes the average daily wage of the royal decree of 10 June 2001 as its concept. That decree is not archived. The record says so and keeps the relation to art. 67 UNKNOWN; art. 119, 2°, separately empowers the minister to set the method of calculation, which supports the stated formula.",
+          "evidenceIds": ["e10", "e11"],
+          "resolution": "BOUNDED",
+          "missingSource": "Royal decree of 10 June 2001 on the uniform concept of average daily wage: to which art. 111 of the royal decree of 25 November 1991 refers; not archived, so not read",
+          "resolutionNote": "Kept as an explicit UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e10", "p-d5d20e298a9c061b50dbb221"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The parentheses and the note show that the present wording dates from 1 January 2003 (ministerial decree of 10 January 2003, art. 7). The words \"met uitsluiting van het aantal uren\" stand outside the replaced part, which points to an earlier exclusion of hours. The note proves the date of the present wording, not that overtime was first excluded then.",
+          "evidenceIds": ["e12", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the present wording of the overtime exclusion applies since 1 January 2003."
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 68 takes the reference wage of art. 5 for \"every other worker paid by the task\" with no wage, or less than three times the reference wage, in the quarter before the application. It is not limited to full-time workers, and the sibling record for workers without a fixed wage states it. This record gives no exception. It affects only task-paid workers and the record warns that empty arrays prove nothing.",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 68, first paragraph, as an exception, as in lk-b866936d."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc9c938a0b9b75f145e49d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d20e298a9c061b50dbb221",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage: to which art. 111 of the royal decree of 25 November 1991 refers; not archived, so not read"
+      ],
+      "notes": "States art. 67, § 2, in full. S is correctly taken from art. 99, 2°, of the royal decree.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "69b9ae7bed06af6f15e69dbb00f0089c24adaafa74cdb9138ed77469edf1cbe2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the unemployment benefit basis of the workers named, throughout Belgium and in every sector; it puts no duty on an employer. Arts. 65 to 67 of the ministerial decree and art. 119, 2°, of the royal decree were read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "inputSha256": "b50bccaa6ead3871b79f54d04bc6632342c8d7fca709557e670e4be6426acaf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The definitions of art. 1.1.2 for part 2 on air are not mentioned. Point 11° defines a limit value as a level to be reached within a given time and then no longer exceeded, and point 21° limits \"air\" to outdoor air without workplaces. Point 21° would give direct support for the warning in the limitations.",
+          "evidenceIds": ["e7"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 1.1.2, points 11° and 21°, of the definitions for part 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1812ee0b3d57ba8b038de841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7375897aaff8b15b7cebdf39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a2765a1fd09c38d6c50130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d8e3da607c1b7aa02d0740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b3baec7ac5ac4e19fad4614",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bc22f2cd183e292fcbf83b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93bcee6c371474c714f946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1df3e74eae1355ec5fdc61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dffde2ef1225cdc00b7a3de4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bb15fa879f5f8c67804c15e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17cf42dd3bf93ad30592b222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4b54a66d9e265033677127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32ab89813443395a383e7820",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "All values, units, averaging periods, fibre sizes and reference conditions were compared with annex 2.5.1. In protection zones the guide value takes the place of the limit value (art. 2.5.1.2, § 2). The article is silent on the 24-hour maximum there, so UNKNOWN is right.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b50bccaa6ead3871b79f54d04bc6632342c8d7fca709557e670e4be6426acaf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies as an environmental quality standard to ambient air in the whole Flemish Region (art. 2.1.1, § 1); it addresses the government and is no limit for a construction site or for clearance after asbestos removal.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b866936d-26aa-483b-8ea6-ac63317874f1",
+      "inputSha256": "f250bb0edbd3c9be2d282a3eab63c9a23d57b63122e5889e5d07bd476da0bb55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Art. 1, 14°, of the ministerial decree also names, as an alternative meaning of Q, the normal average weekly duration of the training. The record quotes those words but leaves them out of the explanation. Art. 99, 1°, of the royal decree, to which it refers, no longer mentions a training, so the effect is small.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that art. 1, 14°, also names the normal average weekly duration of the training."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The rule on which wage counts leaves out art. 65, § 2, second paragraph: a worker who receives career-interruption benefits when becoming fully unemployed is treated as if the career had not been interrupted or the work not reduced. The formula itself is not affected.",
+          "evidenceIds": ["e5", "e6"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 65, § 2, second paragraph, to the rule on which wage counts, or name it in the limitations."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 111 of the royal decree takes the average daily wage of the royal decree of 10 June 2001 as its concept. That decree is not archived. The record says so and keeps the relation to art. 67 UNKNOWN; art. 119, 2°, separately empowers the minister to set the method of calculation, which supports the stated formula.",
+          "evidenceIds": ["e9", "e10"],
+          "resolution": "BOUNDED",
+          "missingSource": "Royal decree of 10 June 2001 on the uniform concept of average daily wage: to which art. 111 of the royal decree of 25 November 1991 refers; not archived, so not read",
+          "resolutionNote": "Kept as an explicit UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e9", "p-d5d20e298a9c061b50dbb221"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The parentheses and the note show that the present wording dates from 1 January 2003 (ministerial decree of 10 January 2003, art. 7). The words \"met uitsluiting van het aantal uren\" stand outside the replaced part, which points to an earlier exclusion of hours. The note proves the date of the present wording, not that overtime was first excluded then.",
+          "evidenceIds": ["e15", "e2"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the present wording of the overtime exclusion applies since 1 January 2003."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc9c938a0b9b75f145e49d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d20e298a9c061b50dbb221",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage: to which art. 111 of the royal decree of 25 November 1991 refers; not archived, so not read"
+      ],
+      "notes": "States art. 67, § 1, third paragraph, in full, with art. 68 as an exception.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f250bb0edbd3c9be2d282a3eab63c9a23d57b63122e5889e5d07bd476da0bb55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the unemployment benefit basis of the workers named, throughout Belgium and in every sector; it puts no duty on an employer. Arts. 65 to 67 of the ministerial decree and art. 119, 2°, of the royal decree were read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be",
+      "inputSha256": "e327f3eadcec102c0eb637b1fcedc959c4c2bb052de9aaa4aa5c101aa0fed4da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Art. 1, 14°, of the ministerial decree also names, as an alternative meaning of Q, the normal average weekly duration of the training. The record quotes those words but leaves them out of the explanation. Art. 99, 1°, of the royal decree, to which it refers, no longer mentions a training, so the effect is small.",
+          "evidenceIds": ["e4", "e5"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that art. 1, 14°, also names the normal average weekly duration of the training."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The rule on which wage counts leaves out art. 65, § 2, second paragraph: a worker who receives career-interruption benefits when becoming fully unemployed is treated as if the career had not been interrupted or the work not reduced. The formula itself is not affected.",
+          "evidenceIds": ["e6", "e7"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 65, § 2, second paragraph, to the rule on which wage counts, or name it in the limitations."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 111 of the royal decree takes the average daily wage of the royal decree of 10 June 2001 as its concept. That decree is not archived. The record says so and keeps the relation to art. 67 UNKNOWN; art. 119, 2°, separately empowers the minister to set the method of calculation, which supports the stated formula.",
+          "evidenceIds": ["e10", "e11"],
+          "resolution": "BOUNDED",
+          "missingSource": "Royal decree of 10 June 2001 on the uniform concept of average daily wage: to which art. 111 of the royal decree of 25 November 1991 refers; not archived, so not read",
+          "resolutionNote": "Kept as an explicit UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e10", "p-d5d20e298a9c061b50dbb221"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc9c938a0b9b75f145e49d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d20e298a9c061b50dbb221",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage: to which art. 111 of the royal decree of 25 November 1991 refers; not archived, so not read"
+      ],
+      "notes": "States art. 67, § 1, first and second paragraphs, with the other groups of the article as exceptions.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e327f3eadcec102c0eb637b1fcedc959c4c2bb052de9aaa4aa5c101aa0fed4da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the unemployment benefit basis of the workers named, throughout Belgium and in every sector; it puts no duty on an employer. Arts. 65 to 67 of the ministerial decree and art. 119, 2°, of the royal decree were read.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f4ef07686f33e0a90f9b7b175e56fc3b5cb4bb75",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f4ef07686f33e0a90f9b7b175e56fc3b5cb4bb75",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.5
+    }
+  ],
+  "notes": "Judged from the archived sources without opening other reviews or explanations of these records. General project notes shown automatically to this session said that earlier versions of some records had been rejected and corrected; they gave no conclusion on the reviewed digests."
+}
