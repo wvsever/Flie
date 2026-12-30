@@ -446,6 +446,9 @@ interface Plan {
               <a routerLink="/plan/leave-balances">{{ i18n.t('leaveDays.title') }}</a>
             </p>
             <p class="small calendar-link">
+              <a routerLink="/plan/closure-days">{{ i18n.t('closureDays.title') }}</a>
+            </p>
+            <p class="small calendar-link">
               <a routerLink="/plan/trainings">{{ i18n.t('trainings.title') }}</a>
             </p>
             <p class="small calendar-link">
@@ -456,6 +459,12 @@ interface Plan {
             </p>
             <p class="small calendar-link">
               <a routerLink="/plan/student-contracts">{{ i18n.t('studentWork.title') }}</a>
+            </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/temporary-contracts">{{ i18n.t('tempContracts.title') }}</a>
+            </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/long-service">{{ i18n.t('longService.title') }}</a>
             </p>
             <p class="small calendar-link">
               <a routerLink="/plan/worker-requests">{{ i18n.t('workerRequests.title') }}</a>

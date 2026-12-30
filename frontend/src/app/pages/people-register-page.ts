@@ -43,6 +43,7 @@ const REASONS = [
   'phone',
   'email',
   'length',
+  'range',
 ] as const;
 
 /** The words for a refusal or a failure of these registers. */
@@ -162,7 +163,7 @@ export abstract class RegisterPage<F extends object> {
     });
   }
 
-  private async run(action: () => Promise<string>): Promise<void> {
+  protected async run(action: () => Promise<string>): Promise<void> {
     const restore = holdFocus(() => document.getElementById('register-notice'));
     this.busy.set(true);
     try {

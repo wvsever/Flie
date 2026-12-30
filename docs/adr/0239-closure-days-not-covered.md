@@ -1,0 +1,32 @@
+# ADR 0239 — The building holiday: whose days do not cover it
+
+Status: accepted by the agent on 30 December 2026. The owner accepted BC94 to BC126 that day in the project that writes the tickets, as reported from there (items 202 and 203 of the [owner checklist](../owner-decisions.md)), and said on 28 December 2026 that a choice of the company becomes a company setting. Built locally with synthetic data; nothing is deployed. The legal reading is an AI review; no lawyer checked it.
+
+## Context
+
+During the yearly closure some workers, mostly recent starters, have too few paid days left ([BC109](../belgian-construction/bc109.md)). The office found out during the closure. Flie already holds the days typed per worker, the approved holiday and the closure ([ADR 0142](0142-leave-balances.md), BC12).
+
+## Decision
+
+- **A page, `/plan/closure-days`, and no new record, choice or migration.** It follows the choice `leaveBalance`; administrators only. Everything is worked out in the browser.
+- **Per closure and worker:** the days typed, less the correction, less approved holiday on other days of the year, less an earlier closure of that year, compared with the closure's working days. Those are Monday to Friday without public holidays and rest days, and only while the worker is engaged. Without a typed number it says "not known", never 0.
+- **How many of the missing days come from holiday on other days**, because the RVA's guidance pays nothing for days somebody chose to use earlier (`rva-temporary-unemployment-annual-holiday-closure`).
+- **Two dates:** six weeks before the closure, as a question for payroll (royal decree of 30 March 1967, art. 23), and the declaration "ASR scenario 5" after each month.
+- **Agency workers, students and flexi-jobs stand apart.** `GET /leave-allowances` names them in `apart`: agency workers from their employer, the other two from their encrypted lists, only while the company keeps those lists. A student or flexi-job is not counted.
+- **A quiet line beside a waiting holiday request** when approving it would leave more days of a coming closure uncovered. It holds nothing back.
+- **Printed** for the payroll office through the browser.
+
+## Consequences
+
+- Approved holiday later in the year counts too: those days are promised already.
+- Flie counts for a five-day week, as in ADR 0142, so part-time work needs the office's correction.
+- No reason for an absence is shown or read.
+
+Not built: a line in the weekly e-mail or on the Overview, a closure of one site or region, and a reminder on the six-week day.
+
+**Unknown:** whether the six-week notice is sent in construction, where a fund may pay on a fixed day.
+
+## Alternatives considered
+
+- **Working out the legal number of days.** Flie knows no earlier employer, equal days or status.
+- **Counting only holiday before the closure.** The office would then promise the same day twice.

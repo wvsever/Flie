@@ -99,6 +99,9 @@ const EARLIER_TEXTS = 2026;
         </p>
         <h1>{{ i18n.t('calendar.title') }}</h1>
         <p class="muted">{{ i18n.t('calendar.intro') }}</p>
+        <p class="small">
+          <a routerLink="/plan/closure-days">{{ i18n.t('closureDays.title') }}</a>
+        </p>
       </header>
 
       @if (notice(); as notice) {

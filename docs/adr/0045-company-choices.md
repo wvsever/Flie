@@ -299,3 +299,7 @@ Accepted by the agent on 29 December 2026 with the [amendment of ADR 0193](0193-
 ## Amendment, 29 December 2026: work away from home
 
 One more choice, off by default, a row of `company_choice_values`: `awayStays` ([ADR 0214](0214-work-away-from-home.md)). A body without the field keeps the stored value.
+
+## Amendment, 30 December 2026: temporary contracts and long service
+
+Two more choices, off by default, rows of `company_choice_values`: `temporaryContracts` ([ADR 0240](0240-temporary-contracts.md)) and `longService` ([ADR 0241](0241-long-service.md)). A body without a field keeps the stored value.

@@ -291,6 +291,8 @@ export const AUDIT_RECORD_TYPES = [
   'nine-points',
   'fitness-decision',
   'away-stay',
+  'contract-kind',
+  'long-service',
   'working-partner',
   'company-contact',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the

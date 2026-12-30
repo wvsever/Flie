@@ -65,6 +65,7 @@ import {
   dimonaStore,
   flexiJobStore,
   awayStayStore,
+  contractKindStore,
   ninePointsStore,
   noticeNumberStore,
   permitRenewalStore,
@@ -244,6 +245,8 @@ import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { REMINDERS_PER_NIGHT } from '../application/reminder-mail';
 import { sendPermitReminders } from '../application/site-permit-reminders';
 import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminders';
+import * as longService from '../application/long-service';
+import { D1LongServiceStore, serviceEngagements } from './adapters/d1-long-service-store';
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
@@ -314,6 +317,7 @@ import { D1ServiceJobStore } from './adapters/d1-service-job-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import type { Apprentice } from '../domain/apprentices';
+import type { ContractKind } from '../domain/contract-kinds';
 import type { SickPayClaim } from '../domain/sick-pay-claims';
 import type { WeatherNoticeNumber } from '../domain/weather-notice-numbers';
 import type { WorkerRequest } from '../domain/worker-requests';
@@ -2829,6 +2833,23 @@ const sealedRegister = <F extends object, P extends string, S extends string>(
   } as Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler>;
 };
 
+const contractKindDeps = (c: Context): workerContracts.ContractDeps<ContractKind> => ({
+  ...c.sites,
+  records: contractKindStore(c.env.DB, () => recordSealer(c.env)),
+  contracts: contractEngagementStore(c.env.DB),
+});
+const longServiceDeps = (c: Context): longService.LongServiceDeps => ({
+  ...c.sites,
+  records: new D1LongServiceStore(c.env.DB, () => recordSealer(c.env)),
+  service: serviceEngagements(c.env.DB),
+  committees: new D1JointCommitteeStore(c.env.DB),
+  allowances: leaveAllowanceStore(c.env.DB),
+});
+const contractDateDeps = (c: Context): longService.ContractDateDeps => ({
+  ...longServiceDeps(c),
+  contractKinds: contractKindDeps(c).records,
+});
+
 /** Papers beside an engagement (ADRs 0202 and 0212) and people at a company (ADR 0203), all encrypted. */
 const PEOPLE_PAPER_HANDLERS = {
   ...sealedRegister(
@@ -2844,6 +2865,34 @@ const PEOPLE_PAPER_HANDLERS = {
     permitRenewalStore,
   ),
   ...sealedRegister('awayStays', 'awayStay', officeRecords.AWAY_STAY_REGISTER, awayStayStore),
+  ...sealedRegister(
+    'contractKinds',
+    'contractKind',
+    officeRecords.CONTRACT_KIND_REGISTER,
+    contractKindStore,
+  ),
+  'contractKinds.list': siteRead(
+    (c) => workerContracts.listContracts('temporaryContracts', contractKindDeps(c), c.actor),
+    (value) => value,
+  ),
+  ...sealedRegister(
+    'longService',
+    'longServiceOne',
+    officeRecords.LONG_SERVICE_REGISTER,
+    (db, key) => new D1LongServiceStore(db, key),
+  ),
+  'longService.list': siteRead(
+    (c) =>
+      longService.readLongServiceYear(longServiceDeps(c), c.actor, c.url.searchParams.get('year')),
+    (value) => value,
+  ),
+  'longServiceOne.addLeave': siteMutation((c, b) =>
+    longService.addServiceLeave(longServiceDeps(c), c.actor, id(c), b),
+  ),
+  'contractDates.due': siteRead(
+    (c) => longService.dueContractDates(contractDateDeps(c), c.actor),
+    (value) => value,
+  ),
   ...sealedRegister('ninePoints', 'ninePoint', officeRecords.NINE_POINTS_REGISTER, ninePointsStore),
   ...sealedRegister(
     'fitnessDecisions',

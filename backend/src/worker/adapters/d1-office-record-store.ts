@@ -1,6 +1,8 @@
 import type {
   OfficeRecord,
   OfficeRecordStore,
+  ApartEngagement,
+  LeaveYearDeps,
   OwnEngagement,
 } from '../../application/office-records';
 import { RECORDS_MAX } from '../../application/office-records';
@@ -292,9 +294,7 @@ export class D1TrainingStore extends D1OfficeRecordStore<Training> {
 }
 
 /** The company's own engagements, for whose holiday the year's list is (BC71). */
-export const ownEngagements = (
-  db: D1Database,
-): { ownBetween(from: string, to: string): Promise<OwnEngagement[]> } => ({
+export const ownEngagements = (db: D1Database): LeaveYearDeps['engagements'] => ({
   async ownBetween(from: string, to: string): Promise<OwnEngagement[]> {
     const rows = await db
       .prepare(
@@ -307,6 +307,26 @@ export const ownEngagements = (
       )
       .bind(from, to)
       .all<OwnEngagement>();
+    return rows.results;
+  },
+
+  /** Which list an engagement is on is readable without the key (ADR 0153). */
+  async apartBetween(from: string, to: string): Promise<ApartEngagement[]> {
+    const rows = await db
+      .prepare(
+        `SELECT e.worker_id AS workerId, e.starts_on AS startsOn, e.ends_on AS endsOn,
+           CASE WHEN m.own_company = 1 THEN r.register ELSE 'agency' END AS kind
+         FROM engagements e JOIN employers m ON m.id = e.employer_id
+         JOIN workers w ON w.id = e.worker_id
+         LEFT JOIN sealed_worker_records r ON r.engagement_id = e.id
+           AND r.register IN ('student-contract', 'flexi-job')
+         WHERE w.erased_at IS NULL
+           AND (m.own_company = 1 AND r.id IS NOT NULL OR m.own_company = 0 AND m.temporary_agency = 1)
+           AND e.starts_on <= ?2 AND (e.ends_on IS NULL OR e.ends_on >= ?1)
+         ORDER BY e.worker_id, e.starts_on`,
+      )
+      .bind(from, to)
+      .all<ApartEngagement>();
     return rows.results;
   },
 });

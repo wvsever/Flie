@@ -45,6 +45,10 @@ export interface PeopleChoices {
   readonly fitnessDecisions: boolean;
   /** Days on which a worker could not go home, encrypted (ADR 0214). */
   readonly awayStays: boolean;
+  /** Kind, end and signing day of the company's own contracts, encrypted (ADR 0240). */
+  readonly temporaryContracts: boolean;
+  /** The day from which years of service count, encrypted (ADR 0241). */
+  readonly longService: boolean;
   /** Workers' recorded certificate numbers on a customer's premium sheet (ADR 0211). */
   readonly premiumCertificates: boolean;
   readonly workingPartners: boolean;
@@ -74,6 +78,8 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'ninePointsAnswers', link: '/workers' },
   { card: 'fitnessDecisions', link: '/dossier' },
   { card: 'awayStays', link: '/payroll/away-from-home' },
+  { card: 'temporaryContracts', link: '/plan/temporary-contracts' },
+  { card: 'longService', link: '/plan/long-service' },
   { card: 'premiumCertificates', link: '/invoices' },
   { card: 'workingPartners', link: '/dossier' },
   { card: 'companyContacts', link: '/dossier' },
@@ -210,6 +216,8 @@ export class CompanyChoicesPeople {
       ninePointsAnswers: stored.ninePointsAnswers ?? false,
       fitnessDecisions: stored.fitnessDecisions ?? false,
       awayStays: stored.awayStays ?? false,
+      temporaryContracts: stored.temporaryContracts ?? false,
+      longService: stored.longService ?? false,
       premiumCertificates: stored.premiumCertificates ?? false,
       workingPartners: stored.workingPartners ?? false,
       companyContacts: stored.companyContacts ?? false,

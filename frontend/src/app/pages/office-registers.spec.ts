@@ -165,6 +165,7 @@ describe('SickPayList', () => {
   it('reminds on the Overview with a number and a day, never a person', async () => {
     create(PeopleReminders);
     http.expectOne('/api/v1/worker-requests/due').flush({ requests: [] });
+    http.expectOne('/api/v1/contract-dates/due').flush({ contracts: [], service: [] });
     await answered('/sick-pay-claims/due', {
       certificates: [{ firstDay: today, kind: 'certificate' }],
     });
@@ -178,6 +179,7 @@ describe('SickPayList', () => {
   it('shows nothing on the Overview when there is nothing to send', async () => {
     create(PeopleReminders);
     http.expectOne('/api/v1/worker-requests/due').flush({ requests: [] });
+    http.expectOne('/api/v1/contract-dates/due').flush({ contracts: [], service: [] });
     await answered('/sick-pay-claims/due', { certificates: [] });
     expect(root.textContent.trim()).toBe('');
   });

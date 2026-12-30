@@ -49,7 +49,7 @@ function administrator(actor: Actor | null): Result<Actor> {
 /** Engagements that ended longer ago can't be chosen for a new record any more. */
 export const ENDED_WITHIN_DAYS = 366;
 
-type ContractChoice = 'flexiJobs' | 'studentContracts';
+type ContractChoice = 'flexiJobs' | 'studentContracts' | 'temporaryContracts';
 
 export interface ContractList<F> {
   readonly enabled: boolean;

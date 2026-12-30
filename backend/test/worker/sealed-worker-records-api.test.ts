@@ -177,9 +177,44 @@ const stay = (over: Fields = {}): Fields => ({
   meals: 'paid',
   ...over,
 });
+const contract = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  kind: 'fixed-term',
+  endsOn: '2027-02-28',
+  signedOn: '2026-11-03',
+  ...over,
+});
+const service = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  seniorityFrom: '2002-06-01',
+  leaveYears: [2026],
+  ...over,
+});
 /** Read lists that leave an event, because of what they say about somebody. */
 const AUDITED: readonly string[] = ['worker-request', 'nine-points', 'fitness-decision'];
 const REGISTERS = [
+  {
+    path: 'contract-kinds',
+    choice: 'temporaryContracts',
+    type: 'contract-kind',
+    section: 'contractKinds',
+    make: contract,
+    change: { kind: 'no-end', endsOn: null },
+    secret: 'fixed-term',
+  },
+  {
+    path: 'long-service',
+    choice: 'longService',
+    type: 'long-service',
+    section: 'longService',
+    make: service,
+    change: { seniorityFrom: '2001-06-01' },
+    secret: '2002-06-01',
+  },
   {
     path: 'away-stays',
     choice: 'awayStays',
