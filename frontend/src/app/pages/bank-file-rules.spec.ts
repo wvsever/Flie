@@ -113,6 +113,7 @@ describe('finding the supplier invoice', () => {
   const invoice = (over: Partial<BankInvoice> = {}): BankInvoice => ({
     id: 's1',
     number: 'A-1001',
+    ownNumber: false,
     name: 'Roofing Example',
     issuedOn: '2026-11-01',
     openCents: 100_000,
@@ -131,13 +132,9 @@ describe('finding the supplier invoice', () => {
     ...over,
   });
   const reasons = (payment: BankPayment, ...invoices: BankInvoice[]): unknown =>
-    matchesFor(payment, invoices, 'out').map(({ invoice: { id }, reason, cents }) => [
-      id,
-      reason,
-      cents,
-    ]);
+    matchesFor(payment, invoices).map(({ invoice: { id }, reason, cents }) => [id, reason, cents]);
   const proposed = (payment: BankPayment, ...invoices: BankInvoice[]): string =>
-    proposalOf(matchesFor(payment, invoices, 'out'));
+    proposalOf(matchesFor(payment, invoices));
 
   it('fills in a number only with the name or the amount beside it', () => {
     const other = invoice({ id: 's2', name: 'Paint Example', askedCents: 1, amounts: [100_000] });
@@ -148,7 +145,7 @@ describe('finding the supplier invoice', () => {
     ]);
     expect(proposed(named, other)).toBe('');
     // A customer's number is the company's own, so there it is enough.
-    expect(proposalOf(matchesFor(named, [other]))).toBe('s2');
+    expect(proposalOf(matchesFor(named, [{ ...other, ownNumber: true }]))).toBe('s2');
     expect(proposed(debit({ payer: '' }), invoice())).toBe('');
     expect(proposed(debit(), invoice())).toBe('s1');
     expect(proposed(debit(), invoice(), invoice({ id: 's3' }))).toBe('');
@@ -171,7 +168,7 @@ describe('finding the supplier invoice', () => {
       leftCents: 20_000,
       parts: [{ invoiceId: 's1', number: 'A-1001', cents: 10_000 }],
     };
-    expect(proposalOf(matchesFor(total, [first, second], 'out', known))).toBe('s2');
+    expect(proposalOf(matchesFor(total, [first, second], known))).toBe('s2');
     expect(reasons({ ...total, day: '2026-12-11' }, first)).toEqual([]);
   });
 

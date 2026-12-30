@@ -123,14 +123,41 @@ describe('interest and costs on a late invoice', () => {
   });
 });
 
+const payable = (over: Partial<PayableDocument> = {}): PayableDocument => ({
+  id: 's1',
+  kind: 'invoice',
+  companyNumber: '0876543270',
+  supplierName: 'Roofing Example (synthetic)',
+  number: 'SYNTH-UBL-1',
+  issuedOn: shiftDays(TODAY, -40),
+  dueOn: shiftDays(TODAY, -1),
+  projectId: null,
+  netCents: 100_000,
+  vatCents: 21_000,
+  openCents: 121_000,
+  approval: null,
+  ...over,
+});
+const toPay = (over: Partial<ToPay> = {}): ToPay => ({
+  documents: [payable()],
+  settlements: [],
+  payments: [],
+  filed: [],
+  truncated: false,
+  ...over,
+});
+
 describe('BankFilePage', () => {
   const statement = codaFile([
     codaMovement({ cents: 100_000, payer: 'Customer Example', text: 'Invoice 2026-0001' }),
     codaMovement({ sequence: 2, cents: 2_500, payer: 'Somebody Else' }),
   ]);
 
+  const open = (list: object, suppliers: ToPay = toPay({ documents: [] })) =>
+    render(BankFilePage, ['/customer-payments', list], ['/supplier-invoices-to-pay', suppliers]);
+
   it('asks which column is what in a CSV file, and shows the payments after that', async () => {
-    const page = await render(BankFilePage, ['/customer-payments', listed(invoice())]);
+    const page = await open(listed(invoice()));
     await chooseFiles(
       page,
       '#bank-file',
@@ -166,7 +193,7 @@ describe('BankFilePage', () => {
   });
 
   it('proposes the invoice, records what the office confirms and never sends the file', async () => {
-    const page = await render(BankFilePage, ['/customer-payments', listed(invoice())]);
+    const page = await open(listed(invoice()));
     await chooseFiles(page, '#bank-file', statement);
     expect(page.text()).toContain('Payments in the file: 2. Fully recorded: 0.');
     expect(page.text('[data-payment]')).toContain('The message names this invoice.');
@@ -196,12 +223,74 @@ describe('BankFilePage', () => {
       '/customer-payments',
       listed(invoice({ entries: [{ ...entry, amountCents: 100_000 }] })),
     );
+    await page.answer('/supplier-invoices-to-pay', toPay({ documents: [] }));
     expect(page.text('[data-recorded]')).toContain('€1,000.00 recorded on 2026-0001');
     expect(page.text()).toContain('Fully recorded: 1.');
   });
 
+  it('finds the credit note that a supplier paid back, and closes it', async () => {
+    const note = payable({
+      id: 'n1',
+      kind: 'credit-note',
+      number: 'CN-1001',
+      netCents: 30_000,
+      vatCents: 0,
+      openCents: 30_000,
+    });
+    const page = await open(listed(invoice()), toPay({ documents: [note, payable()] }));
+    const labels = (): string[] =>
+      [...page.root.querySelectorAll('#field-invoice-0 option')].map(({ textContent }) =>
+        textContent.trim(),
+      );
+    await chooseFiles(
+      page,
+      '#bank-file',
+      codaFile([
+        codaMovement({
+          cents: 30_000,
+          payer: 'Roofing Example (synthetic)',
+          text: 'refund CN-1001',
+        }),
+        // Another party with the same number in its message: the office has to look.
+        codaMovement({ sequence: 2, cents: 5, payer: 'Somebody Else', text: 'CN-1001' }),
+      ]),
+    );
+    // A supplier's invoice is never paid by money that came in.
+    expect(labels()).toHaveLength(3);
+    expect(labels()[1]).toContain('credit note CN-1001 · Roofing Example');
+    expect(page.root.querySelector<HTMLSelectElement>('#field-invoice-0')?.value).toBe('n1');
+    expect(page.root.querySelector<HTMLSelectElement>('#field-invoice-1')?.value).toBe('');
+    expect(page.text('[data-note]')).toContain('the supplier paid it back');
+    page.click('Record the payment');
+    const request = page.http.expectOne({
+      method: 'POST',
+      url: `${API}/supplier-invoices/n1/settlements`,
+    });
+    const body = request.request.body as { id: string };
+    expect(body).toEqual({
+      id: body.id,
+      paymentId: null,
+      creditNoteId: null,
+      paidOn: '2026-12-01',
+      amountCents: 30_000,
+    });
+    request.flush({ reason: 'over-credit-note' }, { status: 422, statusText: 'Unprocessable' });
+    await settle(page.fixture);
+    await page.answer('/customer-payments', listed(invoice()));
+    const settlement = { ...body, invoiceId: 'n1', on: '2026-12-01', cancelled: false };
+    await page.answer(
+      '/supplier-invoices-to-pay',
+      toPay({
+        documents: [{ ...note, openCents: 0 }],
+        settlements: [settlement as unknown as ToPay['settlements'][number]],
+      }),
+    );
+    expect(page.text('[role=alert]')).toContain('more than is left on the credit note');
+    expect(page.text('[data-recorded]')).toContain('€300.00 recorded on credit note CN-1001');
+  });
+
   it('says what is wrong with a file', async () => {
-    const page = await render(BankFilePage, ['/customer-payments', listed()]);
+    const page = await open(listed());
     await chooseFiles(page, '#bank-file', 'day;amount');
     expect(page.text('[role=alert]')).toContain('not a CODA, camt.053 or CSV file');
     await chooseFiles(page, '#bank-file', statement.slice(0, 400));
@@ -215,30 +304,6 @@ describe('BankFilePage', () => {
     ]);
     expect(page.root.querySelector('#bank-file')).toBeNull();
   });
-});
-
-const payable = (over: Partial<PayableDocument> = {}): PayableDocument => ({
-  id: 's1',
-  kind: 'invoice',
-  companyNumber: '0876543270',
-  supplierName: 'Roofing Example (synthetic)',
-  number: 'SYNTH-UBL-1',
-  issuedOn: shiftDays(TODAY, -40),
-  dueOn: shiftDays(TODAY, -1),
-  projectId: null,
-  netCents: 100_000,
-  vatCents: 21_000,
-  openCents: 121_000,
-  approval: null,
-  ...over,
-});
-const toPay = (over: Partial<ToPay> = {}): ToPay => ({
-  documents: [payable()],
-  settlements: [],
-  payments: [],
-  filed: [],
-  truncated: false,
-  ...over,
 });
 
 describe('SupplierBankFile', () => {

@@ -3,15 +3,30 @@
  */
 import { shiftDays } from '../shared/today';
 import type { BankInvoice } from './bank-file-rules';
-import { names, proposedCents, type ToPay, type UnlinkedPayment } from './supplier-to-pay-rules';
+import {
+  names,
+  proposedCents,
+  SETTLEMENT_REFUSALS,
+  type PayableDocument,
+  type ToPay,
+  type UnlinkedPayment,
+} from './supplier-to-pay-rules';
+import { ApiError } from '../api/api';
+import type { MessageKey } from '../i18n/messages';
 
-/** The invoices of the list, with what settled them and the payment files they went into. */
-export function supplierBankInvoices(all: ToPay): BankInvoice[] {
+/**
+ * The invoices of the list, with what settled them and the payment files they went into; or its
+ * credit notes, for money that a supplier paid back.
+ */
+export function supplierBankInvoices(
+  all: ToPay,
+  wanted: PayableDocument['kind'] = 'invoice',
+): BankInvoice[] {
   const totals = new Map<string, number>();
   for (const { fileId, amountCents } of all.filed)
     totals.set(fileId, (totals.get(fileId) ?? 0) + amountCents);
   return all.documents
-    .filter(({ kind }) => kind === 'invoice')
+    .filter(({ kind }) => kind === wanted)
     .map((invoice) => {
       const files = all.filed
         .filter(({ invoiceId }) => invoiceId === invoice.id)
@@ -23,6 +38,7 @@ export function supplierBankInvoices(all: ToPay): BankInvoice[] {
       return {
         id: invoice.id,
         number: invoice.number,
+        ownNumber: false,
         name: invoice.supplierName,
         issuedOn: invoice.issuedOn,
         openCents: invoice.openCents,
@@ -68,4 +84,12 @@ export function recordedPaymentFor(
       .sort((a, b) => rank(a) - rank(b) || apart(a) - apart(b))
       .at(0) ?? null
   );
+}
+
+/** What to say when the server did not store a part of a bank payment. */
+export function settlementRefusal(error: unknown): MessageKey {
+  const reason = error instanceof ApiError ? (error.reason ?? '') : '';
+  // Somebody recorded this payment meanwhile, on another invoice or for another amount.
+  if (reason === 'mutation-reused') return 'bankFile.reused';
+  return SETTLEMENT_REFUSALS.has(reason) ? (`toPay.error.${reason}` as MessageKey) : 'toPay.failed';
 }

@@ -285,3 +285,4 @@
 | [EV-64a577ec-d25d-4b3a-a23c-ef0935aa0588](evidence/ev-64a577ec-d25d-4b3a-a23c-ef0935aa0588.md#ev-64a577ec-d25d-4b3a-a23c-ef0935aa0588) | Withholding on what is still to pay (BC34) |
 | [EV-4ec0e152-780a-44f1-b948-b535a9559fc3](evidence/ev-4ec0e152-780a-44f1-b948-b535a9559fc3.md#ev-4ec0e152-780a-44f1-b948-b535a9559fc3) | Supplier invoices the bank paid (BC70) |
 | [EV-cf23dafc-1a32-4b03-a648-f9c5ff6dc10c](evidence/ev-cf23dafc-1a32-4b03-a648-f9c5ff6dc10c.md#ev-cf23dafc-1a32-4b03-a648-f9c5ff6dc10c) | A supplier's credit note that was paid back (BC70), and photos when the signal returns |
+| [EV-671a867a-e8da-4cf7-be18-a6ad6e61ac31](evidence/ev-671a867a-e8da-4cf7-be18-a6ad6e61ac31.md#ev-671a867a-e8da-4cf7-be18-a6ad6e61ac31) | Money a supplier paid back, found in the bank's file (BC66, BC70) |

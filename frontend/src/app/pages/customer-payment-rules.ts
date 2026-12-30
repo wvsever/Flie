@@ -76,6 +76,7 @@ export function customerBankInvoice(invoice: CollectedInvoice): BankInvoice {
   return {
     id,
     number,
+    ownNumber: true,
     name: billToName,
     issuedOn,
     openCents: open,
