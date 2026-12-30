@@ -60,3 +60,14 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 - The payments are read only once a certificate can limit an amount. When they cannot be read the page says so, and the proposal stays usable.
 
 Evidence: [EV-c6d0c410-f169-456a-8bab-96a15b9a3a4d](../evidence/ev-c6d0c410-f169-456a-8bab-96a15b9a3a4d.md).
+
+## Amendment, 30 December 2026: what is still to pay of an invoice
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). **Before a payment**, opened from a supplier's invoice, filled in the whole invoice as this payment, also when a part was settled or is held back ([ADR 0135](0135-supplier-invoices-to-pay.md)). The proposed withholding was then worked out on too much.
+
+- **This payment** now starts with what is still to pay: open, without what the company holds back. The whole invoice stays beside it, because its amount decides whether a certificate can count.
+- **VAT in the same proportion** as on the invoice. Without VAT, as with reverse charge, the amount is exact; otherwise it is a start, and the page asks to check both amounts.
+- **The page says so** when it starts with a part, when nothing is open any more, and when it could not read what was settled. It then starts with the whole invoice, as before.
+- Only payments and credit notes that somebody linked to the invoice count. The office can type any amount; nothing is blocked. No migration, no new route and nothing stored.
+
+Evidence: [EV-64a577ec-d25d-4b3a-a23c-ef0935aa0588](../evidence/ev-64a577ec-d25d-4b3a-a23c-ef0935aa0588.md).

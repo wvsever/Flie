@@ -29,6 +29,7 @@ import {
   type SupplierInvoiceFile,
 } from './supplier-invoice-file';
 import { readCompanyNumber, type WithholdingListing } from './withholding-check-rules';
+import { proposedCents, type ToPay } from './supplier-to-pay-rules';
 
 interface SupplierInvoice {
   readonly id: string;
@@ -564,11 +565,26 @@ export class SupplierInvoicesPage implements OnInit {
   }
 
   /** Opens Before a payment with this document's amounts, for its company. */
-  protected pay(invoice: SupplierInvoice): void {
-    this.prefills.put(invoice);
+  protected async pay(invoice: SupplierInvoice): Promise<void> {
+    this.prefills.put(
+      invoice.kind === 'invoice'
+        ? { ...invoice, payCents: await this.stillToPay(invoice) }
+        : invoice,
+    );
     void this.router.navigate(['/withholding-checks/before-payment'], {
       queryParams: { number: invoice.companyNumber },
     });
+  }
+
+  /** What is left of it to pay now; null when that cannot be read, which stops nothing. */
+  private async stillToPay({ id }: SupplierInvoice): Promise<number | null> {
+    try {
+      const { documents } = await this.api.get<ToPay>('/supplier-invoices-to-pay');
+      const listed = documents.find((document) => document.id === id);
+      return listed === undefined ? null : proposedCents(listed);
+    } catch {
+      return null;
+    }
   }
 
   protected keptUntil(issuedOn: string, years: number): number {

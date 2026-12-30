@@ -188,12 +188,28 @@ describe('SupplierInvoicesPage (BC38, ADR 0080)', () => {
     expect(button('Before you pay SYNTH-2')).toBeUndefined();
     expect(root.querySelector('[data-invoice="SYNTH-2"]')?.textContent).toContain('never checked');
     await press('Before you pay SYNTH-1');
+    expect(navigate).not.toHaveBeenCalled();
+    http
+      .expectOne('/api/v1/supplier-invoices-to-pay')
+      .flush({ documents: [{ id: 'i1', kind: 'invoice', openCents: 40_000, heldCents: 10_000 }] });
+    await settle(fixture);
     expect(navigate).toHaveBeenCalledWith(['/withholding-checks/before-payment'], {
       queryParams: { number: '0876543270' },
     });
     const prefills = TestBed.inject(InvoicePrefills);
-    expect(prefills.take('0876543270')).toMatchObject({ number: 'SYNTH-1', netCents: 100_000 });
+    expect(prefills.take('0876543270')).toMatchObject({
+      number: 'SYNTH-1',
+      netCents: 100_000,
+      payCents: 30_000,
+    });
     expect(prefills.take('0876543270')).toBeNull();
+    // What is left could not be read: the step still starts, and says so there.
+    await press('Before you pay SYNTH-1');
+    http
+      .expectOne('/api/v1/supplier-invoices-to-pay')
+      .flush(null, { status: 500, statusText: 'Synthetic' });
+    await settle(fixture);
+    expect(prefills.take('0876543270')).toMatchObject({ payCents: null });
   });
 
   it('removes a document only after a confirmation', async () => {

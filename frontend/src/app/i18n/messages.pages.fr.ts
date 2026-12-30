@@ -7344,6 +7344,11 @@ export const pagesFr: PageMessages = {
   'withholdingProposal.invoice': 'Facture entière, hors TVA (€)',
   'withholdingProposal.payment': 'Ce paiement, hors TVA (€)',
   'withholdingProposal.vat': 'TVA payée en même temps (€)',
+  'withholdingProposal.start.unknown':
+    'Flie n’a pas pu lire ce qui a déjà été payé de cette facture ; voici donc la facture entière.',
+  'withholdingProposal.start.settled': 'Il ne reste rien d’ouvert sur cette facture.',
+  'withholdingProposal.start.part':
+    'Seuls {amount} TVA comprise sont à payer maintenant : ce qui est déjà réglé ou retenu n’est pas compté. La TVA est prise dans la même proportion ; vérifiez les deux montants.',
   'withholdingProposal.shown': 'Le service affiche une obligation pour',
   'withholdingProposal.regime.rsz': 'Dettes sociales (ONSS)',
   'withholdingProposal.regime.tax': 'Dettes fiscales (SPF Finances)',

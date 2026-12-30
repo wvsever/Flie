@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { PaymentDrafts } from '../shared/payment-draft';
-import { InvoicePrefills } from '../shared/payment-prefill';
+import { InvoicePrefills, partOf } from '../shared/payment-prefill';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { WithholdingProposal } from './withholding-proposal';
@@ -112,7 +112,69 @@ describe('WithholdingProposal (BC34, ADR 0073)', () => {
         (id) => page.querySelector<HTMLInputElement>(`#proposal-${id}`)?.value,
       ),
     ).toEqual(['SYNTH-9', '1000.00', '1000.00', '210.00']);
+    expect(page.querySelector('[data-start]')).toBeNull();
     opened.destroy();
+  });
+
+  it('starts with what is still to pay of a partly settled invoice', async () => {
+    const start = async (payCents: number | null, vatCents = 0) => {
+      TestBed.inject(InvoicePrefills).put({
+        companyNumber: '0417497106',
+        kind: 'invoice',
+        number: 'SYNTH-9',
+        netCents: 100_000,
+        vatCents,
+        payCents,
+      });
+      const opened = TestBed.createComponent(WithholdingProposal);
+      opened.componentRef.setInput('companyNumber', '0417497106');
+      opened.componentRef.setInput('companyName', 'Facades Example (synthetic)');
+      opened.componentRef.setInput('paymentDay', '2026-12-23');
+      opened.componentRef.setInput('checkedAt', '2026-12-23T08:00:00.000Z');
+      await settle(opened);
+      const page = opened.nativeElement as HTMLElement;
+      const found = [
+        ...['invoice', 'payment', 'vat'].map(
+          (id) => page.querySelector<HTMLInputElement>(`#proposal-${id}`)?.value,
+        ),
+        page.querySelector('[data-start]')?.textContent.trim(),
+      ];
+      opened.destroy();
+      return found;
+    };
+    expect(await start(100_000)).toEqual(['1000.00', '1000.00', '0.00', undefined]);
+    // The whole invoice still decides about the certificate; only the payment is smaller.
+    expect(await start(40_000)).toEqual([
+      '1000.00',
+      '400.00',
+      '0.00',
+      expect.stringContaining('Only €400.00 with VAT is to be paid now'),
+    ]);
+    expect(await start(60_500, 21_000)).toEqual([
+      '1000.00',
+      '500.00',
+      '105.00',
+      expect.stringContaining('same proportion'),
+    ]);
+    expect(await start(0)).toEqual([
+      '1000.00',
+      '0.00',
+      '0.00',
+      'Nothing is open on this invoice any more.',
+    ]);
+    expect(await start(null)).toEqual([
+      '1000.00',
+      '1000.00',
+      '0.00',
+      expect.stringContaining('could not read'),
+    ]);
+  });
+
+  it('divides an odd amount without losing a cent', () => {
+    const document = { companyNumber: '', kind: 'invoice', number: '' } as const;
+    const part = partOf({ ...document, netCents: 33_333, vatCents: 7_000, payCents: 10_001 });
+    expect(part.netCents + part.vatCents).toBe(10_001);
+    expect(part.netCents).toBe(8_265);
   });
 
   it('takes the confirmed amounts to the payments page, but not for a later day', async () => {

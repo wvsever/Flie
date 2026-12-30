@@ -65,6 +65,22 @@ test.describe('money the company holds back', () => {
     await expect(
       page.getByRole('heading', { name: 'Money held back and guarantees' }),
     ).toBeVisible();
+
+    // Before a payment starts with the same amount, its VAT in proportion (BC34, ADR 0073).
+    await page.goto('/withholding-checks/supplier-invoices');
+    await page.getByRole('link', { name: /^Record a check for Roofing Example/ }).click();
+    const check = page.getByRole('form', { name: 'Record a check' });
+    await check.getByLabel('What the service reported').selectOption('obligation');
+    await check.getByRole('button', { name: 'Save the check' }).click();
+    await expect(check.getByRole('status')).toContainText('Check recorded.');
+    await page.goto('/withholding-checks/supplier-invoices/to-pay');
+    await page.getByRole('button', { name: 'Before you pay SYNTH-HELD-1' }).click();
+    const proposal = page.getByRole('form', { name: 'Proposed withholding' });
+    await expect(proposal.getByLabel('Whole invoice, without VAT')).toHaveValue('1000.00');
+    await expect(proposal.getByLabel('This payment, without VAT')).toHaveValue('950.00');
+    await expect(proposal.getByLabel('VAT you pay with it')).toHaveValue('199.50');
+    await expect(proposal.locator('[data-start]')).toContainText('Only €1,149.50 with VAT');
+    await expectNoAxeViolations(page);
     expect(problems).toEqual([]);
   });
 });

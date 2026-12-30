@@ -7140,6 +7140,11 @@ export const pagesEn = {
   'withholdingProposal.invoice': 'Whole invoice, without VAT (€)',
   'withholdingProposal.payment': 'This payment, without VAT (€)',
   'withholdingProposal.vat': 'VAT you pay with it (€)',
+  'withholdingProposal.start.unknown':
+    'Flie could not read what was already paid of this invoice, so this is the whole invoice.',
+  'withholdingProposal.start.settled': 'Nothing is open on this invoice any more.',
+  'withholdingProposal.start.part':
+    'Only {amount} with VAT is to be paid now: what was already settled or is held back is left out. VAT is taken in the same proportion; check both amounts.',
   'withholdingProposal.shown': 'The service shows an obligation for',
   'withholdingProposal.regime.rsz': 'Social debts (RSZ)',
   'withholdingProposal.regime.tax': 'Tax debts (FOD Financiën)',
