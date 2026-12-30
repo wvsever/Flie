@@ -1,0 +1,1332 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-30T00:07:59Z",
+  "executorCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+  "requestCommit": "fe9dbd97dae3354cbd93f2883f7f37f5ea9790c9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 123726239959,
+   "processPeakRssBytes": 1956642816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 123726239409,
+   "waitedChildCpuNanoseconds": 42250220000,
+   "waitedChildPeakRssBytes": 1956642816
+  },
+  "runAttempt": "1",
+  "runId": "52642156452",
+  "startedAt": "2026-12-30T00:04:48Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 70599,
+   "path": "responses/fr-26b316da-cdb1-4970-a72a-ec80124109dd/plan.json",
+   "sha256": "996929c3f214d8c987ab33d8497fc830445ef686cd97b6c7db6b7a86adcb9a53"
+  }
+ ],
+ "operation": "remediation.plan",
+ "requestId": "fr-26b316da-cdb1-4970-a72a-ec80124109dd",
+ "requestSha256": "8cb15165bb2760b6092379174cca00da2376fabac41f41f54542b3ce90fa07c8",
+ "result": {
+  "counts": {
+   "IMPROVE": 2,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+    "findings": [
+     {
+      "assessmentId": "qa-3c6ec6ba91cf9f34ea1b774b2e9bcee8bf70dfdeda9cacc7f99aa40449f18b1c",
+      "blockingReasons": [],
+      "finding": {
+       "code": "SCOPE",
+       "evidenceIds": [
+        "e1",
+        "e2"
+       ],
+       "explanation": "The title says that frost days paid by the fund count as professional past 'for benefit duration', without limit. Art. 70 MB has two different definitions. For art. 114 § 1, second subparagraph, KB, which extends the duration of the benefit by one month per 104 days, art. 70 § 1 counts only working days (art. 37 KB) and equated days (art. 38 KB). Fund-compensated frost days are not in § 1, and art. 38 § 1 KB does not list them as such. They appear only in art. 70 § 2, 7°, which serves art. 114 § 2, second subparagraph: the 31 or more years of professional past that exempt a worker aged 55 or over from the time limit. The action text cites § 2, but nowhere does the record say what § 2 is or that § 1 leaves these days out. The last limitation even describes art. 114 as benefit periods 'extended by professional past', which is the § 1 rule. A reader would conclude that frost days buy extra benefit months under this provision. Negative scenario: a worker of 40 cannot rely on art. 70 § 2, 7° for the extension. A frost day counts there only on another ground, for example art. 38 § 1, 10° KB if temporary unemployment benefit was granted for it.",
+       "id": "f1",
+       "path": "/title",
+       "proposedCorrection": "Limit the title to the exemption from the time limit in art. 114 § 2 (age 55 and sufficient professional past). Add art. 70 § 1 and art. 114 §§ 1-2 KB as evidence, state as an exclusion that category 7° is not part of the definition for the monthly extension in § 1, and note the separate route of art. 38 § 1, 10° KB. Correct the limitation on art. 114.",
+       "resolution": "OPEN",
+       "rootCause": "OVERGENERALISED",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "fd4c0adf03505a894bd2486c425cb82ac368624833ee7c2f8142c1bd88190e93",
+      "observationId": "lf-e6d9a630d0b711be91cd0b214db525ad54dab8707d8531bbe23a24a61883a4ab",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-834a001e3abe5515f091b86c-INITIAL_REVIEW-claude-20261229-rv6d378e.json",
+      "resultSha256": "74939a200986d996ff450e2089c53f2e0e05719e2080a57210051cbf6c9fd0d1",
+      "subcode": "INCORRECT_SCOPE"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-3a1632eb65c3ade1e678d4ba8bdc2ec541fa65e511c835f89adfe385c33d4bca"
+    ],
+    "id": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+    "openSourceGaps": [
+     "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation",
+     "Applicable PC 124 fund compensation scheme and statutory equivalence",
+     "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+     "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules",
+     "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+     "Corpus-wide semantic comparison",
+     "Corpus-wide semantic duplicate and overlap verification.",
+     "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+     "Independent semantic duplicate search",
+     "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day",
+     "No archived text establishes whether the current supplementary frost allowances of Constructiv are the compensation meant by art. 70 § 2, 7° of the ministerial decree of 26 November 1991.",
+     "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions",
+     "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence.",
+     "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+    ],
+    "pinnedDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+    "planningOnlyAssessments": [
+     "qa-3c6ec6ba91cf9f34ea1b774b2e9bcee8bf70dfdeda9cacc7f99aa40449f18b1c",
+     "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+     "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+     "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+     "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-3c6ec6ba91cf9f34ea1b774b2e9bcee8bf70dfdeda9cacc7f99aa40449f18b1c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "No archived text establishes whether the current supplementary frost allowances of Constructiv are the compensation meant by art. 70 § 2, 7° of the ministerial decree of 26 November 1991."
+     },
+     {
+      "assessmentId": "qa-3c6ec6ba91cf9f34ea1b774b2e9bcee8bf70dfdeda9cacc7f99aa40449f18b1c",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "No archived text establishes whether the current supplementary frost allowances of Constructiv are the compensation meant by art. 70 § 2, 7° of the ministerial decree of 26 November 1991."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate and overlap verification."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+     },
+     {
+      "assessmentId": "qa-4f3dcc6faaf4013dc49a61c0e3bca205a2af65a609f06dbc95db101d28fb40c1",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic comparison"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+     },
+     {
+      "assessmentId": "qa-85588381c37f307f95f38107e97689cca352ecc50f9926f602e823dc02992c7c",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Independent semantic duplicate search"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     },
+     {
+      "assessmentId": "qa-c6a84a06423138b040d5da40eda5f0b3f350f8582bd944c8b2357a96572dedc6",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f2",
+      "source": "Applicable PC 124 fund compensation scheme and statutory equivalence"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions"
+     },
+     {
+      "assessmentId": "qa-d486013e53d6e0abe3596b1cc7f81d1cc22352d6615396b59a8d4a4a6fb4d15b",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+    "findings": [
+     {
+      "assessmentId": "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354",
+      "blockingReasons": [],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "The record presents the calculation of the average daily wage as complete, with one exception (voluntary part-time workers). Art. 67 § 1 of the same passage contains two further rules that the record leaves out: for a temporary teacher the average daily wage is 1/312 of the full-time annual wage multiplied by Q/S, and for a worker whose social security contributions were withheld on a flat-rate daily wage it is that flat-rate daily wage as provided for employment in the six-day system. For those workers the general formulas in the title and action give a wrong benefit base. No limitation names these two groups.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Add both rules of art. 67 § 1, fourth and fifth paragraphs, with quotations, as exceptions; or limit the title and action to workers with a fixed monthly wage, a fixed hourly wage or no fixed wage and name the two other groups as outside the record.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "5839ead70b244f75798395c582ee0c10cefc4042e2d9fa0f70c418cdf2015c8e",
+      "observationId": "lf-a8e044744962f6e4b34dc9f6b6df7b237f3dfc1066efe567bfc5a16c115ba506",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+      "resultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+      "subcode": "MISSING_EXCEPTION"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-bab208065a1e0190f6beba123341c762c52a7b4b7d1b34c4896be148523076d7"
+    ],
+    "id": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "openSourceGaps": [
+     "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case",
+     "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+     "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+     "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios",
+     "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29",
+     "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches.",
+     "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20",
+     "Corpus-wide semantic comparison",
+     "Corpus-wide semantic duplicate and overlap verification.",
+     "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+     "Independent semantic duplicate search",
+     "Royal decree of 10 June 2001 establishing the uniform concept of average daily wage under art. 39 of the Law of 26 July 1996 (named in art. 111 of the royal decree of 25 November 1991)",
+     "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)",
+     "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived): needed to establish how art. 111 of the royal decree and art. 67 of the ministerial decree relate"
+    ],
+    "pinnedDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+    "planningOnlyAssessments": [
+     "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+     "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354",
+     "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+     "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+     "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios"
+     },
+     {
+      "assessmentId": "qa-2654bff928a18ab68ded21becf712414f465a45c8874627b805476df07f89285",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic comparison"
+     },
+     {
+      "assessmentId": "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f4",
+      "source": "Royal decree of 10 June 2001 establishing the uniform concept of average daily wage under art. 39 of the Law of 26 July 1996 (named in art. 111 of the royal decree of 25 November 1991)"
+     },
+     {
+      "assessmentId": "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+     },
+     {
+      "assessmentId": "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+     },
+     {
+      "assessmentId": "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived): needed to establish how art. 111 of the royal decree and art. 67 of the ministerial decree relate"
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+     },
+     {
+      "assessmentId": "qa-a08d2f2314823420699d02648dcd9fddb3f39212110987ddb2bacc3909e0d4bd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate and overlap verification."
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29"
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29"
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29"
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29"
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29"
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29"
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29"
+     },
+     {
+      "assessmentId": "qa-a1ea74e6e0c0d0ccef0c8b5819d931041f4fdbb5f8df3b543f3916628f5d700e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Independent semantic duplicate search"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20"
+     },
+     {
+      "assessmentId": "qa-e93eb6c94e6476373cdd42638b55b4bfadef09dfae90cc83656ea208b5d7a8ec",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope"
+     }
+    ],
+    "supersededBlockedReviews": []
+   }
+  ],
+  "packages": [
+   {
+    "assessmentAsOf": "2026-12-30",
+    "findingTargets": [
+     {
+      "assessmentIds": [
+       "qa-3c6ec6ba91cf9f34ea1b774b2e9bcee8bf70dfdeda9cacc7f99aa40449f18b1c"
+      ],
+      "finding": {
+       "code": "SCOPE",
+       "evidenceIds": [
+        "e1",
+        "e2"
+       ],
+       "explanation": "The title says that frost days paid by the fund count as professional past 'for benefit duration', without limit. Art. 70 MB has two different definitions. For art. 114 § 1, second subparagraph, KB, which extends the duration of the benefit by one month per 104 days, art. 70 § 1 counts only working days (art. 37 KB) and equated days (art. 38 KB). Fund-compensated frost days are not in § 1, and art. 38 § 1 KB does not list them as such. They appear only in art. 70 § 2, 7°, which serves art. 114 § 2, second subparagraph: the 31 or more years of professional past that exempt a worker aged 55 or over from the time limit. The action text cites § 2, but nowhere does the record say what § 2 is or that § 1 leaves these days out. The last limitation even describes art. 114 as benefit periods 'extended by professional past', which is the § 1 rule. A reader would conclude that frost days buy extra benefit months under this provision. Negative scenario: a worker of 40 cannot rely on art. 70 § 2, 7° for the extension. A frost day counts there only on another ground, for example art. 38 § 1, 10° KB if temporary unemployment benefit was granted for it.",
+       "id": "f1",
+       "path": "/title",
+       "proposedCorrection": "Limit the title to the exemption from the time limit in art. 114 § 2 (age 55 and sufficient professional past). Add art. 70 § 1 and art. 114 §§ 1-2 KB as evidence, state as an exclusion that category 7° is not part of the definition for the monthly extension in § 1, and note the separate route of art. 38 § 1, 10° KB. Correct the limitation on art. 114.",
+       "resolution": "OPEN",
+       "rootCause": "OVERGENERALISED",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+      "observationId": "lf-e6d9a630d0b711be91cd0b214db525ad54dab8707d8531bbe23a24a61883a4ab",
+      "openSourceGaps": [
+       "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation",
+       "Applicable PC 124 fund compensation scheme and statutory equivalence",
+       "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+       "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules",
+       "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+       "Corpus-wide semantic comparison",
+       "Corpus-wide semantic duplicate and overlap verification.",
+       "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+       "Independent semantic duplicate search",
+       "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day",
+       "No archived text establishes whether the current supplementary frost allowances of Constructiv are the compensation meant by art. 70 § 2, 7° of the ministerial decree of 26 November 1991.",
+       "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions",
+       "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence.",
+       "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "fd4c0adf03505a894bd2486c425cb82ac368624833ee7c2f8142c1bd88190e93",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-834a001e3abe5515f091b86c-INITIAL_REVIEW-claude-20261229-rv6d378e.json",
+      "originResultSha256": "74939a200986d996ff450e2089c53f2e0e05719e2080a57210051cbf6c9fd0d1",
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "subcodes": [
+       "INCORRECT_SCOPE"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354"
+      ],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "The record presents the calculation of the average daily wage as complete, with one exception (voluntary part-time workers). Art. 67 § 1 of the same passage contains two further rules that the record leaves out: for a temporary teacher the average daily wage is 1/312 of the full-time annual wage multiplied by Q/S, and for a worker whose social security contributions were withheld on a flat-rate daily wage it is that flat-rate daily wage as provided for employment in the six-day system. For those workers the general formulas in the title and action give a wrong benefit base. No limitation names these two groups.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Add both rules of art. 67 § 1, fourth and fifth paragraphs, with quotations, as exceptions; or limit the title and action to workers with a fixed monthly wage, a fixed hourly wage or no fixed wage and name the two other groups as outside the record.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+      "observationId": "lf-a8e044744962f6e4b34dc9f6b6df7b237f3dfc1066efe567bfc5a16c115ba506",
+      "openSourceGaps": [
+       "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case",
+       "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+       "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+       "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios",
+       "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29",
+       "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches.",
+       "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20",
+       "Corpus-wide semantic comparison",
+       "Corpus-wide semantic duplicate and overlap verification.",
+       "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+       "Independent semantic duplicate search",
+       "Royal decree of 10 June 2001 establishing the uniform concept of average daily wage under art. 39 of the Law of 26 July 1996 (named in art. 111 of the royal decree of 25 November 1991)",
+       "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)",
+       "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived): needed to establish how art. 111 of the royal decree and art. 67 of the ministerial decree relate"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "5839ead70b244f75798395c582ee0c10cefc4042e2d9fa0f70c418cdf2015c8e",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+      "originResultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "subcodes": [
+       "MISSING_EXCEPTION"
+      ]
+     }
+    ],
+    "members": [
+     {
+      "digest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+      "id": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa"
+     },
+     {
+      "digest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+      "id": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4"
+     }
+    ],
+    "packageId": "lp-daebdbe4ff8f896631f7aebc",
+    "protocolVersion": "1.1.0",
+    "scope": "remediation:lp-640ea50704943a29d315fa23:2026-12-30:findings:6cac1e2097378e2b9750cb95a2cbc1189b996e8647be239bd5d76de3ae96b357"
+   }
+  ],
+  "recheckPackages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im279r",
+ "status": "OK"
+}
