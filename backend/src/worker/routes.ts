@@ -37,6 +37,8 @@ export type RouteId =
   | 'worker.engagements.create'
   | 'worker.openWork.get'
   | 'engagement.end'
+  | 'project.openEnds.get'
+  | 'worksite.openEnds.get'
   | 'projects.list'
   | 'projects.create'
   | 'project.chain.list'
@@ -1054,6 +1056,8 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
   { path: '/invoices/:id/vat', methods: { PUT: 'invoice.vat.confirm' } },
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
+  { path: '/projects/:id/open-ends', methods: { GET: 'project.openEnds.get' } },
+  { path: '/worksites/:id/open-ends', methods: { GET: 'worksite.openEnds.get' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
   { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
   // What customers paid and the reminders sent, a company choice (BC66, ADR 0133).

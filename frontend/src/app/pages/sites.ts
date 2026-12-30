@@ -17,6 +17,7 @@ import { ListSearch } from '../shared/list-search';
 import { matchesSearch } from '../shared/site-search';
 import { ProjectCertificates } from './project-certificates';
 import { ProjectPublicContract } from './project-public-contract';
+import { ArchiveCheck } from './archive-check';
 import { ProjectChain } from './project-chain';
 import { ProjectScope } from './project-scope';
 import { SitePermitReminder } from './site-permit-reminder';
@@ -25,6 +26,7 @@ import { SitePermitReminder } from './site-permit-reminder';
 @Component({
   selector: 'flie-sites',
   imports: [
+    ArchiveCheck,
     ListSearch,
     RouterLink,
     ProjectCertificates,
@@ -170,7 +172,11 @@ import { SitePermitReminder } from './site-permit-reminder';
                       type="button"
                       class="btn btn-secondary"
                       [disabled]="busy()"
-                      (click)="setSiteState(site, site.state === 'active' ? 'archived' : 'active')"
+                      (click)="
+                        site.state === 'active'
+                          ? checking.set(site.id)
+                          : setSiteState(site, 'active')
+                      "
                     >
                       {{
                         site.state === 'active'
@@ -179,6 +185,15 @@ import { SitePermitReminder } from './site-permit-reminder';
                       }}
                     </button>
                   </div>
+                  @if (checking() === site.id) {
+                    <flie-archive-check
+                      of="worksites"
+                      [id]="site.id"
+                      [name]="site.label"
+                      (cancelled)="checking.set(null)"
+                      (confirmed)="setSiteState(site, 'archived')"
+                    />
+                  }
                 }
               </li>
             }
@@ -260,7 +275,9 @@ import { SitePermitReminder } from './site-permit-reminder';
                       class="btn btn-secondary"
                       [disabled]="busy()"
                       (click)="
-                        setProjectState(project, project.state === 'active' ? 'archived' : 'active')
+                        project.state === 'active'
+                          ? checking.set(project.id)
+                          : setProjectState(project, 'active')
                       "
                     >
                       {{
@@ -270,6 +287,15 @@ import { SitePermitReminder } from './site-permit-reminder';
                       }}
                     </button>
                   </div>
+                  @if (checking() === project.id) {
+                    <flie-archive-check
+                      of="projects"
+                      [id]="project.id"
+                      [name]="project.label"
+                      (cancelled)="checking.set(null)"
+                      (confirmed)="setProjectState(project, 'archived')"
+                    />
+                  }
                 </li>
               }
             </ul>
@@ -309,6 +335,8 @@ export class Sites implements OnInit {
   protected readonly offline = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  /** The project or site about to be archived, while what is open there is shown. */
+  protected readonly checking = signal<string | null>(null);
   protected readonly siteLabel = signal('');
   protected readonly siteAddress = signal('');
   protected readonly siteProject = signal('');
@@ -389,6 +417,7 @@ export class Sites implements OnInit {
   }
 
   protected async setSiteState(site: Worksite, state: RecordState): Promise<void> {
+    this.checking.set(null);
     await this.run(async () => {
       await this.api.send('PATCH', `/worksites/${site.id}`, { state, version: site.version });
       await this.load();
@@ -402,6 +431,7 @@ export class Sites implements OnInit {
   }
 
   protected async setProjectState(project: Project, state: RecordState): Promise<void> {
+    this.checking.set(null);
     await this.run(async () => {
       await this.api.send('PATCH', `/projects/${project.id}`, { state, version: project.version });
       await this.load();
