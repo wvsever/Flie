@@ -7,10 +7,11 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
+import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { FormField } from '../shared/form-field';
-import type { BankPayment } from './bank-file-rules';
+import type { BankPayment, Direction } from './bank-file-rules';
 import {
   CSV_FIELDS,
   proposeColumns,
@@ -48,14 +49,14 @@ import {
           @if (problem(); as problem) {
             <p class="notice notice-error">{{ problem }}</p>
           } @else {
-            <p>{{ i18n.t('bankCsv.preview', { count: count() }) }}</p>
+            <p>{{ i18n.t(own('preview'), { count: count() }) }}</p>
             <ul class="rows">
               @for (line of preview(); track $index) {
                 <li class="row">{{ line }}</li>
               }
             </ul>
             @if (unsigned()) {
-              <p class="notice" role="note">{{ i18n.t('bankCsv.unsigned') }}</p>
+              <p class="notice" role="note">{{ i18n.t(own('unsigned')) }}</p>
             }
             @if (columns().currency === null) {
               <p class="muted small">{{ i18n.t('bankCsv.noCurrency') }}</p>
@@ -71,14 +72,17 @@ import {
 })
 export class BankCsvColumns {
   readonly table = input.required<BankTable>();
+  readonly direction = input<Direction>('in');
   readonly confirmed = output<{
     readonly payments: readonly BankPayment[];
     readonly skipped: number;
   }>();
   protected readonly i18n = inject(I18n);
   protected readonly fields = CSV_FIELDS;
-  protected readonly columns = linkedSignal(() => proposeColumns(this.table()));
-  private readonly file = computed(() => readCsvPayments(this.table(), this.columns()));
+  protected readonly columns = linkedSignal(() => proposeColumns(this.table(), this.direction()));
+  private readonly file = computed(() =>
+    readCsvPayments(this.table(), this.columns(), this.direction()),
+  );
 
   protected readonly options = computed(() => {
     const { header, rows } = this.table();
@@ -125,8 +129,12 @@ export class BankCsvColumns {
       ),
   );
 
-  protected labelKey<F extends CsvField>(field: F): `bankCsv.column.${F}` {
-    return `bankCsv.column.${field}`;
+  protected labelKey(field: CsvField): MessageKey {
+    return field === 'amount' || field === 'payer' ? this.own(field) : `bankCsv.column.${field}`;
+  }
+  /** Texts that differ for money that came in and money that went out. */
+  protected own(name: 'amount' | 'payer' | 'preview' | 'unsigned'): MessageKey {
+    return `bankCsv.${this.direction()}.${name}`;
   }
   protected picked(field: CsvField): string {
     const column = this.columns()[field];

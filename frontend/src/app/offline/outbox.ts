@@ -34,6 +34,10 @@ export interface OutboxAction {
  */
 export const SEND_TIMEOUT_MS = 10_000;
 
+/** For this long after the signal came back, a send that failed is tried again every second. */
+const JUST_BACK_MS = 5_000;
+const AGAIN_MS = 1_000;
+
 export type SyncOutcome = 'idle' | 'synced' | 'offline' | 'signed-out' | 'rejected' | 'throttled';
 
 /** When the server asks the phone to slow down without saying for how long. */
@@ -79,6 +83,11 @@ export class Outbox {
   private running: Promise<SyncOutcome> | null = null;
   private again: Promise<SyncOutcome> | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private backAt = 0;
+
+  constructor() {
+    window.addEventListener('online', () => (this.backAt = Date.now()));
+  }
 
   /** Only the signed-in member's actions; other accounts' drafts stay hidden. */
   readonly actions = computed(() => {
@@ -192,7 +201,7 @@ export class Outbox {
    */
   sync(): Promise<SyncOutcome> {
     if (this.running === null) {
-      this.running = this.run().finally(() => {
+      this.running = this.runUntilBack().finally(() => {
         this.running = null;
       });
       return this.running;
@@ -205,6 +214,18 @@ export class Outbox {
       return second === 'idle' ? first : second;
     });
     return this.again;
+  }
+
+  /**
+   * A browser says that the signal is back a moment before its network answers. A send that fails
+   * in that moment would wait until somebody opens the page again.
+   */
+  private async runUntilBack(): Promise<SyncOutcome> {
+    for (;;) {
+      const outcome = await this.run();
+      if (outcome !== 'offline' || Date.now() - this.backAt > JUST_BACK_MS) return outcome;
+      await new Promise((resolve) => setTimeout(resolve, AGAIN_MS));
+    }
   }
 
   private async run(): Promise<SyncOutcome> {

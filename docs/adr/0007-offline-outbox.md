@@ -28,3 +28,11 @@ Accepted by the agent. In repeated local runs Chromium dropped one of the app's 
 - Once a page showed, nothing reloads by itself: what someone is typing stays.
 - With the change, 140 of 140 openings in the same kind of run succeeded. A dropped messages file was not covered: the page then opened with its text keys. Asking for it once more in the same page was tried and left out: it worked in about 170 local tries but failed on hosted CI on both the phone and the desktop size, for a reason not found.
 - **28 December 2026:** a dropped messages file on the first page now also makes the app reload once, under the same 30-second limit. If it fails again, the page opens with its text keys. This followed a hosted browser test that waited in vain for a button after a reload; a dropped messages file fits what it showed but was not proven, and 60 local repeats all passed.
+
+## Amendment, 30 December 2026: trying again just after the signal comes back
+
+A browser reports that the signal is back a moment before its network answers. The outbox then tried once, failed, and kept the record on the phone until the person opened a page or tapped again. Reproduced with a request that fails right after the reconnect; the browser test for a weather stop failed the same way on hosted CI.
+
+- **For five seconds after the signal comes back,** a send that failed is tried again every second. The server treats a repeat of the same action as a replay, so nothing is recorded twice.
+- **After that a failed send waits,** as before, for the next page, tap or reconnect.
+- **Not changed:** photos have a queue of their own, without this second try.

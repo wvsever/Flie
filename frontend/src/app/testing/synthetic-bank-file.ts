@@ -74,14 +74,18 @@ const euros = (cents: number): string => `<Amt Ccy="EUR">${(cents / 100).toFixed
 /** A camt.053 statement; versions before 08 write the status and the payer more simply. */
 export function camtFile(version: string, entries: readonly CamtEntry[]): string {
   const old = version < '08';
-  const detail = ({ cents, payer, text, reference }: CamtDetail, own: boolean): string => {
+  const detail = (
+    { cents, payer, text, reference }: CamtDetail,
+    own: boolean,
+    party: string,
+  ): string => {
     const name = `<Nm>${payer ?? ''}</Nm>`;
     return [
       '<TxDtls>',
       own ? euros(cents) : '',
       payer === undefined
         ? ''
-        : `<RltdPties><Dbtr>${old ? name : `<Pty>${name}</Pty>`}</Dbtr></RltdPties>`,
+        : `<RltdPties><${party}>${old ? name : `<Pty>${name}</Pty>`}</${party}></RltdPties>`,
       '<RmtInf>',
       text === undefined ? '' : `<Ustrd>${text}</Ustrd>`,
       reference === undefined
@@ -97,7 +101,9 @@ export function camtFile(version: string, entries: readonly CamtEntry[]): string
       one.reversal === true ? '<RvslInd>true</RvslInd>' : '',
       `<Sts>${old ? status : `<Cd>${status}</Cd>`}</Sts><BookgDt><Dt>2026-12-01</Dt></BookgDt>`,
       '<NtryDtls>',
-      ...(one.parts ?? [one]).map((part) => detail(part, one.parts !== undefined)),
+      ...(one.parts ?? [one]).map((part) =>
+        detail(part, one.parts !== undefined, one.indicator === 'DBIT' ? 'Cdtr' : 'Dbtr'),
+      ),
       '</NtryDtls></Ntry>',
     ].join('');
   };

@@ -10681,11 +10681,13 @@ export const pagesFr: PageMessages = {
     'Un fichier CODA ou un fichier camt.053 (XML). Votre banque en ligne peut en créer un, ou demandez-le à votre banque. Un fichier CSV convient aussi, si vous vérifiez les colonnes.',
   'bankFile.private':
     'Le fichier reste sur cet appareil et disparaît quand vous quittez la page. Flie ne montre et ne conserve aucun numéro de compte. Seul un paiement que vous notez est conservé, avec son jour et son montant.',
-  'bankFile.payments': 'Argent reçu',
+  'bankFile.in.payments': 'Argent reçu',
   'bankFile.found': 'Paiements dans le fichier : {count}. Entièrement notés : {done}.',
   'bankFile.skipped':
     'Laissés de côté, car la banque ne les avait pas encore comptabilisés ou annulait un paiement : {count}.',
-  'bankFile.none': 'Selon ce fichier, aucun argent n’a été reçu.',
+  'bankFile.in.none': 'Selon ce fichier, aucun argent n’a été reçu.',
+  'bankFile.out.payments': 'Argent sorti',
+  'bankFile.out.none': 'Selon ce fichier, aucun argent n’est sorti.',
   'bankFile.noName': 'sans nom',
   'bankFile.noText': 'Sans communication',
   'bankFile.invoice': 'Pour la facture',
@@ -10693,6 +10695,10 @@ export const pagesFr: PageMessages = {
   'bankFile.option': '{number} · {name} · {amount} à payer',
   'bankFile.match.number': 'La communication mentionne cette facture.',
   'bankFile.match.amount-and-name': 'Même montant et même nom. Vérifiez.',
+  'bankFile.match.number-only':
+    'La communication contient ce numéro, mais le nom et le montant sont différents. Vérifiez.',
+  'bankFile.match.file':
+    'C’est le total d’un fichier de paiement que vous avez créé avec cette facture. Vérifiez.',
   'bankFile.match.amount': 'Seul le montant est le même. Vérifiez.',
   'bankFile.match.name': 'Seul le nom est le même. Vérifiez.',
   'bankFile.amount': 'Montant pour cette facture, en euros',
@@ -10712,17 +10718,22 @@ export const pagesFr: PageMessages = {
   'bankCsv.hint':
     'Chaque banque fait son fichier CSV à sa manière. Flie a choisi les colonnes d’après leur nom. Vérifiez-les avec les paiements ci-dessous.',
   'bankCsv.column.day': 'Jour',
-  'bankCsv.column.amount': 'Montant reçu',
-  'bankCsv.column.payer': 'Nom du payeur',
+  'bankCsv.in.amount': 'Montant reçu',
+  'bankCsv.in.payer': 'Nom du payeur',
   'bankCsv.column.text': 'Communication',
   'bankCsv.column.moreText': 'Deuxième communication',
   'bankCsv.column.currency': 'Devise',
   'bankCsv.column.status': 'Statut',
   'bankCsv.noColumn': 'Pas dans le fichier',
   'bankCsv.nameless': 'Colonne {number}',
-  'bankCsv.preview': 'Paiements reçus avec ces colonnes : {count}. Les premiers :',
-  'bankCsv.unsigned':
+  'bankCsv.in.preview': 'Paiements reçus avec ces colonnes : {count}. Les premiers :',
+  'bankCsv.in.unsigned':
     'Cette colonne n’a aucun montant négatif. Si elle contient aussi de l’argent sorti, ne continuez pas : choisissez la colonne avec uniquement l’argent reçu, ou utilisez un fichier CODA ou camt.053.',
+  'bankCsv.out.amount': 'Montant payé',
+  'bankCsv.out.payer': 'Nom du bénéficiaire',
+  'bankCsv.out.preview': 'Paiements sortants avec ces colonnes : {count}. Les premiers :',
+  'bankCsv.out.unsigned':
+    'Cette colonne n’a aucun montant négatif. Si elle contient aussi de l’argent reçu, ne continuez pas : choisissez la colonne avec uniquement l’argent sorti, ou utilisez un fichier CODA ou camt.053.',
   'bankCsv.noCurrency': 'Sans colonne pour la devise, Flie lit chaque montant en euros.',
   'bankCsv.confirm': 'Les colonnes sont correctes',
   'bankCsv.problem.columns': 'Choisissez les colonnes avec le jour et le montant.',
@@ -10730,6 +10741,12 @@ export const pagesFr: PageMessages = {
     'Flie ne peut pas lire « {value} » comme un jour. Choisissez une autre colonne.',
   'bankCsv.problem.csv-amount':
     'Flie ne sait pas quel montant est « {value} ». Choisissez une autre colonne, ou utilisez un fichier CODA ou camt.053.',
+  'bankPaid.title': 'Factures fournisseurs payées d’après un fichier bancaire',
+  'bankPaid.hint':
+    'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture fournisseur correspond chaque paiement.',
+  'bankPaid.withheld':
+    'Une partie d’une facture est allée à l’ONSS ou au fisc ? Choisissez alors vous-même cette facture pour ce paiement. Flie note seulement ce que vous confirmez ; il ne dit pas qu’un paiement était permis.',
+  'bankPaid.withPayment': 'Ceci correspond au paiement du {day} que vous avez noté dans Flie.',
   'paymentFile.title': 'Fichier de paiement pour la banque',
   'paymentFile.hint':
     'Cochez les factures à payer et créez un seul fichier avec tous les virements.',

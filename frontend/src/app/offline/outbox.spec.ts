@@ -136,6 +136,38 @@ describe('Outbox', () => {
     }
   });
 
+  it('tries again when the browser says the signal is back before its network answers', async () => {
+    const outbox = setup();
+    await outbox.add('/me/time-events', { id: 'a1', type: 'start' });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'Date'] });
+    const fail = (): void => {
+      http
+        .expectOne('/api/v1/me/time-events')
+        .error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
+    };
+    try {
+      window.dispatchEvent(new Event('online'));
+      const run = outbox.sync();
+      await vi.advanceTimersByTimeAsync(0);
+      fail();
+      await vi.advanceTimersByTimeAsync(1_000);
+      http.expectOne('/api/v1/me/time-events').flush({}, { status: 201, statusText: 'Created' });
+      expect(await run).toBe('synced');
+
+      // Long after that a failed send waits, as before.
+      await outbox.add('/me/time-events', { id: 'a2', type: 'stop' });
+      await vi.advanceTimersByTimeAsync(5_000);
+      const later = outbox.sync();
+      await vi.advanceTimersByTimeAsync(0);
+      fail();
+      expect(await later).toBe('offline');
+      await vi.advanceTimersByTimeAsync(5_000);
+      http.expectNone('/api/v1/me/time-events');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('keeps everything and stops when the network fails, then resends the identical body', async () => {
     const outbox = setup();
     await outbox.add('/me/time-events', {

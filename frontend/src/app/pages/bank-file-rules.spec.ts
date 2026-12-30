@@ -3,15 +3,18 @@ import {
   matchesFor,
   namesNumber,
   partIds,
+  proposalOf,
   readBankFile,
   recordedParts,
+  type BankInvoice,
   type BankPayment,
+  type Direction,
 } from './bank-file-rules';
-import type { CollectedInvoice } from './customer-payment-rules';
+import { customerBankInvoice, type CollectedInvoice } from './customer-payment-rules';
 import { camtFile, codaFile, codaMovement } from '../testing/synthetic-bank-file';
 
-const payments = (content: string): readonly BankPayment[] => {
-  const file = readBankFile(content);
+const payments = (content: string, direction: Direction = 'in'): readonly BankPayment[] => {
+  const file = readBankFile(content, direction);
   if ('problem' in file) throw new Error(file.problem);
   return file.payments;
 };
@@ -59,6 +62,123 @@ describe('reading a CODA file', () => {
     expect(problem(good.replace('EUR', 'USD'))).toBe('not-euro');
     expect(problem('day;amount\n1;2')).toBe('not-a-statement');
     expect(problem('')).toBe('not-a-statement');
+  });
+});
+
+describe('reading the money that went out', () => {
+  const read = (content: string): unknown =>
+    payments(content, 'out').map(({ day, cents, payer, text }) => [day, cents, payer, text]);
+
+  it('takes the debits of a CODA file, and the parts of a payment file', () => {
+    const file = codaFile([
+      codaMovement({ cents: 9_000, payer: 'Customer Example' }),
+      codaMovement({
+        sequence: 2,
+        cents: 5_000,
+        credit: false,
+        payer: 'Shop Example',
+        text: 'A-1',
+      }),
+      codaMovement({ sequence: 3, cents: 3_000, credit: false, type: '1' }),
+      codaMovement({
+        sequence: 3,
+        detail: 1,
+        cents: 1_000,
+        credit: false,
+        type: '5',
+        payer: 'First Example',
+      }),
+      codaMovement({ sequence: 3, detail: 2, cents: 2_000, credit: false, type: '5' }),
+    ]);
+    expect(read(file)).toEqual([
+      ['2026-12-01', 5_000, 'Shop Example', 'A-1'],
+      ['2026-12-01', 1_000, 'First Example', ''],
+      ['2026-12-01', 2_000, '', ''],
+    ]);
+    expect(payments(file).map(({ cents }) => cents)).toEqual([9_000]);
+  });
+
+  it.each(['02', '08'])('takes the debits of camt.053 version %s, with who got it', (version) => {
+    const file = camtFile(version, [
+      { cents: 9_000, payer: 'Customer Example' },
+      { cents: 5_000, indicator: 'DBIT', payer: 'Shop Example', text: 'A-1' },
+      { cents: 700, indicator: 'DBIT', status: 'PDNG' },
+    ]);
+    expect(read(file)).toEqual([['2026-12-01', 5_000, 'Shop Example', 'A-1']]);
+    expect(readBankFile(file, 'out')).toMatchObject({ skipped: 1 });
+  });
+});
+
+describe('finding the supplier invoice', () => {
+  const invoice = (over: Partial<BankInvoice> = {}): BankInvoice => ({
+    id: 's1',
+    number: 'A-1001',
+    name: 'Roofing Example',
+    issuedOn: '2026-11-01',
+    openCents: 100_000,
+    askedCents: 95_000,
+    amounts: [100_000, 95_000],
+    files: [],
+    entries: [],
+    ...over,
+  });
+  const debit = (over: Partial<BankPayment> = {}): BankPayment => ({
+    key: 'k',
+    day: '2026-12-01',
+    cents: 95_000,
+    payer: 'Roofing Example',
+    text: '',
+    ...over,
+  });
+  const reasons = (payment: BankPayment, ...invoices: BankInvoice[]): unknown =>
+    matchesFor(payment, invoices, 'out').map(({ invoice: { id }, reason, cents }) => [
+      id,
+      reason,
+      cents,
+    ]);
+  const proposed = (payment: BankPayment, ...invoices: BankInvoice[]): string =>
+    proposalOf(matchesFor(payment, invoices, 'out'));
+
+  it('fills in a number only with the name or the amount beside it', () => {
+    const other = invoice({ id: 's2', name: 'Paint Example', askedCents: 1, amounts: [100_000] });
+    const named = debit({ text: 'a 1001', cents: 50_000 });
+    expect(reasons(named, other, invoice())).toEqual([
+      ['s1', 'number', 50_000],
+      ['s2', 'number-only', 1],
+    ]);
+    expect(proposed(named, other)).toBe('');
+    // A customer's number is the company's own, so there it is enough.
+    expect(proposalOf(matchesFor(named, [other]))).toBe('s2');
+    expect(proposed(debit({ payer: '' }), invoice())).toBe('');
+    expect(proposed(debit(), invoice())).toBe('s1');
+    expect(proposed(debit(), invoice(), invoice({ id: 's3' }))).toBe('');
+  });
+
+  it('gives one debit for a payment file to each of its invoices once', () => {
+    const files = [{ totalCents: 30_000, cents: 10_000, payOn: '2026-11-30' }];
+    const first = invoice({ files, name: 'Paint Example' });
+    const second = invoice({
+      id: 's2',
+      issuedOn: '2026-11-02',
+      files: [{ totalCents: 30_000, cents: 20_000, payOn: '2026-11-30' }],
+    });
+    const total = debit({ cents: 30_000, payer: '' });
+    expect(reasons(total, second, first)).toEqual([
+      ['s1', 'file', 10_000],
+      ['s2', 'file', 20_000],
+    ]);
+    const known = {
+      leftCents: 20_000,
+      parts: [{ invoiceId: 's1', number: 'A-1001', cents: 10_000 }],
+    };
+    expect(proposalOf(matchesFor(total, [first, second], 'out', known))).toBe('s2');
+    expect(reasons({ ...total, day: '2026-12-11' }, first)).toEqual([]);
+  });
+
+  it('has room for a payment file of forty invoices, with the same first ids', async () => {
+    const [few, many] = await Promise.all([partIds(debit()), partIds(debit(), 'out')]);
+    expect([few.length, many.length]).toEqual([10, 40]);
+    expect(many.slice(0, 10)).toEqual(few);
   });
 });
 
@@ -172,10 +292,10 @@ describe('finding the invoice', () => {
       invoice({ id: 'paid', number: 'A-1005', grossCents: 0 }),
     ];
     expect(
-      matchesFor(payment({ payer: 'Customer Example', text: 'a1004' }), invoices).map((match) => [
-        match.invoice.id,
-        match.reason,
-      ]),
+      matchesFor(
+        payment({ payer: 'Customer Example', text: 'a1004' }),
+        invoices.map(customerBankInvoice),
+      ).map((match) => [match.invoice.id, match.reason]),
     ).toEqual([
       ['number', 'number'],
       ['both', 'amount-and-name'],
@@ -205,7 +325,7 @@ describe('finding the invoice', () => {
     expect(
       recordedParts(payment(), ids, [invoice({ entries: [entry('a', '2026-12-01', 40_000)] })]),
     ).toEqual({
-      parts: [{ number: '2026-0001', cents: 40_000 }],
+      parts: [{ invoiceId: 'i1', number: '2026-0001', cents: 40_000 }],
       leftCents: 60_000,
       nextId: 'b',
       typedOn: null,

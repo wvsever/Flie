@@ -21,6 +21,7 @@ import {
   groupOf,
   GROUPS,
   proposedCents,
+  SETTLEMENT_REFUSALS,
   sourcesFor,
   type FiledInvoice,
   type Group,
@@ -33,15 +34,6 @@ import { HeldBackNote } from './held-back-note';
 import { OpenCreditNote } from './open-credit-note';
 import { ReceiptMatchNote } from './receipt-match';
 import type { WithholdingListing } from './withholding-check-rules';
-
-const REFUSALS: ReadonlySet<string> = new Set([
-  'over-payment',
-  'over-credit-note',
-  'over-invoice',
-  'already-settled',
-  'other-company',
-  'future',
-]);
 
 /**
  * Supplier invoices to pay this week (BC70, ADR 0135), for administrators: what is still open by
@@ -82,6 +74,9 @@ const REFUSALS: ReadonlySet<string> = new Set([
           routerLink="/withholding-checks/supplier-invoices/payment-file"
           >{{ i18n.t('paymentFile.title') }}</a
         >
+        <a class="btn btn-secondary" routerLink="/withholding-checks/supplier-invoices/bank-file">{{
+          i18n.t('bankPaid.title')
+        }}</a>
       </p>
       @if (message(); as message) {
         <p
@@ -466,7 +461,9 @@ export class SupplierToPay implements OnInit {
       const reason = error instanceof ApiError ? (error.reason ?? '') : '';
       this.message.set({
         text: this.i18n.t(
-          REFUSALS.has(reason) ? (`toPay.error.${reason}` as MessageKey) : 'toPay.failed',
+          SETTLEMENT_REFUSALS.has(reason)
+            ? (`toPay.error.${reason}` as MessageKey)
+            : 'toPay.failed',
         ),
         error: true,
       });

@@ -20,7 +20,7 @@ The office types each customer payment by hand ([ADR 0133](0133-customer-payment
 ## Limits
 
 - The same payment read from a CODA and from a camt.053 file, or from a file in which the bank changed its reference, has another id. The hint about a payment typed by hand then still shows.
-- Not read: camt.052 and camt.054, card details, and money that went out.
+- Not read: camt.052 and camt.054, and card details. Money that went out is read since 30 December 2026; see the last amendment.
 - The layouts were tested with invented files, not with a file of a real bank. The camt.053 reading was not checked against the official schema.
 
 ## Alternatives considered
@@ -42,3 +42,19 @@ The page also reads a CSV export. No official layout was found: each bank names 
 - Nothing is stored about the columns: they are proposed again for each file.
 
 Tested with invented files only.
+
+## Amendment: money that went out (30 December 2026)
+
+Accepted by the agent for ticket [BC70](../belgian-construction/bc70.md). After a payment file ([ADR 0179](0179-payment-file-for-the-bank.md)) or a transfer, the office marked each supplier invoice as paid by hand, although the bank's statement holds the same facts. A page beside **Supplier invoices to pay** now reads the debits of the same three kinds of file.
+
+- **The same reader and the same rules** as for money that came in: on the device only, whole files or nothing, no account numbers, and a person confirms each part. In a CSV file money that went out is negative, or stands in a column of its own.
+- **A number alone is not enough.** Two suppliers can use the same invoice number, so an invoice is filled in only when its number comes with its supplier's name or its amount, or when name and amount are both the same for one invoice.
+- **One debit for a whole payment file** is recognised by the total of that file, within ten days of the day it asked for. Its invoices are then proposed one after the other, with the amounts of the file, up to forty.
+- **What is stored** is an ordinary link of [ADR 0135](0135-supplier-invoices-to-pay.md): a day and an amount. When a payment to that company is recorded in Flie within a week, with enough left, the link goes to that payment and the page says so, so nothing counts twice.
+- **What went to RSZ or the tax service** has another receiver; the office chooses that invoice itself, and the page says so.
+- **Flie does not say that a payment was allowed,** and still pays nothing.
+- **Administrators only.** No migration, no new route on the server, no new personal data and no company choice.
+
+Limits: a transfer that comes back later is a credit, so the page does not notice it; the office removes the link under **Supplier invoices to pay**. A supplier's name must be the same, apart from capitals, accents and signs. Tested with invented files only.
+
+Evidence: [EV-4ec0e152-780a-44f1-b948-b535a9559fc3](../evidence/ev-4ec0e152-780a-44f1-b948-b535a9559fc3.md).

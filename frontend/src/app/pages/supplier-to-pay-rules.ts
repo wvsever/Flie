@@ -53,6 +53,15 @@ export interface ReceiptMatch {
   readonly amountCents: number;
   readonly repaidOn: string | null;
 }
+/** Refusals of a settlement that have a text of their own. */
+export const SETTLEMENT_REFUSALS: ReadonlySet<string> = new Set([
+  'over-payment',
+  'over-credit-note',
+  'over-invoice',
+  'already-settled',
+  'other-company',
+  'future',
+]);
 export interface ToPay {
   readonly documents: readonly PayableDocument[];
   readonly settlements: readonly ListedSettlement[];
@@ -113,7 +122,7 @@ export interface Source {
 const plain = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Whether a payment's own reference names this invoice; a number without letters or digits never. */
-const names = (payment: UnlinkedPayment, number: string): boolean =>
+export const names = (payment: UnlinkedPayment, number: string): boolean =>
   payment.invoiceReference !== null &&
   plain(number) !== '' &&
   plain(payment.invoiceReference).includes(plain(number));
