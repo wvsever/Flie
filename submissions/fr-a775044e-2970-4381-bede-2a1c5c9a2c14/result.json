@@ -1,0 +1,401 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5494f3c28fd0116ba12f905c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "39b6b93585152ee453f0876cec48ab215b60ab41",
+  "startedAt": "2026-12-30T07:04:09Z",
+  "completedAt": "2026-12-30T07:04:09Z",
+  "assigned": [
+    "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625",
+    "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+    "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625",
+      "inputSha256": "65446e70ee6037ef9fadd087c8439b07232577487c6e044659995e218d77d42e",
+      "outputSha256": "81abbabf54063c3cccbcf4c54f0fdbbd7f637d4eb96b685548c68c38c438dfca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was UNKNOWN, so default search cannot tell whether the duty applies today.",
+          "resolutionNote": "Latest dated part that the duty relies on: the notices of § 1, second paragraph, 1°, and § 2, second paragraph, to which § 2bis refers, stand in the text of the Act of 30 December 2001, art. 71, in force on 18 November 2002. § 2bis itself was inserted by royal decree no. 254 of 31 December 1983; Justel gives no start date for it, but it is older, so the duty very probably applied before this date. Later changes to the content of the notices do not touch § 2bis.",
+          "resolutionEvidence": [
+            "p-6ec5aac7c38660c45f086607",
+            "p-98724888ed0aa3d04568cd3d"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98724888ed0aa3d04568cd3d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+      "inputSha256": "f7c9ed3540ec9ffe4885b5a5a632e5cd60fdf0e03cc5e07b792c5944283c5d5e",
+      "outputSha256": "21a01c13a241ccb7b88ce4a07cad7c84ce8031caf9dd8ac8fc380f1a65e3a43d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record says that the waste may be deposited, but not that a landfill may accept only waste that its permit expressly allows, nor to which establishments the section applies.",
+          "resolutionNote": "Scope article 5.2.4.0.1 and the permit requirement of arts. 5.2.4.1.10, § 2, and 5.2.4.1.9, § 1, added.",
+          "resolutionEvidence": [
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-fce2e3f7324c91f7f0319923",
+            "p-e69e5ce90cac69c18c5c68d3"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The general list of waste barred from every landfill (art. 5.2.4.1.2, § 1) was not mentioned, while the sibling record on § 5 states it.",
+          "resolutionNote": "Exception added in the words of lk-1891e170-3cc5-4cf2-aa63-01e51e556138.",
+          "resolutionEvidence": [
+            "p-3f04d32729cf3b375c9e2131"
+          ],
+          "evidenceIds": [
+            "e14",
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The reach of the permit requirement and of the landfill bans needs a caveat.",
+          "resolutionNote": "Two limitations added: the permit requirement is a reading of the articles together, and the landfill bans were not checked.",
+          "resolutionEvidence": [
+            "p-fce2e3f7324c91f7f0319923",
+            "p-e69e5ce90cac69c18c5c68d3",
+            "p-3f04d32729cf3b375c9e2131"
+          ],
+          "evidenceIds": [
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The scope article, the permit requirement, the general bans and the version dates had no evidence in the record.",
+          "resolutionNote": "Quotes from the archived Codex text added.",
+          "resolutionEvidence": [
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-fce2e3f7324c91f7f0319923",
+            "p-e69e5ce90cac69c18c5c68d3",
+            "p-3f04d32729cf3b375c9e2131",
+            "p-3242571d3cdc4d56eee8bb10",
+            "p-14f68a05ebbfc4eda9101c12",
+            "p-7fddc94ac28e98cde4e68c4b"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the version of art. 5.2.4.1.9 of VLAREM II printed in the archived Codex text; art. 5.2.4.1.10, quoted for the permit, has the same start. The other quoted articles are older versions. Art. 5.2.4.1.7, to which § 6 refers for the category 3 criteria, is archived in its version from 8 April 2024; its limit values are not stated here, and other values may have applied before. An earlier version of art. 5.2.4.1.9 may have applied before 1 October 2019.",
+          "resolutionEvidence": [
+            "p-3242571d3cdc4d56eee8bb10",
+            "p-14f68a05ebbfc4eda9101c12",
+            "p-7fddc94ac28e98cde4e68c4b"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e19"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce2e3f7324c91f7f0319923",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f04d32729cf3b375c9e2131",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3242571d3cdc4d56eee8bb10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f68a05ebbfc4eda9101c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fddc94ac28e98cde4e68c4b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+      "inputSha256": "146e936b15f207bdd20ae4863d2a252e1c8cfd0c91ecb1b0937c4b09b2bd34a7",
+      "outputSha256": "02d8f76ac36656da6998532dc3c63790fc2b218e7ae87ad9549e8f3abdd5c991",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title presented six months' wage as the current rule and put the end of art. 63 in a long bracket.",
+          "resolutionNote": "Title states first that the rule is historical, until when and for whom.",
+          "resolutionEvidence": [
+            "p-3059d93f15fd968f86804121",
+            "p-8f5afe53e5d2c9cdd3e3ae91",
+            "p-e82ddfc15d8441bdd1e2682b"
+          ],
+          "evidenceIds": [
+            "e4",
+            "e13",
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was any employer, although art. 63 ended on 1 April 2014 for employers under the Act of 5 December 1968 only.",
+          "resolutionNote": "Actor limited to those employers and to dismissals before 1 April 2014.",
+          "resolutionEvidence": [
+            "p-3ab0087e69161397c2035a5f",
+            "p-3059d93f15fd968f86804121",
+            "p-8f5afe53e5d2c9cdd3e3ae91"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e13"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action read as a duty of today.",
+          "resolutionNote": "Put in the past, with the end date.",
+          "resolutionEvidence": [
+            "p-3ab0087e69161397c2035a5f",
+            "p-8f5afe53e5d2c9cdd3e3ae91",
+            "p-e82ddfc15d8441bdd1e2682b",
+            "p-a2dab88958050437ee185623"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e13",
+            "e15",
+            "e16",
+            "e21"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the end for employers outside the 1968 Act is unknown, nor that chapter V of agreement no. 109 is a rule of its own from 1 April 2014.",
+          "resolutionNote": "Both stated; the content of the exceptions is kept.",
+          "resolutionEvidence": [
+            "p-208e795a7c32474db21f15f4",
+            "p-ae65c5808c6452481b27a4c6",
+            "p-98689c7ea4e988a7caf6f0fe",
+            "p-3041e85f02dd30bae228e576",
+            "p-e82ddfc15d8441bdd1e2682b"
+          ],
+          "evidenceIds": [
+            "e54",
+            "e6",
+            "e9",
+            "e10",
+            "e34",
+            "e36"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No start or end date, so default search could show an ended rule as possibly current.",
+          "resolutionNote": "Start 1 May 1991; end 1 April 2014 (exclusive).",
+          "resolutionEvidence": [
+            "p-3059d93f15fd968f86804121",
+            "p-8f5afe53e5d2c9cdd3e3ae91",
+            "p-e82ddfc15d8441bdd1e2682b",
+            "p-3a24d59f036d073436036dac",
+            "p-f2cb1514f2744d57181fc38c",
+            "p-a2dab88958050437ee185623",
+            "p-3ab0087e69161397c2035a5f"
+          ],
+          "evidenceIds": [
+            "e53",
+            "e55",
+            "e4",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e21",
+            "e13"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Two limitations said that the period was unverified and that the scheme for other employers was not checked.",
+          "resolutionNote": "Replaced by what the dates rest on and by the missing act; dated correction line added.",
+          "resolutionEvidence": [
+            "p-e82ddfc15d8441bdd1e2682b"
+          ],
+          "evidenceIds": [
+            "e54"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3059d93f15fd968f86804121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82ddfc15d8441bdd1e2682b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab0087e69161397c2035a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2dab88958050437ee185623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-208e795a7c32474db21f15f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae65c5808c6452481b27a4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98689c7ea4e988a7caf6f0fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3041e85f02dd30bae228e576",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a24d59f036d073436036dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2cb1514f2744d57181fc38c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7f7c2f3d-6362-4965-a3e2-006571563659 and validate.history fr-bae55c9e-68f9-40c4-a1b9-9fcb142f9df1",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
