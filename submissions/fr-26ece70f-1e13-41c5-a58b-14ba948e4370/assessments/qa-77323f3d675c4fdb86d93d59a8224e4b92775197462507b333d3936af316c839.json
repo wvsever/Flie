@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+  "propositionDigest": "d0f2bd562bc17494f1cb65bbbd04194bbdd65db5df6b122015523056d0931767",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+    "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+    "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+    "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+    "programme-act-2025-07-18": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810",
+    "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-30",
+  "reviewerSession": "claude-20261230-rv1977a",
+  "resultReference": "docs/legal-knowledge/review/results/lp-ca85767ffa5cc0b05df6b80f-FINAL_REVIEW-claude-20261230-rv1977a.json",
+  "resultSha256": "e45266dea1fd2f8a3fb619454568f8ae66f0cab247fdb0c137a0b1bebf115db8",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Every statement matches the archived Flemish text. Unqualified correctness is not claimed because the directive provision behind § 5 could not be read.",
+      "reviewedScope": "Arts. 5.2.4.1.2, § 1, and 5.2.4.1.9, §§ 1, 2 and 5",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+      ],
+      "missingSources": [
+        "Directive 1999/31/EC"
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The definition in § 2 and the archived landfill bans of VLAREMA are not used.",
+      "reviewedScope": "The same articles and VLAREMA art. 4.5.1",
+      "evidenceRefs": [
+        "e3",
+        "e6",
+        "p-bc6957d7fe149e803d4f172f",
+        "p-e1f212e6605b5ca701bab5cb"
+      ],
+      "missingSources": [
+        "Directive 1999/31/EC"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations support each stated condition and exception. The directive provision that § 5 repeats is not archived.",
+      "reviewedScope": "All ten evidence items",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e10"
+      ],
+      "missingSources": [
+        "Directive 1999/31/EC"
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The Codex shows the version from 1 October 2019 without an end date in the copy of 13 December 2026. That is a publisher version date; no amending decree fixing the commencement was read.",
+      "reviewedScope": "Archived Codex copies",
+      "evidenceRefs": [
+        "e1",
+        "e10"
+      ],
+      "missingSources": [
+        "Amending decree that introduced the version of 1 October 2019"
+      ]
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "The operator may use this route only if the waste and landfill conditions and the permit condition are all met.",
+      "reviewedScope": "Named scenario only",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e6"
+      ],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Operator of a category 2 landfill for non-hazardous waste",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "Building material with bound asbestos is offered",
+          "The environmental permit expressly provides for hazardous waste that meets the article"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One permission with its cumulative conditions.",
+      "reviewedScope": "§ 5",
+      "evidenceRefs": [
+        "e1",
+        "e3"
+      ],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "The route of § 6 has its own record and the earlier composite is marked SPLIT.",
+      "reviewedScope": "Records citing art. 5.2.4.1.9",
+      "evidenceRefs": [
+        "e1",
+        "e10"
+      ],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cumulative structure is right. The term \"stable, non-reactive\" is not defined in the record.",
+      "reviewedScope": "The record",
+      "evidenceRefs": [
+        "e3",
+        "e2",
+        "e6"
+      ],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "It decides where a contractor's asbestos waste can go, but addresses the landfill operator.",
+      "reviewedScope": "Flie users in construction",
+      "evidenceRefs": [
+        "e1",
+        "e2"
+      ],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONDITION"
+    }
+  ]
+}
