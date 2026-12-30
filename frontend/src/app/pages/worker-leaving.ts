@@ -29,6 +29,7 @@ import type { RestOwed } from '../shared/working-time';
 import { readCatchUp } from './catch-up-ledger';
 import type { WorkerItem } from './office-rules';
 import { notGiven, type PayrollGiven } from './payroll-given-rules';
+import type { DriverCard } from './tachograph-rules';
 import { holidaysAfter, leavingDates, weeksBefore } from './worker-leaving-rules';
 
 interface PlanAnswer {
@@ -437,6 +438,21 @@ export class WorkerLeaving implements OnInit {
                 label: 'workerItems.title',
               },
             ];
+      }),
+      part('driverCards.title', async () => {
+        const { records } = await this.api.get<{ records: DriverCard[] }>('/driver-cards');
+        return records.some(
+          ({ engagementId, downloadedOn }) =>
+            engagementId === engagement.id && (downloadedOn === null || downloadedOn < lastDay),
+        )
+          ? [
+              {
+                text: this.i18n.t('leaving.driverCard'),
+                link: '/tachographs',
+                label: 'driverCards.title',
+              },
+            ]
+          : [];
       }),
       part('leaving.sitesPart', async () => {
         if (next !== undefined) return [];

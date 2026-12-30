@@ -3245,6 +3245,9 @@ async function companyChoices(): Promise<{
     // no key (ADR 0151).
     pollutionLog: true,
     pumpingLog: true,
+    // Site power per site (ADR 0247); on in the demo only. Letters to the neighbours, parking signs and
+    // drivers' cards stay off: they are kept encrypted too.
+    sitePower: true,
     // What supervisors record on site on public works; on in the demo only (ADR 0097).
     publicSiteEvents: true,
     // A worker's own catch-up rest on Today; on in the demo only (ADR 0044).
@@ -3498,6 +3501,20 @@ async function siteLogs(): Promise<string> {
       readOn: addDays(started, offset),
       litres,
     });
+  // Site power (BC112, ADR 0247): connected a week after the agreed day, the check not recorded.
+  await api('admin', 'POST', `/worksites/${siteIds.ghent}/power-cards`, {
+    id: randomUUID(),
+    kind: 'temporary',
+    reference: 'SYNTH-GRID-1',
+    askedOn: addDays(today, -60),
+    promisedOn: addDays(today, -20),
+    connectedOn: addDays(today, -13),
+  });
+  const { cards } = await api<{ cards: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.ghent}/power`,
+  );
   const { events, notices } = await api<{ events: unknown[]; notices: unknown[] }>(
     'admin',
     'GET',
@@ -3508,7 +3525,7 @@ async function siteLogs(): Promise<string> {
     'GET',
     `/worksites/${siteIds.ghent}/pumping`,
   );
-  return [events, notices, jobs, readings].map((list) => list.length).join();
+  return [events, notices, jobs, readings, cards].map((list) => list.length).join();
 }
 
 /**
@@ -5319,6 +5336,30 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     obtainedOn: addDays(today, -120),
     validUntil: addDays(today, 244),
   });
+  // Its tachograph, to download again within days (BC119, ADR 0248).
+  await api('admin', 'PUT', `/vehicles/${vehicleId}/tachograph`, {
+    needed: true,
+    downloadedOn: addDays(today, -56),
+    inspectedOn: addDays(today, -300),
+    version: 0,
+  });
+  // A second drill that stayed on the site in the Netherlands (BC122, ADR 0249).
+  const { worksites } = await api<{ worksites: { id: string; country: string }[] }>(
+    'admin',
+    'GET',
+    '/worksites',
+  );
+  await add('/equipment-abroad', {
+    number: 1,
+    worksiteId: worksites.find(({ country }) => country === 'NL')?.id ?? null,
+    leftOn: addDays(today, -14),
+    country: 'NL',
+    recipient: text.abroad.address,
+    name: words.drill,
+    identifier: 'SYNTH-DRILL-2',
+    quantity: 1,
+    valueCents: 42_000,
+  });
   const due = await api<Record<'papers' | 'tools' | 'damage' | 'premises', number>>(
     'admin',
     'GET',
@@ -6238,6 +6279,7 @@ const NOT_IN_SNAPSHOT = new Set([
   'sign_records',
   // Sealed too (BC102, ADR 0237).
   'scaffold_inspections',
+  'street_records',
 ]);
 const DATE_COLUMNS = new Set([
   // Own buildings with their fire file, and pay days (BC100, BC105, BC120).
@@ -6370,6 +6412,23 @@ const DATE_COLUMNS = new Set([
   'analysis_on',
   'handed_on',
   'visited_on',
+  // The energy declaration of a project built to sell (BC101).
+  'reporter_on',
+  'start_declared_on',
+  'permit_on',
+  'first_use_on',
+  'works_ended_on',
+  'deed_clause_on',
+  'interim_report_on',
+  'data_given_on',
+  'certificate_given_on',
+  // Site power, tachographs and equipment abroad (BC112, BC119, BC122).
+  'promised_on',
+  'connected_on',
+  'claimed_on',
+  'end_asked_on',
+  'downloaded_on',
+  'left_on',
   // Damage files (BC73).
   'happened_on',
   // Pollution notices (BC84).
@@ -7188,7 +7247,10 @@ async function main(): Promise<void> {
         "the office's lists: a certificate to send, holiday days, two trainings, an apprentice",
         registers === '1,6,2,1',
       ],
-      ['a spill with the client told, and pumping with six readings', logs === '1,1,1,6'],
+      [
+        'a spill with the client told, pumping with six readings, and a power card',
+        logs === '1,1,1,6,1',
+      ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

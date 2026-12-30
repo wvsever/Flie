@@ -18,6 +18,7 @@ export const OPEN_ENDS = [
   'receipts',
   'draft-invoices',
   'held-amounts',
+  'site-power',
 ] as const;
 export type OpenEnd = (typeof OPEN_ENDS)[number];
 export type OpenEndCounts = Readonly<Record<OpenEnd, number>>;

@@ -9,6 +9,7 @@
  * returns the same one, and a change names the version read.
  */
 import type { LocalDate } from '../domain/dates';
+import { readDriverCard, type DriverCard } from '../domain/tachographs';
 import { readAwayStay, sameStay, type AwayStay } from '../domain/away-stays';
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import { readApprentice, type Apprentice } from '../domain/apprentices';
@@ -94,6 +95,7 @@ export interface Register<F> {
     | 'competentPersons'
     | 'temporaryContracts'
     | 'longService'
+    | 'driverCards'
     | 'workingPartners'
     | 'companyContacts';
   read(body: Body, today: LocalDate): ReadFields<F>;
@@ -234,6 +236,13 @@ export const CONTRACT_KIND_REGISTER: Register<ContractKind> = {
 export const LONG_SERVICE_REGISTER: Register<LongService> = {
   choice: 'longService',
   read: readLongService,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+};
+/** The end and last download of a driver's tachograph card (BC119, ADR 0248), one line per engagement. */
+export const DRIVER_CARD_REGISTER: Register<DriverCard> = {
+  choice: 'driverCards',
+  read: readDriverCard,
   workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
   engagement: (fields) => fields,
 };

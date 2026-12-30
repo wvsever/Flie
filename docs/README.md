@@ -228,6 +228,11 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Keeping the work rules up to date decision | [docs/adr/0236-keeping-work-rules-up-to-date.md](adr/0236-keeping-work-rules-up-to-date.md) |
 | Risky work, competent people and scaffold inspections decision | [docs/adr/0237-competent-person-and-scaffolds.md](adr/0237-competent-person-and-scaffolds.md) |
 | Quartz, hardwood and diesel: the yearly dust instruction decision | [docs/adr/0238-dust-instruction.md](adr/0238-dust-instruction.md) |
+| Letters to the neighbours decision | [docs/adr/0245-letter-to-the-neighbours.md](adr/0245-letter-to-the-neighbours.md) |
+| Parking signs decision | [docs/adr/0246-parking-signs.md](adr/0246-parking-signs.md) |
+| Site power decision | [docs/adr/0247-site-power.md](adr/0247-site-power.md) |
+| Tachographs and drivers' cards decision | [docs/adr/0248-tachographs.md](adr/0248-tachographs.md) |
+| Own equipment in another EU country decision | [docs/adr/0249-equipment-abroad.md](adr/0249-equipment-abroad.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |
 | Certificate numbers on the premium sheet decision | [docs/adr/0211-certificate-numbers-on-the-premium-sheet.md](adr/0211-certificate-numbers-on-the-premium-sheet.md) |

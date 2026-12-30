@@ -79,6 +79,8 @@ export const KIND_IDS = [
   'prevention-contacts',
   'competent-persons',
   'signs',
+  'street',
+  'driver-cards',
   'dossier',
   'attendance',
   'customers',
@@ -837,6 +839,56 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         },
       },
     ],
+  },
+  street: {
+    name: {
+      nl: 'Buurtbrieven en borden voor parkeerplaatsen',
+      fr: 'Lettres aux voisins et panneaux de stationnement',
+      en: 'Letters to the neighbours and signs for parking places',
+    },
+    data: {
+      nl: 'Naam en telefoonnummer op de buurtbrief, wie de brief of de borden noteerde, en foto’s van borden waarop nummerplaten kunnen staan; versleuteld bewaard, geen namen van buren',
+      fr: 'Nom et numéro de téléphone sur la lettre aux voisins, qui a noté la lettre ou les panneaux, et photos de panneaux pouvant montrer des plaques ; conservés chiffrés, aucun nom de voisin',
+      en: 'Name and telephone number on the letter to the neighbours, who recorded the letter or the signs, and photos of signs that can show number plates; stored encrypted, no names of neighbours',
+    },
+    purpose: {
+      nl: 'De buren op tijd verwittigen en kunnen tonen wanneer de borden er stonden',
+      fr: 'Prévenir les voisins à temps et pouvoir montrer quand les panneaux étaient en place',
+      en: 'Telling the neighbours in time and being able to show when the signs stood there',
+    },
+    groups: ['own', 'others'],
+    when: ['choice.neighbourLetters', 'choice.parkingSigns', 'holds.street'],
+    periods: [
+      {
+        setting: 'choice.streetRecordDays',
+        unit: 'days',
+        from: {
+          nl: 'na de laatste dag van de vergunning',
+          fr: 'après le dernier jour de l’autorisation',
+          en: 'after the permit’s last day',
+        },
+      },
+    ],
+  },
+  'driver-cards': {
+    name: {
+      nl: 'Bestuurderskaarten voor de tachograaf',
+      fr: 'Cartes de conducteur du tachygraphe',
+      en: 'Drivers’ tachograph cards',
+    },
+    data: {
+      nl: 'Welke arbeider een kaart heeft, wanneer ze vervalt en wanneer ze laatst uitgelezen is; versleuteld bewaard, geen kaartnummer en geen rijtijden',
+      fr: 'Quel ouvrier a une carte, quand elle expire et quand elle a été téléchargée ; conservé chiffré, ni numéro de carte ni temps de conduite',
+      en: 'Which worker has a card, when it ends and when it was last downloaded; stored encrypted, no card number and no driving time',
+    },
+    purpose: {
+      nl: 'De kaarten op tijd uitlezen',
+      fr: 'Télécharger les cartes à temps',
+      en: 'Downloading the cards in time',
+    },
+    groups: ['own'],
+    when: ['choice.driverCards', 'holds.driverCards'],
+    periods: [ENDED],
   },
   dossier: {
     name: {
@@ -1640,6 +1692,27 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Bewaartermijn van controlerondes van signalisatie',
     fr: 'Conservation des tournées de signalisation',
     en: 'How long rounds of road signs are kept',
+  },
+  'choice.neighbourLetters': {
+    nl: 'Brieven aan de buren',
+    fr: 'Lettres aux voisins',
+    en: 'Letters to the neighbours',
+  },
+  'choice.parkingSigns': {
+    nl: 'Borden die parkeerplaatsen vrijhouden',
+    fr: 'Panneaux qui libèrent des places de stationnement',
+    en: 'Signs that keep parking places free',
+  },
+  'choice.streetRecordDays': {
+    nl: 'Bewaartermijn van buurtbrieven en parkeerborden',
+    fr: 'Conservation des lettres aux voisins et panneaux de stationnement',
+    en: 'How long letters to the neighbours and parking signs are kept',
+  },
+  'choice.sitePower': { nl: 'Werfstroom', fr: 'Électricité du chantier', en: 'Site power' },
+  'choice.driverCards': {
+    nl: 'Bestuurderskaarten voor de tachograaf',
+    fr: 'Cartes de conducteur du tachygraphe',
+    en: 'Drivers’ tachograph cards',
   },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',

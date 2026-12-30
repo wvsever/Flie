@@ -5,6 +5,7 @@ import type {
   OfficeRegisterStore,
   RegisterRecord,
   RegisterRefusal,
+  SiteAbroad,
   SiteTool,
   ToolPlace,
 } from '../../application/office-registers';
@@ -271,6 +272,18 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
       )
       .bind(worksiteId)
       .all<SiteTool>();
+    return rows.results;
+  }
+
+  async siteAbroad(worksiteId: string): Promise<SiteAbroad[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, number, name, identifier, quantity, left_on AS leftOn, returned_on AS returnedOn
+         FROM equipment_abroad WHERE worksite_id = ?
+         ORDER BY returned_on IS NOT NULL, number DESC LIMIT 500`,
+      )
+      .bind(worksiteId)
+      .all<SiteAbroad>();
     return rows.results;
   }
 

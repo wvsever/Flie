@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SIGN_SCOPE } from '../../src/worker/adapters/d1-site-log-store';
+import { SIGN_SCOPE, STREET_SCOPE } from '../../src/worker/adapters/d1-site-log-store';
 import { recordSealer } from '../../src/worker/adapters/record-cipher';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
@@ -128,6 +128,7 @@ async function fixture(): Promise<void> {
         ['long-service', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['worker-request', null, '2026-12-31'],
         ['away-stay', null, '2026-12-31'],
+        ['driver-card', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['weather-notice-number', null, '2026-12-31'],
       ] as const
     ).map(([register, engagement, keptFrom]) =>
@@ -419,6 +420,11 @@ async function siteLogs(): Promise<void> {
     'INSERT INTO sign_records (id, worksite_id, kind, worker_id, recorded_by, counts_from, sealed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
   const day = at.slice(0, 10);
   const file = crypto.randomUUID();
+  const [permit, letter, parking] = Array.from({ length: 3 }, () => crypto.randomUUID());
+  const street =
+    'INSERT INTO street_records (id, permit_id, worksite_id, kind, worker_id, recorded_by, sealed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
+  const sealStreet = (id: string | undefined, fields: object) =>
+    sealer.seal(STREET_SCOPE, String(id), fields);
   await env.DB.batch([
     env.DB.prepare(
       "INSERT INTO after_sales_files (id, place, reported_on, description, basis, state, version, created_at, updated_at) VALUES (?, 'Example Street 1', '2026-06-01', 'Draught (demo)', 'undecided', 'new', 1, ?, ?)",
@@ -475,6 +481,34 @@ async function siteLogs(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO pumping_readings (id, worksite_id, job_id, meter, read_on, litres, recorded_by, created_at, updated_at) VALUES (?, ?, ?, 'M1', '2026-06-01', 1000, ?, ?, ?)",
     ).bind(crypto.randomUUID(), HARBOUR, job, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO site_permits (id, worksite_id, kind, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'scaffold', '2026-05-01', '2026-07-01', ?, ?)",
+    ).bind(permit, HARBOUR, at, at),
+    env.DB.prepare(street).bind(
+      letter,
+      permit,
+      HARBOUR,
+      'letter',
+      ROBIN,
+      DEMO.employee,
+      await sealStreet(letter, { contactPhone: '0000 00 00 02' }),
+      at,
+      at,
+    ),
+    env.DB.prepare(street).bind(
+      parking,
+      permit,
+      HARBOUR,
+      'parking',
+      null,
+      DEMO.employee,
+      await sealStreet(parking, { startsOn: '2026-06-03' }),
+      at,
+      at,
+    ),
+    env.DB.prepare(
+      "INSERT INTO site_power_cards (id, worksite_id, recorded_by, kind, created_at, updated_at) VALUES (?, ?, ?, 'temporary', ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, DEMO.employee, at, at),
   ]);
 }
 
@@ -571,6 +605,11 @@ describe('personal data export', () => {
         'preventionContacts',
         'contractKinds',
         'longService',
+        'driverCards',
+        'neighbourLetterContact',
+        'neighbourLettersRecorded',
+        'parkingSigns',
+        'sitePowerCards',
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',
@@ -606,6 +645,9 @@ describe('personal data export', () => {
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
     // Readable in the export, encrypted in the database (ADR 0151).
     expect(data.sections['signContact']?.[0]).toMatchObject({ phone: '0000 00 00 01' });
+    expect(data.sections['neighbourLetterContact']?.[0]).toMatchObject({
+      contactPhone: '0000 00 00 02',
+    });
     expect(data.sections['signRecords']).toMatchObject([
       { kind: 'round', remark: 'Cone moved (demo)' },
     ]);

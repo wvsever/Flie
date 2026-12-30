@@ -54,6 +54,8 @@ export interface PeopleChoices {
   readonly temporaryContracts: boolean;
   /** The day from which years of service count, encrypted (ADR 0241). */
   readonly longService: boolean;
+  /** The days of drivers' tachograph cards (BC119, ADR 0248). */
+  readonly driverCards: boolean;
   /** Workers' recorded certificate numbers on a customer's premium sheet (ADR 0211). */
   readonly premiumCertificates: boolean;
   readonly workingPartners: boolean;
@@ -88,6 +90,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'preventionContacts', link: '/settings/prevention-notice' },
   { card: 'temporaryContracts', link: '/plan/temporary-contracts' },
   { card: 'longService', link: '/plan/long-service' },
+  { card: 'driverCards', link: '/tachographs' },
   { card: 'premiumCertificates', link: '/invoices' },
   { card: 'workingPartners', link: '/dossier' },
   { card: 'companyContacts', link: '/dossier' },
@@ -229,6 +232,7 @@ export class CompanyChoicesPeople {
       preventionContacts: stored.preventionContacts ?? false,
       temporaryContracts: stored.temporaryContracts ?? false,
       longService: stored.longService ?? false,
+      driverCards: stored.driverCards ?? false,
       premiumCertificates: stored.premiumCertificates ?? false,
       workingPartners: stored.workingPartners ?? false,
       companyContacts: stored.companyContacts ?? false,

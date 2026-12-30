@@ -145,6 +145,8 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'references', loadComponent: () => import('./project-references') },
   { path: 'delivery-damages', loadComponent: () => import('./delivery-damages') },
   { path: 'vehicle-costs', loadComponent: () => import('./vehicle-costs') },
+  // Own equipment sent to a site in another EU country (BC122, ADR 0249).
+  { path: 'equipment-abroad', loadComponent: () => import('./equipment-abroad') },
   // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
   {
     path: 'vehicle-letters',

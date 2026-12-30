@@ -1304,6 +1304,21 @@ describe('readyCheck, dust instruction (BC94, ADR 0238)', () => {
   });
 });
 
+describe('readyCheck, site power (BC112, ADR 0247)', () => {
+  it('asks for a check that is missing or more than a year old, as a question', () => {
+    const items = (power?: ReadyInputs['power']) =>
+      readyCheck(inputs({ power })).items.filter(({ code }) => code.startsWith('power-'));
+    expect(items()).toEqual([]);
+    expect(items([{ worksiteId: 's9', checkedOn: null }])).toEqual([]);
+    expect(items([{ worksiteId: 's1', checkedOn: null }])).toMatchObject([
+      { kind: 'unknown', code: 'power-unchecked' },
+    ]);
+    expect(items([{ worksiteId: 's1', checkedOn: '2024-01-05' }])).toMatchObject([
+      { kind: 'unknown', code: 'power-check-past' },
+    ]);
+  });
+});
+
 describe('readyCheck, own asbestos removal (BC48, ADR 0198)', () => {
   const order = {
     workOrderId: 'w1',

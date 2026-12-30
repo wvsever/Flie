@@ -117,6 +117,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'work-rules-change': 'SELECT 1 FROM work_rules_changes r WHERE r.id = a.resource_id',
   'work-rules-copy': 'SELECT 1 FROM work_rules_copies r WHERE r.id = a.resource_id',
   'dust-kind': 'SELECT 1 FROM dust_kinds r WHERE r.id = a.resource_id',
+  'vehicle-tachograph': 'SELECT 1 FROM vehicle_tachographs r WHERE r.vehicle_id = a.resource_id',
+  'equipment-abroad': 'SELECT 1 FROM equipment_abroad r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   // The second table holds lines that were not sealed yet (ADR 0201).
@@ -128,6 +130,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'pollution-event': 'SELECT 1 FROM pollution_events r WHERE r.id = a.resource_id',
   'pollution-notice': 'SELECT 1 FROM pollution_notices r WHERE r.id = a.resource_id',
   'sign-record': 'SELECT 1 FROM sign_records r WHERE r.id = a.resource_id',
+  'street-record': 'SELECT 1 FROM street_records r WHERE r.id = a.resource_id',
+  'site-power': 'SELECT 1 FROM site_power_cards r WHERE r.id = a.resource_id',
   'pumping-job': 'SELECT 1 FROM pumping_jobs r WHERE r.id = a.resource_id',
   'pumping-reading': 'SELECT 1 FROM pumping_readings r WHERE r.id = a.resource_id',
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
@@ -149,6 +153,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'prevention-contact': 'SELECT 1 FROM sealed_company_records r WHERE r.id = a.resource_id',
   'contract-kind': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'long-service': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'driver-card': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'working-partner': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'company-contact': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
@@ -986,6 +991,17 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM scaffold_inspections WHERE id IN (
      SELECT i.id FROM scaffold_inspections i WHERE i.inspected_on < ?1
      ORDER BY i.inspected_on, i.id LIMIT ?3)`,
+  },
+  // Own equipment sent abroad (BC122, ADR 0249) that is back, or will not come back: a VAT record,
+  // so never before ten years. With a reason but no day of return, the last change closed the line.
+  {
+    sql: `DELETE FROM equipment_abroad WHERE id IN (
+     SELECT e.id FROM equipment_abroad e
+     WHERE CASE
+         WHEN e.not_returned IS NOT NULL THEN COALESCE(e.returned_on, substr(e.updated_at, 1, 10))
+         WHEN COALESCE(e.returned_quantity, e.quantity) >= e.quantity THEN e.returned_on
+       END < MIN(?1, date('now', '-10 years'))
+     ORDER BY e.left_on, e.id LIMIT ?3)`,
   },
   // What a vehicle cost (BC45, ADR 0215) before the cutoff day; the rest goes with its vehicle.
   {

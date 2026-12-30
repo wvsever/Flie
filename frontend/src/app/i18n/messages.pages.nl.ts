@@ -16502,4 +16502,282 @@ export const pagesNl: PageMessages = {
     'De extra dag kan vanaf {date}. Vanaf dan kan je hem bij de verlofdagen tellen.',
   'longService.tooEarlyMore':
     'De nieuwe dag kan vanaf {date}, de andere al eerder dit jaar. Vanaf dan kan je ze samen bij de verlofdagen tellen.',
+  'street.title': 'Buurtbrieven en parkeerborden',
+  'street.hint':
+    'Bij de vergunningen op de openbare weg van deze werf. Flie stuurt niets naar buren of de stad.',
+  'street.ghentRead':
+    'Flie leest uit het adres dat deze werf in Gent ligt. Klopt dat niet, verbeter dan het adres.',
+  'street.letters': 'Brief aan de buren',
+  'street.noLetter': 'Nog geen brief.',
+  'street.addLetter': 'Nieuwe brief',
+  'street.changeLetter': 'Brief wijzigen',
+  'street.newLetter': 'Nieuwe brief met deze start',
+  'street.letterFor': 'Brief: werken vanaf {start}',
+  'street.permit': 'Vergunning op de openbare weg',
+  'street.choosePermit': 'Kies de vergunning',
+  'street.startsOn': 'Start die in de brief staat',
+  'street.endsOn': 'Verwacht einde, als je dat weet',
+  'street.work': 'Wat jullie doen',
+  'street.hindrance': 'Wat de buren ervan merken',
+  'street.hindranceHint': 'Bijvoorbeeld lawaai, stof of niet parkeren. Geen namen van bewoners.',
+  'street.fullClosure':
+    'Is de rijbaan volledig afgesloten, zodat verkeer niet meer door kan? Antwoord ja als alleen voetgangers nog door kunnen.',
+  'street.closure.no': 'Nee',
+  'street.closure.yes': 'Ja',
+  'street.executionPermit': 'Is voor de werken een uitvoeringsvergunning vereist?',
+  'street.execution.needed': 'Ja',
+  'street.execution.exempt': 'Nee, vrijgesteld',
+  'street.notCrew': 'Geen werknemer van ons, of een algemeen nummer',
+  'street.contact': 'Wie de buren bellen',
+  'street.phoneHint': 'Een werknummer: het staat op de brief.',
+  'street.deliveredOn': 'Bezorgd op',
+  'street.deliveredHint': 'De dag waarop de brieven in de bus staken.',
+  'street.deliveredToday': 'Vandaag bezorgd',
+  'street.deliveredText': 'Bezorgd op {day}.',
+  'street.deliveredLate': 'Bezorgd op {day}, na de laatste dag.',
+  'street.notDelivered': 'Nog niet bezorgd.',
+  'street.notDeliveredLate': 'Niet bezorgd, en de laatste dag is voorbij.',
+  'street.moved': 'De buren kregen {told} te lezen, de planning zegt {planned}.',
+  'street.rule.ghent':
+    'Bezorg ten laatste op {day}: de Gentse vergunningsvoorwaarden vragen minstens 5 dagen voor de start.',
+  'street.rule.ghent-closure':
+    'Bezorg ten laatste op {day}: de Gentse vergunningsvoorwaarden vragen 10 dagen voor een volledige afsluiting.',
+  'street.rule.brussels':
+    'Informeer ten laatste op {day}: Brussel vraagt drie werkdagen voor werken met een uitvoeringsvergunning. De informatieborden moeten er dan staan; een brief moet als je vergunning die vraagt, in de zone die ze noemt. Voor werken met programmatie zijn het tien dagen.',
+  'street.rule.brussels-exempt':
+    'Informeer ten laatste op {day}: Brussel vraagt de dag ervoor als er geen uitvoeringsvergunning nodig is. Heel kleine werken kunnen hiervan vrijgesteld zijn, en voor dringende werken geldt een latere dag.',
+  'street.rule.brussels-ask':
+    'Brussel: drie werkdagen ervoor met een uitvoeringsvergunning, de dag ervoor zonder. Vul in welke het is.',
+  'street.rule.wallonia':
+    'Wallonië: voor de start, en altijd met een affiche die tijdens de werken blijft hangen. De gelezen regel noemt geen aantal dagen; de plicht ligt bij de opdrachtgever, of bij de coördinator voor gecoördineerde werken.',
+  'street.rule.none': 'Flie las geen regel voor deze plaats: kijk in je vergunning.',
+  'street.letterLaw':
+    'Gelezen door een AI, niet door een jurist: de Gentse voorwaarden voor inname van openbaar domein (2.6) en het reglement van 2021 over infrastructuurwerken (art. 26), de Brusselse ordonnantie van 3 mei 2018 (art. 57) en het besluit van 4 april 2019 (art. 27 en 28), en het Waalse decreet van 30 april 2009 (art. 30). Je vergunning kan meer vragen.',
+  'street.showLetter': 'Brief om af te drukken',
+  'street.language': 'Taal van de brief',
+  'street.language.nl': 'Nederlands',
+  'street.language.fr': 'Frans',
+  'street.keepText':
+    'Wat hier staat en de foto’s worden versleuteld bewaard. Flie wist ze {days} dagen na de laatste dag van de vergunning, of vroeger als iemand ze verwijdert.',
+  'street.removeAll': 'Alle brieven en borden van deze werf verwijderen',
+  'street.open.moved': '{site}: de buren kregen {told} te lezen, de planning zegt {planned}.',
+  'street.open.deliver': '{site}: brief aan de buren niet bezorgd; laatste dag {day}.',
+  'street.open.deliverSoon': '{site}: brief aan de buren niet bezorgd; het werk start op {day}.',
+  'street.open.putUp': '{site}: zet de parkeerverbodsborden tegen {moment}.',
+  'street.open.takeAway': '{site}: de vergunning is voorbij, haal de parkeerverbodsborden weg.',
+  'street.openMore': 'En nog {count}.',
+  'parking.title': 'Borden die parkeerplaatsen vrijhouden',
+  'parking.hint':
+    'Noteer ze alleen als je vergunning parkeerplaatsen reserveert en je de borden zelf plaatst.',
+  'parking.cityPlaces':
+    'Voor vergunningen die starten vanaf 1 januari 2027 plaatst de Stad Gent de parkeerverbodsborden (E1 en E3) zelf, behalve bij nuts- en infrastructuurwerken. Noteer hier alleen borden als je vergunning zegt dat jij ze plaatst.',
+  'parking.plates': 'Geef aan Gent door welke wagens er al stonden',
+  'parking.none': 'Geen borden genoteerd.',
+  'parking.add': 'Borden toevoegen',
+  'parking.change': 'Borden wijzigen',
+  'parking.from': 'Plaatsen vrij vanaf {start}',
+  'parking.by': 'Borden ten laatste op {moment}',
+  'parking.noHours': 'Vul in hoeveel uur vooraf je vergunning de borden vraagt.',
+  'parking.notUp': 'Staan er nog niet.',
+  'parking.up': 'Staan er sinds {moment}',
+  'parking.gone': 'weggehaald op {day}',
+  'parking.late': 'Later dan {hours} uur voor de start: vraag de stad of het verbod geldt.',
+  'parking.upNow': 'Ze staan er nu',
+  'parking.goneToday': 'Vandaag weggehaald',
+  'parking.startsOn': 'Plaatsen vrij vanaf',
+  'parking.startsTime': 'Uur',
+  'parking.hoursBefore': 'Aantal uren voor de start, zoals in je vergunning',
+  'parking.hoursHint': 'Flie las geen regel voor deze gemeente.',
+  'parking.hoursGhent': 'Laat leeg voor de 48 uur van Gent.',
+  'parking.upOn': 'Borden geplaatst op',
+  'parking.upTime': 'Om hoe laat',
+  'parking.removedOn': 'Borden weggehaald op',
+  'parking.law':
+    'Gelezen door een AI, niet door een jurist: de Gentse voorwaarden voor inname van openbaar domein (2.1 en 2.5), het reglement van 2021 over infrastructuurwerken (art. 34) en de pagina van de stad van 16 december 2026. Op een foto kunnen nummerplaten staan: neem de borden, Flie houdt geen lijst van platen bij. Niets hier blokkeert de planning.',
+  'power.title': 'Werfstroom',
+  'power.hint':
+    'De tijdelijke elektriciteitsaansluiting: wanneer ze gevraagd, beloofd, geplaatst, gekeurd en stopgezet is.',
+  'power.customerSocket':
+    'Alleen toestellen op het stopcontact van de klant? Dan heb je hier geen kaart nodig. Een werfkast, werfkabels of een generator moeten voor gebruik gekeurd worden, wie de stroom ook levert.',
+  'power.none': 'Geen aansluiting genoteerd.',
+  'power.numbered': 'Aansluiting {number}',
+  'power.add': 'Aansluiting toevoegen',
+  'power.change': 'Aansluiting wijzigen',
+  'power.kind': 'Soort aansluiting',
+  'power.kind.temporary': 'Tijdelijke aansluiting voor een werf, minder dan 25 kVA',
+  'power.kind.other': 'Andere eenvoudige aansluiting, geen woning',
+  'power.kind.study': 'Aansluiting met detailstudie, gewoonlijk vanaf 25 kVA',
+  'power.kind.dwelling': 'Eenvoudige of tijdelijke aansluiting van een woning',
+  'power.reference': 'Nummer van de offerte of factuur',
+  'power.referenceHint': 'Een vergoeding vraag je met dit nummer.',
+  'power.askedOn': 'Aangevraagd op',
+  'power.promisedOn': 'Afgesproken dag',
+  'power.promisedHint': 'De dag die je met de netbeheerder afsprak.',
+  'power.connectedOn': 'Aangesloten op',
+  'power.checkedOn': 'Installatie gekeurd op',
+  'power.claimedOn': 'Vergoeding gevraagd op',
+  'power.endAskedOn': 'Stopzetting gevraagd op',
+  'power.endedOn': 'Stopgezet op',
+  'power.report': 'Waar het verslag ligt',
+  'power.late': '{days} dagen te laat: vraag de vergoeding ten laatste op {day}.',
+  'power.lateOver': '{days} dagen te laat. De laatste dag om een vergoeding te vragen was {day}.',
+  'power.stillLate':
+    '{days} dagen na de afgesproken dag en nog niet aangesloten. Een vergoeding vraag je binnen 30 dagen na de aansluiting.',
+  'power.perDay':
+    'Het basisbedrag in het Vlaamse decreet is voor deze soort € {amount} per dag te laat. Het wordt sinds 2015 elk jaar geïndexeerd, dus je krijgt meer. Je contract kan iets anders bepalen, en er is niets verschuldigd als de netbeheerder aantoont dat hij de vertraging niet kon voorkomen.',
+  'power.kindMissing': 'Vul de soort aansluiting in om het bedrag per dag te zien.',
+  'power.noCheck': 'Geen keuring van de installatie genoteerd.',
+  'power.checkNext': 'Gekeurd op {day}, volgende keuring ten laatste op {next}',
+  'power.checkPast': 'Gekeurd op {day}; de jaarlijkse keuring moest ten laatste op {next}',
+  'power.ended': 'Stopgezet op {day}',
+  'power.law':
+    'Gelezen door een AI, niet door een jurist: het Vlaamse Energiedecreet (art. 4.1.11/2 en 4.1.11/3) en Energiebesluit (art. 3.1.43), en het AREI, Boek 1 (6.4.7.2, 6.4.7.3 en 6.5.2: voor gebruik, opnieuw als de installatie verbouwd of uitgebreid wordt, en elk jaar). Flie stuurt geen aanvraag en houdt geen werk tegen.',
+  'power.otherRegion':
+    'De vergoeding die Flie toont is Vlaams. De regels van de andere gewesten zijn niet gelezen.',
+  'power.regionUnknown': 'Vul het gewest van de werf in om te zien of de Vlaamse vergoeding geldt.',
+  'tacho.title': 'Tachografen',
+  'tacho.hint':
+    'Wanneer de tachograaf van een voertuig is uitgelezen en geïnspecteerd, en wanneer het weer moet.',
+  'tacho.vehicles': 'Voertuigen',
+  'tacho.none': 'Geen voertuig met een tachograaf.',
+  'tacho.unanswered': 'Nog niet ingevuld: moet er een tachograaf gebruikt worden?',
+  'tacho.needed': 'Moet de tachograaf gebruikt worden?',
+  'tacho.neededHint':
+    'Nodig boven 3,5 ton, aanhangwagen inbegrepen, en sinds juli 2026 boven 2,5 ton voor vervoer naar het buitenland. Kan vrijgesteld zijn: tot 7,5 ton met aanhangwagen, binnen 100 km van je bedrijf, met materiaal, uitrusting of machines die de bestuurder voor het werk nodig heeft, als rijden niet de hoofdtaak is en je niet voor anderen vervoert. Naar het buitenland tot 3,5 ton: eigen vervoer, als rijden niet de hoofdtaak is. Vraag het na als je twijfelt.',
+  'tacho.choose': 'Kies',
+  'tacho.isNeeded': 'Ja, tachograaf nodig',
+  'tacho.notNeeded': 'Geen tachograaf nodig',
+  'tacho.downloadedOn': 'Laatst uitgelezen op',
+  'tacho.inspectedOn': 'Tachograaf laatst geïnspecteerd op',
+  'tacho.inspectedHint':
+    'Niet de jaarlijkse autokeuring. Ook na een herstelling, met een andere bandenmaat, of als een oude vrachtwagen weer de weg op gaat.',
+  'tacho.downloadedToday': 'Vandaag uitgelezen',
+  'tacho.no-download': 'Nog geen uitlezing genoteerd.',
+  'tacho.no-inspection': 'Nog geen inspectie van de tachograaf genoteerd.',
+  'tacho.download-next': 'Uitgelezen op {last}, opnieuw ten laatste op {next}',
+  'tacho.download-past': 'Uitgelezen op {last}; het moest ten laatste op {next}',
+  'tacho.inspection-next': 'Tachograaf geïnspecteerd op {last}, opnieuw ten laatste op {next}',
+  'tacho.inspection-past': 'Tachograaf geïnspecteerd op {last}; het moest ten laatste op {next}',
+  'tacho.archiveFirst':
+    'De tachograaf van {vehicle} is vandaag niet uitgelezen. De regels vragen dat bij een voertuig dat buiten dienst gaat of naar een ander bedrijf gaat. Toch archiveren?',
+  'tacho.open.vehicles': 'Tachografen uit te lezen of te inspecteren: {vehicles} ({count}).',
+  'tacho.open.cards': 'Bestuurderskaarten uit te lezen, of die bijna vervallen: {count}.',
+  'tacho.law':
+    'Gelezen door een AI, niet door een jurist: koninklijk besluit van 17 oktober 2016, art. 27 (inspectie om de twee jaar), art. 34 (voertuig om de twee maanden, kaart om de 21 dagen), art. 35 (bestanden vijf jaar bewaren) en art. 40 (vrijgestelde voertuigen, zoals sommige voor wegenonderhoud), en Verordening (EG) nr. 561/2006, art. 2 en 3. Flie bewaart geen rijgegevens en blokkeert geen rit.',
+  'driverCards.title': 'Bestuurderskaarten',
+  'driverCards.none': 'Geen kaart genoteerd.',
+  'driverCards.add': 'Kaart toevoegen',
+  'driverCards.change': 'Kaart wijzigen',
+  'driverCards.endsOn': 'Kaart vervalt op',
+  'driverCards.ends': 'Kaart vervalt op {day}. Lees ze uit voor ze teruggaat voor vernieuwing.',
+  'driverCards.ended': 'Kaart verviel op {day}. Lees ze uit voor ze teruggaat.',
+  'leaving.driverCard':
+    'De bestuurderskaart is niet uitgelezen sinds de laatste dag. Lees ze uit en verwijder dan de lijn.',
+  'abroadTools.title': 'Eigen gereedschap in een ander EU-land',
+  'abroadTools.hint':
+    'Een genummerde lijst voor je boekhouder van wat je naar een werf in het buitenland meeneemt en terugbrengt, voor de btw. Ook voor gereedschap dat je daar laat herstellen.',
+  'abroadTools.ask': 'Op een werf in het buitenland, nog zonder lijn',
+  'abroadTools.customs':
+    'Buiten de EU: dit is voor de douane, niet voor deze lijst. Noord-Ierland is de uitzondering: voeg daarvoor onderaan een lijn toe.',
+  'abroadTools.start': 'Lijn starten',
+  'abroadTools.add': 'Lijn toevoegen',
+  'abroadTools.changing': 'Lijn wijzigen',
+  'abroadTools.list': 'De lijst',
+  'abroadTools.none': 'Nog geen lijn.',
+  'abroadTools.number': 'Nummer',
+  'abroadTools.tool': 'Gereedschap in Flie',
+  'abroadTools.name': 'Wat het is',
+  'abroadTools.identifier': 'Serie- of eigen nummer',
+  'abroadTools.quantity': 'Aantal',
+  'abroadTools.value': 'Waarde',
+  'abroadTools.valueHint':
+    'Wat dezelfde goederen zouden kosten als je ze bij het vertrek kocht, voor alle stukken samen, in euro. Vraag je boekhouder hoe het zit met gebruikte machines. Werfleiders zien dit niet.',
+  'abroadTools.noValue': 'geen waarde ingevuld',
+  'abroadTools.leftOn': 'Vertrokken op',
+  'abroadTools.left': 'vertrokken op {day}',
+  'abroadTools.country': 'Land',
+  'abroadTools.site': 'Werf',
+  'abroadTools.recipient': 'Naam en adres waar het naartoe gaat',
+  'abroadTools.vatNumber': 'Btw-nummer daar van wie het ontvangt',
+  'abroadTools.vatNumberHint': 'Meestal dat van jezelf, als je er een hebt in dat land.',
+  'abroadTools.document': 'Vervoerdocument',
+  'abroadTools.returnedOn': 'Terug op',
+  'abroadTools.returnedQuantity': 'Hoeveel er terugkwamen',
+  'abroadTools.notReturned': 'Waarom de rest niet terugkomt',
+  'abroadTools.notReturnedHint':
+    'Alleen als het wegblijft: dit sluit de lijn af. Bijvoorbeeld verkocht, verloren of gestolen. Vertel het je boekhouder: dit kan btw kosten.',
+  'abroadTools.back': 'Het is terug',
+  'abroadTools.stillThere': 'Nog daar',
+  'abroadTools.stays': 'Komt niet terug',
+  'abroadTools.cameBack': '{count} terug op {day}',
+  'abroadTools.moved': 'Sinds {day} ergens anders geplaatst: is het terug? Zo niet, zeg waarom.',
+  'abroadTools.limit':
+    'Bijna 24 maanden in het buitenland: vraag je boekhouder, soms telt het dan niet meer als tijdelijk.',
+  'abroadTools.download': 'Lijst downloaden',
+  'abroadTools.law':
+    'Gelezen door een AI, niet door een jurist: koninklijk besluit nr. 1 over de btw, art. 23 tot 29. Sinds 10 januari 2026 horen deze gegevens in de boekhouding (art. 27): deze lijst helpt je boekhouder en is niet het register zelf, want een gewijzigde of verwijderde lijn laat er geen spoor na. Flie geeft niets aan en berekent geen btw. Afgesloten lijnen blijven minstens tien jaar. Niet voor gehuurde goederen: de eigenaar zet die op zijn lijst. Vraag je boekhouder naar materialen die je daar verwerkt, je eigen voertuigen, en gebieden met eigen regels, zoals de Canarische Eilanden.',
+  'siteTools.abroad': 'Op de lijst voor de btw',
+  'siteTools.abroadHint':
+    'Eigen materiaal van het bedrijf dat naar deze werf vertrok. Alles moet terugkomen of verklaard worden: meld het aan kantoor als er iets ontbreekt.',
+  'siteTools.abroadBack': 'terug op {day}',
+  'archiveCheck.site-power': 'Werfstroom nog niet stopgezet: {count}.',
+  'ready.code.power-unchecked': '{site}: geen keuring van de werfstroom genoteerd.',
+  'ready.code.power-check-past':
+    '{site}: de laatste keuring van de werfstroom is meer dan een jaar oud.',
+  'choices.neighbourLetters.title': 'Brieven aan de buren',
+  'choices.neighbourLetters.question': 'Maak je de brief aan de buren in Flie?',
+  'choices.neighbourLetters.on': 'Ja, op werven met een vergunning op de openbare weg.',
+  'choices.neighbourLetters.what':
+    'Wat er gebeurt, de start, de naam en het nummer om te bellen, en de dag van bezorging. Versleuteld bewaard, alleen voor beheerders. Geen namen van buren.',
+  'choices.neighbourLetters.law':
+    'Voor Gent, Brussel en Wallonië zijn regels gelezen. Elders beslist je vergunning. In Brussel moet een brief alleen als de vergunning die vraagt.',
+  'choices.parkingSigns.title': 'Borden die parkeerplaatsen vrijhouden',
+  'choices.parkingSigns.question': 'Noteer je in Flie wanneer deze borden geplaatst zijn?',
+  'choices.parkingSigns.on': 'Ja, op werven met een vergunning op de openbare weg.',
+  'choices.parkingSigns.days': 'Aantal dagen dat brieven en borden na de vergunning blijven',
+  'choices.parkingSigns.daysHint':
+    'Van 7 tot 730, ook voor brieven aan de buren. Flie wist oudere ’s nachts, ook als deze keuzes uit staan.',
+  'choices.parkingSigns.what':
+    'De start, de uren, wanneer de borden kwamen en weggingen, en foto’s waarop nummerplaten kunnen staan. Versleuteld bewaard.',
+  'choices.parkingSigns.law':
+    'Alleen de regel van Gent is gelezen: 48 uur vooraf. Vanaf 1 januari 2027 plaatst Gent nieuwe parkeerverbodsborden zelf, behalve bij nuts- en infrastructuurwerken.',
+  'choices.sitePower.title': 'Werfstroom',
+  'choices.sitePower.question':
+    'Volg je de tijdelijke elektriciteitsaansluiting van een werf op in Flie?',
+  'choices.sitePower.on': 'Ja, per werf.',
+  'choices.sitePower.what':
+    'De dagen van aanvraag, belofte, aansluiting, keuring en stopzetting, en het offertenummer. Geen gegevens over personen.',
+  'choices.sitePower.law':
+    'In Vlaanderen kun je binnen 30 dagen een vergoeding vragen als de netbeheerder te laat is. De installatie wordt gekeurd voor gebruik, na een verbouwing en elk jaar. Er is geen regel gevonden die een register vraagt.',
+  'choices.driverCards.title': 'Bestuurderskaarten voor de tachograaf',
+  'choices.driverCards.question':
+    'Wil je dat Flie herinnert wanneer een bestuurderskaart uitgelezen wordt?',
+  'choices.driverCards.on': 'Ja, versleuteld',
+  'choices.driverCards.what':
+    'Welke arbeider een kaart heeft, de dag waarop ze vervalt en de dag waarop ze laatst uitgelezen is. Geen kaartnummer en geen rijtijden. Alleen beheerders zien het, en ze kunnen het altijd verwijderen. Uitzetten verbergt de lijnen en verwijdert niets.',
+  'choices.driverCards.law':
+    'Het koninklijk besluit van 17 oktober 2016 vraagt een kaart om de 21 dagen uit te lezen, als de bestuurder vertrekt, en voor de kaart teruggaat voor vernieuwing of vervanging. Het vraagt geen lijst van die dagen.',
+  'choices.driverCards.link': 'Open tachografen',
+  'street.streetWorks': 'Zijn het nuts- of infrastructuurwerken in de straat zelf?',
+  'street.rule.ghent-works':
+    'Bezorg ten laatste op {day}: voor nuts- en infrastructuurwerken met gevolgen voor het verkeer of de toegang vraagt Gent 7 kalenderdagen voor de start.',
+  'street.missing.ghent':
+    'Gent vraagt dat de brief de duur vermeldt: vul het verwachte einde in. Ook handelaars moeten hem krijgen.',
+  'street.missing.brussels':
+    'Brussel vraagt meer dan deze brief zegt: een voorlopig tijdschema, de maatregelen die je neemt, de contactgegevens van de aanvrager en van de aannemer, en hoe men klachten en opmerkingen stuurt.',
+  'parking.platesWhen':
+    'Doe dit als je de borden plaatst. Voor nuts- en infrastructuurwerken is 48 uur voor de start het laatste moment.',
+  'parking.placeBy':
+    'In Gent mag je borden alleen tussen 9 en 16 uur plaatsen, tenzij je vergunning iets anders zegt. Plaats ze ten laatste op {moment}, met het onderbord dat dag en uur vermeldt.',
+  'power.noAgreedDay':
+    'Vul de afgesproken dag in om te zien of de aansluiting te laat kwam. Een vergoeding vragen kan tot en met {day}.',
+  'tacho.also':
+    'Lees het voertuig ook uit voor je het uitleent, verhuurt of verkoopt aan een ander bedrijf, en als een controleur het vraagt. Een oude tachograaf met papieren schijven kun je niet uitlezen. Spreek voor een uitzendkracht met het uitzendkantoor af wie de kaart uitleest.',
+  'abroadTools.northernIreland': 'Noord-Ierland',
+  'abroadTools.returnedQuantityHint':
+    'Minder dan er vertrokken? De lijn blijft open. Komt de rest op een andere dag terug, maak daar dan een eigen lijn voor.',
+  'abroadTools.rest': 'Nog {count} daar. Komt het niet terug, zeg dan waarom.',
+  'abroadTools.invoices': 'Facturen hierover',
+  'abroadTools.invoicesHint':
+    'Dag en nummer in je factuurboek. Kwamen er andere goederen terug dan er vertrokken, beschrijf ze dan ook hier.',
 };

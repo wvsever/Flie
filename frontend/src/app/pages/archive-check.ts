@@ -26,6 +26,7 @@ const PAGES = {
   receipts: { path: '/expense-receipts', label: 'expenseReceipts.title' },
   'draft-invoices': { path: '/invoices', label: 'invoices.title' },
   'held-amounts': { path: '/held-amounts', label: 'held.title' },
+  'site-power': null,
 } as const satisfies Readonly<Record<string, { path: string; label: MessageKey } | null>>;
 type OpenEnd = keyof typeof PAGES;
 interface OpenEnds {

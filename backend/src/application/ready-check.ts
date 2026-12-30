@@ -28,6 +28,7 @@
  * Of the hazardous products recorded for the planned sites (BC49, ADR 0114) only the name and whether
  * they contain diisocyanates, where the answer is yes or unknown.
  * Of the facilities card (BC80, ADR 0149) only who gives first aid and from which day.
+ * Of a temporary electricity connection (BC112, ADR 0247) only the day of its last check.
  * Of the installed equipment (BC56, ADR 0122) an administrator gets the orders in Brussels, or on a
  * site without a region, whose equipment has no day the network operator was told.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
@@ -72,6 +73,7 @@ import {
 import { fail, ok, type Result } from './result';
 import type { SiteCoordinationStore } from './site-coordination';
 import type { ConditionStart, SiteConditionStore } from './site-condition';
+import type { ReadyPower } from '../domain/site-power';
 import type { SiteFacilitiesStore, SiteFirstAid } from './site-facilities';
 import type { SitePermitStore } from './site-permits';
 import { today } from './sites';
@@ -95,6 +97,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly condition: Pick<SiteConditionStore, 'startFacts'>;
   readonly contractChecks: Pick<ContractCheckStore, 'openWithdrawals'>;
   readonly facilities: Pick<SiteFacilitiesStore, 'firstAid'>;
+  readonly power: ReadyPowerReader;
   readonly devices: Pick<InstalledDeviceStore, 'untoldOn'>;
   readonly asbestos: Pick<AsbestosCheckStore, 'removalsOn'>;
   readonly apprentices: Pick<OfficeRecordStore<Apprentice>, 'list'>;
@@ -131,6 +134,10 @@ export interface EngagementPapers {
   readonly renewals: readonly ReadyRenewal[];
   /** The workers whose health decision on file asks the office for a look; never the outcome (ADR 0210). */
   readonly fitnessLook: readonly string[];
+}
+/** Temporary connections without a check in the last year (BC112, ADR 0247). */
+export interface ReadyPowerReader {
+  unchecked(worksiteIds: readonly string[], date: LocalDate): Promise<ReadyPower[]>;
 }
 export interface EngagementPapersReader {
   onEngagements(engagementIds: readonly string[], day: LocalDate): Promise<EngagementPapers>;
@@ -289,6 +296,8 @@ export interface ReadyCheckAnswer {
   readonly products: readonly ReadyProduct[];
   /** Who gives first aid at the planned sites, where the office recorded it (BC80, ADR 0149). */
   readonly firstAid: readonly SiteFirstAid[];
+  /** The planned sites' connections without a check in the last year, while the company records them. */
+  readonly power?: readonly ReadyPower[];
   /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
   readonly groundPlansNote: boolean;
   /** Orders on Belgian sites to ask about, only while the choice asbestosCheck is on. */
@@ -710,6 +719,9 @@ export async function readyCheckInputs(
     })),
     products,
     firstAid,
+    ...(choices.sitePower && siteIds.length > 0
+      ? { power: await deps.power.unchecked(siteIds, date) }
+      : {}),
     groundPlansNote: choices.groundPlansNote,
     ...(choices.asbestosCheck
       ? {

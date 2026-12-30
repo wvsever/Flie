@@ -115,6 +115,14 @@ export const FIRE_PARTS = [
   'information',
 ] as const;
 
+/** The EU states beside Belgium: goods taken there and back are on the list for VAT, not at customs. */
+export const OTHER_EU_COUNTRIES = [
+  ...['AT', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE'],
+  ...['IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'],
+  // Northern Ireland counts as a member state for goods (VAT Code, art. 1, § 3bis).
+  'XI',
+] as const;
+
 export const REGISTERS = {
   companyPapers: {
     table: 'company_papers',
@@ -353,6 +361,41 @@ export const REGISTERS = {
     audit: ['vehicleId', 'productId'],
     order: 'vehicle_id, created_at, id',
     max: 2000,
+  },
+  /** Own tools and machines sent to a site in another EU country: the list for VAT (BC122, ADR 0249). */
+  equipmentAbroad: {
+    table: 'equipment_abroad',
+    resource: 'equipment-abroad',
+    fields: {
+      number: { column: 'number', type: 'number', min: 1, max: 999_999, required: true },
+      toolId: { column: 'tool_id', type: 'id' },
+      worksiteId: { column: 'worksite_id', type: 'id' },
+      leftOn: { column: 'left_on', type: 'day', required: true, past: true },
+      country: { column: 'country', type: 'choice', values: OTHER_EU_COUNTRIES, required: true },
+      recipient: { column: 'recipient', type: 'text', max: 200, required: true },
+      vatNumber: { column: 'vat_number', type: 'text', max: 20 },
+      name: { column: 'name', type: 'text', max: 80, required: true },
+      identifier: { column: 'identifier', type: 'text', max: 40 },
+      quantity: { column: 'quantity', type: 'number', min: 1, max: 9999, required: true },
+      valueCents: { column: 'value_cents', type: 'number', min: 0, max: 100_000_000_000 },
+      document: { column: 'document', type: 'text', max: 60 },
+      returnedOn: { column: 'returned_on', type: 'day', past: true },
+      returnedQuantity: { column: 'returned_quantity', type: 'number', min: 0, max: 9999 },
+      notReturned: { column: 'not_returned', type: 'text', max: 160 },
+      invoices: { column: 'invoices', type: 'text', max: 160 },
+    },
+    audit: ['number', 'country'],
+    order: 'number DESC, id',
+    max: 5000,
+    check: (fields) => {
+      const back = fields['returnedQuantity'];
+      const left = fields['quantity'];
+      if (typeof back === 'number' && typeof left === 'number') {
+        if (back > left) return ['returnedQuantity', 'order'];
+        if (back > 0 && fields['returnedOn'] === null) return ['returnedOn', 'required'];
+      }
+      return ordered(fields, [['leftOn', 'returnedOn']]);
+    },
   },
   vehicleCosts: {
     table: 'vehicle_costs',
