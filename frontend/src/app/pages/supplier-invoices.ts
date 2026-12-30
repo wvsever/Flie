@@ -17,6 +17,7 @@ import { InvoicePrefills } from '../shared/payment-prefill';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { matchesSearch } from '../shared/site-search';
 import { formatCompanyNumber } from './chain';
+import { BankruptcyWarning } from './bankruptcy-warning';
 import { ClaimWarning } from './claim-warning';
 import { EInvoiceInbox, type OpenedDocument } from './e-invoice-inbox';
 import { isDay } from './payment-advice-rules';
@@ -63,7 +64,7 @@ interface SupplierInvoiceListing {
  */
 @Component({
   selector: 'flie-supplier-invoices',
-  imports: [ClaimWarning, EInvoiceInbox, ListSearch, RecordFileList, RouterLink],
+  imports: [BankruptcyWarning, ClaimWarning, EInvoiceInbox, ListSearch, RecordFileList, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -221,6 +222,11 @@ interface SupplierInvoiceListing {
             }
           </select>
         </div>
+        <flie-bankruptcy-warning
+          side="pay"
+          [companyNumber]="typedNumber()"
+          [name]="typedNumber() === null ? '' : texts().supplierName"
+        />
         <flie-claim-warning [companyNumber]="typedNumber()" />
         <div class="row-actions">
           <button type="submit" class="btn btn-primary" [disabled]="busy() || body() === null">

@@ -4345,6 +4345,10 @@ const OFFICE_MONEY_HANDLERS = {
     (c) => bankruptcyFiles.listBankruptcyFiles(bankruptcyDeps(c), c.actor),
     (value) => value,
   ),
+  'bankruptcyFiles.parties': siteRead(
+    (c) => bankruptcyFiles.bankruptParties(bankruptcyDeps(c), c.actor),
+    (value) => value,
+  ),
   'bankruptcyFiles.add': (c) =>
     withJson(c, async (body) => {
       const result = await bankruptcyFiles.addBankruptcyFile(bankruptcyDeps(c), c.actor, body);

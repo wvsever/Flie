@@ -16,6 +16,7 @@ import { ListSearch } from '../shared/list-search';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { matchesSearch } from '../shared/site-search';
 import { localToday } from '../shared/today';
+import { BankruptcyWarning } from './bankruptcy-warning';
 import {
   askableCents,
   consumerTerm,
@@ -61,7 +62,7 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
  */
 @Component({
   selector: 'flie-customer-payments',
-  imports: [LateClaimPanel, LetterMail, ListSearch, RouterLink, OfficePaper],
+  imports: [BankruptcyWarning, LateClaimPanel, LetterMail, ListSearch, RouterLink, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -169,6 +170,11 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                     </div>
                     @if (opened() === invoice.id) {
                       <div class="panel">
+                        <flie-bankruptcy-warning
+                          side="collect"
+                          [companyNumber]="invoice.billToVatNumber"
+                          [name]="invoice.billToName"
+                        />
                         <h3>{{ i18n.t('customerPayments.record') }}</h3>
                         <form class="form" (submit)="add($event, invoice)">
                           <div class="form-row">
