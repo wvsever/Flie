@@ -3273,3 +3273,11 @@ Original acquisition: [Actions run 52490767311](https://github.com/wvsever/Flie/
 | File id | Source | How | Authority | Status | Bytes | SHA-256 |
 |---|---|---|---|---|---|---|
 | `be-2001031386-faolex-fr` | [Brussels ordinance of 19 July 2001 on the organisation of the electricity market in the Brussels-Capital Region, French Justel consolidation up to 18 February 2025, secondary copy from FAOLEX, without the contents of annexes 2 to 6](https://faolex.fao.org/docs/pdf/bel150932.pdf) | browser | LEGISLATION | SECONDARY_SOURCE | 586626 | `16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd` |
+
+## Reviewed acquisition batch 2026-12-30 (run 52719791476)
+
+Original acquisition: [Actions run 52719791476](https://github.com/wvsever/Flie/actions/runs/52719791476). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-energy-efficiency-renovation-loan-amendment-2026-12-11` | [Flemish Government decree of 11 December 2026 amending the Energiebesluit of 19 November 2010 on energy efficiency and the renovation loan, Codex document 1042611, NUMAC 2026009742, Gazette of 28 December 2026: arts. 1 to 47](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042611) | browser | LEGISLATION | VERIFIED | 143179 | `f512acd8adf361c95c4531ea6ca9f2d9e3cd6e005dbbcf88ad1f23f3afb2e226` |

@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1435. Passage ranges: 182077.
+Sources: 1436. Passage ranges: 182154.
 
 ## Extraction status
 
-- EXTRACTED: 1404
+- EXTRACTED: 1405
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -715,6 +715,7 @@ Sources: 1435. Passage ranges: 182077.
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 844 |
 | [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1731 |
 | [Flemish Government decree of 19 November 2010 on energy policy (Energiebesluit), version valid on 7 January 2027 as shown on 24 December 2026, Codex document 1019755, NUMAC 2010035890; several technical annexes and all formula images missing](sources/flemish-energy-decree-2010-codex-2027-01-07.md) | VERIFIED | EXTRACTED | 2283 |
+| [Flemish Government decree of 11 December 2026 amending the Energiebesluit of 19 November 2010 on energy efficiency and the renovation loan, Codex document 1042611, NUMAC 2026009742, Gazette of 28 December 2026: arts. 1 to 47](sources/flemish-energy-efficiency-renovation-loan-amendment-2026-12-11.md) | VERIFIED | EXTRACTED | 77 |
 | [Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer certification and renovation; consolidated articles, linked annex files not acquired](sources/flemish-energy-ministerial-decision.md) | VERIFIED | EXTRACTED | 302 |
 | [Flemish Government decree of 11 September 2026 amending the Energiebesluit on certificates during periods with negative electricity prices, Gazette of 7 October 2026, Codex document 1042400, NUMAC 2026007266](sources/flemish-energy-negative-prices-amendment-2026-09-11.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish ministerial decree of 18 July 2022 amending the ministerial decree of 28 December 2018 on energy performance rules, certificates and certification of contractors, for the certificate for non-residential buildings, Codex document 1037289: arts. 1 to 8 and annexes 1 and 2 as shown on 24 December 2026](sources/flemish-energy-performance-ministerial-amendment-2022-07-18.md) | VERIFIED | EXTRACTED | 17 |

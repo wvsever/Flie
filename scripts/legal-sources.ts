@@ -13652,6 +13652,17 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: '16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd',
   },
+  {
+    id: 'flemish-energy-efficiency-renovation-loan-amendment-2026-12-11',
+    title:
+      'Flemish Government decree of 11 December 2026 amending the Energiebesluit of 19 November 2010 on energy efficiency and the renovation loan, Codex document 1042611, NUMAC 2026009742, Gazette of 28 December 2026: arts. 1 to 47',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042611',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f512acd8adf361c95c4531ea6ca9f2d9e3cd6e005dbbcf88ad1f23f3afb2e226',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
