@@ -5696,6 +5696,78 @@ export const pagesNl: PageMessages = {
   'asbestos.notice.law': 'Codex over het welzijn op het werk, art. VI.3-10, § 2.',
   'asbestos.source':
     'Codex over het welzijn op het werk, art. VI.3-10, zoals van kracht sinds 22 december 2025. Of dit op dezelfde manier geldt voor een zelfstandige zonder personeel, is niet bekend. De gewesten hebben eigen regels, die hier niet in staan. Niet gevalideerd door een specialist. Flie verstuurt niets en legt geen werk stil.',
+  'quoteHeating.title': 'Ketel, warmtepomp of airco: welke regels hebben een datum?',
+  'quoteHeating.intro':
+    'Dit staat hier omdat een regel van deze offerte er een vermeldt. Uw antwoorden worden niet bewaard, en u kunt de offerte altijd versturen.',
+  'quoteHeating.check': 'Let op:',
+  'quoteHeating.choose': 'Kies',
+  'quoteHeating.device': 'Wat stelt u voor te plaatsen?',
+  'quoteHeating.device.oil': 'Stookolieketel',
+  'quoteHeating.device.gas': 'Gasketel',
+  'quoteHeating.device.air-water': 'Lucht-waterwarmtepomp, split',
+  'quoteHeating.device.air-air': 'Lucht-luchtwarmtepomp of airco, split',
+  'quoteHeating.device.other-pump': 'Andere warmtepomp of airco, zoals een monobloc',
+  'quoteHeating.region': 'Gewest van het gebouw',
+  'quoteHeating.works': 'Welk gebouw?',
+  'quoteHeating.works.existing': 'Bestaand gebouw',
+  'quoteHeating.works.new': 'Nieuwbouw',
+  'quoteHeating.works.major': 'Ingrijpende energetische renovatie',
+  'quoteHeating.permit': 'Dag waarop de vergunning is of wordt aangevraagd',
+  'quoteHeating.placed': 'Geplande dag van plaatsing (leeg is vandaag)',
+  'quoteHeating.power': 'Nominaal vermogen op het etiket (kW)',
+  'quoteHeating.gwp': 'GWP van het koelmiddel, van het etiket',
+  'quoteHeating.gwpHint':
+    'Voor R-32 is dat 675. Vul 0 in als het geen gefluoreerd gas is, zoals R-290 (propaan).',
+  'quoteHeating.confirmBoiler':
+    'Laat de klant schriftelijk bevestigen welk gebouw het is, wanneer de vergunning is aangevraagd en welke brandstof er is.',
+  'quoteHeating.confirmPump':
+    'Vraag de leverancier een document dat toont wanneer het toestel in de handel is gebracht, en geef de klant een kopie.',
+  'quoteHeating.sourceBoiler':
+    'Vlaanderen: Energiedecreet, art. 4.1.16/2 en 11.1/1.3. Brussel: energiewetboek, art. 2.2.28, kopie van 28 maart 2025. Wallonië: decreet van 28 november 2013, art. 71/1. Een AI las deze teksten; geen jurist keek ze na. Andere regels, zoals die van de gemeente, staan hier niet.',
+  'quoteHeating.sourcePump':
+    'Verordening (EU) 2024/573, art. 13, leden 19 en 20, en bijlage IV, punt 9. De tekst zegt niet of het verwarmings- of het koelvermogen telt; vraag het de leverancier als maar één van beide boven 12 kW ligt. Een AI las deze tekst; geen jurist keek hem na.',
+  'quoteHeating.note.flanders.oilNew':
+    'Hier mag geen stookolieketel komen: de vergunning voor de nieuwbouw of ingrijpende energetische renovatie is aangevraagd op of na 1 januari 2022.',
+  'quoteHeating.note.flanders.oilNewDay':
+    'Een stookolieketel is verboden als de vergunning is aangevraagd op of na 1 januari 2022. Vul die dag in.',
+  'quoteHeating.note.flanders.oilReplace':
+    'Een stookolieketel in de plaats van een andere ketel of verwarming kan alleen als er ter hoogte van het gebouw geen aardgasnet in de straat is, en aansluiten met een onderboring op de leiding aan de overkant niet kan. Vraag het de netbeheerder.',
+  'quoteHeating.note.flanders.gasNew':
+    'Het gebouw krijgt geen aansluiting op het aardgasnet: de vergunning voor de nieuwbouw is aangevraagd op of na 1 januari 2025.',
+  'quoteHeating.note.flanders.gasNewDay':
+    'Nieuwbouw krijgt geen aansluiting op het aardgasnet als de vergunning is aangevraagd op of na 1 januari 2025. Vul die dag in.',
+  'quoteHeating.note.brussels.oil':
+    'Een ketel op vloeibare brandstof die na 1 juni 2025 wordt geplaatst, moet uitsluitend op hernieuwbare vloeibare brandstof werken, met het rendement en de deeltjesuitstoot van een gascondensatieketel. Leefmilieu Brussel beslist over afwijkingen.',
+  'quoteHeating.note.brussels.new':
+    'In een project met alleen nieuwe of daarmee gelijkgestelde eenheden mag warmte sinds 1 januari 2025 alleen komen van elektriciteit of hernieuwbare bronnen, of van een efficiënt warmtenet. Vraag het Leefmilieu Brussel als u twijfelt of deze vergunning eronder valt.',
+  'quoteHeating.note.brussels.newDay':
+    'Sinds 1 januari 2025 mag nieuwbouw alleen verwarmd worden met elektriciteit of hernieuwbare bronnen, of door een efficiënt warmtenet. Vul de dag van de vergunningsaanvraag in.',
+  'quoteHeating.note.brussels.major':
+    'Vanaf 1 januari 2030 mag warmte bij een zware renovatie alleen komen van elektriciteit of hernieuwbare bronnen, of van een efficiënt warmtenet.',
+  'quoteHeating.note.brussels.majorDay':
+    'Vanaf 1 januari 2030 mag een zware renovatie alleen verwarmd worden met elektriciteit of hernieuwbare bronnen, of door een efficiënt warmtenet. Vul de dag van de vergunningsaanvraag in.',
+  'quoteHeating.note.wallonia.oil':
+    'Vanaf 1 januari 2031 is het verboden een ketel op stookolie of steenkool te plaatsen in een bestaand gebouw. De Waalse Regering kan afwijkingen toestaan.',
+  'quoteHeating.note.wallonia.oilLater':
+    'Vanaf 1 januari 2031 mag er geen stookolieketel meer komen in een bestaand gebouw. Zeg het de klant: een nieuwe brander kan nog tot en met 31 december 2034.',
+  'quoteHeating.note.wallonia.unknown':
+    'Niet bekend: Flie heeft geen Waalse regel voor nieuwbouw. Vraag het de EPB-verantwoordelijke.',
+  'quoteHeating.note.europe.since2025':
+    'Een afzonderlijk splitsysteem met minder dan 3 kg van dit koelmiddel mag sinds 1 januari 2025 niet meer in de handel worden gebracht.',
+  'quoteHeating.note.europe.from':
+    'Vanaf {date} mag dit type niet meer in de handel worden gebracht. Schuift de plaatsing op tot die dag of later, dan is er bewijs nodig dat het toestel al eerder in de handel was.',
+  'quoteHeating.note.europe.passed':
+    'Vanaf {date} mag dit type niet meer in de handel worden gebracht. In dienst nemen mag alleen met bewijs dat het voor die dag in de handel was, of dat veiligheidseisen op die plek niets anders toelaten. De exploitant, meestal de klant, bewaart dat bewijs vijf jaar.',
+  'quoteHeating.note.europe.none':
+    'Geen Europese einddatum gevonden voor dit vermogen en dit koelmiddel.',
+  'quoteHeating.note.europe.labelMissing':
+    'Niet bekend: vul het vermogen en de GWP van het etiket in.',
+  'quoteHeating.note.europe.other':
+    'Niet bekend: Europa heeft ook voor deze toestellen einddatums, maar Flie heeft een nieuwere verordening die ze kan wijzigen niet gelezen. Vraag het de leverancier.',
+  'quoteHeating.note.askWorks': 'Zeg welk gebouw het is.',
+  'quoteHeating.note.askRegion': 'Zeg in welk gewest het gebouw staat.',
+  'quoteHeating.note.nothingFound':
+    'Flie vond voor dit antwoord geen regel met een datum in de teksten die het heeft. Dat betekent niet dat het mag.',
   'quoteAsbestos.title': 'Asbest op het dak of de gevel?',
   'quoteAsbestos.question':
     'Vraag, voor u werk aan een dak of gevel in Vlaanderen aanbiedt, of de bekleding of een laag eronder asbest bevat.',

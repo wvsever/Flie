@@ -5753,6 +5753,78 @@ export const pagesFr: PageMessages = {
   'asbestos.notice.law': 'Code du bien-être au travail, art. VI.3-10, § 2.',
   'asbestos.source':
     'Code du bien-être au travail, art. VI.3-10, tel qu’en vigueur depuis le 22 décembre 2025. On ne sait pas s’il s’applique de la même façon à un indépendant sans personnel. Les régions ont leurs propres règles, qui ne figurent pas ici. Non validé par un spécialiste. Flie n’envoie rien et n’arrête aucun travail.',
+  'quoteHeating.title': 'Chaudière, pompe à chaleur ou climatiseur : quelles règles ont une date ?',
+  'quoteHeating.intro':
+    'Affiché parce qu’une ligne de ce devis en mentionne un. Vos réponses ne sont pas conservées, et vous pouvez toujours envoyer le devis.',
+  'quoteHeating.check': 'Attention :',
+  'quoteHeating.choose': 'Choisissez',
+  'quoteHeating.device': 'Que proposez-vous de placer ?',
+  'quoteHeating.device.oil': 'Chaudière au mazout',
+  'quoteHeating.device.gas': 'Chaudière au gaz',
+  'quoteHeating.device.air-water': 'Pompe à chaleur air-eau, split',
+  'quoteHeating.device.air-air': 'Pompe à chaleur air-air ou climatiseur, split',
+  'quoteHeating.device.other-pump': 'Autre pompe à chaleur ou climatiseur, comme un monobloc',
+  'quoteHeating.region': 'Région du bâtiment',
+  'quoteHeating.works': 'Quel bâtiment ?',
+  'quoteHeating.works.existing': 'Bâtiment existant',
+  'quoteHeating.works.new': 'Nouveau bâtiment',
+  'quoteHeating.works.major': 'Rénovation énergétique importante',
+  'quoteHeating.permit': 'Jour où le permis a été ou sera demandé',
+  'quoteHeating.placed': 'Jour de placement prévu (vide : aujourd’hui)',
+  'quoteHeating.power': 'Puissance nominale sur l’étiquette (kW)',
+  'quoteHeating.gwp': 'PRP du fluide frigorigène, sur l’étiquette',
+  'quoteHeating.gwpHint':
+    'Pour le R-32, c’est 675. Indiquez 0 si ce n’est pas un gaz fluoré, comme le R-290 (propane).',
+  'quoteHeating.confirmBoiler':
+    'Faites confirmer par écrit au client de quel bâtiment il s’agit, quand le permis a été demandé et quel combustible est présent.',
+  'quoteHeating.confirmPump':
+    'Demandez au fournisseur un document qui montre quand l’appareil a été mis sur le marché, et donnez-en une copie au client.',
+  'quoteHeating.sourceBoiler':
+    'Flandre : décret sur l’énergie, art. 4.1.16/2 et 11.1/1.3. Bruxelles : code de l’énergie, art. 2.2.28, copie du 28 mars 2025. Wallonie : décret du 28 novembre 2013, art. 71/1. Une IA a lu ces textes ; aucun juriste ne les a vérifiés. D’autres règles, comme celles de la commune, ne figurent pas ici.',
+  'quoteHeating.sourcePump':
+    'Règlement (UE) 2024/573, art. 13, paragraphes 19 et 20, et annexe IV, point 9. Le texte ne dit pas si la puissance de chauffage ou de refroidissement compte ; demandez-le au fournisseur si une seule dépasse 12 kW. Une IA a lu ce texte ; aucun juriste ne l’a vérifié.',
+  'quoteHeating.note.flanders.oilNew':
+    'Une chaudière au mazout ne peut pas être placée ici : le permis pour la nouvelle construction ou la rénovation énergétique importante a été demandé à partir du 1er janvier 2022.',
+  'quoteHeating.note.flanders.oilNewDay':
+    'Une chaudière au mazout est interdite si le permis a été demandé à partir du 1er janvier 2022. Indiquez ce jour.',
+  'quoteHeating.note.flanders.oilReplace':
+    'Remplacer une chaudière ou un autre chauffage par une chaudière au mazout n’est possible que s’il n’y a pas de réseau de gaz naturel dans la rue à hauteur du bâtiment, et si un forage vers la conduite d’en face est impossible. Demandez-le au gestionnaire de réseau.',
+  'quoteHeating.note.flanders.gasNew':
+    'Le bâtiment n’obtient pas de raccordement au réseau de gaz naturel : le permis de la nouvelle construction a été demandé à partir du 1er janvier 2025.',
+  'quoteHeating.note.flanders.gasNewDay':
+    'Une nouvelle construction n’obtient pas de raccordement au gaz naturel si son permis a été demandé à partir du 1er janvier 2025. Indiquez ce jour.',
+  'quoteHeating.note.brussels.oil':
+    'Une chaudière à combustible liquide placée après le 1er juin 2025 doit fonctionner uniquement avec un combustible liquide renouvelable, avec le rendement et les émissions de particules d’une chaudière à condensation au gaz. Bruxelles Environnement décide des dérogations.',
+  'quoteHeating.note.brussels.new':
+    'Dans un projet composé uniquement d’unités neuves ou assimilées, la chaleur ne peut venir, depuis le 1er janvier 2025, que de l’électricité ou de sources renouvelables, ou d’un réseau de chaleur efficace. En cas de doute sur ce permis, demandez à Bruxelles Environnement.',
+  'quoteHeating.note.brussels.newDay':
+    'Depuis le 1er janvier 2025, un nouveau bâtiment ne peut être chauffé qu’à l’électricité ou avec des sources renouvelables, ou par un réseau de chaleur efficace. Indiquez le jour de la demande de permis.',
+  'quoteHeating.note.brussels.major':
+    'À partir du 1er janvier 2030, la chaleur d’une rénovation lourde ne peut venir que de l’électricité ou de sources renouvelables, ou d’un réseau de chaleur efficace.',
+  'quoteHeating.note.brussels.majorDay':
+    'À partir du 1er janvier 2030, une rénovation lourde ne pourra être chauffée qu’à l’électricité ou avec des sources renouvelables, ou par un réseau de chaleur efficace. Indiquez le jour de la demande de permis.',
+  'quoteHeating.note.wallonia.oil':
+    'À partir du 1er janvier 2031, il est interdit de placer une chaudière au mazout ou au charbon dans un bâtiment existant. Le Gouvernement wallon peut accorder des dérogations.',
+  'quoteHeating.note.wallonia.oilLater':
+    'À partir du 1er janvier 2031, une chaudière au mazout ne pourra plus être placée dans un bâtiment existant. Dites-le au client : un nouveau brûleur reste possible jusqu’au 31 décembre 2034.',
+  'quoteHeating.note.wallonia.unknown':
+    'Pas connu : Flie n’a pas de règle wallonne pour les nouveaux bâtiments. Demandez au responsable PEB.',
+  'quoteHeating.note.europe.since2025':
+    'Un système split simple contenant moins de 3 kg de ce fluide ne peut plus être mis sur le marché depuis le 1er janvier 2025.',
+  'quoteHeating.note.europe.from':
+    'À partir du {date}, ce type ne pourra plus être mis sur le marché. Si le placement est reporté à ce jour ou plus tard, il faudra prouver que l’appareil était déjà sur le marché.',
+  'quoteHeating.note.europe.passed':
+    'À partir du {date}, ce type ne peut plus être mis sur le marché. Il ne peut être mis en service qu’avec la preuve qu’il était sur le marché avant ce jour, ou que les règles de sécurité à cet endroit ne permettent rien d’autre. L’exploitant, en général le client, garde cette preuve cinq ans.',
+  'quoteHeating.note.europe.none':
+    'Aucune date de fin européenne trouvée pour cette puissance et ce fluide.',
+  'quoteHeating.note.europe.labelMissing':
+    'Pas connu : indiquez la puissance et le PRP de l’étiquette.',
+  'quoteHeating.note.europe.other':
+    'Pas connu : l’Europe a aussi des dates de fin pour ces appareils, mais Flie n’a pas lu un règlement plus récent qui peut les modifier. Demandez au fournisseur.',
+  'quoteHeating.note.askWorks': 'Indiquez de quel bâtiment il s’agit.',
+  'quoteHeating.note.askRegion': 'Indiquez dans quelle région se trouve le bâtiment.',
+  'quoteHeating.note.nothingFound':
+    'Flie n’a trouvé aucune règle datée pour cette réponse dans les textes dont il dispose. Cela ne signifie pas que c’est permis.',
   'quoteAsbestos.title': 'Amiante sur le toit ou la façade ?',
   'quoteAsbestos.question':
     'Avant de proposer des travaux sur un toit ou une façade en Flandre, demandez si le revêtement, ou une couche en dessous, contient de l’amiante.',

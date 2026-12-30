@@ -43,6 +43,7 @@ import { parseQuantity } from './materials';
 import type { PremiumLine } from './premium-rules';
 import { QuotationAsbestos } from './quotation-asbestos';
 import { QuotationExtraCard } from './quotation-extra';
+import { QuotationHeating } from './quotation-heating';
 import { QuotationHolds, type HeldPrice } from './quotation-holds';
 import { QuotationMail } from './quotation-mail';
 import {
@@ -96,6 +97,7 @@ type Parsed = TotalsLine & {
     ContractChecksCard,
     EarlyStartCard,
     QuotationAsbestos,
+    QuotationHeating,
     QuotationPremium,
     QuotationPriceChange,
     QuotationVat,
@@ -560,6 +562,7 @@ type Parsed = TotalsLine & {
         @if (project(); as project) {
           <flie-quotation-asbestos [projectId]="project.id" />
         }
+        <flie-quotation-heating [projectId]="projectId()" [descriptions]="descriptions()" />
         <flie-contract-checks
           [quotationId]="id()"
           [priceCents]="totals().grossCents"
@@ -686,6 +689,7 @@ export class QuotationPage {
   });
 
   protected readonly projectId = computed(() => this.detail()?.quotation.projectId ?? '');
+  protected readonly descriptions = computed(() => this.lines().map((line) => line.description));
   protected readonly taggedLines = computed(
     () => this.lines().filter((line) => line.prevention).length,
   );

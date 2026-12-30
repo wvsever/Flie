@@ -5595,6 +5595,77 @@ export const pagesEn = {
   'asbestos.notice.law': 'Code of well-being at work, art. VI.3-10, § 2.',
   'asbestos.source':
     'Code of well-being at work, art. VI.3-10, as in force since 22 December 2025. Whether it binds a self-employed person without staff in the same way is not known. The regions have their own rules, which are not included here. Not validated by a specialist. Flie sends nothing and stops no work.',
+  'quoteHeating.title': 'Boiler, heat pump or air conditioner: which rules have a date?',
+  'quoteHeating.intro':
+    'Shown because a line of this quotation mentions one. Your answers are not saved, and you can always send the quotation.',
+  'quoteHeating.check': 'Check:',
+  'quoteHeating.choose': 'Choose',
+  'quoteHeating.device': 'What do you offer to place?',
+  'quoteHeating.device.oil': 'Oil boiler',
+  'quoteHeating.device.gas': 'Gas boiler',
+  'quoteHeating.device.air-water': 'Air-to-water heat pump, split',
+  'quoteHeating.device.air-air': 'Air-to-air heat pump or air conditioner, split',
+  'quoteHeating.device.other-pump': 'Other heat pump or air conditioner, such as a monobloc',
+  'quoteHeating.region': 'Region of the building',
+  'quoteHeating.works': 'Which building?',
+  'quoteHeating.works.existing': 'Existing building',
+  'quoteHeating.works.new': 'New building',
+  'quoteHeating.works.major': 'Major energy renovation',
+  'quoteHeating.permit': 'Day the permit was asked, or will be',
+  'quoteHeating.placed': 'Planned day of placing (empty is today)',
+  'quoteHeating.power': 'Rated power on the label (kW)',
+  'quoteHeating.gwp': 'GWP of the refrigerant, from the label',
+  'quoteHeating.gwpHint':
+    'For R-32 it is 675. Fill in 0 when it is not a fluorinated gas, such as R-290 (propane).',
+  'quoteHeating.confirmBoiler':
+    'Let the customer confirm in writing which building it is, when the permit was asked and which fuel is there.',
+  'quoteHeating.confirmPump':
+    'Ask the supplier for a document that shows when the device was put on the market, and give the customer a copy.',
+  'quoteHeating.sourceBoiler':
+    'Flanders: Energy Decree, arts. 4.1.16/2 and 11.1/1.3. Brussels: energy code, art. 2.2.28, copy of 28 March 2025. Wallonia: decree of 28 November 2013, art. 71/1. An AI read these texts; no lawyer checked them. Other rules, such as those of the municipality, are not shown.',
+  'quoteHeating.sourcePump':
+    'Regulation (EU) 2024/573, art. 13(19) and (20), and annex IV, point 9. The text does not say whether the heating or the cooling power counts; ask the supplier if only one is above 12 kW. An AI read this text; no lawyer checked it.',
+  'quoteHeating.note.flanders.oilNew':
+    'An oil boiler may not be placed here: the permit for the new building or major energy renovation was asked on or after 1 January 2022.',
+  'quoteHeating.note.flanders.oilNewDay':
+    'An oil boiler may not be placed if the permit was asked on or after 1 January 2022. Fill in that day.',
+  'quoteHeating.note.flanders.oilReplace':
+    'Placing an oil boiler instead of another boiler or heating is only possible when there is no natural gas network in the street at the building, and it cannot be connected by drilling to a pipe across the street. Ask the network operator.',
+  'quoteHeating.note.flanders.gasNew':
+    'The building gets no connection to the natural gas network: the permit for the new building was asked on or after 1 January 2025.',
+  'quoteHeating.note.flanders.gasNewDay':
+    'A new building gets no connection to the natural gas network if its permit was asked on or after 1 January 2025. Fill in that day.',
+  'quoteHeating.note.brussels.oil':
+    'A boiler on liquid fuel placed after 1 June 2025 must run only on renewable liquid fuel, with the efficiency and particle emissions of a gas condensing boiler. Brussels Environment decides on exceptions.',
+  'quoteHeating.note.brussels.new':
+    'In a project with only new units, or units treated as new, heat may only come from electricity or renewable sources, or from an efficient heat network, since 1 January 2025. Ask Brussels Environment if you doubt that this permit falls under it.',
+  'quoteHeating.note.brussels.newDay':
+    'Since 1 January 2025 new buildings may only be heated with electricity or renewable sources, or by an efficient heat network. Fill in the day the permit was asked.',
+  'quoteHeating.note.brussels.major':
+    'From 1 January 2030 heat in a major renovation may only come from electricity or renewable sources, or from an efficient heat network.',
+  'quoteHeating.note.brussels.majorDay':
+    'From 1 January 2030 a major renovation may only be heated with electricity or renewable sources, or by an efficient heat network. Fill in the day the permit was asked.',
+  'quoteHeating.note.wallonia.oil':
+    'From 1 January 2031 placing a boiler on oil or coal in an existing building is forbidden. The Walloon Government may allow exceptions.',
+  'quoteHeating.note.wallonia.oilLater':
+    'From 1 January 2031 an oil boiler may no longer be placed in an existing building. Tell the customer: a new burner stays possible until 31 December 2034.',
+  'quoteHeating.note.wallonia.unknown':
+    'Not known: Flie has no Walloon rule for new buildings. Ask the EPB officer.',
+  'quoteHeating.note.europe.since2025':
+    'A single split with less than 3 kg of this refrigerant may no longer be put on the market since 1 January 2025.',
+  'quoteHeating.note.europe.from':
+    'From {date} this type may no longer be put on the market. If placing moves to that day or later, you need proof that the device was on the market before.',
+  'quoteHeating.note.europe.passed':
+    'From {date} this type may no longer be put on the market, and it may only be started up with proof that it was on the market before that day, or that safety rules on that spot leave no other choice. The operator, usually the customer, keeps the proof for five years.',
+  'quoteHeating.note.europe.none': 'No European end date found for this power and refrigerant.',
+  'quoteHeating.note.europe.labelMissing':
+    'Not known: fill in the power and the GWP from the label.',
+  'quoteHeating.note.europe.other':
+    'Not known: Europe also has end dates for these devices, but Flie has not read a newer regulation that may change them. Ask the supplier.',
+  'quoteHeating.note.askWorks': 'Say which building it is.',
+  'quoteHeating.note.askRegion': 'Say in which region the building is.',
+  'quoteHeating.note.nothingFound':
+    'Flie found no dated rule for this answer in the texts it has. That does not mean that it is allowed.',
   'quoteAsbestos.title': 'Asbestos on the roof or facade?',
   'quoteAsbestos.question':
     'Before you offer work on a roof or facade in Flanders, ask whether the cladding, or a layer under it, contains asbestos.',
