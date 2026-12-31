@@ -31,6 +31,17 @@ test('vehicle costs: two invoices, the total, the file and a removal', async ({ 
   const total = page.locator('[data-total]').filter({ hasText: van });
   await expect(total).toContainText('404.50');
   await expect(total).toContainText('1,500 km');
+  // A credit note of the garage comes off the total.
+  await form.getByLabel('Cost or money back').selectOption({ label: 'Money back' });
+  await form.getByLabel('Vehicle', { exact: true }).selectOption({ label: van });
+  await form.getByLabel('Kind').selectOption({ label: 'Tyres' });
+  await form.getByLabel('Amount (€)').fill('20');
+  await form.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.locator('[data-cost]').filter({ hasText: 'Money back' })).toContainText(
+    '-€20.00',
+  );
+  await expect(total).toContainText('384.50');
+  await expect(form.getByLabel('Cost or money back')).toHaveValue('cost');
   await expectNoAxeViolations(page);
 
   const saved = page.waitForEvent('download');
@@ -45,7 +56,7 @@ test('vehicle costs: two invoices, the total, the file and a removal', async ({ 
     .filter({ hasText: 'Servicing and repairs' })
     .getByRole('button', { name: /^Remove/ })
     .click();
-  await expect(total).toContainText('84.50');
+  await expect(total).toContainText('64.50');
   expect(problems).toEqual([]);
 });
 

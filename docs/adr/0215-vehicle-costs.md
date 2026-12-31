@@ -21,7 +21,7 @@ Flie knows a company's vehicles, their papers, trips, loads and fines, but not w
 - At most 10,000 lines; the page says so when it is full.
 - A Worker rolled back to the previous version ignores the table; deleting a vehicle still takes its lines along.
 
-Not built: a credit below zero, and reading a fuel card's file. Taking a line over from an invoice or receipt: see the amendment of 30 December 2026.
+Not built: reading a fuel card's file. Money back: see the amendment of 31 December 2026. Taking a line over from an invoice or receipt: see the amendment of 30 December 2026.
 
 ## Alternatives considered
 
@@ -44,7 +44,7 @@ Not built: a service history apart from the costs, and using the readings typed 
 
 On **What vehicles cost** an administrator can start a line from what Flie already holds: supplier invoices ([ADR 0080](0080-supplier-invoices.md)) and approved receipts ([ADR 0037](0037-expense-receipts.md)) of the last year. The two lists are read only when asked for. Choosing one fills in the day, the amount and the supplier with the invoice number; the administrator chooses the vehicle and the kind, and saves.
 
-- An invoice gives its amount **without VAT**. A receipt gives what was **paid**, and the page asks to take off the VAT the company gets back. Credit notes are not offered.
+- An invoice gives its amount **without VAT**. A receipt gives what was **paid**, and the page asks to take off the VAT the company gets back. Credit notes are not offered (they are since 31 December 2026).
 - A worker's name and the words they typed with a receipt are **never copied**.
 - **Nothing is linked**, on purpose: one invoice can cover several vehicles, so it can be chosen again for the next one, with that vehicle's share. A choice that has a line of the same day with the same supplier and number says it looks recorded already; a receipt without a supplier is compared by its amount. It is a hint, and blocks nothing.
 - No migration, no new route and no new personal data.
@@ -61,3 +61,15 @@ A leasing company or fuel card often sends one invoice for all vans. The office 
 - Accepted by the agent. Administrators only; no migration, no new route and no personal data.
 
 Evidence: [EV-55137d5c-1645-41b7-9a53-5ef3f8df6817](../evidence/ev-55137d5c-1645-41b7-9a53-5ef3f8df6817.md).
+
+## Amendment, 31 December 2026: money back
+
+Until now the office had to lower the amount of an invoice for a credit note. That does not work for a refund of insurance or tax in a later year, and the line no longer matched its invoice.
+
+- **A line says whether it is a cost or money back** (`entry`, migration 0358). The amount stays zero or more, and the page takes money back off the kind, the vehicle's total and the year, on the day of the credit note or refund. In the file the amount is below zero.
+- **A supplier's credit note already in Flie can start the line,** in its own group, and can be divided over vehicles like an invoice. Flie does not look for the invoice it belongs to.
+- **Lines from before** hold no answer and count as a cost.
+- **Rollback.** The previous Worker ignores the column and counts money back as a cost, so its totals are too high until the new version is back.
+- Accepted by the agent. Administrators only; no new route and no personal data.
+
+Evidence: [EV-d60c6d38-f40a-4746-a622-37e733935211](../evidence/ev-d60c6d38-f40a-4746-a622-37e733935211.md).

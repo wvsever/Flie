@@ -149,6 +149,10 @@ export class VehicleCostSource {
       ]);
       this.groups.set([
         { label: 'vehicleCosts.source.invoices', sources: invoiceSources(invoices, from) },
+        {
+          label: 'vehicleCosts.source.creditNotes',
+          sources: invoiceSources(invoices, from, 'credit-note'),
+        },
         { label: 'vehicleCosts.source.receipts', sources: receiptSources(receipts) },
       ]);
       if (!complete) this.note.set(this.i18n.t('vehicleCosts.source.incomplete'));

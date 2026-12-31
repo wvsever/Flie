@@ -12624,10 +12624,13 @@ export const pagesNl: PageMessages = {
   'vehicleCosts.download': 'Dit jaar downloaden als bestand (CSV)',
   'vehicleCosts.list': 'Regels van dit jaar',
   'vehicleCosts.kind': 'Soort',
+  'vehicleCosts.entry': 'Kost of geld terug',
+  'vehicleCosts.entry.cost': 'Een kost',
+  'vehicleCosts.entry.credit': 'Geld terug',
   'vehicleCosts.costOn': 'Datum van de factuur of kassabon',
   'vehicleCosts.amount': 'Bedrag (€)',
   'vehicleCosts.amountHint':
-    'Zonder de btw die je terugkrijgt. Verlaag bij een creditnota het bedrag van de factuur.',
+    'Zonder de btw die je terugkrijgt. Typ geld terug zonder minteken: Flie trekt het van het totaal af.',
   'vehicleCosts.reading': 'Kilometerstand (optioneel)',
   'vehicleCosts.readingHint': 'Vanaf twee standen in een jaar toont Flie de afstand ertussen.',
   'vehicleCosts.note': 'Leverancier of factuurnummer (optioneel)',
@@ -12646,9 +12649,10 @@ export const pagesNl: PageMessages = {
   'vehicleCosts.source.hint':
     'Van het laatste jaar. Dit vult het formulier hieronder in; jij kiest het voertuig en de soort, en kijkt het bedrag na. Geldt een factuur voor meer voertuigen, typ dan het deel van het eerste; na het bewaren vult Flie in wat overblijft voor het volgende.',
   'vehicleCosts.source.invoices': 'Leveranciersfacturen, zonder btw',
+  'vehicleCosts.source.creditNotes': 'Creditnota’s van leveranciers, zonder btw',
   'vehicleCosts.source.receipts': 'Goedgekeurde bonnetjes, zoals betaald',
   'vehicleCosts.source.none':
-    'Geen leveranciersfactuur of goedgekeurd bonnetje van het laatste jaar.',
+    'Geen leveranciersfactuur, creditnota of goedgekeurd bonnetje van het laatste jaar.',
   'vehicleCosts.source.noSupplier': 'geen leverancier genoteerd',
   'vehicleCosts.source.recorded': 'lijkt al genoteerd',
   'vehicleCosts.source.partly': '{amount} ervan genoteerd',

@@ -49,6 +49,17 @@ describe('vehicle costs', () => {
     expect(vehicleTotals([])).toEqual([]);
   });
 
+  it('takes money back off the kind and the total, also below zero', () => {
+    const back = cost({ entry: 'credit', amountCents: 3_000 });
+    expect(vehicleTotals([cost({ entry: 'cost' }), back])[0]).toMatchObject({
+      totalCents: 5_000,
+      kinds: [{ kind: 'fuel', cents: 5_000 }],
+    });
+    const [refund] = vehicleTotals([back]);
+    expect(refund).toMatchObject({ totalCents: -3_000, kinds: [{ kind: 'fuel', cents: -3_000 }] });
+    expect(costCsv([back], () => undefined)).toContain('"fuel","-30","EUR"');
+  });
+
   it('writes the file in day order, leaves an unknown reading empty and disarms a formula', () => {
     const lines = costCsv(
       [

@@ -428,6 +428,8 @@ export const REGISTERS = {
     fields: {
       vehicleId: { column: 'vehicle_id', type: 'id', required: true },
       kind: { column: 'kind', type: 'choice', values: VEHICLE_COST_KINDS, required: true },
+      // Left out, or on a line from before migration 0358: a cost.
+      entry: { column: 'entry', type: 'choice', values: ['cost', 'credit'] },
       costOn: { column: 'cost_on', type: 'day', required: true, past: true },
       amountCents: {
         column: 'amount_cents',

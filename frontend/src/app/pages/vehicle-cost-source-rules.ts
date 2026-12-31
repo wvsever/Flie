@@ -22,6 +22,8 @@ export interface ReceivedInvoice {
 export interface CostSource {
   readonly id: string;
   readonly from: 'invoice' | 'receipt';
+  /** `credit` for a supplier's credit note. */
+  readonly entry: 'cost' | 'credit';
   readonly costOn: string;
   /** Without VAT for an invoice; as paid for a receipt. */
   readonly amountCents: number;
@@ -42,15 +44,18 @@ const noteOf = (...parts: readonly (string | null)[]): string | null => {
 const newestFirst = (a: CostSource, b: CostSource): number =>
   b.costOn.localeCompare(a.costOn) || (a.note ?? '').localeCompare(b.note ?? '');
 
-/** Invoices since a day; a credit note is no cost and stays out. */
-export const invoiceSources = (invoices: readonly ReceivedInvoice[], since: string): CostSource[] =>
+/** Invoices, or credit notes, since a day. */
+export const invoiceSources = (
+  invoices: readonly ReceivedInvoice[],
+  since: string,
+  wanted: ReceivedInvoice['kind'] = 'invoice',
+): CostSource[] =>
   invoices
-    .filter(
-      ({ kind, issuedOn, netCents }) => kind === 'invoice' && issuedOn >= since && netCents > 0,
-    )
+    .filter(({ kind, issuedOn, netCents }) => kind === wanted && issuedOn >= since && netCents > 0)
     .map((invoice): CostSource => ({
       id: invoice.id,
       from: 'invoice',
+      entry: wanted === 'invoice' ? 'cost' : 'credit',
       costOn: invoice.issuedOn,
       amountCents: invoice.netCents,
       note: noteOf(invoice.supplierName, invoice.number),
@@ -65,6 +70,7 @@ export const receiptSources = (receipts: readonly ExpenseReceipt[]): CostSource[
     .map((receipt): CostSource => ({
       id: receipt.id,
       from: 'receipt',
+      entry: 'cost',
       costOn: receipt.spentOn,
       amountCents: receipt.amountCents,
       note: noteOf(receipt.supplierName, receipt.invoiceNumber),
@@ -72,15 +78,19 @@ export const receiptSources = (receipts: readonly ExpenseReceipt[]): CostSource[
     }))
     .sort(newestFirst);
 
+const sameEntry = (source: CostSource, { entry }: VehicleCost): boolean =>
+  source.entry === (entry ?? 'cost');
+
 /**
  * Whether a line of that day looks like this one: the same note, or the same amount where the
  * receipt names no supplier. A hint only, because one invoice can cover several vehicles.
  */
 export const looksRecorded = (source: CostSource, costs: readonly VehicleCost[]): boolean =>
   costs.some(
-    ({ costOn, note, amountCents }) =>
-      costOn === source.costOn &&
-      (source.note === null ? amountCents === source.amountCents : note === source.note),
+    (cost) =>
+      sameEntry(source, cost) &&
+      cost.costOn === source.costOn &&
+      (source.note === null ? cost.amountCents === source.amountCents : cost.note === source.note),
   );
 
 /** How much of an invoice stands with vehicles already, and what is left. */
@@ -99,7 +109,10 @@ export interface Division {
 export function divisionOf(source: CostSource, costs: readonly VehicleCost[]): Division {
   const lines =
     source.from === 'invoice' && source.note !== null
-      ? costs.filter(({ costOn, note }) => costOn === source.costOn && note === source.note)
+      ? costs.filter(
+          (cost) =>
+            sameEntry(source, cost) && cost.costOn === source.costOn && cost.note === source.note,
+        )
       : [];
   const recordedCents = lines.reduce((sum, { amountCents }) => sum + amountCents, 0);
   return {

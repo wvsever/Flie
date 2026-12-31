@@ -12404,10 +12404,13 @@ export const pagesEn = {
   'vehicleCosts.download': 'Download this year as a file (CSV)',
   'vehicleCosts.list': 'Lines of this year',
   'vehicleCosts.kind': 'Kind',
+  'vehicleCosts.entry': 'Cost or money back',
+  'vehicleCosts.entry.cost': 'A cost',
+  'vehicleCosts.entry.credit': 'Money back',
   'vehicleCosts.costOn': 'Date of the invoice or receipt',
   'vehicleCosts.amount': 'Amount (€)',
   'vehicleCosts.amountHint':
-    'Without the VAT you get back. For a credit note, lower the amount of its invoice.',
+    'Without the VAT you get back. Type money back without a minus: Flie takes it off the total.',
   'vehicleCosts.reading': 'Odometer reading (optional)',
   'vehicleCosts.readingHint': 'From two readings in a year, Flie shows the distance between them.',
   'vehicleCosts.note': 'Supplier or invoice number (optional)',
@@ -12426,8 +12429,10 @@ export const pagesEn = {
   'vehicleCosts.source.hint':
     'Of the last year. It fills in the form below; you choose the vehicle and the kind, and check the amount. For an invoice that covers several vehicles, type the first one’s share; after saving, Flie fills in what is left for the next.',
   'vehicleCosts.source.invoices': 'Supplier invoices, without VAT',
+  'vehicleCosts.source.creditNotes': 'Credit notes of suppliers, without VAT',
   'vehicleCosts.source.receipts': 'Approved receipts, as paid',
-  'vehicleCosts.source.none': 'No supplier invoice or approved receipt of the last year.',
+  'vehicleCosts.source.none':
+    'No supplier invoice, credit note or approved receipt of the last year.',
   'vehicleCosts.source.noSupplier': 'no supplier noted',
   'vehicleCosts.source.recorded': 'looks recorded already',
   'vehicleCosts.source.partly': '{amount} of it recorded',

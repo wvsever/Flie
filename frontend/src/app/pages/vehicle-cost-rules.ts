@@ -24,11 +24,17 @@ export interface VehicleCost {
   readonly version: number;
   readonly vehicleId: string;
   readonly kind: CostKind;
+  /** Money back, such as a credit note; absent or null is a cost. */
+  readonly entry?: 'cost' | 'credit' | null;
   readonly costOn: string;
   readonly amountCents: number;
   readonly reading: number | null;
   readonly note: string | null;
 }
+
+/** What the line adds to the year: below zero for money back. */
+export const signedCents = ({ entry, amountCents }: VehicleCost): number =>
+  entry === 'credit' ? -amountCents : amountCents;
 
 /** The years with a line and this year, newest first. */
 export const costYears = (costs: readonly VehicleCost[], today: string): string[] =>
@@ -51,7 +57,7 @@ export function vehicleTotals(costs: readonly VehicleCost[]): VehicleTotal[] {
     .map((vehicleId) => {
       const own = costs.filter((cost) => cost.vehicleId === vehicleId);
       const sum = (lines: readonly VehicleCost[]): number =>
-        lines.reduce((total, { amountCents }) => total + amountCents, 0);
+        lines.reduce((total, line) => total + signedCents(line), 0);
       const readings = own.flatMap(({ reading }) => (reading === null ? [] : [reading]));
       const distance = readings.length < 2 ? 0 : Math.max(...readings) - Math.min(...readings);
       return {
@@ -61,7 +67,7 @@ export function vehicleTotals(costs: readonly VehicleCost[]): VehicleTotal[] {
           kind,
           cents: sum(own.filter((cost) => cost.kind === kind)),
         }))
-          .filter(({ cents }) => cents > 0)
+          .filter(({ cents }) => cents !== 0)
           .sort((a, b) => b.cents - a.cents),
         distance: distance === 0 ? null : distance,
       };
@@ -81,7 +87,7 @@ const HEADER = [
   'note',
 ];
 
-/** One line per cost in day order, with stable English column names; an unknown reading is empty. */
+/** One line per cost in day order, with stable English column names; money back is below zero. */
 export function costCsv(
   costs: readonly VehicleCost[],
   vehicleOf: (id: string) => { label: string; plate: string | null; unit: string } | undefined,
@@ -95,7 +101,7 @@ export function costCsv(
         vehicle?.label ?? cost.vehicleId,
         vehicle?.plate ?? '',
         cost.kind,
-        cost.amountCents / 100,
+        signedCents(cost) / 100,
         'EUR',
         cost.reading ?? '',
         cost.reading === null ? '' : (vehicle?.unit ?? ''),

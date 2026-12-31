@@ -10,6 +10,7 @@ import {
   costCsv,
   costYears,
   kindKey,
+  signedCents,
   vehicleTotals,
   type VehicleCost,
 } from './vehicle-cost-rules';
@@ -17,8 +18,8 @@ import { VehicleCostSource } from './vehicle-cost-source';
 import type { CostSource } from './vehicle-cost-source-rules';
 
 /**
- * What each vehicle costs per year (BC45, ADR 0215), for administrators: one line per invoice or
- * receipt, a total per vehicle, and a file for the bookkeeper. Nobody who drove is on a line.
+ * What each vehicle costs per year (BC45, ADR 0215), for administrators: one line per invoice,
+ * receipt or refund, a total per vehicle, and a file for the bookkeeper. Nobody who drove is on a line.
  */
 @Component({
   selector: 'flie-vehicle-costs',
@@ -172,6 +173,16 @@ export default class VehicleCosts extends RegisterPage<VehicleCost> {
       options: COST_KINDS.map((kind) => ({ value: kind, label: this.i18n.t(kindKey(kind)) })),
     },
     {
+      name: 'entry',
+      label: 'vehicleCosts.entry',
+      type: 'select',
+      required: true,
+      options: (['cost', 'credit'] as const).map((entry) => ({
+        value: entry,
+        label: this.i18n.t(`vehicleCosts.entry.${entry}`),
+      })),
+    },
+    {
       name: 'costOn',
       label: 'vehicleCosts.costOn',
       type: 'date',
@@ -232,9 +243,9 @@ export default class VehicleCosts extends RegisterPage<VehicleCost> {
     this.value.set({ costOn: this.today() });
   }
   /** Fills in the form from an invoice or receipt; the office chooses the vehicle and the kind. */
-  protected start({ costOn, amountCents, note, kind }: CostSource): void {
+  protected start({ costOn, amountCents, note, kind, entry }: CostSource): void {
     this.message.set(null);
-    this.value.set({ costOn, amountCents, note, ...(kind === null ? {} : { kind }) });
+    this.value.set({ costOn, amountCents, note, entry, ...(kind === null ? {} : { kind }) });
     this.focusForm();
   }
   private vehicle(id: string): VehicleView | undefined {
@@ -257,7 +268,8 @@ export default class VehicleCosts extends RegisterPage<VehicleCost> {
   }
   protected details(cost: VehicleCost): string {
     return [
-      this.euro(cost.amountCents),
+      ...(cost.entry === 'credit' ? [this.i18n.t('vehicleCosts.entry.credit')] : []),
+      this.euro(signedCents(cost)),
       ...(cost.reading === null ? [] : [this.distance(cost.vehicleId, cost.reading)]),
       ...(cost.note === null ? [] : [cost.note]),
     ].join(' · ');

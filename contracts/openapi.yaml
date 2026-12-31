@@ -30296,13 +30296,15 @@ components:
     VehicleCostFields:
       type: object
       description: >-
-        One invoice or receipt. fuel includes charging. The amount is what the company counts, never below zero; reading
+        One invoice, receipt or refund. fuel includes charging. The amount is what the company counts, never below zero:
+        entry says credit for money back, and cost, null or absent for a cost. reading
         is the odometer that day in the vehicle's own unit. Flie works out no tax or deductible part.
       required: [vehicleId, kind, costOn, amountCents]
       properties:
         vehicleId: { type: string, format: uuid }
         kind:
           { type: string, enum: [fuel, service, tyres, insurance, tax, inspection, lease, other] }
+        entry: { type: [string, 'null'], enum: [cost, credit, null] }
         costOn: { type: string, format: date, description: Not after today. }
         amountCents: { type: integer, minimum: 0, maximum: 100000000 }
         reading: { type: [integer, 'null'], minimum: 0, maximum: 999999 }
