@@ -25,7 +25,16 @@ import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-applian
 import type { ServiceFacts } from '../../application/long-service';
 import { D1LongServiceStore, ownEngagements } from './d1-long-service-store';
 import { D1PaymentHoldStore } from './d1-payment-hold-store';
-import { contractKindStore, workerRequestStore, type SealedRow } from './d1-sealed-record-store';
+import {
+  contractKindStore,
+  type D1SealedRecordStore,
+  driverCardStore,
+  workerRequestStore,
+  type SealedRow,
+} from './d1-sealed-record-store';
+import { tachographsStatement, toTachograph, type TachographRow } from './d1-tachograph-store';
+import type { DriverCard } from '../../domain/tachographs';
+import { tachographDue } from '../../domain/tachograph-dates';
 import { toTender, type TenderRow } from './d1-tender-store';
 import {
   CLAIMS_DUE,
@@ -177,6 +186,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
     return new D1LongServiceStore(this.db, () => Promise.resolve(this.sealer));
   }
 
+  private get cards(): D1SealedRecordStore<DriverCard> {
+    return driverCardStore(this.db, () => Promise.resolve(this.sealer));
+  }
+
   /** Each contract with its engagement's first day; the store keeps the order of the rows. */
   private async contracts(rows: readonly SealedRow[]): Promise<RunningContract[]> {
     const kinds = await contractKindStore(this.db, () => Promise.resolve(this.sealer)).opened(rows);
@@ -247,6 +260,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
       committees,
       running,
       waiting,
+      tachographs,
+      cards,
       ...dated
     ] = await this.db.batch([
       this.select(week),
@@ -268,6 +283,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.seniority.listStatement(),
       this.db.prepare(COMMITTEES),
       ...publicTermStatements(this.db),
+      tachographsStatement(this.db),
+      this.cards.listStatement(),
       ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
     const after = handed?.results[0] as
@@ -293,6 +310,9 @@ export class D1OfficeMailLog implements OfficeMailLog {
         ...counts,
         dossier: counts.dossier + (await this.permitsDue(permits?.results ?? [], today)),
         uninvoiced: uninvoicedCount(dated, today, timeZone),
+        tachographs: ((tachographs?.results ?? []) as TachographRow[]).filter((row) =>
+          tachographDue(toTachograph(row), today),
+        ).length,
         guarantees: after?.guarantees ?? 0,
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,
@@ -316,6 +336,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       },
       requests: () => this.requests.opened((requests?.results ?? []) as SealedRow[]),
       contracts: () => this.contracts((contracts?.results ?? []) as SealedRow[]),
+      driverCards: () => this.cards.opened((cards?.results ?? []) as SealedRow[]),
       service: async () => ({
         own: (engagements?.results ?? []) as ServiceFacts['own'],
         records: await this.seniority.opened((seniority?.results ?? []) as SealedRow[]),

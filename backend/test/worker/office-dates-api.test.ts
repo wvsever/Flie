@@ -388,6 +388,50 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(1))).toBe('nothing-due');
   });
 
+  it('counts tachographs and drivers’ cards, without a vehicle or a name (BC119)', async () => {
+    await choose({ officeMail: true, driverCards: true });
+    const [an = ''] = workers;
+    const engagement = await env.DB.prepare(
+      'SELECT id FROM engagements WHERE worker_id = ? ORDER BY starts_on DESC LIMIT 1',
+    )
+      .bind(an)
+      .first<{ id: string }>();
+    const vehicle = async (state: string, needed: number, downloadedOn: string | null) => {
+      const id = crypto.randomUUID();
+      await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO vehicles (id, label, odometer_unit, state, created_at, updated_at)
+           VALUES (?1, 'Synthetic lorry ' || ?1, 'km', ?2, ?3, ?3)`,
+        ).bind(id, state, new Date().toISOString()),
+        env.DB.prepare(
+          `INSERT INTO vehicle_tachographs (vehicle_id, needed, downloaded_on, inspected_on,
+             created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?5)`,
+        ).bind(id, needed, downloadedOn, needed ? today : null, new Date().toISOString()),
+      ]);
+    };
+    // Just downloaded, sold, or without a tachograph that must be used.
+    await vehicle('active', 1, today);
+    await vehicle('archived', 1, addDays(today, -100));
+    await vehicle('active', 0, null);
+    expect(await mail(key(1))).toBe('nothing-due');
+    await vehicle('active', 1, addDays(today, -100));
+    await made('POST', '/driver-cards', {
+      id: crypto.randomUUID(),
+      workerId: an,
+      engagementId: engagement?.id,
+      endsOn: addDays(today, 400),
+      downloadedOn: addDays(today, -20),
+    });
+    const text = await mail(key(1));
+    expect(text).toContain('Tachographs to download or have inspected: 1');
+    expect(text).toContain('Drivers’ tachograph cards to download or renew: 1');
+    expect(text).not.toMatch(/Synthetic|demo/);
+    // Without the key the cards can't be read; switched off, they are not looked at.
+    expect(await mail(undefined)).not.toContain('Drivers’ tachograph cards');
+    await choose({ driverCards: false });
+    expect(await mail(key(1))).not.toContain('Drivers’ tachograph cards');
+  });
+
   it('counts starters’ category dates and sites that need more toilets, without a name (BC35, BC80)', async () => {
     await choose({ officeMail: true });
     const [an = '', bo = ''] = workers;

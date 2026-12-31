@@ -284,7 +284,7 @@ export const competentPersonStore = (
   new D1SealedRecordStore<CompetentPerson>(db, key, 'competent-person');
 export const contractKindStore = (db: D1Database, key: Key): D1SealedRecordStore<ContractKind> =>
   new D1SealedRecordStore<ContractKind>(db, key, 'contract-kind');
-export const driverCardStore = (db: D1Database, key: Key): OfficeRecordStore<DriverCard> =>
+export const driverCardStore = (db: D1Database, key: Key): D1SealedRecordStore<DriverCard> =>
   new D1SealedRecordStore<DriverCard>(db, key, 'driver-card');
 export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
   new D1SealedRecordStore<WorkingPartner>(

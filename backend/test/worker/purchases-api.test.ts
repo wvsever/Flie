@@ -598,7 +598,8 @@ describe('damage on a delivery', () => {
       hasImage: true,
       items: [{ item: 'Cement (demo)', quantityThousandths: 8000, unit: 'bag' }],
     });
-    expect(JSON.stringify(line)).not.toContain('645');
+    // The price, as a value: an id can hold these digits by chance.
+    expect(JSON.stringify(line)).not.toMatch(/:"?645\b/);
     const image = await call(`/api/v1/purchase-deliveries/${id}/damage-image`, { cookie: robin });
     expect(new Uint8Array(await image.arrayBuffer())).toEqual(JPEG);
     expect(await waiting()).toBe(1);

@@ -24,3 +24,7 @@ Not built: a decision by Flie whether a vehicle needs a tachograph, and agency w
 A second AI review of 30 December 2026 compared the rules with the official texts; what it found is corrected here. It was no lawyer's review.
 
 Evidence: [EV-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba](../evidence/ev-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba.md).
+
+## Amendment, 31 December 2026: in the weekly office e-mail
+
+Accepted by the agent. The weekly office e-mail ([ADR 0137](0137-office-registers.md)) counts what the Overview counts: vehicles in use with a tachograph to look at and, while `driverCards` is on and the installation has its key, drivers' cards to look at. Numbers only, never a vehicle or a driver. The rules stand in `tachograph-dates.ts` for the nightly run; a test compares them with the browser's. Evidence: [EV-cf5dfef4-9d36-4e76-885f-fda02b8e33bc](../evidence/ev-cf5dfef4-9d36-4e76-885f-fda02b8e33bc.md).

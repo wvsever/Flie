@@ -110,6 +110,10 @@ export interface OfficeCounts {
   readonly requests: number;
   /** Active vehicles whose next service is near or passed (BC45). */
   readonly services: number;
+  /** Vehicles whose tachograph is due for a download or an inspection (BC119). */
+  readonly tachographs: number;
+  /** Drivers' cards to download, or that end soon (BC119). */
+  readonly driverCards: number;
   /** Days that come back at the company's own buildings (BC100, BC120). */
   readonly premises: number;
   /** The company's own pay days, near or late (BC105). */
@@ -190,6 +194,8 @@ const KINDS = [
   'notices',
   'requests',
   'services',
+  'tachographs',
+  'driverCards',
   'premises',
   'payDays',
   'headcount',
@@ -258,6 +264,8 @@ export const NOTHING_DUE: OfficeCounts = {
   notices: 0,
   requests: 0,
   services: 0,
+  tachographs: 0,
+  driverCards: 0,
   premises: 0,
   payDays: 0,
   headcount: 0,
@@ -396,6 +404,8 @@ const WORDS: Readonly<
       notices: 'Installed devices to notify to the grid operator or energy agency',
       requests: 'Written requests from workers still to answer',
       services: 'Vehicles due for a service',
+      tachographs: 'Tachographs to download or have inspected',
+      driverCards: 'Drivers’ tachograph cards to download or renew',
       premises: 'Checks and exercises for our own buildings',
       payDays: 'Our own pay days for social security, stamps, VAT or a payment plan',
       headcount: 'What may change now the company nears 20 or 50 people',
@@ -473,6 +483,8 @@ const WORDS: Readonly<
       notices: 'Geplaatste toestellen om te melden aan de netbeheerder of het energieagentschap',
       requests: 'Schriftelijke vragen van werknemers om te beantwoorden',
       services: 'Voertuigen die onderhoud nodig hebben',
+      tachographs: 'Tachografen om uit te lezen of te laten inspecteren',
+      driverCards: 'Bestuurderskaarten om uit te lezen of te vernieuwen',
       premises: 'Controles en oefeningen voor onze eigen gebouwen',
       payDays: 'Onze eigen betaaldagen voor RSZ, zegels, btw of een afbetalingsplan',
       headcount: 'Wat kan veranderen nu het bedrijf 20 of 50 mensen nadert',
@@ -553,6 +565,8 @@ const WORDS: Readonly<
         'Appareils installés à signaler au gestionnaire de réseau ou à l’agence de l’énergie',
       requests: 'Demandes écrites de travailleurs auxquelles répondre',
       services: 'Véhicules à faire entretenir',
+      tachographs: 'Tachygraphes à télécharger ou à faire inspecter',
+      driverCards: 'Cartes de conducteur à télécharger ou à renouveler',
       premises: 'Contrôles et exercices pour nos propres bâtiments',
       payDays: 'Nos échéances ONSS, timbres, TVA ou plan de paiement',
       headcount: 'Ce qui peut changer quand l’entreprise approche de 20 ou 50 personnes',

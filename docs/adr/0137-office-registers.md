@@ -132,3 +132,7 @@ Accepted by the agent. One more count: premiums for an asbestos roof with a last
 ## Amendment, 31 December 2026: public works terms and a late authority
 
 Accepted by the agent. Two more counts, by the rules of the Overview: public works contracts whose term ends within 30 days or has ended ([ADR 0222](0222-days-of-the-contract-term.md), BC97), and lines about an authority that pays late, stopped the works or ordered no start ([ADR 0221](0221-authority-late-on-public-works.md), BC117). Never a project. Evidence: [EV-3974effe-8681-449e-8db3-bd669701e102](../evidence/ev-3974effe-8681-449e-8db3-bd669701e102.md).
+
+## Amendment, 31 December 2026: tachographs
+
+Accepted by the agent. Two more counts: tachographs to download or have inspected and, while `driverCards` is on, drivers' cards to download or renew ([ADR 0248](0248-tachographs.md), BC119). Never a vehicle or a driver. Evidence: [EV-cf5dfef4-9d36-4e76-885f-fda02b8e33bc](../evidence/ev-cf5dfef4-9d36-4e76-885f-fda02b8e33bc.md).

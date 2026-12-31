@@ -179,6 +179,8 @@ test('a tool goes to the Netherlands, comes back, and the list is downloaded', a
   await expect(line).toContainText('Still there');
   const back = line.getByRole('button', { name: /^It came back/ });
   await back.click();
+  // The same form fills with the line first: a number typed before that would be replaced.
+  await expect(page.getByLabel('How many came back')).toHaveValue('2');
   await page.getByLabel('How many came back').fill('1');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(line).toContainText('1 still there');
