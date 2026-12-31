@@ -25,13 +25,14 @@ export type InspectionFiles = RecordFiles<'inspectionId'>;
 export type RemovalFiles = RecordFiles<'removalId'>;
 export type SupplierInvoiceFiles = RecordFiles<'invoiceId'>;
 export type DamagePapers = RecordFiles<'damageId'>;
+export type RecycledFiles = RecordFiles<'deliveryId'>;
 const FILES_PER_RECORD = 5;
 
 /**
  * The paper itself with a company paper (BC67, ADR 0137), a maintenance visit (BC57, ADR 0116),
  * an equipment inspection (BC37, ADR 0111), a vehicle's paper (BC45, ADR 0049), a waste removal
- * (BC52, ADR 0115), a supplier invoice (BC38, ADR 0080), a damage file (BC73, ADR 0139) or a sent
- * quotation (BC69, ADR 0067): each file to download or remove, and a field to add one. The page
+ * (BC52, ADR 0115), a supplier invoice (BC38, ADR 0080), a damage file (BC73, ADR 0139), a sent
+ * quotation (BC69, ADR 0067) or recycled material (BC104, ADR 0229): each file to download or remove, and a field to add one. The page
  * that holds it reads the files again after a change.
  */
 @Component({
@@ -43,8 +44,11 @@ const FILES_PER_RECORD = 5;
       display: block;
       margin-top: 0.25rem;
     }
+    /* 24px high for a finger, also right above a row of buttons. */
     summary {
       display: list-item;
+      min-height: 24px;
+      padding-block: 0.25rem;
     }
     input {
       max-width: 100%;

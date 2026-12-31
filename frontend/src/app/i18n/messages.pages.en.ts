@@ -6706,6 +6706,9 @@ export const pagesEn = {
     'The paper of each recycled load you marked, and the temporary layers that still lie there. To add one, open Purchases and choose “Recycled material” beside the delivery.',
   'recycled.open': 'Recycled material',
   'recycled.mark': 'Recycled or reused material',
+  'recycled.fileAdd': 'Add the paper as a PDF or photo',
+  'recycled.filesHint':
+    'The declaration, the agreement you signed or the certificate. Papers are stored encrypted, only administrators can open them, and they go when the mark or the delivery goes.',
   'recycled.unmark': 'Not recycled material',
   'recycled.none': 'No delivery is marked as recycled material.',
   'recycled.summary': 'Loads without a paper: {papers}. Temporary layers still there: {layers}.',

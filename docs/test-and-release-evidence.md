@@ -340,3 +340,4 @@
 | [EV-94770fe0-ff37-42f3-b92f-a19f6133c4db](evidence/ev-94770fe0-ff37-42f3-b92f-a19f6133c4db.md#ev-94770fe0-ff37-42f3-b92f-a19f6133c4db) | The asbestos roof premium filled in from the project's quotation and invoices (BC111) |
 | [EV-1deeac52-b9a3-4861-8685-8ae7fe62a465](evidence/ev-1deeac52-b9a3-4861-8685-8ae7fe62a465.md#ev-1deeac52-b9a3-4861-8685-8ae7fe62a465) | One letter that contests several invoices of a supplier (BC124) |
 | [EV-45632a80-1fd6-47ff-9dbf-48b3c71f9605](evidence/ev-45632a80-1fd6-47ff-9dbf-48b3c71f9605.md#ev-45632a80-1fd6-47ff-9dbf-48b3c71f9605) | A letter that tells a customer service is due (BC57) |
+| [EV-0e7a9b22-494e-46db-b31e-63200ccaea9f](evidence/ev-0e7a9b22-494e-46db-b31e-63200ccaea9f.md#ev-0e7a9b22-494e-46db-b31e-63200ccaea9f) | The paper itself with recycled material (BC104) |

@@ -78,13 +78,20 @@ const TABLES = {
     action: 'quotation-revision.signed-copy',
     audited: '?4',
   },
+  'recycled-load': {
+    table: 'recycled_load_files',
+    column: 'delivery_id',
+    resource: 'purchase-delivery',
+    action: 'purchase-delivery.recycled-file',
+    audited: '?4',
+  },
 } as const satisfies Record<RecordKind, unknown>;
 
 /**
  * The files of the company's papers (BC67, ADR 0137), of maintenance visits (BC57, ADR 0116), of
  * equipment inspections (BC37, ADR 0111), of vehicles' papers (BC45, ADR 0049), of waste
- * removals (BC52, ADR 0115) of supplier invoices (BC38, ADR 0080) and of
- * damage files (BC73, ADR 0139).
+ * removals (BC52, ADR 0115), of supplier invoices (BC38, ADR 0080), of damage files (BC73, ADR
+ * 0139), of sent quotations (BC69, ADR 0067) and of recycled material (BC104, ADR 0229).
  * Each change is written with an audit event on the record that holds the file's id only.
  */
 export class D1RecordFileStore implements RecordFileStore {

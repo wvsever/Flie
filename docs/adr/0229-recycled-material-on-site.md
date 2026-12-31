@@ -31,7 +31,7 @@ An AI review of 30 December 2026 checked these rules against the official texts 
 - A Brussels load without a paper gets no claim that one is required: the Brussels papers start on 13 August 2027.
 - Brudalex is marked in the archive as changing on 13 August 2027; what condition 1 asks before that day is unknown and the page does not say it.
 
-Not built: reading the paper, and a file with the declaration itself (the delivery note's photo is linked). One planned acceptance for all loads of a site was added on 31 December 2026, see the amendment below.
+Not built: reading the paper. The declaration itself can be kept as a file since 31 December 2026, see the last amendment. One planned acceptance for all loads of a site was added on 31 December 2026, see the amendment below.
 
 ## Alternatives considered
 
@@ -50,3 +50,16 @@ Accepted by the agent. An acceptance is planned for the site, and it moves for a
 - `GET /recycled-loads` now names the site by its id, because two sites can have the same name; the page grouped them by name before.
 
 Evidence: [EV-58e2cea5-a963-4bb7-baff-f4248c3353ad](../evidence/ev-58e2cea5-a963-4bb7-baff-f4248c3353ad.md).
+
+## Amendment, 31 December 2026: the paper itself
+
+Accepted by the agent, under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. Migration `0356_recycled_load_files.sql`.
+
+A delivery note's photo was linked, but a raw-material declaration and the agreement that each user signs (VLAREMA, art. 2.4.2.6) are papers of their own. An administrator can now add them to a marked delivery as a PDF or a photo, at most five and 5 MB each.
+
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key ([ADR 0153](0153-encrypted-personal-records.md)), served as a download, counted in the storage budget. Without the key nothing can be added or opened; removing still works.
+- **Personal data:** a declaration can name or be signed by somebody. That is new next to a mark, which holds none, so only administrators see these files, and one can be removed at any time.
+- **They go with the mark or the delivery.** The next nightly run deletes row and object.
+- **A file changes nothing on the page.** "Load without a paper" still follows the kind of paper the office picks: Flie does not read the file, so it cannot tell whether it is the right one.
+
+Evidence: [EV-0e7a9b22-494e-46db-b31e-63200ccaea9f](../evidence/ev-0e7a9b22-494e-46db-b31e-63200ccaea9f.md).

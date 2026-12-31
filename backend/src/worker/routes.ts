@@ -144,6 +144,10 @@ export type RouteId =
   | 'recycledLoads.list'
   | 'recycledLoad.save'
   | 'recycledLoad.remove'
+  | 'recycledFiles.list'
+  | 'recycledFile.get'
+  | 'recycledFile.put'
+  | 'recycledFile.remove'
   | 'productSearch'
   | 'recallNotices.list'
   | 'recallNotices.add'
@@ -1243,6 +1247,12 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/recycled-loads/:id',
     methods: { PUT: 'recycledLoad.save', DELETE: 'recycledLoad.remove' },
+  },
+  // The declaration, agreement or certificate itself.
+  { path: '/recycled-load-files', methods: { GET: 'recycledFiles.list' } },
+  {
+    path: '/recycled-loads/:id/files/:fileId',
+    methods: { GET: 'recycledFile.get', PUT: 'recycledFile.put', DELETE: 'recycledFile.remove' },
   },
   // Where a faulty product is, and whom the company told (BC106, ADR 0228).
   { path: '/product-search', methods: { GET: 'productSearch' } },

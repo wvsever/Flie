@@ -11,6 +11,7 @@ import {
   type RecycledFacts,
   type RecycledLoad,
 } from './recycled-load-rules';
+import { RecordFileList, type RecordFile, type RecycledFiles } from './record-files';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
 
@@ -28,7 +29,7 @@ const isMarked = (load: RecycledLoad): load is MarkedLoad => load.facts !== null
  */
 @Component({
   selector: 'flie-recycled-loads',
-  imports: [Field, RegisterForm, RouterLink],
+  imports: [Field, RecordFileList, RegisterForm, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -99,6 +100,15 @@ const isMarked = (load: RecycledLoad): load is MarkedLoad => load.facts !== null
                   @for (note of notes(load); track note) {
                     <p class="notice" data-note>{{ note }}</p>
                   }
+                  <flie-record-files
+                    base="/recycled-loads"
+                    [record]="load.id"
+                    [name]="name(load)"
+                    add="recycled.fileAdd"
+                    [files]="filesOf(load.id)"
+                    [ready]="stored().ready"
+                    (changed)="refreshFiles()"
+                  />
                   <div class="row-actions">
                     <button
                       type="button"
@@ -135,6 +145,11 @@ const isMarked = (load: RecycledLoad): load is MarkedLoad => load.facts !== null
         } @empty {
           <p class="muted">{{ i18n.t('recycled.none') }}</p>
         }
+        @if (sites().length > 0) {
+          <p class="small muted">
+            {{ i18n.t(stored().ready ? 'recycled.filesHint' : 'attached.noKey') }}
+          </p>
+        }
         <p class="small muted">{{ i18n.t('recycled.law') }}</p>
       }
     </div>
@@ -149,14 +164,32 @@ export default class RecycledLoads extends RegisterPage<RecycledLoad> {
 
   protected override async load(): Promise<void> {
     const wanted = this.opened() ? undefined : this.delivery();
-    const { loads, chosen } = await this.api.get<{
-      readonly loads: readonly RecycledLoad[];
-      readonly chosen: RecycledLoad | null;
-    }>(wanted === undefined ? this.path : `${this.path}?delivery=${encodeURIComponent(wanted)}`);
+    const [{ loads, chosen }] = await Promise.all([
+      this.api.get<{
+        readonly loads: readonly RecycledLoad[];
+        readonly chosen: RecycledLoad | null;
+      }>(wanted === undefined ? this.path : `${this.path}?delivery=${encodeURIComponent(wanted)}`),
+      this.loadFiles(),
+    ]);
     this.records.set(loads);
     this.enabled.set(true);
     this.opened.set(true);
     if (chosen !== null) this.edit(chosen);
+  }
+
+  /** The papers of every marked delivery, as the server holds them. */
+  protected readonly stored = signal<RecycledFiles>({ files: [], ready: true });
+  protected filesOf(id: string): RecordFile[] {
+    return this.stored().files.filter(({ deliveryId }) => deliveryId === id);
+  }
+  private async loadFiles(): Promise<void> {
+    this.stored.set(await this.api.get<RecycledFiles>('/recycled-load-files'));
+  }
+  protected async refreshFiles(): Promise<void> {
+    await this.run(async () => {
+      await this.loadFiles();
+      return null;
+    });
   }
 
   protected readonly sites = computed(() => {
