@@ -7,6 +7,9 @@ test.use({ freshDataPerTest: true });
 // BC103, BC112, BC119, BC122 and BC123 (ADRs 0245 to 0249). Every site, person and number is invented.
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
+const fits = (page: Page): Promise<boolean> =>
+  page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+
 async function choose(page: Page, names: string[]): Promise<void> {
   await page.goto('/settings/choices');
   for (const name of names)
@@ -79,6 +82,16 @@ test('a site connection that came late, and its check', async ({ page }) => {
   const problems = collectProblems(page);
   await signInAs(page, /Alex Admin/);
   await choose(page, ['Site power']);
+  await page.evaluate(async (id) => {
+    const read = await fetch(`/api/v1/worksites/${id}`);
+    const { version } = (await read.json()) as { version: number };
+    const saved = await fetch(`/api/v1/worksites/${id}`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ version, region: 'flanders' }),
+    });
+    if (!saved.ok) throw new Error(await saved.text());
+  }, HARBOUR);
   await page.goto(`/sites/${HARBOUR}/power`);
   const form = page.getByRole('region', { name: 'Add a connection' });
   await form.getByLabel('Number of the quote or invoice').fill('Q-1 (demo)');
@@ -91,8 +104,17 @@ test('a site connection that came late, and its check', async ({ page }) => {
   await page.getByLabel('Installation checked on').fill(belgianDay(-10));
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(card).toContainText('next check by');
+  await card.getByText('Letter to claim the compensation').click();
+  const letter = card.getByRole('article', { name: 'Letter to claim the compensation' });
+  await expect(letter).toContainText('factuur: Q-1 (demo)');
+  expect(await fits(page)).toBe(true);
   await expectNoAxeViolations(page);
   await page.screenshot({ path: 'test-results/power.png', fullPage: true });
+  await card.getByRole('button', { name: /^Change/ }).click();
+  await page.getByLabel('Compensation claimed on').fill(belgianDay());
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(card).toContainText('must pay a complete claim');
+  await expect(letter).toHaveCount(0);
   expect(problems).toEqual([]);
 });
 

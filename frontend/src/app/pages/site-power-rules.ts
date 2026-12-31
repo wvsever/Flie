@@ -39,6 +39,8 @@ export const DAY_AMOUNT: Readonly<Record<PowerKind, number>> = {
 };
 /** Calendar days after the connection in which a claim is made (Energy Decision, art. 3.1.43). */
 const CLAIM_DAYS = 30;
+/** Calendar days after a complete claim in which the operator pays (the same article, § 4). */
+const PAY_DAYS = 60;
 
 export interface PowerDelay {
   readonly days: number;
@@ -76,5 +78,22 @@ export const claimWithoutDay = (
   card.connectedOn !== null
     ? shiftDays(card.connectedOn, CLAIM_DAYS)
     : null;
+
+/** Whether a claim can still be made for this delay. */
+export const mayClaim = (
+  card: Pick<PowerCard, 'kind' | 'promisedOn' | 'connectedOn' | 'claimedOn'>,
+  region: SiteRegion | null,
+  today: string,
+): boolean => {
+  const claimBy = powerDelay(card, region, today)?.claimBy ?? null;
+  return card.claimedOn === null && claimBy !== null && claimBy >= today;
+};
+
+/** In Flanders the day by which the operator pays a complete claim. */
+export const claimPaidBy = (
+  card: Pick<PowerCard, 'claimedOn'>,
+  region: SiteRegion | null,
+): string | null =>
+  region === 'flanders' && card.claimedOn !== null ? shiftDays(card.claimedOn, PAY_DAYS) : null;
 
 export const nextPowerCheck = (checkedOn: string): string => addYears(checkedOn, 1);

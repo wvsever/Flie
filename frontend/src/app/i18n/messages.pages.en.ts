@@ -16380,6 +16380,13 @@ export const pagesEn = {
   'power.checkNext': 'Checked on {day}, next check by {next}',
   'power.checkPast': 'Checked on {day}; the yearly check was due by {next}',
   'power.ended': 'Ended on {day}',
+  'power.claimLetter': 'Letter to claim the compensation',
+  'power.claimHint':
+    'Send it so that you can prove the day, and add the day here under Compensation claimed on. The letter is in Dutch, because the rule is Flemish. Check it and fill in what is missing; Flie sends nothing.',
+  'power.answerBy':
+    'Claimed. The network operator must pay a complete claim that it accepts by {day}, or tell you in writing within the same 60 days what is missing.',
+  'power.answerPast':
+    'The 60 days for the network operator’s answer ended on {day}. Ask for it if you heard nothing.',
   'power.law':
     'Read by an AI review, not by a lawyer: the Flemish Energy Decree (arts. 4.1.11/2 and 4.1.11/3) and Energy Decision (art. 3.1.43), and the federal rules on electrical installations, Book 1 (6.4.7.2, 6.4.7.3 and 6.5.2: before use, again when the installation is rebuilt or extended, and every year). Flie sends no claim and holds no work.',
   'power.otherRegion':

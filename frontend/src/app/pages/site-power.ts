@@ -3,8 +3,11 @@ import type { MessageKey } from '../i18n/messages';
 import { FormField } from '../shared/form-field';
 import { SiteLogHead } from './site-log-head';
 import { SiteLogPage } from './site-log-page';
+import { SitePowerClaim } from './site-power-claim';
 import {
+  claimPaidBy,
   claimWithoutDay,
+  mayClaim,
   nextPowerCheck,
   POWER_KINDS,
   powerDelay,
@@ -37,12 +40,12 @@ const DAYS = [
 
 /**
  * The temporary electricity connection of a site (BC112, ADR 0247): the office's card with its days,
- * in Flanders how late the operator was and until when a claim can be made, and the next yearly
+ * in Flanders how late the operator was, until when a claim can be made and its letter, and the next yearly
  * check. Supervisors read it. Flie asks no operator, sends no claim and holds no work.
  */
 @Component({
   selector: 'flie-site-power',
-  imports: [FormField, SiteLogHead],
+  imports: [FormField, SiteLogHead, SitePowerClaim],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -68,6 +71,14 @@ const DAYS = [
               }
               <p data-check>{{ checkText(card) }}</p>
               @if (admin()) {
+                @if (claimable(card)) {
+                  <flie-site-power-claim
+                    [card]="card"
+                    [name]="name(card, n)"
+                    [site]="page.address"
+                    [today]="today()"
+                  />
+                }
                 <div class="row-actions">
                   <button
                     type="button"
@@ -184,12 +195,24 @@ export default class SitePower extends SiteLogPage<PowerPage> {
       }),
     ].join(' · ');
   }
+  protected claimable(card: PowerCard): boolean {
+    return mayClaim(card, this.data()?.region ?? null, this.today());
+  }
   protected notes(card: PowerCard): string[] {
+    const paidBy = claimPaidBy(card, this.data()?.region ?? null);
+    if (paidBy !== null)
+      return card.endedOn !== null
+        ? []
+        : [
+            this.i18n.t(paidBy < this.today() ? 'power.answerPast' : 'power.answerBy', {
+              day: this.day(paidBy),
+            }),
+          ];
     const claim = claimWithoutDay(card, this.data()?.region ?? null);
     if (claim !== null && claim >= this.today())
       return [this.i18n.t('power.noAgreedDay', { day: this.day(claim) })];
     const delay = powerDelay(card, this.data()?.region ?? null, this.today());
-    if (delay === null || card.claimedOn !== null) return [];
+    if (delay === null) return [];
     const { days, claimBy, perDay } = delay;
     return [
       claimBy === null
