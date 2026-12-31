@@ -14,7 +14,7 @@ A manual worker under joint committee 124 gets extra paid leave from 15, 25 and 
 - **Leave:** one day from 15 years, two from 25, three from 30 (agreement of 26 June 2023, 181714/CO/124, art. 3).
 - **Bonus:** €500 gross at 25 and €700 at 35 years, by the next pay day (agreement of 14 May 2009, 93291/CO/124, arts. 2 and 3), if the worker worked at least one day in the year before. The server looks for one recorded start of work in that year. Without one the page says "ask payroll about the bonus".
 - **One press adds the extra days to the leave figure** ([ADR 0142](0142-leave-balances.md)), only with a confirmed day and a typed figure, and in the year of 15, 25 or 30 years only from the day itself (art. 3). One database step changes the figure and notes the year in the record, so pressing twice adds nothing.
-- **A line in the office year** ([ADR 0137](0137-office-registers.md)) with how many people reach a number of years, and one on the Overview 30 days ahead (`GET /contract-dates/due`), neither with a name.
+- **A line in the office year** ([ADR 0137](0137-office-registers.md)) with how many people reach a number of years, and one on the Overview 30 days ahead (`GET /contract-dates/due`), neither with a name. Since 31 December 2026 the weekly office e-mail counts the same people, worked out by the same function; without the installation's key it counts nobody. Evidence: [EV-4783ef37-26b5-4b50-88d7-6f67f9724927](../evidence/ev-4783ef37-26b5-4b50-88d7-6f67f9724927.md).
 - **Deleted** by an administrator, with the engagement, and on erasure with the audit events. In the worker's data export.
 
 ## Consequences
@@ -26,7 +26,7 @@ A manual worker under joint committee 124 gets extra paid leave from 15, 25 and 
 - Only the page holds back a press before the day itself; the server does not check it, because the office can type the same figure by hand.
 - A Worker rolled back to the previous version ignores these records and still deletes them.
 
-Not built: a line in the weekly e-mail, tax and social security on the bonus, and office staff.
+Not built: tax and social security on the bonus, and office staff.
 
 The amounts of 2009 stand: the register of the FPS Employment of 24 December 2026 shows no later agreement and no end date.
 

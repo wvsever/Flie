@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { sendOfficeMail } from '../../src/application/office-mail';
 import { localDateIn } from '../../src/domain/dates';
+import { anniversary } from '../../src/domain/long-service';
 import { addDays } from '../../src/domain/timesheets';
 import { D1CompanyChoicesStore } from '../../src/worker/adapters/d1-company-choices-store';
 import { D1InspectionVisitStore } from '../../src/worker/adapters/d1-inspection-visit-store';
@@ -647,6 +648,46 @@ describe('the weekly office e-mail', () => {
     await env.DB.prepare('UPDATE engagements SET ends_on = ? WHERE id = ?')
       .bind(addDays(today, -1), results[1]?.id ?? '')
       .run();
+    expect(await mail(key(1))).toBe('nothing-due');
+  });
+
+  it('counts who reaches 15 years of service soon, with the right key, never whose (BC126)', async () => {
+    await choose({ officeMail: true, longService: true });
+    const own = await env.DB.prepare(
+      `SELECT e.id, e.worker_id AS workerId FROM engagements e
+       JOIN employers m ON m.id = e.employer_id WHERE m.own_company = 1 ORDER BY e.id LIMIT 1`,
+    ).first<{ id: string; workerId: string }>();
+    const start = (from: string) =>
+      env.DB.batch([
+        env.DB.prepare("UPDATE engagements SET starts_on = '2026-01-01', worker_category = 'manual'"),
+        env.DB.prepare('UPDATE engagements SET starts_on = ? WHERE id = ?').bind(from, own?.id ?? ''),
+      ]);
+    await start(anniversary(addDays(today, 32), -15));
+    expect(await mail(key(1))).toBe('nothing-due');
+    await start(anniversary(addDays(today, 20), -15));
+    const text = await mail(key(1));
+    expect(text).toContain('Workers who reach 15, 25, 30 or 35 years of service soon: 1');
+    expect(text).toContain('1 office dates to look at');
+    expect(await mail(undefined)).toBe('nothing-due');
+    // The day the office confirmed counts instead.
+    await made('POST', '/long-service', {
+      id: crypto.randomUUID(),
+      workerId: own?.workerId,
+      engagementId: own?.id,
+      seniorityFrom: addDays(today, -400),
+    });
+    expect(await mail(key(1))).toBe('nothing-due');
+    await env.DB.prepare('DELETE FROM sealed_worker_records').run();
+    expect(await mail(key(1))).toContain('years of service soon: 1');
+    // Another committee has its own agreements, and the company can switch the list off.
+    await env.DB.prepare(
+      "INSERT INTO joint_committees (id, staff_group, committee, starts_on, created_at) VALUES (?, 'manual', '121', '2020-01-01', '2020-01-01T00:00:00Z')",
+    )
+      .bind(crypto.randomUUID())
+      .run();
+    expect(await mail(key(1))).toBe('nothing-due');
+    await env.DB.prepare('DELETE FROM joint_committees').run();
+    await choose({ longService: false });
     expect(await mail(key(1))).toBe('nothing-due');
   });
 

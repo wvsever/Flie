@@ -88,10 +88,10 @@ function administrator(actor: Actor | null): Result<Actor> {
   return hasPermission(actor.role, 'workers:manage') ? ok(actor) : fail({ kind: 'forbidden' });
 }
 
-const manualCommittee = (values: readonly JointCommittee[], day: LocalDate): string | null =>
+const manualCommittee = (values: ServiceFacts['committees'], day: LocalDate): string | null =>
   values
     .filter((value) => value.staffGroup === 'manual' && value.startsOn <= day)
-    .reduce<JointCommittee | null>(
+    .reduce<ServiceFacts['committees'][number] | null>(
       (last, value) => (last === null || value.startsOn > last.startsOn ? value : last),
       null,
     )?.committee ?? null;
@@ -222,6 +222,41 @@ export interface ContractDateDeps extends SiteDeps, Pick<LongServiceDeps, 'choic
   readonly closuresSoon: (today: LocalDate) => Promise<readonly LocalDate[]>;
 }
 
+/** What says who reaches 15, 25, 30 or 35 years. */
+export interface ServiceFacts {
+  readonly own: readonly ServiceEngagement[];
+  readonly records: readonly Pick<LongService, 'engagementId' | 'seniorityFrom'>[];
+  readonly committees: readonly Pick<JointCommittee, 'staffGroup' | 'committee' | 'startsOn'>[];
+}
+
+/** One day per person who reaches those years within 30 days, for the Overview and the e-mail. */
+export function serviceDays(
+  { own, records, committees }: ServiceFacts,
+  day: LocalDate,
+): LocalDate[] {
+  const committee = manualCommittee(committees, day);
+  if (committee !== null && committee !== '124') return [];
+  const confirmed = new Map(records.map((record) => [record.engagementId, record.seniorityFrom]));
+  const until = addDays(day, SERVICE_AHEAD_DAYS);
+  return own
+    .filter(({ endsOn }) => endsOn === null || endsOn >= day)
+    .flatMap(({ id, workerId, endsOn, category }) => {
+      if (category === 'other') return [];
+      const known = confirmed.get(id);
+      // An earlier contract may count until the office confirms a day.
+      const starts =
+        known === undefined
+          ? own.filter((one) => one.workerId === workerId).map((one) => one.startsOn)
+          : [known];
+      return starts
+        .flatMap((from) => LONG_SERVICE_YEARS.map((years) => anniversary(from, years)))
+        .filter((on) => on >= day && on <= until && (endsOn ?? on) >= on)
+        .sort()
+        .slice(0, 1);
+    })
+    .sort();
+}
+
 /** A contract that is not over, without whose it is; the browser says what asks for a look. */
 export type OpenContract = Pick<ContractKind, 'kind' | 'endsOn' | 'signedOn'> & {
   readonly startsOn: LocalDate;
@@ -268,25 +303,9 @@ export async function dueContractDates(
           },
         ];
   });
-  const committee = manualCommittee(committees, day);
-  const confirmed = new Map(records.map((record) => [record.engagementId, record.seniorityFrom]));
-  const until = addDays(day, SERVICE_AHEAD_DAYS);
-  const service =
-    !longService || (committee !== null && committee !== '124')
-      ? []
-      : current.flatMap(({ id, workerId, endsOn, category }) => {
-          if (category === 'other') return [];
-          const known = confirmed.get(id);
-          // An earlier contract may count until the office confirms a day.
-          const starts =
-            known === undefined
-              ? own.filter((one) => one.workerId === workerId).map((one) => one.startsOn)
-              : [known];
-          return starts
-            .flatMap((from) => LONG_SERVICE_YEARS.map((years) => anniversary(from, years)))
-            .filter((on) => on >= day && on <= until && (endsOn ?? on) >= on)
-            .sort()
-            .slice(0, 1);
-        });
-  return ok({ contracts, service: service.sort(), closures });
+  return ok({
+    contracts,
+    service: longService ? serviceDays({ own, records, committees }, day) : [],
+    closures,
+  });
 }

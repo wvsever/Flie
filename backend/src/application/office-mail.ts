@@ -36,6 +36,7 @@ import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
 import { answerThreshold } from './invoice-answers';
 import { openVisitsDue, type OpenVisits } from './inspection-visits';
+import { serviceDays, type ServiceFacts } from './long-service';
 import type { MailSender } from './mail-ports';
 import { CLAIM_WITHIN_DAYS, pumpingSeason, type PlannedSite } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
@@ -63,6 +64,8 @@ export interface OfficeMailOpen {
   requests(): Promise<Parameters<typeof requestOpen>[0][]>;
   /** Temporary contracts that are not over (BC121, ADR 0240); stored encrypted alike. */
   contracts(): Promise<readonly RunningContract[]>;
+  /** Who may reach a number of years of service (BC126, ADR 0241); confirmed days are encrypted. */
+  service(): Promise<ServiceFacts>;
   /** Appliances the company keeps in service, with their visits; none while it does not. */
   readonly appliances: readonly DatedAppliance[];
   /** Per active worker whose first category is I or I A and recent: every category recorded. */
@@ -174,6 +177,12 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
       ? await counted(
           () => found.contracts(),
           (contract) => contractNeedsLook(contract, today),
+        )
+      : 0,
+    longService: choices.longService
+      ? await counted(
+          async () => serviceDays(await found.service(), today),
+          () => true,
         )
       : 0,
     closures: choices.leaveBalance ? found.counts.closures : 0,

@@ -62,20 +62,22 @@ export class D1LongServiceStore
   }
 }
 
+/** The company's own engagements, without erased workers. */
+export const ownEngagements = (db: D1Database): D1PreparedStatement =>
+  db
+    .prepare(
+      `SELECT e.id, e.worker_id AS workerId, e.starts_on AS startsOn, e.ends_on AS endsOn,
+         e.worker_category AS category
+       FROM engagements e JOIN employers m ON m.id = e.employer_id
+       JOIN workers w ON w.id = e.worker_id
+       WHERE m.own_company = 1 AND w.erased_at IS NULL
+       ORDER BY e.starts_on DESC, e.id LIMIT ?`,
+    )
+    .bind(ENGAGEMENTS_MAX);
+
 export const serviceEngagements = (db: D1Database): ServiceEngagementStore => ({
   async own(): Promise<ServiceEngagement[]> {
-    const rows = await db
-      .prepare(
-        `SELECT e.id, e.worker_id AS workerId, e.starts_on AS startsOn, e.ends_on AS endsOn,
-           e.worker_category AS category
-         FROM engagements e JOIN employers m ON m.id = e.employer_id
-         JOIN workers w ON w.id = e.worker_id
-         WHERE m.own_company = 1 AND w.erased_at IS NULL
-         ORDER BY e.starts_on DESC, e.id LIMIT ?`,
-      )
-      .bind(ENGAGEMENTS_MAX)
-      .all<ServiceEngagement>();
-    return rows.results;
+    return (await ownEngagements(db).all<ServiceEngagement>()).results;
   },
 
   /** A start that was corrected away does not count; one added by a correction does. */
