@@ -27,6 +27,8 @@ import {
   type DatedHeld,
 } from '../domain/handover-dates';
 import { contractNeedsLook, type RunningContract } from '../domain/contract-kinds';
+import { driverCardDue } from '../domain/tachograph-dates';
+import type { DriverCard } from '../domain/tachographs';
 import { authorityLinesDue, termEndsSoon } from '../domain/public-term-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
@@ -69,6 +71,8 @@ export interface OfficeMailOpen {
   requests(): Promise<Parameters<typeof requestOpen>[0][]>;
   /** Temporary contracts that are not over (BC121, ADR 0240); stored encrypted alike. */
   contracts(): Promise<readonly RunningContract[]>;
+  /** Days of drivers' tachograph cards (BC119, ADR 0248); stored encrypted alike. */
+  driverCards(): Promise<readonly DriverCard[]>;
   /** Who may reach a number of years of service (BC126, ADR 0241); confirmed days are encrypted. */
   service(): Promise<ServiceFacts>;
   /** Appliances the company keeps in service, with their visits; none while it does not. */
@@ -187,6 +191,12 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
       ? await counted(
           () => found.contracts(),
           (contract) => contractNeedsLook(contract, today),
+        )
+      : 0,
+    driverCards: choices.driverCards
+      ? await counted(
+          () => found.driverCards(),
+          (card) => driverCardDue(card, today),
         )
       : 0,
     longService: choices.longService

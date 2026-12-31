@@ -1,6 +1,6 @@
 import type { StoredTachograph, TachographStore } from '../../application/tachographs';
 
-interface TachographRow {
+export interface TachographRow {
   readonly vehicle_id: string;
   readonly needed: number;
   readonly downloaded_on: string | null;
@@ -8,19 +8,28 @@ interface TachographRow {
   readonly version: number;
 }
 
+export const toTachograph = (row: TachographRow): StoredTachograph => ({
+  vehicleId: row.vehicle_id,
+  needed: row.needed === 1,
+  downloadedOn: row.downloaded_on,
+  inspectedOn: row.inspected_on,
+  version: row.version,
+});
+
+/** The answers of the vehicles in use, for the weekly office e-mail's batch. */
+export const tachographsStatement = (db: D1Database): D1PreparedStatement =>
+  db.prepare(
+    `SELECT t.* FROM vehicle_tachographs t JOIN vehicles v ON v.id = t.vehicle_id
+     WHERE v.state = 'active'`,
+  );
+
 /** The tachograph's answer and days per vehicle (BC119, ADR 0248); it goes with its vehicle. */
 export class D1TachographStore implements TachographStore {
   constructor(private readonly db: D1Database) {}
 
   async list(): Promise<StoredTachograph[]> {
     const rows = await this.db.prepare('SELECT * FROM vehicle_tachographs').all<TachographRow>();
-    return rows.results.map((row) => ({
-      vehicleId: row.vehicle_id,
-      needed: row.needed === 1,
-      downloadedOn: row.downloaded_on,
-      inspectedOn: row.inspected_on,
-      version: row.version,
-    }));
+    return rows.results.map(toTachograph);
   }
 
   async save(value: StoredTachograph, actorId: string, at: string): Promise<boolean> {
