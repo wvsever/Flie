@@ -16879,6 +16879,12 @@ export const pagesFr: PageMessages = {
     'Demandée. Le gestionnaire de réseau doit payer une demande complète qu’il accepte au plus tard le {day}, ou vous dire par écrit dans les mêmes 60 jours ce qui manque.',
   'power.answerPast':
     'Les 60 jours pour la réponse du gestionnaire de réseau ont pris fin le {day}. Demandez-la si vous n’avez rien reçu.',
+  'power.open.claim':
+    '{site} : l’électricité a été raccordée avec {days} jours de retard. Demandez l’indemnité au plus tard le {day}.',
+  'power.open.check':
+    '{site} : faites recontrôler l’installation électrique au plus tard le {day}.',
+  'power.open.checkPast':
+    '{site} : le contrôle annuel de l’installation électrique devait avoir lieu au plus tard le {day}.',
   'power.law':
     'Lu par une IA, pas par un juriste : le décret flamand sur l’énergie (art. 4.1.11/2 et 4.1.11/3) et son arrêté (art. 3.1.43), et le RGIE, Livre 1 (6.4.7.2, 6.4.7.3 et 6.5.2 : avant l’usage, de nouveau si l’installation est modifiée ou étendue, et chaque année). Flie n’envoie aucune demande et n’arrête aucun travail.',
   'power.otherRegion':

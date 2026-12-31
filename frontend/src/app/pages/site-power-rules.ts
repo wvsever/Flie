@@ -97,3 +97,31 @@ export const claimPaidBy = (
   region === 'flanders' && card.claimedOn !== null ? shiftDays(card.claimedOn, PAY_DAYS) : null;
 
 export const nextPowerCheck = (checkedOn: string): string => addYears(checkedOn, 1);
+
+/** Days before the yearly check from which the Overview asks for it. */
+const CHECK_AHEAD_DAYS = 30;
+export type PowerLine =
+  | { readonly asked: 'claim'; readonly day: string; readonly days: number }
+  | { readonly asked: 'check' | 'checkPast'; readonly day: string };
+
+/** What the Overview says about one card: a claim that is lost after a day, and the yearly check. */
+export function powerLines(
+  card: Pick<
+    PowerCard,
+    'kind' | 'promisedOn' | 'connectedOn' | 'claimedOn' | 'checkedOn' | 'endedOn'
+  >,
+  region: SiteRegion | null,
+  today: string,
+): PowerLine[] {
+  const delay = powerDelay(card, region, today);
+  const next =
+    card.checkedOn === null || card.endedOn !== null ? null : nextPowerCheck(card.checkedOn);
+  return [
+    ...(delay !== null && delay.claimBy !== null && mayClaim(card, region, today)
+      ? [{ asked: 'claim' as const, day: delay.claimBy, days: delay.days }]
+      : []),
+    ...(next !== null && shiftDays(next, -CHECK_AHEAD_DAYS) <= today
+      ? [{ asked: next < today ? ('checkPast' as const) : ('check' as const), day: next }]
+      : []),
+  ];
+}

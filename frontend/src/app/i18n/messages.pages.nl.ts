@@ -16683,6 +16683,11 @@ export const pagesNl: PageMessages = {
     'Gevraagd. De netbeheerder moet een volledige aanvraag die hij aanvaardt betalen tegen {day}, of je binnen dezelfde 60 dagen schriftelijk laten weten wat ontbreekt.',
   'power.answerPast':
     'De 60 dagen voor het antwoord van de netbeheerder liepen af op {day}. Vraag ernaar als je niets hoorde.',
+  'power.open.claim':
+    '{site}: de stroom werd {days} dagen te laat aangesloten. Vraag de vergoeding ten laatste op {day}.',
+  'power.open.check': '{site}: laat de elektrische installatie opnieuw keuren tegen {day}.',
+  'power.open.checkPast':
+    '{site}: de jaarlijkse keuring van de elektrische installatie moest tegen {day} gebeuren.',
   'power.law':
     'Gelezen door een AI, niet door een jurist: het Vlaamse Energiedecreet (art. 4.1.11/2 en 4.1.11/3) en Energiebesluit (art. 3.1.43), en het AREI, Boek 1 (6.4.7.2, 6.4.7.3 en 6.5.2: voor gebruik, opnieuw als de installatie verbouwd of uitgebreid wordt, en elk jaar). Flie stuurt geen aanvraag en houdt geen werk tegen.',
   'power.otherRegion':

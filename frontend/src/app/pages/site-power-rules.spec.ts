@@ -5,6 +5,7 @@ import {
   mayClaim,
   nextPowerCheck,
   powerDelay,
+  powerLines,
 } from './site-power-rules';
 
 // BC112, ADR 0247: the examples of the ticket.
@@ -67,6 +68,21 @@ describe('site power', () => {
     expect(text()).toContain('Aangesloten op: 9 maart 2027');
     expect(text()).not.toMatch(/euro|€|Aangevraagd op/);
     expect(text({ reference: null, kind: null })).toContain('factuur: [aan te vullen]');
+  });
+
+  it('tells the Overview of a claim until its last day, and of a check from thirty days before', () => {
+    const late = { ...card, claimedOn: null, checkedOn: null, endedOn: '2027-03-15' };
+    const claim = { asked: 'claim', day: '2027-04-08', days: 8 };
+    expect(powerLines(late, 'flanders', '2027-04-08')).toEqual([claim]);
+    expect(powerLines(late, 'flanders', '2027-04-09')).toEqual([]);
+    expect(powerLines(late, null, '2027-04-08')).toEqual([]);
+    const checked = { ...late, checkedOn: '2027-02-26', endedOn: null, claimedOn: '2027-03-10' };
+    const said = (today: string) => powerLines(checked, 'wallonia', today);
+    expect(said('2028-01-26')).toEqual([]);
+    expect(said('2028-01-27')).toEqual([{ asked: 'check', day: '2028-02-26' }]);
+    expect(said('2028-02-26')).toEqual([{ asked: 'check', day: '2028-02-26' }]);
+    expect(said('2028-02-27')).toEqual([{ asked: 'checkPast', day: '2028-02-26' }]);
+    expect(powerLines({ ...checked, endedOn: '2028-02-01' }, null, '2028-03-01')).toEqual([]);
   });
 
   it('asks the next check a year later', () => {

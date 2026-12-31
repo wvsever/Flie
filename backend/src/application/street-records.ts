@@ -6,10 +6,12 @@
  * record the signs. What a record says and its photo are encrypted. Flie sends no letter, reports no
  * number plate and blocks nothing.
  */
+import type { CompanyChoices } from '../domain/company-choices';
 import type { LocalDate } from '../domain/dates';
 import { UUID } from '../domain/record-fields';
 import { hasPermission } from '../domain/roles';
 import type { SitePermit } from '../domain/site-permits';
+import type { OpenPower } from '../domain/site-power';
 import type { SiteRegion } from '../domain/sites';
 import {
   readNeighbourLetter,
@@ -55,6 +57,11 @@ export interface StreetDeps extends SiteLogDeps {
   readonly street: StreetStores;
   readonly permits: Pick<SitePermitStore, 'list' | 'get'>;
   readonly planning: Pick<PlanningStore, 'shiftsAtSites'>;
+  readonly power: OpenPowerReader;
+}
+/** Site power the Overview may ask about (BC112). */
+export interface OpenPowerReader {
+  open(today: LocalDate): Promise<OpenPower[]>;
 }
 
 export interface StreetLogs {
@@ -209,12 +216,15 @@ export interface StreetReminders {
   readonly today: LocalDate;
   readonly letters: readonly OpenLetter[];
   readonly parking: readonly OpenParking[];
+  /** Site power, for administrators while that company choice is on (BC112). */
+  readonly power: readonly OpenPower[];
 }
 
 /**
  * What the Overview asks about: letters whose work has not started, for the office, and signs that
  * are not up or not taken away, for the office and each site's own supervisors. No name, number or
- * text of a letter. The page works out whether a day passed or a start moved.
+ * text of a letter. With them, for the office, site power to claim for or to check (BC112). The page
+ * works out whether a day passed or a start moved.
  */
 export async function streetReminders(
   deps: StreetDeps,
@@ -226,8 +236,22 @@ export async function streetReminders(
     return fail({ kind: 'forbidden' });
   const day = await today(deps);
   const choices = await currentChoices(deps.choices);
+  const [street, power] = await Promise.all([
+    openStreet(deps, actor, admin, day, choices),
+    admin && choices.sitePower ? deps.power.open(day) : [],
+  ]);
+  return ok({ today: day, ...street, power });
+}
+
+async function openStreet(
+  deps: StreetDeps,
+  actor: Actor,
+  admin: boolean,
+  day: LocalDate,
+  choices: Pick<CompanyChoices, 'neighbourLetters' | 'parkingSigns'>,
+): Promise<Pick<StreetReminders, 'letters' | 'parking'>> {
   const letterOn = choices.neighbourLetters && admin;
-  const none = ok({ today: day, letters: [], parking: [] });
+  const none = { letters: [], parking: [] };
   if ((!letterOn && !choices.parkingSigns) || deps.street.files === null) return none;
   const permits = await deps.permits.list(
     admin ? 'active' : await deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor'),
@@ -252,8 +276,7 @@ export async function streetReminders(
     deps,
     permits.filter(({ id }) => letters.some(({ permitId }) => permitId === id)),
   );
-  return ok({
-    today: day,
+  return {
     letters: letters.flatMap((letter) => {
       const permit = permitOf.get(letter.permitId);
       const place = placeOf.get(letter.worksiteId);
@@ -305,7 +328,7 @@ export async function streetReminders(
         },
       ];
     }),
-  });
+  };
 }
 
 /** Removes both kinds of a site, also without the key or while the choices are off. */

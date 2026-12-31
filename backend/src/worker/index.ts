@@ -255,6 +255,7 @@ import {
   d1PumpingStores,
   d1ReadyPower,
   d1SignStores,
+  d1OpenPower,
   d1SitePowerStore,
   d1StreetStores,
 } from './adapters/d1-site-log-store';
@@ -3496,6 +3497,7 @@ const streetDeps = async (c: Context): Promise<streetRecords.StreetDeps> => ({
   street: d1StreetStores(c.env.DB, await recordSealer(c.env)),
   permits: new D1SitePermitStore(c.env.DB),
   planning: c.sites.planning,
+  power: d1OpenPower(c.env.DB),
 });
 const powerLog = (c: Context): siteLogs.SiteLog<SitePowerCard> =>
   sitePower.sitePowerLog(d1SitePowerStore(c.env.DB));

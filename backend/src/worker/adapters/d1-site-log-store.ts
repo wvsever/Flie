@@ -19,7 +19,7 @@ import type {
   SweptLogs,
 } from '../../application/site-logs';
 import type { ReadyPowerReader } from '../../application/ready-check';
-import type { StreetStores } from '../../application/street-records';
+import type { OpenPowerReader, StreetStores } from '../../application/street-records';
 import type { PhotoType } from '../../domain/photos';
 import {
   LOG_RECORDS_PER_SITE,
@@ -29,7 +29,7 @@ import {
   type SignContact,
   type SignRound,
 } from '../../domain/site-logs';
-import type { ReadyPower, SitePowerCard } from '../../domain/site-power';
+import type { OpenPower, ReadyPower, SitePowerCard } from '../../domain/site-power';
 import type { NeighbourLetter, ParkingSigns } from '../../domain/street-records';
 import { D1Records, isDuplicate, type RecordTable, type Row } from './d1-records';
 
@@ -508,6 +508,30 @@ export const d1ReadyPower = (db: D1Database): ReadyPowerReader => ({
       )
       .bind(JSON.stringify(worksiteIds), date)
       .all<ReadyPower>();
+    return rows.results;
+  },
+});
+
+/**
+ * Cards on active Belgian sites with a late connection to claim for (Flanders, thirty days) or a
+ * yearly check within thirty days or past (BC112). A day too wide at most: the browser counts.
+ */
+export const d1OpenPower = (db: D1Database): OpenPowerReader => ({
+  async open(today) {
+    const rows = await db
+      .prepare(
+        `SELECT c.id, c.worksite_id AS worksiteId, w.label AS siteLabel, w.region, c.kind,
+           c.promised_on AS promisedOn, c.connected_on AS connectedOn, c.claimed_on AS claimedOn,
+           c.checked_on AS checkedOn, c.ended_on AS endedOn
+         FROM site_power_cards c JOIN worksites w ON w.id = c.worksite_id
+         WHERE w.state = 'active' AND w.country = 'BE'
+           AND ((w.region = 'flanders' AND c.claimed_on IS NULL AND c.connected_on > c.promised_on
+                 AND c.connected_on >= date(?1, '-30 days'))
+             OR (c.ended_on IS NULL AND c.checked_on <= date(?1, '-1 year', '+31 days')))
+         ORDER BY coalesce(c.checked_on, c.connected_on), c.id LIMIT 200`,
+      )
+      .bind(today)
+      .all<OpenPower>();
     return rows.results;
   },
 });

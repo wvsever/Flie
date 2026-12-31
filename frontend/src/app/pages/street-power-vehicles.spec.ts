@@ -393,12 +393,28 @@ describe('StreetReminder', () => {
           validUntil: START,
         },
       ],
+      power: [
+        {
+          id: 'c1',
+          worksiteId: 's2',
+          siteLabel: 'Yard (demo)',
+          region: 'flanders',
+          kind: null,
+          promisedOn: shiftDays(TODAY, -18),
+          connectedOn: shiftDays(TODAY, -10),
+          claimedOn: null,
+          checkedOn: null,
+          endedOn: null,
+        },
+      ],
     });
     const lines = [...root.querySelectorAll('li')].map(({ textContent }) => textContent.trim());
-    expect(lines).toHaveLength(2);
-    expect(lines[0]).toContain('Quay (demo): the neighbours were told');
-    expect(lines[1]).toContain('put up the no-parking signs by');
-    expect(root.querySelector('a')?.getAttribute('href')).toBe('/sites/s1/street');
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toContain('Yard (demo): the power was connected 8 days late. Claim');
+    expect(lines[1]).toContain('Quay (demo): the neighbours were told');
+    expect(lines[2]).toContain('put up the no-parking signs by');
+    const links = [...root.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+    expect(links).toEqual(['/sites/s2/power', '/sites/s1/street', '/sites/s1/street']);
   });
 });
 
