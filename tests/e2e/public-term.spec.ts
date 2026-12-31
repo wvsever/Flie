@@ -104,6 +104,12 @@ test('the office checks a new levy, and nothing of it is stored', async ({ page 
   const before = await answer.textContent();
   await page.locator('#field-levy-on').fill('2027-03-06');
   await expect(answer).not.toHaveText(before ?? '');
+  await page.getByRole('button', { name: 'Add another item' }).click();
+  await expect(page.locator('#field-item-2')).toBeFocused();
+  await page.locator('#field-old-cost-2').fill('1');
+  await page.locator('#field-new-cost-2').fill('2');
+  await page.locator('#field-quantity-2').fill('30');
+  await expect(answer).toContainText('Together, 2 items: €280.00 extra.');
   expect(await fits(page)).toBe(true);
   await expectNoAxeViolations(page);
   await page.reload();

@@ -13959,7 +13959,12 @@ export const pagesNl: PageMessages = {
   'publicLevy.inFormulaHint': 'Rechtstreeks, of via een index.',
   'publicLevy.mainlyPrice': 'Woog prijs of kost minstens de helft mee in de gunning?',
   'publicLevy.answer': 'De eerste voorwaarde',
-  'publicLevy.waiting': 'Vul de oude en nieuwe kost en de hoeveelheid in.',
+  'publicLevy.itemNumber': 'Post {number}',
+  'publicLevy.addItem': 'Nog een post toevoegen',
+  'publicLevy.addItemHint': 'Extra kosten van dezelfde gebeurtenis op deze opdracht tellen samen.',
+  'publicLevy.removeItem': 'Post {number} verwijderen',
+  'publicLevy.total': 'Samen, {count} posten: {extra} extra.',
+  'publicLevy.waiting': 'Vul de oude en nieuwe kost en de hoeveelheid van elke post in.',
   'publicLevy.sum': 'Van {before} naar {after} per eenheid, voor {quantity}: {extra} extra.',
   'publicLevy.levy.days':
     'Vul de dag in waarop de heffing veranderde en de laatste dag voor offertes.',

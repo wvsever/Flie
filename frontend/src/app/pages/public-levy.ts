@@ -12,6 +12,7 @@ import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
+import { afterPaint } from '../shared/focus';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { parseAmountCents } from '../shared/quotations';
@@ -26,16 +27,31 @@ import { tenderFor, type ListedTender } from './tender-rules';
 
 const EMPTY = {
   kind: 'levy',
-  item: '',
-  oldCost: '',
-  newCost: '',
-  quantity: '',
   levyOn: '',
   tendersOn: '',
   inFormula: '',
   mainlyPrice: '',
 };
 type Draft = Readonly<Record<keyof typeof EMPTY, string>>;
+
+/** One good or levy as typed; `key` keeps its fields apart, the first one's is empty. */
+interface Item {
+  readonly key: string;
+  readonly item: string;
+  readonly oldCost: string;
+  readonly newCost: string;
+  readonly quantity: string;
+}
+const blankItem = (key: string): Item => ({
+  key,
+  item: '',
+  oldCost: '',
+  newCost: '',
+  quantity: '',
+});
+const isBlank = ({ item, oldCost, newCost, quantity }: Item): boolean =>
+  [item, oldCost, newCost, quantity].every((text) => text.trim() === '');
+const MAX_ITEMS = 10;
 
 /**
  * A changed levy or a cost that jumped on a public works contract (BC118, ADR 0223), for
@@ -69,35 +85,55 @@ type Draft = Readonly<Record<keyof typeof EMPTY, string>>;
             [value]="draft().kind"
             (valueChange)="set('kind', $event)"
           />
-          <flie-form-field
-            name="item"
-            [label]="i18n.t('publicLevy.item')"
-            [hint]="i18n.t('publicLevy.itemHint')"
-            [max]="100"
-            [value]="draft().item"
-            (valueChange)="set('item', $event)"
-          />
-          <flie-form-field
-            name="old-cost"
-            mode="decimal"
-            [label]="i18n.t('publicLevy.oldCost')"
-            [value]="draft().oldCost"
-            (valueChange)="set('oldCost', $event)"
-          />
-          <flie-form-field
-            name="new-cost"
-            mode="decimal"
-            [label]="i18n.t('publicLevy.newCost')"
-            [value]="draft().newCost"
-            (valueChange)="set('newCost', $event)"
-          />
-          <flie-form-field
-            name="quantity"
-            mode="decimal"
-            [label]="i18n.t('publicLevy.quantity')"
-            [value]="draft().quantity"
-            (valueChange)="set('quantity', $event)"
-          />
+          @for (item of items(); track item.key; let index = $index) {
+            <fieldset [attr.data-item]="item.key">
+              <legend>{{ i18n.t('publicLevy.itemNumber', { number: index + 1 }) }}</legend>
+              <flie-form-field
+                [name]="'item' + item.key"
+                [label]="i18n.t('publicLevy.item')"
+                [hint]="i18n.t('publicLevy.itemHint')"
+                [max]="100"
+                [value]="item.item"
+                (valueChange)="change(item.key, { item: $event })"
+              />
+              <flie-form-field
+                [name]="'old-cost' + item.key"
+                mode="decimal"
+                [label]="i18n.t('publicLevy.oldCost')"
+                [value]="item.oldCost"
+                (valueChange)="change(item.key, { oldCost: $event })"
+              />
+              <flie-form-field
+                [name]="'new-cost' + item.key"
+                mode="decimal"
+                [label]="i18n.t('publicLevy.newCost')"
+                [value]="item.newCost"
+                (valueChange)="change(item.key, { newCost: $event })"
+              />
+              <flie-form-field
+                [name]="'quantity' + item.key"
+                mode="decimal"
+                [label]="i18n.t('publicLevy.quantity')"
+                [value]="item.quantity"
+                (valueChange)="change(item.key, { quantity: $event })"
+              />
+              @if (items().length > 1) {
+                <button type="button" class="btn btn-secondary" (click)="remove(item.key)">
+                  {{ i18n.t('publicLevy.removeItem', { number: index + 1 }) }}
+                </button>
+              }
+            </fieldset>
+          }
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="levy-add"
+            [disabled]="items().length >= maxItems"
+            (click)="add()"
+          >
+            {{ i18n.t('publicLevy.addItem') }}
+          </button>
+          <p class="small muted">{{ i18n.t('publicLevy.addItemHint') }}</p>
           @if (draft().kind === 'levy') {
             <flie-form-field
               name="levy-on"
@@ -165,6 +201,9 @@ export class PublicLevyPage implements OnInit {
   protected readonly contract = signal<PublicContract | null>(null);
   protected readonly facts = signal<PublicTermFacts | null>(null);
   protected readonly draft = signal<Draft>(EMPTY);
+  protected readonly items = signal<readonly Item[]>([blankItem('')]);
+  protected readonly maxItems = MAX_ITEMS;
+  private added = 1;
 
   protected readonly kinds = computed((): FieldOption[] => [
     { value: 'levy', label: this.i18n.t('publicLevy.kind.levy') },
@@ -176,14 +215,15 @@ export class PublicLevyPage implements OnInit {
     { value: 'yes', label: this.i18n.t('publicAdvance.yes') },
   ]);
 
-  /** The sheet to print; null until the costs and the quantity can be read. */
+  /** The sheet to print; null until every item's costs and quantity can be read. */
   protected readonly paper = computed((): readonly string[] | null => {
     const [draft, facts, contract] = [this.draft(), this.facts(), this.contract()];
-    const [before, after] = [parseAmountCents(draft.oldCost), parseAmountCents(draft.newCost)];
-    const quantity = parseThousandths(draft.quantity);
-    if (facts === null || contract === null || before === null || after === null) return null;
-    if (quantity === null) return null;
-    const extra = extraCents(before, after, quantity);
+    if (facts === null || contract === null) return null;
+    // An added item left empty is not part of the sheet.
+    const filled = this.items().filter((item) => !isBlank(item));
+    const sums = filled.flatMap((item) => this.itemSum(item) ?? []);
+    if (sums.length === 0 || sums.length < filled.length) return null;
+    const extra = sums.reduce((total, sum) => total + sum.extra, 0);
     const lines = draft.kind === 'levy' ? this.levyLines(extra) : this.costLines(extra);
     return [
       this.i18n.t(draft.kind === 'levy' ? 'publicLevy.kind.levy' : 'publicLevy.kind.cost'),
@@ -193,15 +233,10 @@ export class PublicLevyPage implements OnInit {
           .filter((part) => part !== null)
           .join(', '),
       ].join('\n'),
-      [
-        ...(draft.item.trim() === '' ? [] : [draft.item.trim()]),
-        this.i18n.t('publicLevy.sum', {
-          before: this.euro(before),
-          after: this.euro(after),
-          quantity: draft.quantity.trim(),
-          extra: this.euro(extra),
-        }),
-      ].join('\n'),
+      ...sums.map(({ text }) => text),
+      ...(sums.length > 1
+        ? [this.i18n.t('publicLevy.total', { count: sums.length, extra: this.euro(extra) })]
+        : []),
       ...lines,
       ...documentLines(contract, this.i18n),
       this.i18n.t('publicLevy.law'),
@@ -210,6 +245,40 @@ export class PublicLevyPage implements OnInit {
 
   ngOnInit(): void {
     void this.run.do(() => Promise.resolve());
+  }
+
+  /** What one item costs more, and its line on the sheet; null while a field cannot be read. */
+  private itemSum(item: Item): { extra: number; text: string } | null {
+    const [before, after] = [parseAmountCents(item.oldCost), parseAmountCents(item.newCost)];
+    const quantity = parseThousandths(item.quantity);
+    if (before === null || after === null || quantity === null) return null;
+    const extra = extraCents(before, after, quantity);
+    const sum = this.i18n.t('publicLevy.sum', {
+      before: this.euro(before),
+      after: this.euro(after),
+      quantity: item.quantity.trim(),
+      extra: this.euro(extra),
+    });
+    const name = item.item.trim();
+    return { extra, text: name === '' ? sum : `${name}\n${sum}` };
+  }
+
+  protected change(key: string, change: Partial<Item>): void {
+    this.items.update((items) =>
+      items.map((item) => (item.key === key ? { ...item, ...change } : item)),
+    );
+  }
+
+  protected add(): void {
+    this.added += 1;
+    const key = `-${String(this.added)}`;
+    this.items.update((items) => [...items, blankItem(key)]);
+    afterPaint(() => document.getElementById(`field-item${key}`)?.focus());
+  }
+
+  protected remove(key: string): void {
+    this.items.update((items) => items.filter((item) => item.key !== key));
+    afterPaint(() => document.getElementById('levy-add')?.focus());
   }
 
   private euro(cents: number): string {
