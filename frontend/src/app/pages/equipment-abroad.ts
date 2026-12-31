@@ -10,14 +10,18 @@ import {
   movedOn,
   nearLimit,
   nextNumber,
+  partsBack,
   OTHER_EU_COUNTRIES,
   rest,
+  storedParts,
   toolsAbroad,
+  total,
   type AbroadLine,
+  type PartBack,
   type ToolAbroad,
 } from './equipment-abroad-rules';
 import type { Tool } from './office-rules';
-import { RegisterForm, type FormField } from './register-form';
+import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
 
 /**
@@ -83,6 +87,25 @@ import { RegisterPage } from './register-page';
           <h2 id="abroad-form">
             {{ i18n.t(editing() === null ? 'abroadTools.add' : 'abroadTools.changing') }}
           </h2>
+          @if (earlier().length > 0) {
+            <p>{{ i18n.t('abroadTools.earlier') }}</p>
+            <ul class="rows">
+              @for (part of earlier(); track $index) {
+                <li class="row" data-earlier>
+                  <span class="row-main">{{ partText(part) }}</span>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="i18n.t('office.removeOne', { name: partText(part) })"
+                    (click)="dropPart(part)"
+                  >
+                    {{ i18n.t('office.remove') }}
+                  </button>
+                </li>
+              }
+            </ul>
+          }
           <flie-register-form
             prefix="abroad"
             [fields]="fields()"
@@ -172,6 +195,8 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
   protected readonly abroad = computed(() =>
     toolsAbroad(this.tools(), this.sites(), this.records()),
   );
+  /** The parts that came back before the return in the form. */
+  protected readonly earlier = signal<readonly PartBack[]>([]);
   private readonly names = computed(
     () => new Intl.DisplayNames([this.i18n.locale()], { type: 'region' }),
   );
@@ -281,11 +306,13 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
   }
   protected override reset(): void {
     super.reset();
+    this.earlier.set([]);
     this.value.set({ number: nextNumber(this.records()), quantity: 1, leftOn: this.today() });
   }
   protected start({ tool, site }: ToolAbroad): void {
     this.message.set(null);
     this.editing.set(null);
+    this.earlier.set([]);
     this.value.set({
       number: nextNumber(this.records()),
       toolId: tool.id,
@@ -300,13 +327,35 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
     });
     this.focusForm();
   }
-  /** Opens the line with everything back, on the day the tool was placed elsewhere. */
+  /** The form holds the last part; the ones before stand above it. */
+  protected override values(line: AbroadLine): FieldValues {
+    const parts = partsBack(line);
+    const last = parts.at(-1);
+    this.earlier.set(parts.slice(0, -1));
+    return { ...super.values(line), returnedQuantity: last?.count ?? line.returnedQuantity };
+  }
+  protected override save(fields: FieldValues): Promise<void> {
+    const earlier = this.earlier();
+    if (earlier.length === 0) return super.save({ ...fields, earlierReturns: null });
+    const { returnedOn, returnedQuantity, quantity } = fields;
+    const count = (returnedQuantity ?? Number(quantity) - total(earlier)) as number;
+    const last = typeof returnedOn === 'string' ? [{ on: returnedOn, count }] : [];
+    return super.save({ ...fields, ...storedParts([...earlier, ...last]) });
+  }
+  protected dropPart(part: PartBack): void {
+    this.earlier.update((parts) => parts.filter((one) => one !== part));
+    this.focusForm();
+  }
+  protected partText({ on, count }: PartBack): string {
+    return this.i18n.t('abroadTools.cameBack', { count, day: this.date(on) });
+  }
+  /** Opens the line with the rest back, on the day the tool was placed elsewhere. */
   protected back(line: AbroadLine): void {
-    this.edit({
-      ...line,
-      returnedOn: movedOn(line, this.tools(), this.today()) ?? this.today(),
-      returnedQuantity: line.quantity,
-    });
+    const parts = partsBack(line);
+    const day = movedOn(line, this.tools(), this.today()) ?? this.today();
+    const on = [day, ...parts.map((part) => part.on)].sort().at(-1) ?? day;
+    const count = line.quantity - total(parts);
+    this.edit({ ...line, ...storedParts([...parts, { on, count }]) });
   }
 
   protected country(code: string): string {
@@ -343,10 +392,9 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
     const back =
       line.returnedOn === null
         ? this.i18n.t(line.notReturned === null ? 'abroadTools.stillThere' : 'abroadTools.stays')
-        : this.i18n.t('abroadTools.cameBack', {
-            count: line.returnedQuantity ?? line.quantity,
-            day: this.date(line.returnedOn),
-          });
+        : partsBack(line)
+            .map((part) => this.partText(part))
+            .join(' · ');
     return line.notReturned === null ? back : `${back} · ${line.notReturned}`;
   }
   protected download(): void {

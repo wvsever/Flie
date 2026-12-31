@@ -16508,6 +16508,7 @@ export const pagesEn = {
   'abroadTools.notReturnedHint':
     'Only when it stays away: this closes the line. For example sold, lost or stolen. Tell your accountant: this can cost VAT.',
   'abroadTools.back': 'It came back',
+  'abroadTools.earlier': 'Already back before the return below:',
   'abroadTools.stillThere': 'Still there',
   'abroadTools.stays': 'Does not come back',
   'abroadTools.cameBack': '{count} came back on {day}',
@@ -16576,7 +16577,7 @@ export const pagesEn = {
     'Also download the vehicle before you lend, let or sell it to another company, and when an inspector asks. An old tachograph with paper discs has nothing to download. For an agency driver, agree with the agency who downloads the card.',
   'abroadTools.northernIreland': 'Northern Ireland',
   'abroadTools.returnedQuantityHint':
-    'Fewer than left? The line stays open. When the rest follows on another day, give it a line of its own.',
+    'On that day. Fewer than are out? The line stays open. When more follows, press “It came back” again.',
   'abroadTools.rest': '{count} still there. If it does not come back, say why.',
   'abroadTools.invoices': 'Invoices about it',
   'abroadTools.invoicesHint':

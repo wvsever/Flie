@@ -64,6 +64,30 @@ const ordered = (
   return null;
 };
 
+/**
+ * Own equipment abroad that came back in parts (BC122): `earlierReturns` holds the parts before the
+ * last, as '2027-02-10: 2; 2027-02-20: 1'. The days run on from the day it left to the last return,
+ * and at least one came back that last day, because the line's quantity counts all parts.
+ */
+function earlierReturns(fields: RegisterFields): Problem | null {
+  const { earlierReturns: text, returnedOn } = fields;
+  if (typeof text !== 'string') return null;
+  if (typeof returnedOn !== 'string') return ['returnedOn', 'required'];
+  let before = String(fields['leftOn']);
+  let count = 0;
+  for (const part of text.split('; ')) {
+    const [, day = '', quantity = ''] = /^(\d{4}-\d\d-\d\d): ([1-9]\d{0,3})$/.exec(part) ?? [];
+    if (!isLocalDate(day)) return ['earlierReturns', 'date'];
+    if (day < before) return ['earlierReturns', 'order'];
+    before = day;
+    count += Number(quantity);
+  }
+  if (returnedOn < before) return ['returnedOn', 'order'];
+  return count < Number(fields['returnedQuantity'] ?? fields['quantity'])
+    ? null
+    : ['returnedQuantity', 'order'];
+}
+
 /** The yearly lines Flie lists itself (BC67); the page explains each. */
 export const OFFICE_LINES = [
   'replacement-days',
@@ -381,6 +405,7 @@ export const REGISTERS = {
       document: { column: 'document', type: 'text', max: 60 },
       returnedOn: { column: 'returned_on', type: 'day', past: true },
       returnedQuantity: { column: 'returned_quantity', type: 'number', min: 0, max: 9999 },
+      earlierReturns: { column: 'earlier_returns', type: 'text', max: 400 },
       notReturned: { column: 'not_returned', type: 'text', max: 160 },
       invoices: { column: 'invoices', type: 'text', max: 160 },
     },
@@ -394,7 +419,7 @@ export const REGISTERS = {
         if (back > left) return ['returnedQuantity', 'order'];
         if (back > 0 && fields['returnedOn'] === null) return ['returnedOn', 'required'];
       }
-      return ordered(fields, [['leftOn', 'returnedOn']]);
+      return ordered(fields, [['leftOn', 'returnedOn']]) ?? earlierReturns(fields);
     },
   },
   vehicleCosts: {

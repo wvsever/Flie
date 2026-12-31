@@ -33,9 +33,48 @@ export interface AbroadLine {
   readonly valueCents: number | null;
   readonly document: string | null;
   readonly returnedOn: string | null;
+  /** All that came back so far, up to and on `returnedOn`. */
   readonly returnedQuantity: number | null;
+  /** The parts before the last, as '2027-02-10: 2; 2027-02-20: 1'; absent from an older server. */
+  readonly earlierReturns?: string | null;
   readonly notReturned: string | null;
   readonly invoices: string | null;
+}
+
+export interface PartBack {
+  readonly on: string;
+  readonly count: number;
+}
+export const readParts = (text: string | null | undefined): PartBack[] =>
+  (text ?? '')
+    .split('; ')
+    .filter(Boolean)
+    .map((part) => ({ on: part.slice(0, 10), count: Number(part.slice(12)) }));
+export const total = (parts: readonly PartBack[]): number =>
+  parts.reduce((sum, { count }) => sum + count, 0);
+
+/** Every part that came back, oldest first. */
+export function partsBack(line: AbroadLine): PartBack[] {
+  const { returnedOn, quantity } = line;
+  if (returnedOn === null) return [];
+  const earlier = readParts(line.earlierReturns);
+  const count = (line.returnedQuantity ?? quantity) - total(earlier);
+  return [...earlier, { on: returnedOn, count: Math.max(0, count) }];
+}
+
+/** The fields of a line for these parts: the last day, all that came back, and the parts before. */
+export function storedParts(
+  parts: readonly PartBack[],
+): Pick<AbroadLine, 'returnedOn' | 'returnedQuantity' | 'earlierReturns'> {
+  const real = parts.filter(({ count }) => count > 0).sort((a, b) => a.on.localeCompare(b.on));
+  const last = real.at(-1);
+  if (last === undefined) return { returnedOn: null, returnedQuantity: null, earlierReturns: null };
+  const before = real.slice(0, -1).map(({ on, count }) => `${on}: ${count}`);
+  return {
+    returnedOn: last.on,
+    returnedQuantity: total(real),
+    earlierReturns: before.length === 0 ? null : before.join('; '),
+  };
 }
 
 /** Nothing is out any more: all came back, or a reason says why the rest did not. */
@@ -109,6 +148,7 @@ const HEADER = [
   'returned_quantity',
   'not_returned',
   'invoices',
+  'earlier_returns',
 ];
 export function abroadCsv(lines: readonly AbroadLine[]): string {
   const rows = [...lines]
@@ -129,6 +169,7 @@ export function abroadCsv(lines: readonly AbroadLine[]): string {
       line.returnedQuantity ?? '',
       line.notReturned ?? '',
       line.invoices ?? '',
+      line.earlierReturns ?? '',
     ]);
   return [HEADER, ...rows].map((row) => `${row.map(csvField).join(',')}\r\n`).join('');
 }

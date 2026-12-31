@@ -6,7 +6,9 @@ import {
   movedOn,
   nearLimit,
   nextNumber,
+  partsBack,
   rest,
+  storedParts,
   toolsAbroad,
   type AbroadLine,
 } from './equipment-abroad-rules';
@@ -90,6 +92,32 @@ describe('equipment abroad', () => {
     expect(rest(line(some))).toBe(1);
     expect(rest(line())).toBeNull();
     expect(closed(line({ ...some, notReturned: 'Stolen (demo)' }))).toBe(true);
+  });
+
+  it('takes the parts that came back apart and puts them together again', () => {
+    const parts = [
+      { on: '2027-02-10', count: 2 },
+      { on: '2027-02-20', count: 1 },
+      { on: '2027-02-26', count: 4 },
+    ];
+    const stored = {
+      returnedOn: '2027-02-26',
+      returnedQuantity: 7,
+      earlierReturns: '2027-02-10: 2; 2027-02-20: 1',
+    };
+    expect(storedParts([...parts].reverse())).toEqual(stored);
+    expect(partsBack(line({ quantity: 8, ...stored }))).toEqual(parts);
+    expect(rest(line({ quantity: 8, ...stored }))).toBe(1);
+    expect(partsBack(line())).toEqual([]);
+    // One return, its number left out: everything.
+    expect(partsBack(line({ quantity: 3, returnedOn: '2027-02-10' }))).toEqual([
+      { on: '2027-02-10', count: 3 },
+    ]);
+    expect(storedParts([{ on: '2027-02-10', count: 0 }])).toEqual({
+      returnedOn: null,
+      returnedQuantity: null,
+      earlierReturns: null,
+    });
   });
 
   it('sees that a tool was placed somewhere else', () => {

@@ -28296,7 +28296,19 @@ components:
         valueCents: { type: [integer, 'null'], minimum: 0 }
         document: { type: [string, 'null'], maxLength: 60 }
         returnedOn: { type: [string, 'null'], format: date }
-        returnedQuantity: { type: [integer, 'null'], minimum: 0, maximum: 9999 }
+        returnedQuantity:
+          {
+            type: [integer, 'null'],
+            minimum: 0,
+            maximum: 9999,
+            description: 'All that came back so far, up to and on returnedOn.',
+          }
+        earlierReturns:
+          {
+            type: [string, 'null'],
+            maxLength: 400,
+            description: "The parts that came back before returnedOn, oldest first, as '2027-02-10: 2; 2027-02-20: 1'.",
+          }
         notReturned:
           {
             type: [string, 'null'],
@@ -28320,7 +28332,7 @@ components:
         number: { type: integer }
         name: { type: string }
         identifier: { type: [string, 'null'] }
-        quantity: { type: integer }
+        quantity: { type: integer, description: After a part came back, how many are still there. }
         leftOn: { type: string, format: date }
         returnedOn: { type: [string, 'null'], format: date }
     DriverCardFields:
