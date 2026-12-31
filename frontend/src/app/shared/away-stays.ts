@@ -48,6 +48,22 @@ export function workedIn(stay: AwayStay, read: WorkedDays): Worked {
   };
 }
 
+/**
+ * The days between the first and the last one on which daily travel is recorded too. Somebody who
+ * travels out on the first day and home on the last one has kilometres on both, so those are left out.
+ */
+export function travelWhileAway(
+  stay: AwayStay,
+  travel: readonly { readonly workerId: string; readonly date: string }[],
+): string[] {
+  const dates = travel
+    .filter(
+      ({ workerId, date }) => workerId === stay.workerId && date > stay.from && date < stay.to,
+    )
+    .map(({ date }) => date);
+  return [...new Set(dates)].sort();
+}
+
 const HEADER = [
   'workerId',
   'worker',

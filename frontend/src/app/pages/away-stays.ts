@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import {
   stayCsv,
   staysIn,
+  travelWhileAway,
   workedIn,
   type AwayStay,
   type StayForm,
@@ -10,6 +11,7 @@ import {
 } from '../shared/away-stays';
 import { downloadText } from '../shared/download';
 import type { WorkedDays } from '../shared/meal-days';
+import type { TravelDay } from '../shared/travel-days';
 import { SelectField, TextField, type SelectOption } from '../shared/text-field';
 import { RegisterActions, RegisterHead, RegisterPage, type Stored } from './people-register-page';
 
@@ -27,8 +29,8 @@ const FORMS: readonly StayForm[] = ['provided', 'paid'];
 /**
  * Work away from home (BC35, ADR 0214), for administrators, once the company switched it on: the
  * days on which a worker could not go home, and whether the company gave board and lodging or pays
- * the amount. Stored encrypted. Beside each line stands how many of its days have approved time; the
- * month downloads as a file for the payroll office.
+ * the amount. Stored encrypted. Beside each line stands how many of its days have approved time, and
+ * the days in between that also have daily travel, which could then be paid twice; the month downloads as a file for the payroll office.
  */
 @Component({
   selector: 'flie-away-stays',
@@ -154,6 +156,12 @@ const FORMS: readonly StayForm[] = ['provided', 'paid'];
                       }}</span>
                     }
                   }
+                  @if (row.travel !== '') {
+                    <span class="notice small" data-travel>
+                      {{ i18n.t('awayStays.travel', { days: row.travel }) }}
+                      <a routerLink="/payroll/travel-days">{{ i18n.t('travelDays.title') }}</a>
+                    </span>
+                  }
                 </div>
                 <flie-register-actions
                   [what]="row.name + ', ' + row.period"
@@ -191,6 +199,8 @@ export class AwayStays extends RegisterPage<AwayStay> implements OnInit {
   protected readonly month = signal('');
   /** The month's days with time; null until read, and when it could not be read. */
   private readonly worked = signal<WorkedDays | null>(null);
+  /** The month's daily travel; empty until read, and when it could not be read. */
+  private readonly travel = signal<readonly TravelDay[]>([]);
 
   /** Also people who left: the last month is often done after somebody's last day. */
   protected readonly people = computed((): SelectOption[] => [
@@ -218,6 +228,9 @@ export class AwayStays extends RegisterPage<AwayStay> implements OnInit {
       lodging: this.i18n.t(`awayStays.lodging.${stay.lodging}`),
       meals: this.i18n.t(`awayStays.meals.${stay.meals}`),
       worked: read === null ? null : (workedIn(stay, read) satisfies Worked),
+      travel: travelWhileAway(stay, this.travel())
+        .map((day) => this.date(day))
+        .join(', '),
     }));
   });
 
@@ -243,14 +256,29 @@ export class AwayStays extends RegisterPage<AwayStay> implements OnInit {
 
   protected override async read(): Promise<void> {
     await super.read();
-    if (this.enabled() === true) void this.readWorked(this.month());
+    if (this.enabled() === true) this.compare(this.month());
   }
 
   protected show(month: string): void {
     if (!/^\d{4}-\d{2}$/.test(month) || month === this.month()) return;
     this.month.set(month);
     this.worked.set(null);
+    this.travel.set([]);
+    this.compare(month);
+  }
+
+  private compare(month: string): void {
     void this.readWorked(month);
+    void this.readTravel(month);
+  }
+
+  private async readTravel(month: string): Promise<void> {
+    await this.api
+      .get<{ days: TravelDay[] }>(`/payroll/travel-days?month=${month}`)
+      .then(({ days }) => {
+        if (this.month() === month) this.travel.set(days);
+      })
+      .catch(() => undefined);
   }
 
   /** An answer for a month that is no longer chosen is dropped. */

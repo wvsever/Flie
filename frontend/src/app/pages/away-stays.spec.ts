@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { travelWhileAway, type AwayStay } from '../shared/away-stays';
 import { localToday } from '../shared/today';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
@@ -46,7 +47,22 @@ describe('AwayStays', () => {
     http.expectOne({ method: 'GET', url: '/api/v1/away-stays' }).flush({ enabled, records });
     await settle(fixture);
   }
-  async function worked(days: string[], of = month, employer = 'own'): Promise<void> {
+  async function worked(
+    days: string[],
+    of = month,
+    employer = 'own',
+    travel: string[] = [],
+  ): Promise<void> {
+    http.expectOne(`/api/v1/payroll/travel-days?month=${of}`).flush({
+      month: of,
+      days: travel.map((date, index) => ({
+        id: String(index),
+        workerId: ANN,
+        date,
+        role: 'own',
+        kilometres: 40,
+      })),
+    });
     http.expectOne(`/api/v1/payroll/worked-days?month=${of}`).flush({
       month: of,
       days: days.map((date) => ({ workerId: ANN, date, minutes: 480, waiting: false })),
@@ -110,14 +126,42 @@ describe('AwayStays', () => {
     expect(root.querySelector('[data-other]')).not.toBeNull();
   });
 
+  it('names daily travel on the days between the first and the last one only', async () => {
+    await open([{ ...line, from: '2026-02-02', to: '2026-02-05', days: 4 }]);
+    await worked([]);
+    const field = must(root.querySelector<HTMLInputElement>('#stay-month'));
+    field.value = '2026-02';
+    field.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    await worked([], '2026-02', 'own', ['2026-02-02', '2026-02-05']);
+    expect(root.querySelector('[data-stay]')).not.toBeNull();
+    expect(root.querySelector('[data-travel]')).toBeNull();
+    const stay = { ...line, from: '2026-02-02', to: '2026-02-05' } as AwayStay;
+    const on = (date: string, workerId = ANN) => ({ workerId, date });
+    expect(
+      travelWhileAway(stay, [
+        on('2026-02-04'),
+        on('2026-02-03'),
+        on('2026-02-04'),
+        on('2026-02-03', LINE),
+        on('2026-02-02'),
+        on('2026-02-05'),
+      ]),
+    ).toEqual(['2026-02-03', '2026-02-04']);
+  });
+
   it('keeps the lines when the recorded time cannot be read', async () => {
     await open([line]);
     http
       .expectOne(`/api/v1/payroll/worked-days?month=${month}`)
       .flush(null, { status: 500, statusText: 'x' });
+    http
+      .expectOne(`/api/v1/payroll/travel-days?month=${month}`)
+      .flush(null, { status: 500, statusText: 'x' });
     await settle(fixture);
     expect(root.querySelector('[data-stay]')).not.toBeNull();
     expect(root.querySelector('[data-worked]')).toBeNull();
+    expect(root.querySelector('[data-travel]')).toBeNull();
   });
 
   it('shows another month, and says why a line was refused', async () => {

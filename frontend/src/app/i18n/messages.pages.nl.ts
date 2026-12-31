@@ -10717,6 +10717,8 @@ export const pagesNl: PageMessages = {
   'awayStays.worked': 'Dagen met goedgekeurde tijd: {approved}. Wacht op goedkeuring: {waiting}.',
   'awayStays.otherEmployer':
     'Op minstens één van deze dagen stond deze werknemer niet als je eigen werknemer genoteerd. Kijk na wie betaalt.',
+  'awayStays.travel':
+    'Ook genoteerd als dagelijkse verplaatsing: {days}. Kijk na dat het niet om ritten van en naar huis gaat, zodat die niet boven op de huisvesting betaald worden.',
   'awayStays.empty': 'Niets vastgelegd voor deze maand.',
   'awayStays.download': 'Maand downloaden (CSV)',
   'awayStays.know': 'Wat de sector zegt',
