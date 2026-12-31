@@ -14106,7 +14106,12 @@ export const pagesFr: PageMessages = {
   'publicLevy.mainlyPrice':
     'Le prix ou le coût comptait-il au moins pour moitié dans l’attribution ?',
   'publicLevy.answer': 'Le premier critère',
-  'publicLevy.waiting': 'Indiquez l’ancien et le nouveau coût et la quantité.',
+  'publicLevy.itemNumber': 'Poste {number}',
+  'publicLevy.addItem': 'Ajouter un poste',
+  'publicLevy.addItemHint': 'Les coûts en plus du même événement sur ce marché comptent ensemble.',
+  'publicLevy.removeItem': 'Supprimer le poste {number}',
+  'publicLevy.total': 'Ensemble, {count} postes : {extra} en plus.',
+  'publicLevy.waiting': 'Indiquez l’ancien et le nouveau coût et la quantité de chaque poste.',
   'publicLevy.sum': 'De {before} à {after} par unité, pour {quantity} : {extra} en plus.',
   'publicLevy.levy.days':
     'Indiquez la date du changement de la taxe et le dernier jour pour les offres.',

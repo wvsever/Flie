@@ -13718,7 +13718,12 @@ export const pagesEn = {
   'publicLevy.inFormulaHint': 'Directly, or through an index.',
   'publicLevy.mainlyPrice': 'Did price or cost weigh at least half in the award?',
   'publicLevy.answer': 'The first test',
-  'publicLevy.waiting': 'Fill in the old and new cost and the quantity.',
+  'publicLevy.itemNumber': 'Item {number}',
+  'publicLevy.addItem': 'Add another item',
+  'publicLevy.addItemHint': 'Extra costs of the same event on this contract count together.',
+  'publicLevy.removeItem': 'Remove item {number}',
+  'publicLevy.total': 'Together, {count} items: {extra} extra.',
+  'publicLevy.waiting': 'Fill in the old and new cost and the quantity of each item.',
   'publicLevy.sum': 'From {before} to {after} per unit, for {quantity}: {extra} extra.',
   'publicLevy.levy.days': 'Fill in the day the levy changed and the last day for tenders.',
   'publicLevy.levy.after':
