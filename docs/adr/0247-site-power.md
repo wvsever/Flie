@@ -58,3 +58,9 @@ Accepted by the agent. While `sitePower` is on, administrators see on the Overvi
 `GET /street-reminders` gives the cards under `power`, so the Overview makes no extra request. No migration and no new choice.
 
 Evidence: [EV-6898ca11-6c97-4f31-86c6-d0e7e1cd012c](../evidence/ev-6898ca11-6c97-4f31-86c6-d0e7e1cd012c.md).
+
+## Third amendment, 31 December 2026: the weekly office e-mail
+
+Accepted by the agent. While `sitePower` and `officeMail` are on, the weekly e-mail counts what the Overview names: late connections in Flanders that can still be claimed for, and yearly checks within thirty days or past. One number, never a site. The rules stand a second time on the server (`site-power-dates.ts`), because the nightly run has no browser; a test compares the two. No migration and no new choice.
+
+Evidence: [EV-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7](../evidence/ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7.md).

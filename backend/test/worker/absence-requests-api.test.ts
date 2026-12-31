@@ -536,12 +536,12 @@ describe('days that are not holiday days', () => {
          requested_by, created_at, updated_at)
        VALUES (?, ?, 'holiday', ?, ?, 1440, 'approved', ?, '2026-01-01T08:00:00.000Z', '2026-01-01T08:00:00.000Z')`,
     )
-      .bind(past, ROBIN, `${String(year)}-01-02`, `${String(year)}-01-02`, DEMO.employee)
+      .bind(past, ROBIN, `${String(year)}-01-01`, `${String(year)}-01-01`, DEMO.employee)
       .run();
     await env.DB.prepare(
       "INSERT INTO absence_request_days (request_id, day_date, starts_at, ends_at, minutes) VALUES (?, ?, '00:00', '24:00', 1440)",
     )
-      .bind(past, `${String(year)}-01-02`)
+      .bind(past, `${String(year)}-01-01`)
       .run();
 
     const open = await json<{ requests: Request[]; holidayYear: number; holidays: Request[] }>(
@@ -555,8 +555,10 @@ describe('days that are not holiday days', () => {
     expect(open.holidays.every((r) => r.category === 'holiday' && r.state === 'approved')).toBe(
       true,
     );
-    // The past request is not in the list of open requests, only among the year's holidays.
-    expect(open.requests.map((r) => r.id)).not.toContain(past);
+    // The past request is not in the list of open requests, only among the year's holidays; on
+    // 1 January it is today's, and no day of the year is past yet.
+    if (today() > `${String(year)}-01-01`)
+      expect(open.requests.map((r) => r.id)).not.toContain(past);
     for (const cookie of [robin, sam])
       expect((await call('/api/v1/absence-requests', { cookie })).status).toBe(403);
   });

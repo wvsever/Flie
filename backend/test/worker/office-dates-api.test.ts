@@ -432,6 +432,44 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(1))).not.toContain('Drivers’ tachograph cards');
   });
 
+  it('counts late site power and its yearly check, without a site (BC112)', async () => {
+    await choose({ officeMail: true, sitePower: true });
+    await env.DB.prepare('DELETE FROM site_power_cards').run();
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id IN (?1, ?2)")
+      .bind(HARBOUR, YARD)
+      .run();
+    const card = (site: string, promised: number, connected: number, checked: number) =>
+      env.DB.prepare(
+        `INSERT INTO site_power_cards (id, worksite_id, recorded_by, promised_on, connected_on,
+           checked_on, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)`,
+      )
+        .bind(
+          crypto.randomUUID(),
+          site,
+          DEMO.admin,
+          addDays(today, -promised),
+          addDays(today, -connected),
+          addDays(today, -checked),
+          new Date().toISOString(),
+        )
+        .run();
+    // On time and checked lately; late, but the thirty days to claim are over.
+    await card(HARBOUR, 10, 10, 10);
+    await card(HARBOUR, 50, 40, 40);
+    expect(await mail(undefined)).toBe('nothing-due');
+    // Late and still to claim for, and with a check that is a year old.
+    await card(HARBOUR, 20, 10, 380);
+    await card(YARD, 400, 400, 350);
+    const text = await mail(undefined);
+    expect(text).toContain('Site power that came late, or needs its yearly check: 3');
+    expect(text).not.toMatch(/Synthetic|demo/);
+    // An archived site is left out, and nothing counts while the company does not keep the cards.
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?").bind(YARD).run();
+    expect(await mail(undefined)).toContain('yearly check: 2');
+    await choose({ sitePower: false });
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
   it('counts starters’ category dates and sites that need more toilets, without a name (BC35, BC80)', async () => {
     await choose({ officeMail: true });
     const [an = '', bo = ''] = workers;

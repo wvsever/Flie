@@ -14,7 +14,13 @@ describe('YearlyHoursPage (BC22)', () => {
   let fixture: ComponentFixture<YearlyHoursPage>;
   let http: HttpTestingController;
 
+  // Midway in a year: in its first days no whole week lies in it yet.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-06-17T09:00:00Z') });
+  });
+
   afterEach(() => {
+    vi.useRealTimers();
     for (const request of http.match('/api/v1/worker-categories'))
       request.flush({ error: 'forbidden' }, { status: 403, statusText: 'Forbidden' });
     // The counters below the list (ADR 0168) have their own spec; here they get no further.

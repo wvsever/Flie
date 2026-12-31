@@ -5,13 +5,13 @@
  * lawyer). Flie works out no total: the operator may show it could not prevent the delay.
  */
 import type { SiteRegion } from '../api/models';
-import type { LogPage, LogRecord } from './site-log-rules';
 import { addYears } from './safety-rules';
 import { shiftDays } from '../shared/today';
 
 export const POWER_KINDS = ['temporary', 'other', 'study', 'dwelling'] as const;
 export type PowerKind = (typeof POWER_KINDS)[number];
-export interface PowerCard extends LogRecord {
+/** What a card holds, apart from what every record of a site has (`site-power-models.ts`). */
+export interface PowerFacts {
   readonly kind: PowerKind | null;
   readonly reference: string | null;
   readonly askedOn: string | null;
@@ -22,9 +22,6 @@ export interface PowerCard extends LogRecord {
   readonly report: string | null;
   readonly endAskedOn: string | null;
   readonly endedOn: string | null;
-}
-export interface PowerPage extends LogPage {
-  readonly cards: readonly PowerCard[];
 }
 
 /**
@@ -51,7 +48,7 @@ export interface PowerDelay {
 }
 /** The delay in Flanders against the agreed day; null without one, or on time, or elsewhere. */
 export function powerDelay(
-  card: Pick<PowerCard, 'kind' | 'promisedOn' | 'connectedOn'>,
+  card: Pick<PowerFacts, 'kind' | 'promisedOn' | 'connectedOn'>,
   region: SiteRegion | null,
   today: string,
 ): PowerDelay | null {
@@ -69,7 +66,7 @@ export function powerDelay(
 
 /** In Flanders the last day to claim, for a connection without an agreed day to count a delay from. */
 export const claimWithoutDay = (
-  card: Pick<PowerCard, 'promisedOn' | 'connectedOn' | 'claimedOn'>,
+  card: Pick<PowerFacts, 'promisedOn' | 'connectedOn' | 'claimedOn'>,
   region: SiteRegion | null,
 ): string | null =>
   region === 'flanders' &&
@@ -81,7 +78,7 @@ export const claimWithoutDay = (
 
 /** Whether a claim can still be made for this delay. */
 export const mayClaim = (
-  card: Pick<PowerCard, 'kind' | 'promisedOn' | 'connectedOn' | 'claimedOn'>,
+  card: Pick<PowerFacts, 'kind' | 'promisedOn' | 'connectedOn' | 'claimedOn'>,
   region: SiteRegion | null,
   today: string,
 ): boolean => {
@@ -91,7 +88,7 @@ export const mayClaim = (
 
 /** In Flanders the day by which the operator pays a complete claim. */
 export const claimPaidBy = (
-  card: Pick<PowerCard, 'claimedOn'>,
+  card: Pick<PowerFacts, 'claimedOn'>,
   region: SiteRegion | null,
 ): string | null =>
   region === 'flanders' && card.claimedOn !== null ? shiftDays(card.claimedOn, PAY_DAYS) : null;
@@ -107,7 +104,7 @@ export type PowerLine =
 /** What the Overview says about one card: a claim that is lost after a day, and the yearly check. */
 export function powerLines(
   card: Pick<
-    PowerCard,
+    PowerFacts,
     'kind' | 'promisedOn' | 'connectedOn' | 'claimedOn' | 'checkedOn' | 'endedOn'
   >,
   region: SiteRegion | null,

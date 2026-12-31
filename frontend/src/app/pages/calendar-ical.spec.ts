@@ -3,12 +3,13 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Session } from '../session/session.service';
+import { localToday } from '../shared/today';
 import { settle } from '../testing/settle';
 import { CalendarPage } from './calendar';
 
 // BC12, ADR 0033 amendment of 23 December 2026: an iCalendar file, and days off of one site or
 // region. Invented names and dates.
-const YEAR = new Date().getFullYear();
+const YEAR = Number(localToday('Europe/Brussels').slice(0, 4));
 const SITE = { id: 's1', label: 'Harbour Lane 12', state: 'active', region: 'flanders' };
 const ICS = [
   'BEGIN:VCALENDAR',

@@ -198,7 +198,8 @@ describe('ClosureDaysPage', () => {
   });
 });
 
-const from = `${year - 25}-06-01`;
+// Reached on 1 January, so the extra day can be taken on every day of the year.
+const from = `${year - 25}-01-01`;
 const service = (over: object = {}) => ({
   enabled: true,
   year,
@@ -224,7 +225,7 @@ describe('LongServicePage', () => {
   it('confirms a start day, then adds the days to the leave figure once', async () => {
     await open(LongServicePage, path, service());
     expect(text('[data-what]')).toBe(
-      `25 years on 1 Jun ${year}: second leave day from that day, bonus of €500 gross by the next pay day.`,
+      `25 years on 1 Jan ${year}: second leave day from that day, bonus of €500 gross by the next pay day.`,
     );
     press('Confirm the start day of Lee Example (demo)');
     press('Save');

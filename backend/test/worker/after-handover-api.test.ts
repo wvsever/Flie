@@ -526,7 +526,7 @@ describe('complaints after handover', () => {
   });
 
   it('removes a closed file after its years, never an open one, also while switched off', async () => {
-    const year = new Date().getUTCFullYear();
+    const year = Number(today.slice(0, 4));
     await choose({ afterSales: true, afterSalesYears: 2 });
     const closed = (closedOn: string): Fields =>
       complaint({ reportedOn: `${String(year - 5)}-03-02`, state: 'done', closedOn });

@@ -35,6 +35,8 @@ import {
 import { tachographsStatement, toTachograph, type TachographRow } from './d1-tachograph-store';
 import type { DriverCard } from '../../domain/tachographs';
 import { tachographDue } from '../../domain/tachograph-dates';
+import { powerDatesDue, type DatedPower } from '../../domain/site-power-dates';
+import { openPowerStatement } from './d1-site-log-store';
 import { toTender, type TenderRow } from './d1-tender-store';
 import {
   CLAIMS_DUE,
@@ -262,6 +264,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       waiting,
       tachographs,
       cards,
+      power,
       ...dated
     ] = await this.db.batch([
       this.select(week),
@@ -285,6 +288,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       ...publicTermStatements(this.db),
       tachographsStatement(this.db),
       this.cards.listStatement(),
+      openPowerStatement(this.db, today),
       ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
     const after = handed?.results[0] as
@@ -313,6 +317,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
         tachographs: ((tachographs?.results ?? []) as TachographRow[]).filter((row) =>
           tachographDue(toTachograph(row), today),
         ).length,
+        sitePower: ((power?.results ?? []) as DatedPower[]).reduce(
+          (sum, card) => sum + powerDatesDue(card, today),
+          0,
+        ),
         guarantees: after?.guarantees ?? 0,
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,
