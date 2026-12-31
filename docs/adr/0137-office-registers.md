@@ -120,3 +120,7 @@ Accepted by the agent. One more count while `leaveBalance` is on: building holid
 ## Amendment, 30 December 2026: the prevention service's visit
 
 Accepted by the agent. One more count, 0 or 1: the external prevention service has to visit within 60 days, or no visit is recorded in time ([ADR 0234](0234-prevention-service-bill.md), BC107). Evidence: [EV-d7182cb6-d931-4d66-a21d-ec8d99478ba6](../evidence/ev-d7182cb6-d931-4d66-a21d-ec8d99478ba6.md).
+
+## Amendment, 31 December 2026: long service
+
+Accepted by the agent. One more count while `longService` is on: workers who reach 15, 25, 30 or 35 years of service within 30 days ([ADR 0241](0241-long-service.md), BC126). Never a name. Evidence: [EV-4783ef37-26b5-4b50-88d7-6f67f9724927](../evidence/ev-4783ef37-26b5-4b50-88d7-6f67f9724927.md).

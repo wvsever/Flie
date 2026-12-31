@@ -126,6 +126,8 @@ export interface OfficeCounts {
   readonly closures: number;
   /** 1 when the external prevention service has to visit soon, or should have (BC107). */
   readonly serviceVisit: number;
+  /** People who reach 15, 25, 30 or 35 years of service within 30 days (BC126). */
+  readonly longService: number;
 }
 
 const KINDS = [
@@ -190,6 +192,7 @@ const KINDS = [
   'temporaryContracts',
   'closures',
   'serviceVisit',
+  'longService',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -254,6 +257,7 @@ export const NOTHING_DUE: OfficeCounts = {
   temporaryContracts: 0,
   closures: 0,
   serviceVisit: 0,
+  longService: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -390,6 +394,7 @@ const WORDS: Readonly<
       temporaryContracts: 'Temporary contracts to sign, or that end soon',
       closures: 'Building holidays to check: who has too few holiday days',
       serviceVisit: 'Visit of the external prevention service due soon, or not recorded in time',
+      longService: 'Workers who reach 15, 25, 30 or 35 years of service soon',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -464,6 +469,7 @@ const WORDS: Readonly<
       closures: 'Bouwverlof om na te kijken: wie heeft te weinig verlofdagen',
       serviceVisit:
         'Bezoek van de externe preventiedienst dat binnenkort moet gebeuren, of niet op tijd genoteerd is',
+      longService: 'Werknemers die binnenkort 15, 25, 30 of 35 jaar in dienst zijn',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -537,6 +543,7 @@ const WORDS: Readonly<
       temporaryContracts: 'Contrats temporaires à signer, ou qui se terminent bientôt',
       closures: 'Congés du bâtiment à vérifier : qui a trop peu de jours de congé',
       serviceVisit: 'Visite du service externe de prévention à faire bientôt, ou pas notée à temps',
+      longService: 'Travailleurs qui atteignent bientôt 15, 25, 30 ou 35 ans de service',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

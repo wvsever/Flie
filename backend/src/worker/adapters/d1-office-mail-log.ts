@@ -19,6 +19,8 @@ import { addDays } from '../../domain/timesheets';
 import { PERMIT_SCOPE } from './d1-work-permits';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-appliance-store';
+import type { ServiceFacts } from '../../application/long-service';
+import { D1LongServiceStore, ownEngagements } from './d1-long-service-store';
 import { D1PaymentHoldStore } from './d1-payment-hold-store';
 import { contractKindStore, workerRequestStore, type SealedRow } from './d1-sealed-record-store';
 import { toTender, type TenderRow } from './d1-tender-store';
@@ -140,6 +142,10 @@ const OPEN_CONTRACTS = `SELECT s.id, s.worker_id, s.engagement_id, s.sealed, s.v
   WHERE s.register = 'contract-kind' AND m.own_company = 1 AND w.erased_at IS NULL
     AND (e.ends_on IS NULL OR e.ends_on >= ?1) LIMIT 4000`;
 
+/** What decides whether the long-service rules are the company's (BC126). */
+const COMMITTEES =
+  'SELECT staff_group AS staffGroup, committee, starts_on AS startsOn FROM joint_committees LIMIT 1000';
+
 /** Permits kept encrypted (ADR 0209): their days are compared once opened. */
 const SEALED_PERMITS = `SELECT p.id, p.sealed FROM sealed_work_permits p
   JOIN workers w ON w.id = p.worker_id WHERE p.withdrawn = 0 AND w.active = 1 LIMIT 4000`;
@@ -163,6 +169,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
     /** Without one, or where a permit does not open, that permit is not counted. */
     private readonly sealer: RecordSealer | null = null,
   ) {}
+
+  private get seniority(): D1LongServiceStore {
+    return new D1LongServiceStore(this.db, () => Promise.resolve(this.sealer));
+  }
 
   /** Each contract with its engagement's first day; the store keeps the order of the rows. */
   private async contracts(rows: readonly SealedRow[]): Promise<RunningContract[]> {
@@ -229,6 +239,9 @@ export class D1OfficeMailLog implements OfficeMailLog {
       requests,
       permits,
       contracts,
+      engagements,
+      seniority,
+      committees,
       ...dated
     ] = await this.db.batch([
       this.select(week),
@@ -246,6 +259,9 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.requests.listStatement(),
       this.db.prepare(SEALED_PERMITS),
       this.db.prepare(OPEN_CONTRACTS).bind(today),
+      ownEngagements(this.db),
+      this.seniority.listStatement(),
+      this.db.prepare(COMMITTEES),
       ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
     const after = handed?.results[0] as
@@ -288,6 +304,11 @@ export class D1OfficeMailLog implements OfficeMailLog {
       },
       requests: () => this.requests.opened((requests?.results ?? []) as SealedRow[]),
       contracts: () => this.contracts((contracts?.results ?? []) as SealedRow[]),
+      service: async () => ({
+        own: (engagements?.results ?? []) as ServiceFacts['own'],
+        records: await this.seniority.opened((seniority?.results ?? []) as SealedRow[]),
+        committees: (committees?.results ?? []) as ServiceFacts['committees'],
+      }),
       appliances: toDated(
         (appliances?.results ?? []) as Parameters<typeof toDated>[0],
         (serviced?.results ?? []) as Parameters<typeof toDated>[1],
