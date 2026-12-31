@@ -17,6 +17,7 @@ import type { MessageKey } from '../i18n/messages';
 import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { ApplianceForm, type ApplianceFields } from './appliance-form';
+import { ApplianceLetter } from './appliance-letter';
 import { maintenanceError, type MaintenanceRegister } from './maintenance';
 import {
   leakAdvice,
@@ -59,7 +60,7 @@ interface Fact {
  */
 @Component({
   selector: 'flie-appliance-detail',
-  imports: [ApplianceForm, RecordFileList, RouterLink, VisitForm],
+  imports: [ApplianceForm, ApplianceLetter, RecordFileList, RouterLink, VisitForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
   encapsulation: ViewEncapsulation.None,
@@ -158,6 +159,14 @@ interface Fact {
               </button>
             </form>
           </section>
+        }
+        @if (appliance.endedOn === null) {
+          <flie-appliance-letter
+            [appliance]="appliance"
+            [task]="task()"
+            [address]="address()"
+            [today]="today()"
+          />
         }
         <section class="card" aria-labelledby="appliance-visits">
           <h2 id="appliance-visits">{{ i18n.t('maintenance.visits') }}</h2>
@@ -327,7 +336,10 @@ export class ApplianceDetail implements OnInit {
   protected readonly region = computed(
     () => this.sites().find((site) => site.id === this.appliance()?.worksiteId)?.region ?? null,
   );
-  private readonly task = computed(() => {
+  protected readonly address = computed(
+    () => this.sites().find((site) => site.id === this.appliance()?.worksiteId)?.address ?? '',
+  );
+  protected readonly task = computed(() => {
     const appliance = this.appliance();
     return appliance === null
       ? undefined

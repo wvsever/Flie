@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// ADR 0190: letters an administrator e-mails from Flie (BC13, BC19, BC54, BC64, BC66, BC69, BC76, BC116, BC124). Synthetic records
+// ADR 0190: letters an administrator e-mails from Flie (BC13, BC19, BC54, BC64, BC66, BC69, BC76, BC116, BC124, BC57). Synthetic records
 // and addresses; the mock provider sends nothing.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -29,7 +29,8 @@ type Kind =
   | 'company-snags'
   | 'quotation'
   | 'carrier-reservation'
-  | 'invoice-contest';
+  | 'invoice-contest'
+  | 'service-due';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -704,6 +705,34 @@ describe('letters by e-mail', () => {
     expect((await send(letter('contract-renewal', await contract(today)))).status).toBe(201);
     await run('DELETE FROM maintenance_contracts WHERE id = ?', id);
     expect(await count(`letter_mails WHERE contract_id = '${id}'`)).toBe(0);
+  });
+
+  it('tells a customer that service is due, while the appliance is looked after', async () => {
+    const at = `${today}T09:00:00.000Z`;
+    const appliance = async (): Promise<string> => {
+      const id = crypto.randomUUID();
+      await run(
+        `INSERT INTO maintained_appliances (id, worksite_id, kind, label, created_at, updated_at)
+         VALUES (?1, ?2, 'boiler', 'Boiler (synthetic)', ?3, ?3)`,
+        id,
+        SITE,
+        at,
+      );
+      return id;
+    };
+    const [id, other] = [await appliance(), await appliance()];
+    expect(await reason(send(letter('service-due', id)))).toEqual([409, 'switched-off']);
+    await choose({ maintenanceRegister: true });
+    expect((await send(letter('service-due', SITE))).status).toBe(404);
+    expect((await read('service-due', id)).suggested).toBeNull();
+    expect((await send(letter('service-due', id))).status).toBe(201);
+    expect((await read('service-due', id)).suggested).toBe('ann@example.invalid');
+    // Another appliance at the same site can belong to another customer.
+    expect((await read('service-due', other)).suggested).toBeNull();
+    await run('UPDATE maintained_appliances SET ended_on = ? WHERE id = ?', today, other);
+    expect(await reason(send(letter('service-due', other)))).toEqual([409, 'appliance-ended']);
+    await run('DELETE FROM maintained_appliances WHERE id = ?', id);
+    expect(await count(`letter_mails WHERE appliance_id = '${id}'`)).toBe(0);
   });
 
   it('sends nothing while it is off, not configured or in the demo', async () => {

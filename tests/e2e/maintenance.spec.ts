@@ -49,6 +49,13 @@ test('an administrator follows a boiler and prints the owner’s copy of a top-u
   await certificate.click();
   expect((await download).suggestedFilename()).toMatch(/^Gas-boiler-demo-.*\.pdf$/);
   await expectNoAxeViolations(page);
+  // The letter to the customer: no rule for this site, so it names no day.
+  await page.getByText('Tell the customer that service is due').click();
+  const letter = page.getByRole('article', { name: 'Letter to the customer' });
+  await expect(letter).toContainText('agree a day for the next visit');
+  await page.getByLabel('Day you propose').fill('2030-05-06');
+  await expect(letter).toContainText('6 May 2030');
+  await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Plan a work order' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Work order made for' })).toBeVisible();
 

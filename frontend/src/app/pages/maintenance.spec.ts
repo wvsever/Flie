@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { I18n } from '../i18n/i18n.service';
 import { settle } from '../testing/settle';
 import { localToday, shiftDays } from '../shared/today';
 import { ApplianceDetail } from './appliance-detail';
@@ -146,6 +147,41 @@ describe('Maintenance', () => {
 });
 
 describe('ApplianceDetail', () => {
+  it('writes to the customer when the next visit falls, with a day to propose', async () => {
+    const soon = addMonths(shiftDays(TODAY, -10), 24);
+    const letter = async (one: Appliance) => {
+      const { http, fixture, root } = await detail(one);
+      const part = root.querySelector<HTMLDetailsElement>('flie-appliance-letter details');
+      if (part === null) return { http, fixture, root, text: () => null };
+      part.open = true;
+      part.dispatchEvent(new Event('toggle'));
+      fixture.detectChanges();
+      http
+        .expectOne('/api/v1/letter-mails?kind=service-due&subjectId=a1')
+        .flush({ enabled: false, from: null, suggested: null, mails: [] });
+      await settle(fixture);
+      return { http, fixture, root, text: () => part.querySelector('article')?.textContent };
+    };
+    const day = (date: string) => TestBed.inject(I18n).formatLocalDate(date);
+    const due = await letter(appliance({ identifier: 'SN-1', visits: [visit({})] }));
+    expect(due.text()).toContain('Gas boiler (SN-1)');
+    expect(due.text()).toContain(`The next full service is due by ${day(soon)}`);
+    expect(due.text()).toContain('which day suits you');
+    type(due.root, '#service-due-day', shiftDays(TODAY, 7));
+    due.fixture.detectChanges();
+    expect(due.text()).toContain(`We propose to come on ${day(shiftDays(TODAY, 7))}`);
+    due.fixture.destroy();
+    const late = await letter(appliance({ visits: [visit({ doneOn: shiftDays(TODAY, -900) })] }));
+    expect(late.text()).toContain('The full service was due by');
+    late.fixture.destroy();
+    // Without a rule for the region Flie names no day.
+    const unknown = await letter(appliance({ worksiteId: 's3', visits: [visit({})] }));
+    expect(unknown.text()).toContain('agree a day for the next visit');
+    expect(unknown.text()).not.toContain('due by');
+    unknown.fixture.destroy();
+    expect((await letter(appliance({ endedOn: TODAY }))).text()).toBeNull();
+  });
+
   it('says when a boiler is due, and what to report until it is noted', async () => {
     const done = shiftDays(TODAY, -10);
     const { http, fixture, root } = await detail(appliance({ visits: [visit({})] }));

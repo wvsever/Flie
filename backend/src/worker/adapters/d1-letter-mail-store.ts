@@ -26,6 +26,7 @@ const COLUMN = {
   quotation: 'revision_id',
   'carrier-reservation': 'delivery_id',
   'invoice-contest': 'supplier_invoice_id',
+  'service-due': 'appliance_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
@@ -64,6 +65,9 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
       OR EXISTS (SELECT 1 FROM supplier_invoice_orders o
         WHERE o.invoice_id = i.id AND o.state = 'approved') AS closed, ${NO_INVOICE}
     FROM supplier_invoices i WHERE i.id = ? AND i.kind = 'invoice'`,
+  // Not once the company stopped looking after it.
+  'service-due': `SELECT a.ended_on IS NOT NULL OR s.state <> 'active' AS closed, ${NO_INVOICE}
+    FROM maintained_appliances a JOIN worksites s ON s.id = a.worksite_id WHERE a.id = ?`,
   'after-sales': `SELECT 0 AS closed, ${NO_INVOICE} FROM after_sales_files f WHERE f.id = ?`,
   'payment-reminder': `SELECT 0 AS closed,
       EXISTS (SELECT 1 FROM invoice_collections c
@@ -90,7 +94,7 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM invoices i WHERE i.id = ?1 AND i.kind = 'invoice' AND i.state = 'issued'`,
 };
 
-/** The last address used for the same party, for letters about something bought or brought. */
+/** The last address used for the same party or the same appliance. */
 const LAST_USED: Partial<Readonly<Record<LetterKind, string>>> = {
   // By company number, or else by name.
   'purchase-order': `SELECT m.recipient FROM purchase_orders o
@@ -108,6 +112,9 @@ const LAST_USED: Partial<Readonly<Record<LetterKind, string>>> = {
       JOIN supplier_invoices j ON j.company_number = i.company_number
       JOIN letter_mails m ON m.supplier_invoice_id = j.id AND m.state = 'sent'
     WHERE i.id = ? ORDER BY m.created_at DESC LIMIT 1`,
+  // Not that of another appliance at the site: a building can have several customers.
+  'service-due': `SELECT recipient FROM letter_mails WHERE appliance_id = ? AND state = 'sent'
+    ORDER BY created_at DESC LIMIT 1`,
 };
 
 const QUOTATION_PROJECT = `SELECT q.project_id FROM quotations q
@@ -135,6 +142,7 @@ interface Row {
   employer_id: string | null;
   delivery_id: string | null;
   supplier_invoice_id: string | null;
+  appliance_id: string | null;
   recipient: string;
   copy_to: string | null;
   subject: string;

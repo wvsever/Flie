@@ -145,3 +145,13 @@ Accepted by the agent for [BC116](../belgian-construction/bc116.md) and [BC124](
 - An e-mail is written proof with a weaker date than a registered letter. The pages ask to keep proof of sending. AI reading; no lawyer checked it.
 
 Evidence: [EV-13e958cb-d3ce-4e06-8bc0-14ac07c52737](../evidence/ev-13e958cb-d3ce-4e06-8bc0-14ac07c52737.md).
+
+## Amendment: service is due (31 December 2026)
+
+Accepted by the agent for [BC57](../belgian-construction/bc57.md). Migration `0355_service_due_letters.sql`. One more letter, `service-due`, about an appliance the company looks after ([ADR 0116](0116-maintenance-register.md)).
+
+- **Only while the register is on**, the appliance is in service and its site is active; otherwise the server refuses with `switched-off` or `appliance-ended`.
+- **The address proposed** is the last one used for the same appliance, never that of another appliance at the site: a building can have several customers.
+- The letter goes with its appliance, and is in the customer's export and erasure by address.
+
+Evidence: [EV-45632a80-1fd6-47ff-9dbf-48b3c71f9605](../evidence/ev-45632a80-1fd6-47ff-9dbf-48b3c71f9605.md).

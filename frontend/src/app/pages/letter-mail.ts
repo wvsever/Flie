@@ -28,7 +28,8 @@ export type LetterKind =
   | 'company-snags'
   | 'quotation'
   | 'carrier-reservation'
-  | 'invoice-contest';
+  | 'invoice-contest'
+  | 'service-due';
 
 interface SentLetter {
   readonly id: string;
@@ -58,6 +59,7 @@ const REFUSALS = [
   'no-snags',
   'no-carrier',
   'not-contested',
+  'appliance-ended',
   'not-waiting',
   'not-renewing',
   'no-claim',
