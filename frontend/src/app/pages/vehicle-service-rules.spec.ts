@@ -49,6 +49,18 @@ describe('servicesDue', () => {
     ).toEqual([['a', null, 50_000]]);
   });
 
+  it('takes a higher reading typed with the costs, and never a lower one', () => {
+    expect(
+      due(
+        van('a', { serviceDueReading: 50_000, costReading: 49_000 }),
+        van('b', { serviceDueReading: 50_000, lastReading: 40_000, costReading: 49_200 }),
+        van('c', { serviceDueReading: 50_000, lastReading: 49_500, costReading: 30_000 }),
+        van('d', { serviceDueReading: 50_000, lastReading: 40_000, costReading: 48_999 }),
+        van('e', { serviceDueReading: 50_000, costReading: null }),
+      ).map(([id]) => id),
+    ).toEqual(['a', 'b', 'c']);
+  });
+
   it('leaves out archived vehicles, those without a service, and an older server', () => {
     expect(
       due(

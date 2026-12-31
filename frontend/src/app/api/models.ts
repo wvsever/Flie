@@ -1181,6 +1181,8 @@ export interface VehicleView extends Vehicle {
   readonly serviceDueReading?: number | null;
   readonly assignments: readonly (VehicleAssignment & { readonly workerName: string })[];
   readonly lastReading: number | null;
+  /** The highest reading typed with its costs (ADR 0215); absent from an older server. */
+  readonly costReading?: number | null;
 }
 
 export interface MyVehicle {

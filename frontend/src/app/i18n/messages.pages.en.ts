@@ -3565,6 +3565,7 @@ export const pagesEn = {
   'vehicles.none': 'No vehicles yet.',
   'vehicles.noReading': 'No trips yet',
   'vehicles.lastReading': 'Last reading {reading} {unit}',
+  'vehicles.costReading': '{reading} {unit} noted with a cost',
   'vehicles.archived': 'Archived',
   'vehicles.unassigned': 'Not assigned to anyone.',
   'vehicles.endFor': 'End the use of {vehicle} by {name}',
@@ -6139,7 +6140,7 @@ export const pagesEn = {
   'vehicleService.summary': 'Next service: {facts}',
   'vehicleService.none': 'not recorded',
   'vehicleService.hint':
-    'The day, the odometer reading or both, as the garage advised. The Overview reminds you in time. It compares the reading with the last trip recorded in Flie, from 1,000 before it. After the service, type the next one.',
+    'The day, the odometer reading or both, as the garage advised. The Overview reminds you in time. It compares the reading with the last trip or a higher reading typed under What vehicles cost, from 1,000 before it. After the service, type the next one.',
   'vehicleService.on': 'Due on',
   'vehicleService.at': 'Due at reading ({unit})',
   'vehicleService.save': 'Save next service',

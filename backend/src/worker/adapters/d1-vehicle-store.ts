@@ -412,6 +412,16 @@ export class D1VehicleStore implements VehicleStore {
     return new Map(rows.results.map((row) => [row.vehicle_id, row.reading]));
   }
 
+  async costReadings(): Promise<Map<string, number>> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT vehicle_id, max(reading) AS reading FROM vehicle_costs
+         WHERE reading IS NOT NULL GROUP BY vehicle_id`,
+      )
+      .all<{ vehicle_id: string; reading: number }>();
+    return new Map(results.map((row) => [row.vehicle_id, row.reading]));
+  }
+
   async tripsAround(
     vehicleId: string,
     date: LocalDate,

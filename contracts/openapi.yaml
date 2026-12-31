@@ -35696,6 +35696,9 @@ components:
                     properties:
                       workerName: { type: string }
             lastReading: { type: [integer, 'null'] }
+            costReading:
+              description: The highest odometer reading typed with the vehicle's costs, for its next service.
+              type: [integer, 'null']
     MyVehicles:
       type: object
       required: [date, earliestDate, workerId, vehicles]

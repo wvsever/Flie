@@ -3678,6 +3678,7 @@ export const pagesFr: PageMessages = {
   'vehicles.none': 'Pas encore de véhicule.',
   'vehicles.noReading': 'Pas encore de trajet',
   'vehicles.lastReading': 'Dernier relevé {reading} {unit}',
+  'vehicles.costReading': '{reading} {unit} notés avec un coût',
   'vehicles.archived': 'Archivé',
   'vehicles.unassigned': 'Attribué à personne.',
   'vehicles.endFor': 'Terminer l’utilisation de {vehicle} par {name}',
@@ -6310,7 +6311,7 @@ export const pagesFr: PageMessages = {
   'vehicleService.summary': 'Prochain entretien : {facts}',
   'vehicleService.none': 'non indiqué',
   'vehicleService.hint':
-    'Le jour, le relevé du compteur ou les deux, selon l’avis du garage. L’Aperçu vous le rappelle à temps. Il compare le relevé au dernier trajet enregistré dans Flie, à partir de 1 000 avant. Après l’entretien, indiquez le suivant.',
+    'Le jour, le relevé du compteur ou les deux, selon l’avis du garage. L’Aperçu vous le rappelle à temps. Il compare le relevé au dernier trajet ou à un relevé plus élevé saisi sous Coût des véhicules, à partir de 1 000 avant. Après l’entretien, indiquez le suivant.',
   'vehicleService.on': 'Au plus tard le',
   'vehicleService.at': 'Au relevé du compteur ({unit})',
   'vehicleService.save': 'Enregistrer le prochain entretien',

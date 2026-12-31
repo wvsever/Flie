@@ -19,6 +19,7 @@ import { downloadFirst, type TachographList } from './tachograph-rules';
 import { LowEmissionZones } from './low-emission-zones';
 import { VehicleEmissions } from './vehicle-emissions';
 import { VehicleService } from './vehicle-service';
+import { knownReading } from './vehicle-service-rules';
 import type { PaperFiles } from './record-files';
 import { VehiclePapers } from './vehicle-papers';
 import type { VehiclePaper, VehiclePaperAnswer } from './vehicle-paper-rules';
@@ -179,6 +180,15 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                             unit: vehicle.unit,
                           })
                     }}
+                    @if (costReading(vehicle); as reading) {
+                      ·
+                      {{
+                        i18n.t('vehicles.costReading', {
+                          reading: number(reading),
+                          unit: vehicle.unit,
+                        })
+                      }}
+                    }
                     @if (vehicle.state === 'archived') {
                       ·
                       <span class="badge" data-status="deactivated">{{
@@ -371,6 +381,12 @@ export class Vehicles implements OnInit {
       ...all,
       [vehicleId]: { ...this.draft(vehicleId), [field]: value },
     }));
+  }
+
+  /** A reading typed with the costs, when it is higher than the last trip's. */
+  protected costReading(vehicle: VehicleView): number | null {
+    const known = knownReading(vehicle);
+    return known === vehicle.lastReading ? null : known;
   }
 
   protected inUse(vehicle: VehicleView): boolean {

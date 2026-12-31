@@ -200,6 +200,27 @@ describe('vehicles', () => {
       .run();
     expect(await set({ serviceDueReading: 50_001 })).toBe(0);
     expect(await set({ serviceDueReading: 50_000 })).toBe(1);
+    // A reading typed with a cost counts when it is higher than the last trip's (ADR 0215).
+    expect(await set({ serviceDueReading: 60_000 })).toBe(0);
+    const cost = (reading: number | null) =>
+      env.DB.prepare(
+        `INSERT INTO vehicle_costs (id, vehicle_id, kind, cost_on, amount_cents, reading,
+           created_at, updated_at) VALUES (?1, ?2, 'fuel', ?3, 5000, ?4, ?5, ?5)`,
+      )
+        .bind(crypto.randomUUID(), id, day, reading, new Date().toISOString())
+        .run();
+    await cost(null);
+    await cost(58_999);
+    expect(await count()).toBe(0);
+    await cost(59_000);
+    expect(await count()).toBe(1);
+    const { vehicles } = await json<{ vehicles: { id: string }[] }>(
+      await call('/api/v1/vehicles', { cookie: admin }),
+    );
+    expect(vehicles.find((one) => one.id === id)).toMatchObject({
+      lastReading: 49_000,
+      costReading: 59_000,
+    });
     expect(await set({ state: 'archived' })).toBe(0);
   });
 

@@ -3641,6 +3641,7 @@ export const pagesNl: PageMessages = {
   'vehicles.none': 'Nog geen voertuigen.',
   'vehicles.noReading': 'Nog geen ritten',
   'vehicles.lastReading': 'Laatste stand {reading} {unit}',
+  'vehicles.costReading': '{reading} {unit} genoteerd bij een kost',
   'vehicles.archived': 'Gearchiveerd',
   'vehicles.unassigned': 'Aan niemand toegewezen.',
   'vehicles.endFor': 'Gebruik van {vehicle} door {name} beëindigen',
@@ -6253,7 +6254,7 @@ export const pagesNl: PageMessages = {
   'vehicleService.summary': 'Volgend onderhoud: {facts}',
   'vehicleService.none': 'niet ingevuld',
   'vehicleService.hint':
-    'De dag, de kilometerstand of allebei, zoals de garage aanraadt. Het Overzicht herinnert je op tijd. Het vergelijkt de stand met de laatste rit in Flie, vanaf 1.000 ervoor. Vul na het onderhoud het volgende in.',
+    'De dag, de kilometerstand of allebei, zoals de garage aanraadt. Het Overzicht herinnert je op tijd. Het vergelijkt de stand met de laatste rit of een hogere stand bij Wat voertuigen kosten, vanaf 1.000 ervoor. Vul na het onderhoud het volgende in.',
   'vehicleService.on': 'Uiterlijk op',
   'vehicleService.at': 'Bij tellerstand ({unit})',
   'vehicleService.save': 'Volgend onderhoud bewaren',

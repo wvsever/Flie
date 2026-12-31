@@ -1,7 +1,8 @@
 /**
  * A vehicle's next service (BC45, ADR 0215 amendment of 29 December 2026), worked out in the
  * browser. The office types the day, the odometer reading or both from the garage's advice; Flie
- * knows no interval. The reading is compared with the last trip recorded in Flie.
+ * knows no interval. The reading is compared with the last trip recorded in Flie, or with the
+ * highest reading typed with the vehicle's costs when that is higher.
  */
 import type { VehicleView } from '../api/models';
 import { shiftDays } from '../shared/today';
@@ -17,6 +18,12 @@ export interface ServiceDue {
   readonly reading: number | null;
 }
 
+/** The highest reading Flie knows: the last trip's, or one typed with the vehicle's costs. */
+export function knownReading(vehicle: VehicleView): number | null {
+  const both = [vehicle.lastReading, vehicle.costReading ?? null].filter((one) => one !== null);
+  return both.length === 0 ? null : Math.max(...both);
+}
+
 /** The active vehicles whose service is due soon or overdue, by day and then by name. */
 export function servicesDue(
   vehicles: readonly VehicleView[],
@@ -29,7 +36,7 @@ export function servicesDue(
     .map((vehicle) => {
       const on = vehicle.serviceDueOn ?? null;
       const at = vehicle.serviceDueReading ?? null;
-      const driven = vehicle.lastReading;
+      const driven = knownReading(vehicle);
       return {
         vehicle,
         day: on !== null && on <= last ? on : null,
