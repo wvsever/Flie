@@ -17003,6 +17003,7 @@ export const pagesFr: PageMessages = {
   'abroadTools.notReturnedHint':
     'Seulement si cela ne revient pas : ceci clôt la ligne. Par exemple vendu, perdu ou volé. Dites-le à votre comptable : cela peut coûter de la TVA.',
   'abroadTools.back': 'C’est revenu',
+  'abroadTools.earlier': 'Déjà revenus avant le retour ci-dessous :',
   'abroadTools.stillThere': 'Encore là-bas',
   'abroadTools.stays': 'Ne revient pas',
   'abroadTools.cameBack': '{count} revenus le {day}',
@@ -17073,7 +17074,7 @@ export const pagesFr: PageMessages = {
     'Téléchargez aussi le véhicule avant de le prêter, de le louer ou de le vendre à une autre entreprise, et à la demande d’un contrôleur. Un ancien tachygraphe à disques papier n’a rien à télécharger. Pour un intérimaire, convenez avec l’agence qui télécharge la carte.',
   'abroadTools.northernIreland': 'Irlande du Nord',
   'abroadTools.returnedQuantityHint':
-    'Moins qu’au départ ? La ligne reste ouverte. Si le reste revient un autre jour, faites-en une ligne à part.',
+    'Ce jour-là. Moins que ce qui est parti ? La ligne reste ouverte. Si d’autres reviennent plus tard, appuyez de nouveau sur « C’est revenu ».',
   'abroadTools.rest': 'Encore {count} là-bas. Si cela ne revient pas, dites pourquoi.',
   'abroadTools.invoices': 'Factures à ce sujet',
   'abroadTools.invoicesHint':

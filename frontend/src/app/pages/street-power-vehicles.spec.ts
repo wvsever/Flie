@@ -463,6 +463,31 @@ describe('EquipmentAbroad (BC122)', () => {
     const record = { ...sentLine, version: 1 };
     await answer('/equipment-abroad', { enabled: true, records: [record] });
     expect(text('[data-rest]')).toContain('1 still there.');
+
+    // The second one comes back: a part of its own on the same line.
+    await press('It came back: 1. Mini crane');
+    expect(text('[data-earlier]')).toContain('1 came back on');
+    await submit('flie-register-form form');
+    const both = await sent('PUT', `/equipment-abroad/${String(sentLine['id'])}`);
+    const parts = { returnedOn: TODAY, returnedQuantity: 2, earlierReturns: `${TODAY}: 1` };
+    expect(both).toMatchObject({ ...parts, version: 1 });
+    await answer('/equipment-abroad', {
+      enabled: true,
+      records: [{ ...record, ...parts, version: 2 }],
+    });
+    expect(root.querySelector('[data-rest]')).toBeNull();
+    expect(text('[data-state]').match(/1 came back on/g)).toHaveLength(2);
+
+    // Taking the earlier part out leaves the line open again.
+    await press('Change 1. Mini crane');
+    root.querySelector<HTMLElement>('[data-earlier] button')?.click();
+    await submit('flie-register-form form');
+    expect(await sent('PUT', `/equipment-abroad/${String(sentLine['id'])}`)).toMatchObject({
+      returnedOn: TODAY,
+      returnedQuantity: 1,
+      earlierReturns: null,
+    });
+    await answer('/equipment-abroad', { enabled: true, records: [] });
   });
 });
 

@@ -554,6 +554,40 @@ describe('own equipment in another EU country (BC122)', () => {
     expect(await put({ ...back, notReturned: 'Stolen', version: 2 })).toEqual([200, null, null]);
   });
 
+  it('keeps the parts that came back earlier, in the order of their days', async () => {
+    const id = await add('/equipment-abroad', { ...crane, quantity: 5 });
+    const put = async (body: Body): Promise<unknown> =>
+      problem(
+        await send('PUT', `/equipment-abroad/${id}`, admin, {
+          ...{ ...crane, quantity: 5, version: 1, returnedOn: DAY, returnedQuantity: 4 },
+          ...body,
+        }),
+      );
+    const earlier = `${from(-20)}: 2; ${from(-10)}: 1`;
+    for (const [body, field, reason] of [
+      [{ earlierReturns: 'two' }, 'earlierReturns', 'date'],
+      [{ earlierReturns: '2027-02-30: 1' }, 'earlierReturns', 'date'],
+      [{ earlierReturns: `${from(-31)}: 1` }, 'earlierReturns', 'order'],
+      [{ earlierReturns: `${from(-10)}: 1; ${from(-20)}: 2` }, 'earlierReturns', 'order'],
+      [{ earlierReturns: earlier, returnedOn: from(-11) }, 'returnedOn', 'order'],
+      [{ earlierReturns: earlier, returnedQuantity: 3 }, 'returnedQuantity', 'order'],
+      [
+        { earlierReturns: earlier, returnedOn: null, returnedQuantity: null },
+        'returnedOn',
+        'required',
+      ],
+    ] as const)
+      expect(await put(body), JSON.stringify(body)).toEqual([422, field, reason]);
+    expect(await put({ earlierReturns: earlier })).toEqual([200, null, null]);
+    expect(await get('/equipment-abroad')).toMatchObject({
+      records: [{ returnedOn: DAY, returnedQuantity: 4, earlierReturns: earlier }],
+    });
+    // Their supervisor sees the one that is still there.
+    expect(await get(`/worksites/${HARBOUR}/tools`, sam)).toMatchObject({
+      abroad: [{ quantity: 1, returnedOn: null }],
+    });
+  });
+
   it('shows a supervisor the items of their site, never the value', async () => {
     await add('/equipment-abroad', { ...crane, vatNumber: 'NL000000000B00' });
     const seen = await get<{ abroad: unknown[] }>(`/worksites/${HARBOUR}/tools`, sam);

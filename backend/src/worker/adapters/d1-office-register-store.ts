@@ -278,9 +278,13 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
   async siteAbroad(worksiteId: string): Promise<SiteAbroad[]> {
     const rows = await this.db
       .prepare(
-        `SELECT id, number, name, identifier, quantity, left_on AS leftOn, returned_on AS returnedOn
+        // After a part came back, the line says how many are still there.
+        `SELECT id, number, name, identifier, left_on AS leftOn,
+           CASE WHEN returned_quantity < quantity THEN quantity - returned_quantity
+             ELSE quantity END AS quantity,
+           CASE WHEN returned_quantity < quantity THEN NULL ELSE returned_on END AS returnedOn
          FROM equipment_abroad WHERE worksite_id = ?
-         ORDER BY returned_on IS NOT NULL, number DESC LIMIT 500`,
+         ORDER BY returnedOn IS NOT NULL, number DESC LIMIT 500`,
       )
       .bind(worksiteId)
       .all<SiteAbroad>();

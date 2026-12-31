@@ -16803,6 +16803,7 @@ export const pagesNl: PageMessages = {
   'abroadTools.notReturnedHint':
     'Alleen als het wegblijft: dit sluit de lijn af. Bijvoorbeeld verkocht, verloren of gestolen. Vertel het je boekhouder: dit kan btw kosten.',
   'abroadTools.back': 'Het is terug',
+  'abroadTools.earlier': 'Al terug vóór de terugkeer hieronder:',
   'abroadTools.stillThere': 'Nog daar',
   'abroadTools.stays': 'Komt niet terug',
   'abroadTools.cameBack': '{count} terug op {day}',
@@ -16871,7 +16872,7 @@ export const pagesNl: PageMessages = {
     'Lees het voertuig ook uit voor je het uitleent, verhuurt of verkoopt aan een ander bedrijf, en als een controleur het vraagt. Een oude tachograaf met papieren schijven kun je niet uitlezen. Spreek voor een uitzendkracht met het uitzendkantoor af wie de kaart uitleest.',
   'abroadTools.northernIreland': 'Noord-Ierland',
   'abroadTools.returnedQuantityHint':
-    'Minder dan er vertrokken? De lijn blijft open. Komt de rest op een andere dag terug, maak daar dan een eigen lijn voor.',
+    'Op die dag. Minder dan er weg zijn? De lijn blijft open. Komt er later meer terug, druk dan opnieuw op “Het is terug”.',
   'abroadTools.rest': 'Nog {count} daar. Komt het niet terug, zeg dan waarom.',
   'abroadTools.invoices': 'Facturen hierover',
   'abroadTools.invoicesHint':
