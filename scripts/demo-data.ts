@@ -5231,15 +5231,18 @@ async function officeRegisters(vehicleId: string): Promise<number> {
       countedOn: addDays(today, -3),
     });
   // What the van cost (BC45, ADR 0215): invented invoices.
-  for (const [kind, daysAgo, amountCents, reading] of [
+  for (const [kind, daysAgo, amountCents, reading, entry = 'cost'] of [
     ['insurance', 150, 78_000, null],
     ['service', 60, 31_250, 41_180],
     ['fuel', 30, 9_140, 42_010],
     ['fuel', 9, 8_875, 42_760],
+    // A credit note of the garage.
+    ['service', 45, 4_500, null, 'credit'],
   ] as const)
     await add('/vehicle-costs', {
       vehicleId,
       kind,
+      entry,
       costOn: addDays(today, -daysAgo),
       amountCents,
       reading,

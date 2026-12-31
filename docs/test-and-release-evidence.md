@@ -343,3 +343,4 @@
 | [EV-0e7a9b22-494e-46db-b31e-63200ccaea9f](evidence/ev-0e7a9b22-494e-46db-b31e-63200ccaea9f.md#ev-0e7a9b22-494e-46db-b31e-63200ccaea9f) | The paper itself with recycled material (BC104) |
 | [EV-f56b06f6-f7de-43e2-9b06-5a7f88528e0a](evidence/ev-f56b06f6-f7de-43e2-9b06-5a7f88528e0a.md#ev-f56b06f6-f7de-43e2-9b06-5a7f88528e0a) | More photos of goods that arrived damaged (BC116) |
 | [EV-3974effe-8681-449e-8db3-bd669701e102](evidence/ev-3974effe-8681-449e-8db3-bd669701e102.md#ev-3974effe-8681-449e-8db3-bd669701e102) | Public works in the weekly office e-mail (BC97, BC117) |
+| [EV-d60c6d38-f40a-4746-a622-37e733935211](evidence/ev-d60c6d38-f40a-4746-a622-37e733935211.md#ev-d60c6d38-f40a-4746-a622-37e733935211) | Money back on a vehicle's costs (BC45) |

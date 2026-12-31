@@ -12746,10 +12746,13 @@ export const pagesFr: PageMessages = {
   'vehicleCosts.download': 'Télécharger cette année en fichier (CSV)',
   'vehicleCosts.list': 'Lignes de cette année',
   'vehicleCosts.kind': 'Type',
+  'vehicleCosts.entry': 'Coût ou remboursement',
+  'vehicleCosts.entry.cost': 'Un coût',
+  'vehicleCosts.entry.credit': 'Remboursement',
   'vehicleCosts.costOn': 'Date de la facture ou du ticket',
   'vehicleCosts.amount': 'Montant (€)',
   'vehicleCosts.amountHint':
-    'Sans la TVA que vous récupérez. Pour une note de crédit, diminuez le montant de la facture.',
+    'Sans la TVA que vous récupérez. Indiquez un remboursement sans signe moins : Flie le déduit du total.',
   'vehicleCosts.reading': 'Relevé du compteur (facultatif)',
   'vehicleCosts.readingHint':
     'À partir de deux relevés dans l’année, Flie affiche la distance entre eux.',
@@ -12769,9 +12772,10 @@ export const pagesFr: PageMessages = {
   'vehicleCosts.source.hint':
     'De la dernière année. Cela remplit le formulaire ci-dessous ; vous choisissez le véhicule et le type, et vérifiez le montant. Pour une facture qui couvre plusieurs véhicules, indiquez la part du premier ; après l’enregistrement, Flie remplit le reste pour le suivant.',
   'vehicleCosts.source.invoices': 'Factures de fournisseurs, sans TVA',
+  'vehicleCosts.source.creditNotes': 'Notes de crédit de fournisseurs, sans TVA',
   'vehicleCosts.source.receipts': 'Tickets approuvés, montant payé',
   'vehicleCosts.source.none':
-    'Aucune facture de fournisseur ni ticket approuvé de la dernière année.',
+    'Aucune facture ou note de crédit de fournisseur ni ticket approuvé de la dernière année.',
   'vehicleCosts.source.noSupplier': 'aucun fournisseur noté',
   'vehicleCosts.source.recorded': 'semble déjà noté',
   'vehicleCosts.source.partly': 'dont {amount} déjà noté',

@@ -1003,6 +1003,21 @@ describe('what a vehicle costs (BC45, ADR 0215)', () => {
       expect(JSON.parse(metadata)).toEqual({ vehicleId, kind: 'fuel' });
   });
 
+  it('keeps money back apart from a cost, and reads a line without it as before', async () => {
+    const vehicleId = await van();
+    const cost = await add('/vehicle-costs', { ...COST, vehicleId });
+    const back = await add('/vehicle-costs', { ...COST, vehicleId, entry: 'credit' });
+    const { records } = await list('/vehicle-costs');
+    const entries = new Map(records.map((one) => [one.id, one['entry']]));
+    expect([entries.get(cost.id), entries.get(back.id)]).toEqual([null, 'credit']);
+    const wrong = { id: crypto.randomUUID(), ...COST, vehicleId, entry: 'gift' };
+    expect(await reasonOf(await api('POST', '/vehicle-costs', wrong))).toEqual([
+      422,
+      'entry',
+      'unknown',
+    ]);
+  });
+
   it('refuses a later day, a negative amount, an unknown kind and an unknown vehicle', async () => {
     const vehicleId = await van();
     const refused = async (over: Fields) =>

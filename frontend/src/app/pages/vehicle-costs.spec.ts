@@ -87,6 +87,27 @@ describe('VehicleCosts (BC45)', () => {
     });
   });
 
+  it('takes money back off the total and says so on its line', async () => {
+    const { http, root, type, fixture } = await open(
+      [van('v1')],
+      [
+        cost('c1', `${YEAR}-01-01`),
+        { ...cost('c2', `${YEAR}-01-01`), entry: 'credit', amountCents: 2_000 },
+      ],
+    );
+    expect(root.textContent).toContain('All vehicles: €60.50');
+    const lines = [...root.querySelectorAll('[data-cost]')].map((line) => line.textContent);
+    expect(lines[0]).not.toContain('Money back');
+    expect(lines[1]).toContain('Money back · -€20.00');
+    type('cost-entry', 'credit');
+    type('cost-amountCents', '15');
+    await settle(fixture);
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    const sent = http.expectOne({ method: 'POST', url: '/api/v1/vehicle-costs' });
+    expect(sent.request.body).toMatchObject({ entry: 'credit', amountCents: 1_500 });
+  });
+
   it('starts from a supplier invoice, and sends nothing by itself', async () => {
     const { http, root, fixture } = await open(
       [van('v1')],

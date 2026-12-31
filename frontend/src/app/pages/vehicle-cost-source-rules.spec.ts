@@ -60,6 +60,21 @@ describe('vehicle cost sources (BC45)', () => {
     expect(found[1]).toMatchObject({ amountCents: 32_000, note: 'Garage Example G-1', kind: null });
   });
 
+  it('offers a credit note as money back, apart from the costs', () => {
+    const notes = [invoice(), invoice({ id: 'i3', kind: 'credit-note', netCents: 4_500 })];
+    const [note, ...others] = invoiceSources(notes, '2025-12-30', 'credit-note');
+    if (note === undefined) throw new Error('source');
+    expect(others).toEqual([]);
+    expect(note).toMatchObject({ id: 'i3', entry: 'credit', amountCents: 4_500 });
+    // A cost with the same day and note is another line.
+    const line = cost({ note: 'Garage Example G-1', amountCents: 1_500 });
+    expect(looksRecorded(note, [line])).toBe(false);
+    expect(nextLine(note, [line])).toBe(note);
+    const back = { ...line, entry: 'credit' as const };
+    expect(looksRecorded(note, [back])).toBe(true);
+    expect(nextLine(note, [line, back])).toMatchObject({ amountCents: 3_000, entry: 'credit' });
+  });
+
   it('offers approved receipts, never with the name or words of a worker', () => {
     const found = receiptSources([
       receipt(),
