@@ -1446,6 +1446,38 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
         self.assertEqual(self.gh.merges(), [])
 
+    def runner_starved_ci(self, actor):
+        self.gh.add(1)
+        self.gh.up_to_date.add("h1")
+        run = self.gh.runs["h1"][-1]
+        run.update(status="queued", conclusion=None, created_at="2026-12-14T11:49:00Z",
+                   triggering_actor={"login": actor})
+        jobs, self.gh.jobs[run["id"]] = self.gh.jobs[run["id"]], []
+
+        def finish(elapsed):
+            if elapsed >= 60:
+                run.update(status="completed", conclusion="success")
+                self.gh.jobs[run["id"]] = jobs
+        return finish
+
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_worker_stays_for_ci_that_completes_without_waking_the_queue(self):
+        # Regression (#2036, 31 Dec 2026): the worker left 9 seconds before CI it had approved itself went green.
+        self.live(self.runner_starved_ci("github-actions[bot]"))
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_worker_leaves_when_ci_completion_wakes_the_queue(self):
+        self.live(self.runner_starved_ci("person"))
+        self.assertEqual(self.gh.merges(), [])
+
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_waiting_for_silent_ci_does_not_hold_later_prs(self):
+        self.runner_starved_ci("github-actions[bot]")
+        self.gh.add(2)
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [("/pulls/2/merge", "app")])
+
     def test_legal_research_branch_behind_main_is_synchronized(self):
         # Regression (#164, #188 on 14 Dec 2026): research branches that touch legal files stayed
         # queue:stale for ever because only the Factory or a maintainer was allowed to sync them.
