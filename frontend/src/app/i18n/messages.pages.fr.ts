@@ -15548,6 +15548,33 @@ export const pagesFr: PageMessages = {
     'Pour envoyer cette lettre d’ici, un administrateur active d’abord « Lettres par e-mail » dans les choix de l’entreprise.',
   'letterMail.error.no-carrier':
     'Le bureau n’a pas noté de transporteur pour cette livraison : aucun e-mail ne part.',
+  'letterMail.error.appliance-ended':
+    'Cet appareil est hors service, ou son chantier est archivé. Aucun e-mail ne part donc.',
+  'serviceDue.title': 'Lettre au client',
+  'serviceDue.open': 'Prévenir le client qu’un entretien est nécessaire',
+  'serviceDue.hint':
+    'Écrivez aux clients qui vous ont demandé de suivre cet appareil. Flie n’envoie rien de lui-même.',
+  'serviceDue.day': 'Jour que vous proposez',
+  'serviceDue.dayHint':
+    'Laissez vide pour demander quel jour convient au client. Cela ne planifie pas de bon de travail.',
+  'serviceDue.doc.subject': 'Entretien de votre appareil : {appliance}',
+  'serviceDue.doc.dear': 'Cher client, chère cliente,',
+  'serviceDue.doc.about': 'Nous suivons cet appareil pour vous : {appliance}.',
+  'serviceDue.doc.aboutAt': 'Nous suivons cet appareil pour vous : {appliance}, {address}.',
+  'serviceDue.doc.unknown': 'Nous souhaitons convenir d’un jour pour la prochaine visite.',
+  'serviceDue.doc.service.due':
+    'Le prochain entretien complet doit avoir lieu au plus tard le {date}.',
+  'serviceDue.doc.service.passed': 'L’entretien complet devait avoir lieu au plus tard le {date}.',
+  'serviceDue.doc.leak-check.due':
+    'Le prochain contrôle des fuites de réfrigérant doit avoir lieu au plus tard le {date}.',
+  'serviceDue.doc.leak-check.passed':
+    'Le contrôle des fuites de réfrigérant devait avoir lieu au plus tard le {date}.',
+  'serviceDue.doc.recheck.due':
+    'Après la réparation de la fuite, l’appareil doit être contrôlé à nouveau au plus tard le {date}.',
+  'serviceDue.doc.recheck.passed':
+    'Après la réparation de la fuite, l’appareil devait être contrôlé à nouveau au plus tard le {date}.',
+  'serviceDue.doc.ask': 'Dites-nous quel jour vous convient.',
+  'serviceDue.doc.propose': 'Nous proposons de venir le {date}. Dites-nous si cela vous convient.',
   'letterMail.error.not-contested':
     'Aucune contestation n’est enregistrée pour cette facture, ou elle est réglée ou approuvée. Aucun e-mail ne part.',
   'letterMail.none': 'Aucun e-mail n’a été envoyé.',

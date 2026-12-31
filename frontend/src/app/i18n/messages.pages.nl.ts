@@ -15381,6 +15381,32 @@ export const pagesNl: PageMessages = {
     'Om deze brief van hieruit te mailen, zet een beheerder eerst ‘Brieven per e-mail’ aan bij Keuzes van het bedrijf.',
   'letterMail.error.no-carrier':
     'Het kantoor noteerde geen vervoerder voor deze levering, dus er vertrekt geen e-mail.',
+  'letterMail.error.appliance-ended':
+    'Dit toestel is buiten dienst, of de werf is gearchiveerd. Er vertrekt dus geen e-mail.',
+  'serviceDue.title': 'Brief aan de klant',
+  'serviceDue.open': 'De klant laten weten dat er onderhoud nodig is',
+  'serviceDue.hint':
+    'Schrijf naar klanten die je vroegen om dit toestel op te volgen. Flie verstuurt niets vanzelf.',
+  'serviceDue.day': 'Dag die je voorstelt',
+  'serviceDue.dayHint':
+    'Laat dit leeg om te vragen welke dag de klant past. Hiermee plan je geen werkbon.',
+  'serviceDue.doc.subject': 'Onderhoud van uw toestel: {appliance}',
+  'serviceDue.doc.dear': 'Beste klant,',
+  'serviceDue.doc.about': 'Wij volgen dit toestel voor u op: {appliance}.',
+  'serviceDue.doc.aboutAt': 'Wij volgen dit toestel voor u op: {appliance}, {address}.',
+  'serviceDue.doc.unknown': 'Wij spreken graag een dag af voor het volgende bezoek.',
+  'serviceDue.doc.service.due': 'De volgende volledige onderhoudsbeurt moet gebeuren tegen {date}.',
+  'serviceDue.doc.service.passed': 'De volledige onderhoudsbeurt moest gebeuren tegen {date}.',
+  'serviceDue.doc.leak-check.due':
+    'De volgende controle op lekken van koelmiddel moet gebeuren tegen {date}.',
+  'serviceDue.doc.leak-check.passed':
+    'De controle op lekken van koelmiddel moest gebeuren tegen {date}.',
+  'serviceDue.doc.recheck.due':
+    'Na de herstelling van het lek moet het toestel opnieuw gecontroleerd worden tegen {date}.',
+  'serviceDue.doc.recheck.passed':
+    'Na de herstelling van het lek moest het toestel opnieuw gecontroleerd worden tegen {date}.',
+  'serviceDue.doc.ask': 'Laat ons weten welke dag u past.',
+  'serviceDue.doc.propose': 'Wij stellen voor om te komen op {date}. Laat ons weten of dat u past.',
   'letterMail.error.not-contested':
     'Voor deze factuur is geen betwisting opgeslagen, of ze is opgelost of goedgekeurd. Er vertrekt dus geen e-mail.',
   'letterMail.none': 'Er is geen e-mail verstuurd.',

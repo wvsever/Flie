@@ -26,7 +26,7 @@ A customer address of its own, which would duplicate sites; an official certific
 
 ## Consequences
 
-A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: reminders by e-mail, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
+A worker who did a visit is kept while the visit is, like a worker with other kept records. A letter to the customer was added on 31 December 2026, see the amendment below. Not built: the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
 
 *24 December 2026:* the technician's page is a company choice of its own ([ADR 0176](0176-technicians-job-page.md)). An order made from an appliance is linked to it.
 
@@ -67,3 +67,17 @@ Accepted by the agent. The Overview helps only somebody who opens Flie, and a cu
 - No migration and no new choice. Nothing is sent to the customer.
 
 Evidence: [EV-15cb22e0-2c75-4237-966d-6ebde9891dbe](../evidence/ev-15cb22e0-2c75-4237-966d-6ebde9891dbe.md).
+
+## Amendment, 31 December 2026: a letter to the customer that service is due
+
+Accepted by the agent within [BC57](../belgian-construction/bc57.md). The e-mail is an amendment of [ADR 0190](0190-letters-by-email.md).
+
+- **On the appliance's page** the office opens a letter that names the appliance, its address and the day the next service, leak check or check after a repair falls. It can propose a day, or ask which day suits.
+- **Without a day Flie can work out** the letter names none and asks to agree one. It never says that an appliance is safe or in order.
+- **To print, or by e-mail** while the company sends letters by e-mail. An administrator presses send for one letter; nothing goes out by itself.
+- **It plans nothing**: the work order is still made with its own button. Flie keeps an e-mailed letter, not a printed one.
+- **Not for an appliance out of service**, nor on an archived site.
+
+The page asks to write only to customers who asked the company to look after the appliance. Whether such a reminder counts as advertising by e-mail (Economic Law Code, book XII) was not read.
+
+Evidence: [EV-45632a80-1fd6-47ff-9dbf-48b3c71f9605](../evidence/ev-45632a80-1fd6-47ff-9dbf-48b3c71f9605.md).

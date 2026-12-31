@@ -15107,6 +15107,31 @@ export const pagesEn = {
     'To e-mail this letter from here, an administrator first switches on “Letters by e-mail” under Company choices.',
   'letterMail.error.no-carrier':
     'The office did not note a carrier for this delivery, so no e-mail goes out.',
+  'letterMail.error.appliance-ended':
+    'This appliance is out of service, or its site is archived. So no e-mail goes out.',
+  'serviceDue.title': 'Letter to the customer',
+  'serviceDue.open': 'Tell the customer that service is due',
+  'serviceDue.hint':
+    'Write to customers who asked you to look after this appliance. Flie sends nothing by itself.',
+  'serviceDue.day': 'Day you propose',
+  'serviceDue.dayHint':
+    'Leave this empty to ask which day suits the customer. It does not plan a work order.',
+  'serviceDue.doc.subject': 'Service of your appliance: {appliance}',
+  'serviceDue.doc.dear': 'Dear customer,',
+  'serviceDue.doc.about': 'We look after this appliance for you: {appliance}.',
+  'serviceDue.doc.aboutAt': 'We look after this appliance for you: {appliance}, at {address}.',
+  'serviceDue.doc.unknown': 'We would like to agree a day for the next visit.',
+  'serviceDue.doc.service.due': 'The next full service is due by {date}.',
+  'serviceDue.doc.service.passed': 'The full service was due by {date}.',
+  'serviceDue.doc.leak-check.due': 'The next check for refrigerant leaks is due by {date}.',
+  'serviceDue.doc.leak-check.passed': 'The check for refrigerant leaks was due by {date}.',
+  'serviceDue.doc.recheck.due':
+    'After the leak repair, the appliance must be checked again by {date}.',
+  'serviceDue.doc.recheck.passed':
+    'After the leak repair, the appliance had to be checked again by {date}.',
+  'serviceDue.doc.ask': 'Please let us know which day suits you.',
+  'serviceDue.doc.propose':
+    'We propose to come on {date}. Please let us know whether that suits you.',
   'letterMail.error.not-contested':
     'This invoice has no saved contest, or it was solved or approved. So no e-mail goes out.',
   'letterMail.none': 'No e-mail was sent.',
