@@ -6693,6 +6693,7 @@ export const pagesEn = {
   'damages.sentOn': 'Letter sent on',
   'damages.sentOnHint': 'Fill this in after you sent it.',
   'damages.what': 'What is damaged or missing',
+  'damages.morePhotos': 'More photos of the damage, without people',
   'damages.photo': 'Show the photo',
   'damages.letter': 'Letter to the carrier',
   'damages.mailFirst':
@@ -6780,6 +6781,9 @@ export const pagesEn = {
     'You can come and inspect the goods. Please confirm this letter and tell us how you will settle the damage.',
   'damages.doc.photo': 'Enclosed: photo of the damage.',
   'damages.doc.photoLater': 'We have a photo of the damage and will send it when you ask for it.',
+  'damages.doc.photos': 'Enclosed: {n} photos of the damage.',
+  'damages.doc.photosLater':
+    'We have {n} photos of the damage and will send them when you ask for them.',
   'damages.doc.sign': 'Name and signature',
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',

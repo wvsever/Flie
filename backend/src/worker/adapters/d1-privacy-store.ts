@@ -399,6 +399,8 @@ const SECTIONS: readonly Section[] = [
             CASE WHEN pollution_event_id IS NOT NULL
                 THEN '/api/v1/pollution-events/' || pollution_event_id
               WHEN sign_record_id IS NOT NULL THEN '/api/v1/sign-records/' || sign_record_id
+              WHEN damaged_delivery_id IS NOT NULL
+                THEN '/api/v1/purchase-deliveries/' || damaged_delivery_id || '/damage'
               ELSE '/api/v1/street-records/' || street_record_id END || '/photos/' || id AS download
           FROM site_log_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
@@ -1103,7 +1105,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare(
           `SELECT delivery_id AS id, object_key FROM delivery_damages
-           WHERE reported_by = ?1 AND object_key IS NOT NULL`,
+           WHERE reported_by = ?1 AND object_key IS NOT NULL
+           UNION ALL SELECT id, object_key FROM site_log_photos
+           WHERE uploader_user_id = ?1 AND damaged_delivery_id IS NOT NULL`,
         )
         .bind(userId ?? NONE),
     ]);
@@ -1317,6 +1321,11 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .prepare(
           `UPDATE delivery_damages SET note = NULL, request_sha256 = NULL, object_key = NULL,
              content_type = NULL, size_bytes = NULL WHERE reported_by = ?1`,
+        )
+        .bind(u),
+      this.db
+        .prepare(
+          'DELETE FROM site_log_photos WHERE uploader_user_id = ?1 AND damaged_delivery_id IS NOT NULL',
         )
         .bind(u),
       // A site coordinator's link to them (BC23, ADR 0046 amendment of 6 December 2026) goes;

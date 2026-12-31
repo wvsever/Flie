@@ -19,6 +19,8 @@ export interface DeliveryDamage {
   readonly inspectionOffered: boolean;
   readonly sentOn: string | null;
   readonly hasImage: boolean;
+  /** Photos added after the report, by id. */
+  readonly photos: readonly string[];
   readonly orderId: string;
   readonly supplierName: string;
   readonly reference: string | null;

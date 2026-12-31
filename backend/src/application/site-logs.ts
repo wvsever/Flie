@@ -79,7 +79,7 @@ export interface LogStore<F> {
 }
 
 /** What a photo belongs to. */
-export type PhotoOwner = 'pollution' | 'sign' | 'street';
+export type PhotoOwner = 'pollution' | 'sign' | 'street' | 'damage';
 export interface LogPhoto {
   readonly id: string;
   readonly ownerId: string;
@@ -310,41 +310,58 @@ const PHOTO_SCOPE = 'site_log_photos.file';
 /** Stores a photo of a record: reserved first, marked stored once the object is written. */
 export async function uploadLogPhoto(
   deps: SiteLogDeps,
-  log: Pick<SiteLog<object>, 'choice'> & {
-    readonly photos: PhotoOwner;
-    readonly store: Pick<LogStore<object>, 'links'>;
-    readonly files?: PhotoFiles;
-  },
+  log: PhotoLog,
   actor: Actor | null,
-  upload: {
-    readonly ownerId: string;
-    readonly photoId: string;
-    readonly declaredType: string | null;
-    readonly bytes: Uint8Array;
-  },
+  upload: PhotoUpload,
 ): Promise<PhotoOutcome> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (log.files?.sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
-  const { ownerId, photoId, bytes } = upload;
+  const { ownerId, photoId } = upload;
   const links = UUID.test(ownerId) ? await log.store.links(ownerId) : null;
   if (links === null || !UUID.test(photoId)) return fail({ kind: 'not-found' });
   const scope = await managedSite(deps, actor, links.worksiteId);
   if (!scope.ok) return scope;
+  return storePhoto(deps, log.photos, actor, upload, {
+    sealer: log.files?.sealer ?? null,
+    refuse: async () => ((await currentChoices(deps.choices))[log.choice] ? null : 'switched-off'),
+  });
+}
+
+export interface PhotoUpload {
+  readonly ownerId: string;
+  readonly photoId: string;
+  readonly declaredType: string | null;
+  readonly bytes: Uint8Array;
+}
+
+/** The storing itself, once the caller may add a photo to the record. */
+export async function storePhoto(
+  deps: Pick<SiteLogDeps, 'logPhotos' | 'photos' | 'objects' | 'sha256Hex' | 'random' | 'clock'>,
+  owner: PhotoOwner,
+  actor: Actor,
+  upload: PhotoUpload,
+  rules: {
+    readonly sealer: FileSealer | null;
+    /** A reason not to take a new photo; a repeat of a stored one still answers. */
+    readonly refuse: () => Promise<string | null>;
+  },
+): Promise<PhotoOutcome> {
+  const { ownerId, photoId, bytes } = upload;
   if (bytes.byteLength === 0 || bytes.byteLength > PHOTO_MAX_BYTES)
     return fail({ kind: 'invalid', field: 'body', reason: 'size' });
   const type = sniffPhotoType(bytes);
   if (type === null || !isPhotoType(upload.declaredType) || upload.declaredType !== type)
     return fail({ kind: 'invalid', field: 'contentType', reason: 'type' });
   const sha256 = await deps.sha256Hex(bytes);
-  const at = now(deps);
+  const at = new Date(deps.clock.now()).toISOString();
   const store = async (photo: LogPhoto, replayed: boolean): Promise<PhotoOutcome> => {
-    const sealer = log.files?.sealer;
-    await (sealer
+    const { sealer } = rules;
+    await (sealer !== null
       ? deps.objects.put(photo.objectKey, await sealer.sealFile(PHOTO_SCOPE, photo.id, bytes), {
           contentType: 'application/octet-stream',
         })
       : deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType }));
-    await deps.logPhotos.markStored(log.photos, photo, actor.userId, at);
+    await deps.logPhotos.markStored(owner, photo, actor.userId, at);
     return ok({ id: photo.id, replayed });
   };
   /** The same photo sent again, also while the first request is still running, is a replay. */
@@ -357,11 +374,11 @@ export async function uploadLogPhoto(
       return reused;
     return stored.state === 'stored' ? ok({ id: stored.id, replayed: true }) : store(stored, true);
   };
-  const existing = await deps.logPhotos.get(log.photos, photoId);
+  const existing = await deps.logPhotos.get(owner, photoId);
   if (existing !== null) return replay(existing);
-  if (!(await currentChoices(deps.choices))[log.choice])
-    return fail({ kind: 'conflict', reason: 'switched-off' });
-  if ((await deps.logPhotos.of(log.photos, ownerId)).length >= LOG_PHOTOS_PER_RECORD)
+  const reason = await rules.refuse();
+  if (reason !== null) return fail({ kind: 'conflict', reason });
+  if ((await deps.logPhotos.of(owner, ownerId)).length >= LOG_PHOTOS_PER_RECORD)
     return fail({ kind: 'conflict', reason: 'too-many-photos' });
   const [usage, policy] = await Promise.all([deps.photos.usage(), deps.photos.getPolicy()]);
   if (exceedsBudget(usage.bytes, bytes.byteLength, policy ?? DEFAULT_PHOTO_POLICY))
@@ -377,8 +394,8 @@ export async function uploadLogPhoto(
     state: 'reserved',
     createdAt: at,
   };
-  if ((await deps.logPhotos.reserve(log.photos, photo)) === 'duplicate-id') {
-    const raced = await deps.logPhotos.get(log.photos, photoId);
+  if ((await deps.logPhotos.reserve(owner, photo)) === 'duplicate-id') {
+    const raced = await deps.logPhotos.get(owner, photoId);
     return raced === null ? reused : replay(raced);
   }
   return store(photo, false);

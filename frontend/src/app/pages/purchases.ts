@@ -39,6 +39,7 @@ import {
 import { localToday, shiftDays } from '../shared/today';
 import { deliveryLine } from './deliveries';
 import { DeliveryDamageForm } from './delivery-damage-form';
+import { DeliveryDamagePhotos } from './delivery-damage-photos';
 import { LetterMail } from './letter-mail';
 import { PurchaseForm } from './purchase-form';
 import { PurchaseOutbox } from './purchase-outbox';
@@ -56,7 +57,15 @@ interface Asking {
  */
 @Component({
   selector: 'flie-purchases',
-  imports: [DeliveryDamageForm, LetterMail, ListSearch, PurchaseForm, PurchaseOutbox, RouterLink],
+  imports: [
+    DeliveryDamageForm,
+    DeliveryDamagePhotos,
+    LetterMail,
+    ListSearch,
+    PurchaseForm,
+    PurchaseOutbox,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -357,6 +366,16 @@ interface Asking {
                         </button>
                       }
                     </div>
+                    <!-- An administrator adds them beside the letter. -->
+                    @if (delivery.damaged && !admin() && delivery.state === 'recorded') {
+                      <flie-delivery-damage-photos
+                        [delivery]="delivery.id"
+                        [name]="order.supplierName"
+                        [photos]="delivery.damagePhotos ?? []"
+                        [camera]="false"
+                        (changed)="load()"
+                      />
+                    }
                     @if (reporting() === delivery.id) {
                       <flie-delivery-damage-form
                         [delivery]="delivery"

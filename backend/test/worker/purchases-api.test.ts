@@ -695,11 +695,112 @@ describe('damage on a delivery', () => {
     });
   });
 
+  const more = (
+    cookie: string,
+    deliveryId: string,
+    photoId: string = crypto.randomUUID(),
+    options: { method?: string; env?: Parameters<typeof workerEnv>[0] } = {},
+  ): Promise<Response> => {
+    const method = options.method ?? 'PUT';
+    return worker.fetch(
+      new Request(
+        `https://flie.example.invalid/api/v1/purchase-deliveries/${deliveryId}/damage/photos/${photoId}`,
+        {
+          method,
+          headers: { cookie, 'content-type': 'image/jpeg', 'sec-fetch-site': 'same-origin' },
+          ...(method === 'PUT' ? { body: JPEG } : {}),
+        },
+      ),
+      workerEnv(options.env),
+    );
+  };
+  const photosLeft = (): Promise<number | null> =>
+    env.DB.prepare('SELECT count(*) AS n FROM site_log_photos').first<number>('n');
+  const keyOf = async (photoId: string): Promise<string> =>
+    (await env.DB.prepare('SELECT object_key FROM site_log_photos WHERE id = ?')
+      .bind(photoId)
+      .first<string>('object_key')) ?? '';
+
+  it('takes up to five more photos, for whoever sees the delivery', async () => {
+    const { id } = await delivered();
+    // Only beside a report.
+    expect((await more(robin, id)).status).toBe(404);
+    expect((await report(robin, id, {}, null)).status).toBe(201);
+    const mine = crypto.randomUUID();
+    expect((await more(robin, id, mine)).status).toBe(201);
+    expect((await more(robin, id, mine)).status).toBe(200);
+    expect(await reasonOf(await more(sam, id, mine))).toEqual([409, 'mutation-reused']);
+    for (const stranger of [lee, alex]) {
+      expect((await more(stranger, id)).status).toBe(404);
+      expect((await more(stranger, id, mine, { method: 'GET' })).status).toBe(404);
+      expect((await more(stranger, id, mine, { method: 'DELETE' })).status).toBe(404);
+    }
+    expect((await more('', id)).status).toBe(401);
+    expect(
+      (
+        await more(robin, id, undefined, {
+          env: { DEMO_MODE: 'public-demo', DEV_SIGN_IN: undefined },
+        })
+      ).status,
+    ).toBe(403);
+    const shown = await more(robin, id, mine, { method: 'GET' });
+    expect(new Uint8Array(await shown.arrayBuffer())).toEqual(JPEG);
+
+    const theirs = crypto.randomUUID();
+    expect((await more(sam, id, theirs)).status).toBe(201);
+    expect((await listed())[0]).toMatchObject({ hasImage: false, photos: [mine, theirs] });
+    const [order] = (await list(sam)).orders;
+    expect(order?.deliveries[0]).toMatchObject({ damaged: true, damagePhotos: [mine, theirs] });
+    // The worker removes their own; the supervisor any.
+    expect((await more(robin, id, theirs, { method: 'DELETE' })).status).toBe(403);
+    const key = await keyOf(theirs);
+    expect((await more(sam, id, theirs, { method: 'DELETE' })).status).toBe(200);
+    expect(await env.FILES.head(key)).toBeNull();
+    for (let n = 0; n < 4; n += 1) expect((await more(robin, id)).status).toBe(201);
+    expect(await reasonOf(await more(robin, id))).toEqual([409, 'too-many-photos']);
+
+    const last = await keyOf(mine);
+    expect(
+      (await call(`/api/v1/purchase-deliveries/${id}/damage`, { method: 'DELETE', cookie: robin }))
+        .status,
+    ).toBe(200);
+    expect(await photosLeft()).toBe(0);
+    expect(await env.FILES.head(last)).toBeNull();
+  });
+
+  it('takes no more photos of a withdrawn delivery, and deletes them after the order', async () => {
+    const { id, orderId } = await delivered();
+    expect((await report(robin, id)).status).toBe(201);
+    const photo = crypto.randomUUID();
+    expect((await more(robin, id, photo)).status).toBe(201);
+    const key = await keyOf(photo);
+    expect(
+      (await post(robin, `/purchase-deliveries/${id}/withdrawal`, { reason: 'Mistake' })).status,
+    ).toBe(200);
+    expect(await reasonOf(await more(robin, id))).toEqual([409, 'already-decided']);
+    await env.DB.prepare(
+      "UPDATE purchase_orders SET state = 'closed', closed_at = '2020-01-01T00:00:00Z', closed_by = ordered_by WHERE id = ?",
+    )
+      .bind(orderId)
+      .run();
+    await new D1PurchaseStore(env.DB).deleteOrders([orderId]);
+    expect(await photosLeft()).toBe(1);
+    await worker.scheduled(
+      { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+      workerEnv({ DEV_SIGN_IN: undefined }),
+    );
+    expect(await photosLeft()).toBe(0);
+    expect(await env.FILES.head(key)).toBeNull();
+  });
+
   it('leaves no note or photo of a person who was erased', async () => {
     const former = 'c1d2e3f4-0000-4000-8000-0000000000a4';
     const at = '2026-01-05T08:00:00Z';
     const { id } = await delivered();
     expect((await report(robin, id)).status).toBe(201);
+    const extra = crypto.randomUUID();
+    expect((await more(robin, id, extra)).status).toBe(201);
+    const added = await keyOf(extra);
     const key = await env.DB.prepare('SELECT object_key FROM delivery_damages').first<string>(
       'object_key',
     );
@@ -708,6 +809,7 @@ describe('damage on a delivery', () => {
         "INSERT INTO users (id, display_name, role, status, created_at, updated_at) VALUES (?, 'Former Two (demo)', 'supervisor', 'deactivated', ?, ?)",
       ).bind(former, at, at),
       env.DB.prepare('UPDATE delivery_damages SET reported_by = ?').bind(former),
+      env.DB.prepare('UPDATE site_log_photos SET uploader_user_id = ?').bind(former),
     ]);
     const erased = await post(admin, '/privacy/erase', {
       userId: former,
@@ -715,6 +817,7 @@ describe('damage on a delivery', () => {
     });
     expect(erased.status, await erased.clone().text()).toBe(200);
     expect(await env.FILES.head(key ?? '')).toBeNull();
-    expect((await listed())[0]).toMatchObject({ id, note: null, hasImage: false });
+    expect(await env.FILES.head(added)).toBeNull();
+    expect((await listed())[0]).toMatchObject({ id, note: null, hasImage: false, photos: [] });
   });
 });

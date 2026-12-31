@@ -20,6 +20,7 @@ interface ListRow {
   inspection_offered: number;
   sent_on: LocalDate | null;
   has_image: number;
+  photos: string;
   version: number;
   order_id: string;
   supplier_name: string;
@@ -72,6 +73,8 @@ export class D1DeliveryDamageStore implements DeliveryDamageStore {
            m.inspection_offered, m.sent_on, m.object_key IS NOT NULL AS has_image, m.version,
            d.order_id, d.delivered_on, d.note_number, o.supplier_name, o.reference,
            s.label AS worksite_label,
+           (SELECT json_group_array(p.id ORDER BY p.created_at, p.id) FROM site_log_photos p
+             WHERE p.damaged_delivery_id = d.id AND p.state = 'stored') AS photos,
            (SELECT json_group_array(json_object('item', l.item, 'unit', l.unit,
                'quantityThousandths', t.quantity_thousandths) ORDER BY l.position)
              FROM purchase_delivery_lines t
@@ -96,6 +99,7 @@ export class D1DeliveryDamageStore implements DeliveryDamageStore {
       inspectionOffered: row.inspection_offered === 1,
       sentOn: row.sent_on,
       hasImage: row.has_image === 1,
+      photos: JSON.parse(row.photos) as string[],
       version: row.version,
       orderId: row.order_id,
       supplierName: row.supplier_name,

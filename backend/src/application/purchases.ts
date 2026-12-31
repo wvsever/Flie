@@ -88,6 +88,8 @@ export interface DeliveryRow {
   readonly withdrawnAt: string | null;
   /** Reported as damaged or incomplete (BC116, ADR 0225). */
   readonly damaged: boolean;
+  /** Photos added to that report, by id. */
+  readonly damagePhotos: readonly string[];
   readonly lines: readonly DeliveredLine[];
 }
 
@@ -378,6 +380,7 @@ export function purchaseOrderView(
           withdrawnByName: office ? delivery.withdrawnByName : null,
           withdrawnAt: delivery.withdrawnAt,
           damaged: delivery.damaged,
+          damagePhotos: office || mine ? delivery.damagePhotos : [],
           lines: delivery.lines,
           hasImage: delivery.objectKey !== null && (office || mine),
           mine,

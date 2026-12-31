@@ -29,6 +29,7 @@ import {
 import { localToday, shiftDays } from '../shared/today';
 import { DeliveryDamageFields } from './delivery-damage-fields';
 import { DeliveryDamageForm } from './delivery-damage-form';
+import { DeliveryDamagePhotos } from './delivery-damage-photos';
 import { parseQuantity } from './materials';
 import { PurchaseOutbox } from './purchase-outbox';
 
@@ -43,7 +44,13 @@ export const DELIVERIES_WAITING_MAX = 10;
  */
 @Component({
   selector: 'flie-deliveries',
-  imports: [DeliveryDamageFields, DeliveryDamageForm, PurchaseOutbox, RouterLink],
+  imports: [
+    DeliveryDamageFields,
+    DeliveryDamageForm,
+    DeliveryDamagePhotos,
+    PurchaseOutbox,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .file-button input {
@@ -218,6 +225,14 @@ export const DELIVERIES_WAITING_MAX = 10;
                         {{ i18n.t('deliveries.damageReport') }}
                       </button>
                     }
+                  }
+                  @if (delivery.mine && delivery.state === 'recorded' && delivery.damaged) {
+                    <flie-delivery-damage-photos
+                      [delivery]="delivery.id"
+                      [name]="order.supplierName"
+                      [photos]="delivery.damagePhotos ?? []"
+                      (changed)="load()"
+                    />
                   }
                   @if (delivery.mine && delivery.state === 'recorded') {
                     @if (withdrawing() === delivery.id) {

@@ -6822,6 +6822,7 @@ export const pagesNl: PageMessages = {
   'damages.sentOn': 'Brief verstuurd op',
   'damages.sentOnHint': 'Vul dit in nadat u hem verstuurde.',
   'damages.what': 'Wat er beschadigd is of ontbreekt',
+  'damages.morePhotos': 'Meer foto’s van de schade, zonder mensen',
   'damages.photo': 'De foto tonen',
   'damages.letter': 'Brief aan de vervoerder',
   'damages.mailFirst':
@@ -6912,6 +6913,8 @@ export const pagesNl: PageMessages = {
     'U kunt de goederen komen bekijken. Bevestig deze brief en laat ons weten hoe u de schade regelt.',
   'damages.doc.photo': 'Bijlage: foto van de schade.',
   'damages.doc.photoLater': 'We hebben een foto van de schade en sturen die op uw vraag.',
+  'damages.doc.photos': 'Bijlagen: {n} foto’s van de schade.',
+  'damages.doc.photosLater': 'We hebben {n} foto’s van de schade en sturen die op uw vraag.',
   'damages.doc.sign': 'Naam en handtekening',
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',

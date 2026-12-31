@@ -9010,9 +9010,60 @@ paths:
         '503': { $ref: '#/components/responses/Problem' }
     delete:
       operationId: removeDeliveryDamage
-      summary: Take back a report made by mistake, with its photo (whoever made it, or an administrator; BC116).
+      summary: Take back a report made by mistake, with its photos (whoever made it, or an administrator; BC116).
       parameters:
         - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /purchase-deliveries/{id}/damage/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getDamagePhoto
+      summary: A photo added to a damage report, for whoever may see the delivery (BC116).
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putDamagePhoto
+      summary: Add a photo to a damage report under the work-order photo rules (BC116, ADR 0225).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header. A repeat answers 200; 409
+        reasons are already-decided (a withdrawn delivery), too-many-photos (5 per report, beside its own), storage-budget
+        and mutation-reused. Refused on a demo (403 demo-disabled); 404 while the delivery has no report.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201': { description: Stored. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeDamagePhoto
+      summary: Remove one added photo (an administrator or the site's supervisor any, somebody else their own).
       responses:
         '200': { description: Removed. }
         '401': { $ref: '#/components/responses/Problem' }
@@ -38220,6 +38271,7 @@ components:
           withdrawnByName,
           withdrawnAt,
           damaged,
+          damagePhotos,
           lines,
         ]
       properties:
@@ -38237,6 +38289,11 @@ components:
         withdrawnByName: { type: [string, 'null'] }
         withdrawnAt: { type: [string, 'null'], format: date-time }
         damaged: { type: boolean, description: Whether damage was reported (BC116). }
+        damagePhotos:
+          type: array
+          maxItems: 5
+          description: Photos added to that report; empty for a delivery somebody else on the crew recorded.
+          items: { type: string, format: uuid }
         lines:
           type: array
           items: { $ref: '#/components/schemas/PurchaseDeliveredLine' }
@@ -38259,6 +38316,7 @@ components:
           inspectionOffered,
           sentOn,
           hasImage,
+          photos,
           version,
           orderId,
           supplierName,
@@ -38281,6 +38339,11 @@ components:
         inspectionOffered: { type: boolean }
         sentOn: { type: [string, 'null'], format: date }
         hasImage: { type: boolean }
+        photos:
+          type: array
+          maxItems: 5
+          description: Photos added after the report.
+          items: { type: string, format: uuid }
         version: { type: integer, minimum: 1 }
         orderId: { type: string, format: uuid }
         supplierName: { type: string }

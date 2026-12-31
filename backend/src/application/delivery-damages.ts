@@ -14,11 +14,12 @@ import {
   sniffPhotoType,
   type PhotoType,
 } from '../domain/photos';
-import { isVersion, PURCHASE_NOTE_MAX, SUPPLIER_MAX } from '../domain/purchases';
+import { isPurchaseId, isVersion, PURCHASE_NOTE_MAX, SUPPLIER_MAX } from '../domain/purchases';
 import { hasPermission } from '../domain/roles';
 import { textLine } from '../domain/site-safety-records';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
+import { storePhoto, type LogPhoto, type LogPhotoStore, type PhotoUpload } from './site-logs';
 import type { StoredObject } from './ports';
 import { visibleDelivery, type DeliveryImage, type PurchaseDeps } from './purchases';
 import { fail, ok, type Result } from './result';
@@ -46,6 +47,8 @@ export interface DeliveryDamage extends DamageFacts {
   /** The delivery's own id: a delivery has one report. */
   readonly id: string;
   readonly hasImage: boolean;
+  /** Photos added after the report, by id. */
+  readonly photos: readonly string[];
   readonly version: number;
   readonly orderId: string;
   readonly supplierName: string;
@@ -103,6 +106,8 @@ export interface DeliveryDamageStore {
 
 export interface DeliveryDamageDeps extends PurchaseDeps {
   readonly damages: DeliveryDamageStore;
+  /** Photos added after the report; they share the photos of the site's records. */
+  readonly logPhotos: LogPhotoStore;
 }
 
 type Body = Readonly<Record<string, unknown>>;
@@ -196,7 +201,7 @@ export async function reportDamage(
   return ok({ id: deliveryId, replayed: false });
 }
 
-/** Takes back a report made by mistake, with its photo. */
+/** Takes back a report made by mistake, with its photos. */
 export async function removeDamage(
   deps: DeliveryDamageDeps,
   actor: Actor | null,
@@ -208,8 +213,76 @@ export async function removeDamage(
   if (found === null || damage === null) return fail({ kind: 'not-found' });
   if (!found.office && damage.reportedBy !== actor.userId) return fail({ kind: 'forbidden' });
   if (damage.objectKey !== null) await deps.objects.delete(damage.objectKey);
-  await deps.damages.remove(deliveryId, actor.userId, new Date(deps.clock.now()).toISOString());
+  const at = new Date(deps.clock.now()).toISOString();
+  for (const photo of await deps.logPhotos.of('damage', deliveryId)) {
+    await deps.objects.delete(photo.objectKey);
+    await deps.logPhotos.remove('damage', photo, actor.userId, at);
+  }
+  await deps.damages.remove(deliveryId, actor.userId, at);
   return ok({ removed: true });
+}
+
+/** Adds a photo to a report, by whoever may read it; also to one that came without a photo. */
+export async function addDamagePhoto(
+  deps: DeliveryDamageDeps,
+  actor: Actor | null,
+  upload: PhotoUpload,
+): Promise<Result<{ id: string; replayed: boolean }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const found = isPurchaseId(upload.photoId)
+    ? await visibleDelivery(deps, actor, upload.ownerId)
+    : null;
+  if (found === null || (await deps.damages.find(upload.ownerId)) === null)
+    return fail({ kind: 'not-found' });
+  return storePhoto(deps, 'damage', actor, upload, {
+    sealer: null,
+    refuse: () => Promise.resolve(found.delivery.state === 'recorded' ? null : 'already-decided'),
+  });
+}
+
+async function photoOf(
+  deps: DeliveryDamageDeps,
+  actor: Actor,
+  deliveryId: string,
+  photoId: string,
+): Promise<{ photo: LogPhoto; office: boolean } | null> {
+  const found = await visibleDelivery(deps, actor, deliveryId);
+  if (found === null || !isPurchaseId(photoId)) return null;
+  const photo = await deps.logPhotos.get('damage', photoId);
+  return photo?.ownerId === deliveryId ? { photo, office: found.office } : null;
+}
+
+export async function readDamagePhoto(
+  deps: DeliveryDamageDeps,
+  actor: Actor | null,
+  deliveryId: string,
+  photoId: string,
+): Promise<Result<{ contentType: string; sizeBytes: number; object: StoredObject }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const photo = (await photoOf(deps, actor, deliveryId, photoId))?.photo;
+  const object = photo?.state === 'stored' ? await deps.objects.get(photo.objectKey) : null;
+  return photo === undefined || object === null
+    ? fail({ kind: 'not-found' })
+    : ok({ contentType: photo.contentType, sizeBytes: photo.sizeBytes, object });
+}
+
+/** Removes one added photo: the office any, somebody else their own. */
+export async function removeDamagePhoto(
+  deps: DeliveryDamageDeps,
+  actor: Actor | null,
+  deliveryId: string,
+  photoId: string,
+): Promise<Result<{ removed: true }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const found = await photoOf(deps, actor, deliveryId, photoId);
+  if (found === null) return fail({ kind: 'not-found' });
+  const { photo, office } = found;
+  if (!office && photo.uploaderUserId !== actor.userId) return fail({ kind: 'forbidden' });
+  await deps.objects.delete(photo.objectKey);
+  const at = new Date(deps.clock.now()).toISOString();
+  return (await deps.logPhotos.remove('damage', photo, actor.userId, at))
+    ? ok({ removed: true })
+    : fail({ kind: 'not-found' });
 }
 
 /** The photo, for whoever reads the delivery's own photo. */

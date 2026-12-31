@@ -25,7 +25,7 @@ An AI review of 30 December 2026 checked these rules against the official texts 
 - A Worker rolled back to the previous version ignores the table; deleting a delivery still takes its report along.
 - Nothing is refused: a letter sent late is recorded and named as late.
 
-Not known: who has the claim when the supplier ordered the transport, and how art. 51, § 2 of the Act of 2013, which names the old act of 1891, fits with book X of the Economic Law Code. Not built: more than one photo. Since 30 December 2026 the office can also e-mail the letter ([ADR 0190](0190-letters-by-email.md), last amendment); a sent one fills in the day.
+Not known: who has the claim when the supplier ordered the transport, and how art. 51, § 2 of the Act of 2013, which names the old act of 1891, fits with book X of the Economic Law Code. More photos can be added since 31 December 2026, see the amendment. Since 30 December 2026 the office can also e-mail the letter ([ADR 0190](0190-letters-by-email.md), last amendment); a sent one fills in the day.
 
 ## Alternatives considered
 
@@ -33,3 +33,19 @@ Not known: who has the claim when the supplier ordered the transport, and how ar
 - **Asking the crew who brought the goods.** Rejected: one tick and a photo is what a phone on site gets.
 
 Evidence: [EV-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db](../evidence/ev-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db.md). The Dutch and French texts need a native speaker's review.
+
+## Amendment, 31 December 2026: more photos
+
+Accepted by the agent, under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. Migration `0357_damaged_goods_photos.sql`.
+
+One photo rarely shows both the packaging and what broke. Whoever sees the delivery can now add up to five photos to its report, also when the report came without one.
+
+- **After the report, not in its form.** The form stays one tick and one photo. Further photos are added once the server has the report; without a signal they wait on the phone like the photos of a spill.
+- **They join `site_log_photos`,** with the damage report as a fourth kind of owner. Its limits, its storage budget and its nightly clean-up already exist, and the nightly run is close to the most calls D1 allows. When an order goes, its reports go with it and the photos the next night.
+- **Who removes one:** the office any, somebody else their own. Taking back the report removes them all. A withdrawn delivery takes no more.
+- **The letter counts them:** "Enclosed: 3 photos of the damage" on paper; the e-mail offers them on request, as before.
+- **Personal data:** the same as the first photo's. They are in the uploader's export and are deleted when the uploader is erased. They show goods and are not encrypted by Flie, like the first one.
+
+The table is rebuilt because SQLite cannot change a CHECK; a Worker rolled back to the previous version ignores the new column, but its nightly run would take these photos for photos without an owner and delete them.
+
+Evidence: [EV-f56b06f6-f7de-43e2-9b06-5a7f88528e0a](../evidence/ev-f56b06f6-f7de-43e2-9b06-5a7f88528e0a.md).
