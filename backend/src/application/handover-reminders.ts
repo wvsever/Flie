@@ -1,7 +1,8 @@
 /**
  * What the overview shows administrators about work that was handed over: guarantees and warranties
  * about to end (BC65), open complaints (BC64), money that can come free (BC68) and maintenance
- * contracts that renew (BC76); with them the energy declarations the company still owes (BC101). The browser works out each day; nothing is sent or refused.
+ * contracts that renew (BC76); with them the energy declarations the company still owes (BC101) and the last
+ * days of the asbestos roof premium (BC111). Nothing is sent or refused.
  */
 import type { LocalDate } from '../domain/dates';
 import { addDays } from '../domain/timesheets';
@@ -14,6 +15,7 @@ import type { Actor } from './identity-ports';
 import type { ContractView, MaintenanceContractStore } from './maintenance-contracts';
 import type { ProjectAcceptanceStore } from './project-acceptances';
 import { administrator } from './records';
+import type { RoofPremiumDue, RoofPremiumStore } from './roof-premiums';
 import { ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
@@ -28,6 +30,7 @@ export interface HandoverReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps,
   readonly held: Pick<HeldAmountStore, 'list'>;
   readonly contracts: Pick<MaintenanceContractStore, 'list'>;
   readonly declarations: Pick<EnergyDeclarationStore, 'due'>;
+  readonly premiums: Pick<RoofPremiumStore, 'due'>;
 }
 
 export interface HandoverReminders {
@@ -41,6 +44,8 @@ export interface HandoverReminders {
   readonly contracts: readonly ContractView[];
   /** Flemish energy declarations the company has to file soon, or whose last day passed. */
   readonly energyDeclarations: readonly EnergyDeclarationDue[];
+  /** Asbestos roof premiums with a last day near or just passed. */
+  readonly roofPremiums: readonly RoofPremiumDue[];
 }
 
 export async function handoverReminders(
@@ -50,17 +55,19 @@ export async function handoverReminders(
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const [day, choices] = await Promise.all([today(deps), currentChoices(deps.choices)]);
-  const [ending, files, held, contracts, energyDeclarations] = await Promise.all([
+  const [ending, files, held, contracts, energyDeclarations, roofPremiums] = await Promise.all([
     deps.acceptances.ending(day, addDays(day, GUARANTEE_DAYS_AHEAD)),
     choices.afterSales ? deps.afterSales.list() : [],
     deps.held.list(),
     choices.maintenanceRegister ? deps.contracts.list() : [],
     deps.declarations.due(addDays(day, DECLARATION_DAYS_AHEAD)),
+    deps.premiums.due(day),
   ]);
   return ok({
     today: day,
     ending,
     energyDeclarations,
+    roofPremiums,
     afterSales: files
       .filter(({ closedOn }) => closedOn === null)
       .map(({ id, state, reportedOn, nextBy }) => ({ id, state, reportedOn, nextBy })),

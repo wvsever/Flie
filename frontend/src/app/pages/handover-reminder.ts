@@ -29,12 +29,18 @@ export interface HandoverReminders {
     readonly projectLabel: string;
     readonly lastOn: string;
   }[];
+  readonly roofPremiums: readonly {
+    readonly projectId: string;
+    readonly projectLabel: string;
+    readonly step: 'activate' | 'notify' | 'ask';
+    readonly lastOn: string;
+  }[];
 }
 /** Days ahead a maintenance contract is named. */
 const CONTRACT_DAYS = 45;
 
 /**
- * The Overview's lines about work that was handed over (BC64, BC65, BC68, BC76 and BC101), for
+ * The Overview's lines about work that was handed over (BC64, BC65, BC68, BC76, BC101 and BC111), for
  * administrators. Shown only when there is something to say; a failure leaves them out.
  */
 @Component({
@@ -63,7 +69,7 @@ export class HandoverReminder implements OnInit {
   protected readonly lines = computed(() => {
     const found = this.found();
     if (found === null) return [];
-    const { today, ending, afterSales, held, contracts, energyDeclarations } = found;
+    const { today, ending, afterSales, held, contracts, energyDeclarations, roofPremiums } = found;
     const date = (day: string): string => this.i18n.formatLocalDate(day);
     const late = afterSales.filter((file) => isLate(file, today)).length;
     const money = held.filter((amount) => heldTasks(amount, today).length > 0).length;
@@ -104,6 +110,14 @@ export class HandoverReminder implements OnInit {
           lastOn < today ? 'handoverReminder.energyLate' : 'handoverReminder.energy',
           { project: projectLabel, date: date(lastOn) },
         ),
+      })),
+      ...roofPremiums.map(({ projectId, projectLabel, step, lastOn }) => ({
+        key: `roof ${projectId}`,
+        link: `/projects/${projectId}/roof-premium`,
+        text: this.i18n.t(`handoverReminder.roof.${step}${lastOn < today ? 'Late' : ''}`, {
+          project: projectLabel,
+          date: date(lastOn),
+        }),
       })),
       ...(money === 0
         ? []

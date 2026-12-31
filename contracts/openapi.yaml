@@ -15400,7 +15400,8 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [today, ending, afterSales, held, contracts, energyDeclarations]
+                required:
+                  [today, ending, afterSales, held, contracts, energyDeclarations, roofPremiums]
                 properties:
                   today: { type: string, format: date }
                   ending:
@@ -15439,6 +15440,17 @@ paths:
                       properties:
                         projectId: { type: string, format: uuid }
                         projectLabel: { type: string }
+                        lastOn: { type: string, format: date }
+                  roofPremiums:
+                    type: array
+                    description: The next last day of an asbestos roof premium, from 60 days before until 30 days after it (BC111).
+                    items:
+                      type: object
+                      required: [projectId, projectLabel, step, lastOn]
+                      properties:
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+                        step: { type: string, enum: [activate, notify, ask] }
                         lastOn: { type: string, format: date }
         '403': { $ref: '#/components/responses/Problem' }
   /maintained-appliances:

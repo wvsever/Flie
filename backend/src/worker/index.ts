@@ -3977,6 +3977,7 @@ const HANDED_OVER_HANDLERS = {
           ...heldDeps(c),
           ...contractDeps(c),
           declarations: new D1EnergyDeclarationStore(c.env.DB),
+          premiums: new D1RoofPremiumStore(c.env.DB),
         },
         c.actor,
       ),

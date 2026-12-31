@@ -12181,6 +12181,18 @@ export const pagesNl: PageMessages = {
   'handoverReminder.warranty': '{project}: garantie {name} loopt af op {date}',
   'handoverReminder.energy': '{project}: dien de EPB-aangifte in vóór of op {date}',
   'handoverReminder.energyLate': '{project}: de EPB-aangifte moest uiterlijk op {date} binnen zijn',
+  'handoverReminder.roof.activate':
+    '{project}: de klant moet de premie voor het asbestdak ten laatste op {date} aanvragen',
+  'handoverReminder.roof.activateLate':
+    '{project}: de laatste dag om de premie voor het asbestdak aan te vragen was {date}',
+  'handoverReminder.roof.notify':
+    '{project}: meld de nieuwe zonnepanelen aan voor de premie voor het asbestdak vóór of op {date}',
+  'handoverReminder.roof.notifyLate':
+    '{project}: de laatste dag om de nieuwe zonnepanelen aan te melden voor de premie voor het asbestdak was {date}',
+  'handoverReminder.roof.ask':
+    '{project}: de klant moet de uitbetaling van de premie voor het asbestdak ten laatste op {date} vragen',
+  'handoverReminder.roof.askLate':
+    '{project}: de laatste dag om de uitbetaling van de premie voor het asbestdak te vragen was {date}',
   'handoverReminder.held': 'Ingehouden bedragen die aandacht vragen: {count}',
   'choices.afterSales.title': 'Klachten en herstellingen na oplevering',
   'choices.afterSales.question':

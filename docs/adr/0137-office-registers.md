@@ -124,3 +124,7 @@ Accepted by the agent. One more count, 0 or 1: the external prevention service h
 ## Amendment, 31 December 2026: long service
 
 Accepted by the agent. One more count while `longService` is on: workers who reach 15, 25, 30 or 35 years of service within 30 days ([ADR 0241](0241-long-service.md), BC126). Never a name. Evidence: [EV-4783ef37-26b5-4b50-88d7-6f67f9724927](../evidence/ev-4783ef37-26b5-4b50-88d7-6f67f9724927.md).
+
+## Amendment, 31 December 2026: asbestos roof premiums
+
+Accepted by the agent. One more count: premiums for an asbestos roof with a last day within 60 days, or passed less than a month ago ([ADR 0218](0218-asbestos-roof-premium.md), BC111). Never a project. Evidence: [EV-3d004eb5-9a2a-45ca-b598-db52bd85903c](../evidence/ev-3d004eb5-9a2a-45ca-b598-db52bd85903c.md).
