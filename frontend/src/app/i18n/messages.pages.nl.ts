@@ -16432,6 +16432,12 @@ export const pagesNl: PageMessages = {
   'tempContracts.empty': 'Er staan nog geen contracten in.',
   'tempContracts.ends': 'laatste dag {date}',
   'tempContracts.signed': 'getekend op {date}',
+  'tempContracts.plan.after-end':
+    '{name}: gepland op {dates}, na de laatste dag van het contract, {last}. Loopt het werk door, dan kan de wet de regels voor onbepaalde tijd toepassen. Spreek eerst af wat er volgt.',
+  'tempContracts.plan.after-two-years':
+    '{name}: gepland op {dates}, maar een vervanging mag hoogstens twee jaar duren, met weinig uitzonderingen: tot en met {last}. Vraag eerst je sociaal secretariaat.',
+  'tempContracts.plan.unsigned':
+    '{name}: gepland op {dates}, maar voor het tijdelijke contract is geen dag van ondertekening vastgelegd. Het moet ten laatste bij het begin van het werk getekend zijn.',
   'tempContracts.note.unsigned':
     'Niet getekend. Het werk begint op {date}: laat het voor dan tekenen.',
   'tempContracts.note.unsigned-late':

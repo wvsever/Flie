@@ -199,3 +199,63 @@ export function contractChains(
     ];
   });
 }
+
+export interface ContractPeriod {
+  readonly id: string;
+  readonly workerId: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+}
+export interface PlanContractNote {
+  readonly workerId: string;
+  readonly engagementId: string;
+  readonly kind: 'after-end' | 'after-two-years' | 'unsigned';
+  /** The last day of the contract, or of a replacement's two years; null for an unsigned one. */
+  readonly last: string | null;
+  readonly dates: readonly string[];
+}
+
+/**
+ * Planned days that a temporary contract does not cover, and planned days under a contract without
+ * a signing day. A day counts for the engagement that started last before it, so a next contract
+ * silences the note; a day without an engagement is left to the plan itself.
+ */
+export function planContractNotes(
+  records: readonly ContractKind[],
+  engagements: readonly ContractPeriod[],
+  shifts: readonly { readonly workerId: string; readonly date: string }[],
+): readonly PlanContractNote[] {
+  const kinds = new Map(records.map((record) => [record.engagementId, record]));
+  const notes = new Map<string, PlanContractNote & { readonly dates: string[] }>();
+  const days = new Map(shifts.map((shift) => [`${shift.date} ${shift.workerId}`, shift]));
+  for (const [, { workerId, date }] of [...days].sort(([a], [b]) => a.localeCompare(b))) {
+    const engagement = engagements
+      .filter(
+        (one) =>
+          one.workerId === workerId &&
+          one.startsOn <= date &&
+          (one.endsOn === null || one.endsOn >= date),
+      )
+      .reduce<ContractPeriod | null>(
+        (last, one) => (last === null || one.startsOn > last.startsOn ? one : last),
+        null,
+      );
+    const record = engagement === null ? undefined : kinds.get(engagement.id);
+    if (engagement === null || record === undefined || record.kind === 'no-end') continue;
+    const add = (kind: PlanContractNote['kind'], last: string | null): void => {
+      const key = `${engagement.id} ${kind}`;
+      const note = notes.get(key);
+      if (note === undefined)
+        notes.set(key, { workerId, engagementId: engagement.id, kind, last, dates: [date] });
+      else note.dates.push(date);
+    };
+    if (record.signedOn === null) add('unsigned', null);
+    if (record.endsOn !== null) {
+      if (date > record.endsOn) add('after-end', record.endsOn);
+    } else if (record.kind === 'replacement') {
+      const last = twoYearsEnd(engagement.startsOn);
+      if (date > last) add('after-two-years', last);
+    }
+  }
+  return [...notes.values()];
+}

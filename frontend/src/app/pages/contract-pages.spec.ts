@@ -9,6 +9,7 @@ import { ClosureDaysPage } from './closure-days';
 import { LongServicePage } from './long-service';
 import { OfficeService } from './office-service';
 import { PeopleReminders } from './people-reminders';
+import { PlanContracts } from './plan-contracts';
 import { TemporaryContractsPage } from './temporary-contracts';
 
 // BC109, BC121 and BC126 (ADRs 0239 to 0241); synthetic data.
@@ -351,5 +352,31 @@ describe('the lines elsewhere', () => {
     });
     expect(root.textContent).toContain('Temporary contracts that ask for a look: 1.');
     expect(root.textContent).toContain('Long service to look at in the coming weeks: 1.');
+  });
+});
+
+describe('PlanContracts', () => {
+  const shifts = [{ workerId: LEE, workerName: 'Lee Example (demo)', date: today }];
+  const last = shiftDays(today, -1);
+  const answer = {
+    records: [
+      { workerId: LEE, engagementId: E1, kind: 'fixed-term', endsOn: last, signedOn: last },
+    ],
+    engagements: [{ id: E1, workerId: LEE, startsOn: last, endsOn: null, firstDay: null }],
+  };
+
+  it('names who is planned after the contract, and nobody in another week', async () => {
+    create(PlanContracts, { shifts });
+    await answered('/contract-kinds', { enabled: true, ...answer });
+    expect(text('[data-note=after-end]')).toContain('Lee Example (demo): planned on');
+    fixture.componentRef.setInput('shifts', []);
+    fixture.detectChanges();
+    expect(root.textContent.trim()).toBe('');
+  });
+
+  it('shows nothing while the choice is off', async () => {
+    create(PlanContracts, { shifts });
+    await answered('/contract-kinds', { enabled: false, records: [], engagements: [] });
+    expect(root.textContent.trim()).toBe('');
   });
 });

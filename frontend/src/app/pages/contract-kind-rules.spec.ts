@@ -3,6 +3,8 @@ import {
   contractChains,
   contractNotes,
   lengthOf,
+  planContractNotes,
+  type ContractKind,
   type ContractKindName,
   type DatedContract,
 } from './contract-kind-rules';
@@ -142,5 +144,63 @@ describe('contractChains', () => {
       over: false,
     });
     expect(chains([row('2026-05-02', null, 'replacement')])[0]?.over).toBe(true);
+  });
+});
+
+describe('planned days and temporary contracts (BC121)', () => {
+  const period = (id: string, startsOn: string, endsOn: string | null = null) => ({
+    id,
+    workerId: 'w',
+    startsOn,
+    endsOn,
+  });
+  const record = (over: Partial<ContractKind> = {}): ContractKind => ({
+    workerId: 'w',
+    engagementId: 'e1',
+    kind: 'fixed-term',
+    endsOn: '2027-03-10',
+    signedOn: '2027-01-04',
+    ...over,
+  });
+  const days = (...dates: string[]) => dates.map((date) => ({ workerId: 'w', date }));
+
+  it('names planned days after the last day, once per day', () => {
+    const shifts = days('2027-03-12', '2027-03-10', '2027-03-11', '2027-03-11');
+    expect(planContractNotes([record()], [period('e1', '2027-01-04')], shifts)).toEqual([
+      {
+        workerId: 'w',
+        engagementId: 'e1',
+        kind: 'after-end',
+        last: '2027-03-10',
+        dates: ['2027-03-11', '2027-03-12'],
+      },
+    ]);
+  });
+
+  it('says nothing once a next contract covers the day, or without an engagement', () => {
+    const next = period('e2', '2027-03-11');
+    expect(
+      planContractNotes(
+        [record(), record({ engagementId: 'e2', endsOn: '2027-06-30', signedOn: '2027-03-09' })],
+        [period('e1', '2027-01-04'), next],
+        days('2027-03-11'),
+      ),
+    ).toEqual([]);
+    const ended = [period('e1', '2027-01-04', '2027-03-10')];
+    expect(planContractNotes([record()], ended, days('2027-03-11'))).toEqual([]);
+    expect(planContractNotes([], [next], days('2027-03-11'))).toEqual([]);
+  });
+
+  it('names an unsigned contract and a replacement past two years, never one without an end', () => {
+    const kinds = (over: Partial<ContractKind>) =>
+      planContractNotes([record(over)], [period('e1', '2025-03-10')], days('2027-03-10')).map(
+        ({ kind, last }) => [kind, last],
+      );
+    expect(kinds({ signedOn: null })).toEqual([['unsigned', null]]);
+    expect(kinds({ kind: 'replacement', endsOn: null })).toEqual([
+      ['after-two-years', '2027-03-09'],
+    ]);
+    expect(kinds({ kind: 'defined-work', endsOn: null })).toEqual([]);
+    expect(kinds({ kind: 'no-end', endsOn: null, signedOn: null })).toEqual([]);
   });
 });
