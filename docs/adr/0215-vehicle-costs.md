@@ -21,7 +21,7 @@ Flie knows a company's vehicles, their papers, trips, loads and fines, but not w
 - At most 10,000 lines; the page says so when it is full.
 - A Worker rolled back to the previous version ignores the table; deleting a vehicle still takes its lines along.
 
-Not built: reading a fuel card's file. Money back: see the amendment of 31 December 2026. Taking a line over from an invoice or receipt: see the amendment of 30 December 2026.
+Reading a fuel card's file: see the third amendment of 31 December 2026. Money back: see the amendment of 31 December 2026. Taking a line over from an invoice or receipt: see the amendment of 30 December 2026.
 
 ## Alternatives considered
 
@@ -84,3 +84,18 @@ A company that records no trips had only the day to go by, although it often typ
 - Accepted by the agent. No migration, no new route and no personal data; `GET /vehicles` (administrators) carries one more field.
 
 Evidence: [EV-9e2285a1-e601-4001-a4c7-fd4d73ec6655](../evidence/ev-9e2285a1-e601-4001-a4c7-fd4d73ec6655.md).
+
+## Third amendment, 31 December 2026: a fuel card's file
+
+A fuel card's invoice covers all vans, and the office typed every van's share by hand. Card, charging and toll companies offer a CSV file with it.
+
+- **Read on the device.** A page of its own, **Costs from a fuel card file**, reads the file in the browser with the reader of the bank's CSV files ([ADR 0178](0178-matching-a-bank-file.md)). It proposes a column for the day, the plate, the amount without VAT, the odometer and the currency by their names; the office checks them. Flie claims to know no company's file. An amount or day that can be read in two ways is refused.
+- **One line per vehicle and month**, on the month's last day in the file, with the last reading typed at the pump. Single purchases are not kept: they would fill the register and show where and when somebody drove.
+- **No driver, card, place or time is stored or shown.** The list of columns shows names only, without an example. A plate or card that matches no vehicle in use is shown, so that the office can choose the vehicle; that choice is not remembered.
+- **Twice the same.** A line with the same vehicle, kind, day and amount is shown as recorded and is not saved again. When the month has other lines of that kind, the line says so and starts unticked.
+- **Corrections** are taken off the month; a month below zero becomes money back.
+- Accepted by the agent. Administrators only; no migration, no new route and no personal data.
+
+Not built: Excel files, remembering which card belongs to which vehicle, and comparing the file with the invoice.
+
+Evidence: [EV-20ed7da2-0c84-4aef-a60f-46edb498185d](../evidence/ev-20ed7da2-0c84-4aef-a60f-46edb498185d.md).

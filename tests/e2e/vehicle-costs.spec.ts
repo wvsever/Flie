@@ -112,3 +112,47 @@ test('a vehicle cost taken over from a supplier invoice', async ({ page }) => {
   await expect(line).toContainText('looks recorded already');
   expect(problems).toEqual([]);
 });
+
+// ADR 0215 amendment of 31 December 2026: the file beside a fuel card's invoice, invented here.
+test('a fuel card file becomes one line per vehicle and month', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/vehicles');
+  const van = 'Cost van (demo)';
+  await page.getByLabel('Name', { exact: true }).fill(van);
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.getByText(van).first()).toBeVisible();
+  await page.getByRole('link', { name: 'What vehicles cost' }).click();
+  await page.getByRole('link', { name: 'Costs from a fuel card file' }).click();
+  const day = belgianDay().split('-').reverse().join('/');
+  await page.getByLabel('File of the card company (CSV)').setInputFiles({
+    name: 'synthetic-card.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(
+      [
+        'Transactiedatum;Nummerplaat;Bedrag excl. btw;Kilometerstand;Bestuurder',
+        `${day} 08:12;Cost van (demo);50,25;41.200;Synthetic Driver`,
+        `${day} 17:40;SYNTH-CARD-7;30,00;;Synthetic Driver`,
+        ';;80,25;;',
+      ].join('\r\n'),
+    ),
+  });
+  const line = page.locator('[data-fuel]').filter({ hasText: van });
+  await expect(line).toContainText('50.25');
+  await page.getByLabel(/^SYNTH-CARD-7/).selectOption({ label: van });
+  await expect(line).toContainText('80.25');
+  await expect(line).toContainText('41,200 km');
+  await expect(page.getByText('Synthetic Driver')).toHaveCount(0);
+  await page.getByLabel('Supplier or invoice number (optional)').fill('SYNTH-CARD-INV');
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/fuel-file.png', fullPage: true });
+  await page.getByRole('button', { name: 'Save the chosen lines' }).click();
+  await expect(page.getByRole('status')).toContainText('Lines saved.');
+  await expect(line).toContainText('Recorded already');
+  await expectNoAxeViolations(page);
+  await page.getByRole('link', { name: 'What vehicles cost' }).click();
+  await expect(page.locator('[data-cost]').filter({ hasText: 'SYNTH-CARD-INV' })).toContainText(
+    '80.25',
+  );
+  expect(problems).toEqual([]);
+});
