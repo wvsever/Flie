@@ -16676,6 +16676,13 @@ export const pagesNl: PageMessages = {
   'power.checkNext': 'Gekeurd op {day}, volgende keuring ten laatste op {next}',
   'power.checkPast': 'Gekeurd op {day}; de jaarlijkse keuring moest ten laatste op {next}',
   'power.ended': 'Stopgezet op {day}',
+  'power.claimLetter': 'Brief om de vergoeding te vragen',
+  'power.claimHint':
+    'Verstuur hem zo dat je de dag kunt bewijzen, en vul die dag hier in bij Vergoeding gevraagd op. De brief is in het Nederlands, want de regel is Vlaams. Kijk hem na en vul aan wat ontbreekt; Flie verstuurt niets.',
+  'power.answerBy':
+    'Gevraagd. De netbeheerder moet een volledige aanvraag die hij aanvaardt betalen tegen {day}, of je binnen dezelfde 60 dagen schriftelijk laten weten wat ontbreekt.',
+  'power.answerPast':
+    'De 60 dagen voor het antwoord van de netbeheerder liepen af op {day}. Vraag ernaar als je niets hoorde.',
   'power.law':
     'Gelezen door een AI, niet door een jurist: het Vlaamse Energiedecreet (art. 4.1.11/2 en 4.1.11/3) en Energiebesluit (art. 3.1.43), en het AREI, Boek 1 (6.4.7.2, 6.4.7.3 en 6.5.2: voor gebruik, opnieuw als de installatie verbouwd of uitgebreid wordt, en elk jaar). Flie stuurt geen aanvraag en houdt geen werk tegen.',
   'power.otherRegion':

@@ -256,6 +256,31 @@ describe('SitePower (BC112)', () => {
     expect(text('[data-check]')).toContain('next check by');
   });
 
+  it('offers the claim to administrators, and follows it afterwards', async () => {
+    await render(SitePower, 'admin', { id: 's1' });
+    await answer(path, { ...PAGE, cards: [card] });
+    const letter = root.querySelector('flie-site-power-claim article');
+    expect(letter?.getAttribute('lang')).toBe('nl');
+    expect(letter?.textContent).toContain('Voorbeeldstraat 1, 9000 Gent');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render(SitePower, 'admin', { id: 's1' });
+    const claimed = { ...card, claimedOn: TODAY };
+    const old = { ...card, id: 'c2', claimedOn: shiftDays(TODAY, -61) };
+    const ended = { ...old, id: 'c3', endedOn: TODAY };
+    await answer(path, { ...PAGE, cards: [claimed, old, ended] });
+    expect(root.querySelector('flie-site-power-claim')).toBeNull();
+    const notes = [...root.querySelectorAll('[data-note]')].map((one) => one.textContent);
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toContain('must pay a complete claim');
+    expect(notes[1]).toContain('ended on');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render(SitePower, 'supervisor', { id: 's1' });
+    await answer(path, { ...PAGE, cards: [card] });
+    expect(root.querySelector('flie-site-power-claim')).toBeNull();
+  });
+
   it('shows no amount in Wallonia, and no form to a supervisor', async () => {
     await render(SitePower, 'supervisor', { id: 's1' });
     await answer(path, { ...PAGE, region: 'wallonia', cards: [card] });

@@ -32,6 +32,18 @@ So the agreed day decides when there is one, and the card counts from that day o
 
 A second AI review of 30 December 2026 compared the rules with the official texts; what it found is corrected here. It was no lawyer's review.
 
-Not built: water connections, the Walloon and Brussels rules, and a letter to claim.
+Not built: water connections, and the Walloon and Brussels rules (the letter to claim: amendment below).
 
 Evidence: [EV-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba](../evidence/ev-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba.md).
+
+## Amendment, 31 December 2026: the letter to claim
+
+Accepted by the agent. While a claim can still be made, administrators see a letter on the card, to print:
+
+- It names what the Energy Decision asks (art. 3.1.43, § 1: the number of the accepted quote or the invoice), the place, the agreed day and the day of the connection. It names no total and no amount, because Flie does not store the index figures. What Flie does not know, such as the operator's name and the account number, is left to fill in.
+- **In Dutch only.** The compensation is Flemish; the screen around it follows the reader's language.
+- **After the day of the claim** the card shows the last day of the operator's 60 days: to pay a complete claim that it accepts, or to say in writing what is missing (§ 4). Flie does not know whether the operator answered, so the note stays until the connection has ended.
+
+Flie sends nothing and stores no letter. No migration and no new choice.
+
+Evidence: [EV-ecf547f2-6a56-4dba-8be5-fbf78ef1ac77](../evidence/ev-ecf547f2-6a56-4dba-8be5-fbf78ef1ac77.md).

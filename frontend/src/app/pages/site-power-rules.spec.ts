@@ -1,4 +1,11 @@
-import { claimWithoutDay, nextPowerCheck, powerDelay } from './site-power-rules';
+import { claimLetter } from './site-power-claim-text';
+import {
+  claimPaidBy,
+  claimWithoutDay,
+  mayClaim,
+  nextPowerCheck,
+  powerDelay,
+} from './site-power-rules';
 
 // BC112, ADR 0247: the examples of the ticket.
 describe('site power', () => {
@@ -31,6 +38,35 @@ describe('site power', () => {
     expect(claimWithoutDay({ ...open, promisedOn: '2027-03-09' }, 'flanders')).toBeNull();
     expect(claimWithoutDay({ ...open, claimedOn: '2027-03-10' }, 'flanders')).toBeNull();
     expect(claimWithoutDay(open, 'brussels')).toBeNull();
+  });
+
+  it('offers the claim until its last day, and counts the sixty days to pay after it', () => {
+    const late = { ...card, claimedOn: null };
+    expect(mayClaim(late, 'flanders', '2027-04-08')).toBe(true);
+    expect(mayClaim(late, 'flanders', '2027-04-09')).toBe(false);
+    expect(mayClaim({ ...late, claimedOn: '2027-03-10' }, 'flanders', '2027-03-11')).toBe(false);
+    // Not connected yet: the thirty days have not begun.
+    expect(mayClaim({ ...late, connectedOn: null }, 'flanders', '2027-03-20')).toBe(false);
+    expect(mayClaim(late, 'wallonia', '2027-03-20')).toBe(false);
+    expect(claimPaidBy({ claimedOn: '2027-03-10' }, 'flanders')).toBe('2027-05-09');
+    expect(claimPaidBy({ claimedOn: null }, 'flanders')).toBeNull();
+    expect(claimPaidBy({ claimedOn: '2027-03-10' }, 'brussels')).toBeNull();
+  });
+
+  it('writes the claim with the number it must name, and without an amount', () => {
+    const facts = { ...card, askedOn: null, reference: 'Q-1 (demo)' };
+    const text = (over = {}) =>
+      claimLetter(
+        { ...facts, ...over },
+        'Voorbeeldstraat 1, 9000 Gent',
+        'Demo Construction',
+        '2027-03-20',
+      ).paragraphs.join('\n');
+    expect(text()).toContain('Nummer van de aanvaarde offerte of de factuur: Q-1 (demo)');
+    expect(text()).toContain('Afgesproken dag: 1 maart 2027');
+    expect(text()).toContain('Aangesloten op: 9 maart 2027');
+    expect(text()).not.toMatch(/euro|€|Aangevraagd op/);
+    expect(text({ reference: null, kind: null })).toContain('factuur: [aan te vullen]');
   });
 
   it('asks the next check a year later', () => {
