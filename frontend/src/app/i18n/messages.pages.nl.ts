@@ -6837,6 +6837,10 @@ export const pagesNl: PageMessages = {
   'recycled.laidOn': 'Gelegd op',
   'recycled.acceptanceOn': 'Geplande oplevering of einde van de werf',
   'recycled.acceptanceHint': 'Het overzicht herinnert u eraan vanaf 30 dagen ervoor.',
+  'recycled.allAcceptance': 'Geplande oplevering voor alle tijdelijke lagen hier',
+  'recycled.allHint':
+    'Vult deze dag in voor de {count} tijdelijke lagen die hier volgens Flie nog liggen. De rest van elke vracht blijft staan.',
+  'recycled.allSave': 'Voor alle lagen invullen',
   'recycled.outcome': 'Wat er met de tijdelijke laag gebeurde',
   'recycled.outcomeHint':
     'Laat leeg zolang ze er nog ligt. In Brussel moet een tijdelijke laag volledig weg; hergebruik op de werf is geen uitzondering.',

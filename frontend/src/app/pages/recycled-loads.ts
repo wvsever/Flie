@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { MessageKey } from '../i18n/messages';
+import { FormField as Field } from '../shared/form-field';
 import { lineText } from '../shared/purchases';
 import {
   isLying,
   loadNotes,
   removeBy,
+  sharedAcceptance,
   type RecycledFacts,
   type RecycledLoad,
 } from './recycled-load-rules';
@@ -13,6 +15,10 @@ import { RegisterForm, type FieldValues, type FormField } from './register-form'
 import { RegisterPage } from './register-page';
 
 type MarkedLoad = RecycledLoad & { readonly facts: RecycledFacts };
+interface SiteLoads {
+  readonly id: string;
+  readonly lying: readonly MarkedLoad[];
+}
 const isMarked = (load: RecycledLoad): load is MarkedLoad => load.facts !== null;
 
 /**
@@ -22,7 +28,7 @@ const isMarked = (load: RecycledLoad): load is MarkedLoad => load.facts !== null
  */
 @Component({
   selector: 'flie-recycled-loads',
-  imports: [RegisterForm, RouterLink],
+  imports: [Field, RegisterForm, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -60,10 +66,30 @@ const isMarked = (load: RecycledLoad): load is MarkedLoad => load.facts !== null
         </section>
       }
       @if (enabled()) {
-        @for (site of sites(); track site.label) {
+        @for (site of sites(); track site.id) {
           <section class="stack" data-site>
             <h2>{{ site.label }}</h2>
             <p class="muted">{{ site.summary }}</p>
+            @if (site.lying.length > 1) {
+              <form class="card" data-acceptance (submit)="planAll($event, site)">
+                <flie-form-field
+                  [name]="'recycled-all-' + site.id"
+                  kind="date"
+                  [label]="i18n.t('recycled.allAcceptance')"
+                  [hint]="i18n.t('recycled.allHint', { count: site.lying.length })"
+                  [required]="true"
+                  [value]="planned(site)"
+                  (valueChange)="typeDay(site.id, $event)"
+                />
+                <button
+                  type="submit"
+                  class="btn btn-secondary"
+                  [disabled]="busy() || changing(site).length === 0"
+                >
+                  {{ i18n.t('recycled.allSave') }}
+                </button>
+              </form>
+            }
             <ul class="rows">
               @for (load of site.loads; track load.id) {
                 <li class="card" data-load>
@@ -136,16 +162,51 @@ export default class RecycledLoads extends RegisterPage<RecycledLoad> {
   protected readonly sites = computed(() => {
     const groups = new Map<string, MarkedLoad[]>();
     for (const load of this.records().filter(isMarked))
-      groups.set(load.worksiteLabel, [...(groups.get(load.worksiteLabel) ?? []), load]);
-    return [...groups].map(([label, loads]) => ({
-      label,
+      groups.set(load.worksiteId, [...(groups.get(load.worksiteId) ?? []), load]);
+    return [...groups].map(([id, loads]) => ({
+      id,
+      label: loads[0]?.worksiteLabel ?? '',
       loads,
+      lying: loads.filter(isLying),
       summary: this.i18n.t('recycled.summary', {
         papers: loads.filter((load) => load.facts.paper === null).length,
         layers: loads.filter(isLying).length,
       }),
     }));
   });
+
+  /** Days typed per site; what is stored shows until then. */
+  private readonly days = signal<ReadonlyMap<string, string>>(new Map());
+
+  protected planned({ id, lying }: SiteLoads): string {
+    return this.days().get(id) ?? sharedAcceptance(lying);
+  }
+  protected typeDay(siteId: string, day: string | null): void {
+    this.days.update((before) => {
+      const next = new Map(before);
+      if (day === null) next.delete(siteId);
+      else next.set(siteId, day);
+      return next;
+    });
+  }
+  /** The layers still there that have another day than the one typed. */
+  protected changing(site: SiteLoads): readonly MarkedLoad[] {
+    const day = this.planned(site);
+    return day === '' ? [] : site.lying.filter(({ facts }) => facts.acceptanceOn !== day);
+  }
+  /** One after the other; trying again after an error changes only what is left. */
+  protected async planAll(event: Event, site: SiteLoads): Promise<void> {
+    event.preventDefault();
+    const loads = this.changing(site);
+    if (this.busy() || loads.length === 0) return;
+    const acceptanceOn = this.planned(site);
+    await this.run(async () => {
+      for (const { id, facts, version } of loads)
+        await this.api.send('PUT', `${this.path}/${id}`, { ...facts, acceptanceOn, version });
+      this.typeDay(site.id, null);
+      return 'office.saved';
+    });
+  }
 
   private options(prefix: string, values: readonly string[]): FormField['options'] {
     return values.map((value) => ({
@@ -198,7 +259,13 @@ export default class RecycledLoads extends RegisterPage<RecycledLoad> {
 
   protected override values(load: RecycledLoad): FieldValues {
     return load.facts === null
-      ? { laidOn: load.deliveredOn }
+      ? {
+          laidOn: load.deliveredOn,
+          // The day the site's other layers have already; it can be changed.
+          acceptanceOn:
+            sharedAcceptance(this.sites().find(({ id }) => id === load.worksiteId)?.lying ?? []) ||
+            null,
+        }
       : { ...load.facts, temporary: load.facts.temporary ? 'yes' : 'no' };
   }
   protected override save({ temporary, ...fields }: FieldValues): Promise<void> {

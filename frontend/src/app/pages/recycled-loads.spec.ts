@@ -5,7 +5,13 @@ import { provideRouter } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
-import { loadNotes, removeBy, type RecycledFacts, type RecycledLoad } from './recycled-load-rules';
+import {
+  loadNotes,
+  removeBy,
+  sharedAcceptance,
+  type RecycledFacts,
+  type RecycledLoad,
+} from './recycled-load-rules';
 import RecycledLoads from './recycled-loads';
 
 /** 60 tonnes for a temporary road in Ghent, acceptance planned on 30 June 2027; invented. */
@@ -26,6 +32,7 @@ const load = (over: Partial<RecycledLoad> = {}): RecycledLoad => ({
   version: 1,
   facts: facts(),
   supplierName: 'Example Crushing (demo)',
+  worksiteId: 's1',
   worksiteLabel: 'Canal Road, Ghent (demo)',
   region: 'flanders',
   deliveredOn: '2027-02-10',
@@ -126,5 +133,61 @@ describe('RecycledLoads (BC104)', () => {
     expect(site).toContain('Loads without a paper: 1. Temporary layers still there: 1.');
     expect(site).toContain('Check whether the declaration allows this');
     http.verify();
+  });
+
+  it('plans one acceptance for all layers of a site, and leaves the others alone', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    await TestBed.inject(I18n).loadPages();
+    const fixture = TestBed.createComponent(RecycledLoads);
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne('/api/v1/recycled-loads').flush({
+      loads: [
+        load(),
+        load({ id: 'd2', version: 3, facts: facts({ acceptanceOn: null, place: 'Gate (demo)' }) }),
+        load({ id: 'd3', facts: facts({ acceptanceOn: '2027-08-31' }) }),
+        load({ id: 'gone', facts: facts({ outcome: 'removed', outcomeOn: '2027-03-01' }) }),
+        // Another site with the same name.
+        load({ id: 'd4', worksiteId: 's2' }),
+      ],
+      chosen: null,
+    });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('[data-site]')).toHaveLength(2);
+    expect(root.querySelectorAll('[data-acceptance]')).toHaveLength(1);
+    const day = must(root.querySelector<HTMLInputElement>('#field-recycled-all-s1'));
+    expect(day.value).toBe(''); // The days differ.
+    day.value = '2027-08-31';
+    day.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    must(root.querySelector('[data-acceptance]')).dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    for (const [id, version, place] of [
+      ['d1', 1, 'North fence (demo)'],
+      ['d2', 3, 'Gate (demo)'],
+    ] as const) {
+      const sent = http.expectOne({ method: 'PUT', url: `/api/v1/recycled-loads/${id}` });
+      expect(sent.request.body).toMatchObject({ acceptanceOn: '2027-08-31', version, place });
+      sent.flush({});
+      await settle(fixture);
+    }
+    http.expectOne('/api/v1/recycled-loads').flush({ loads: [], chosen: null });
+    await settle(fixture);
+    http.verify();
+  });
+
+  it('shares a day only when all layers have it', () => {
+    const on = (acceptanceOn: string | null) => ({
+      region: 'flanders' as const,
+      facts: facts({ acceptanceOn }),
+    });
+    expect(sharedAcceptance([on('2027-06-30'), on('2027-06-30')])).toBe('2027-06-30');
+    expect(sharedAcceptance([on('2027-06-30'), on(null)])).toBe('');
+    expect(sharedAcceptance([on(null)])).toBe('');
+    expect(sharedAcceptance([])).toBe('');
   });
 });

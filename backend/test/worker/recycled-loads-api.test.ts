@@ -75,7 +75,12 @@ describe('recycled material on site (BC104)', () => {
     // The same again changes nothing.
     await saved(mark({ paper: null, paperReference: null }));
     expect((await list()).loads).toMatchObject([
-      { id: DELIVERY, version: 1, facts: { paper: null, usedFor: 'access', temporary: true } },
+      {
+        id: DELIVERY,
+        worksiteId: SITE,
+        version: 1,
+        facts: { paper: null, usedFor: 'access', temporary: true },
+      },
     ]);
     expect((await save(mark())).status).toBe(409);
     // A use the text does not allow by itself is saved like any other.

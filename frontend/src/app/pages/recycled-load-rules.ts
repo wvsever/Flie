@@ -23,6 +23,7 @@ export interface RecycledLoad {
   readonly version: number;
   readonly facts: RecycledFacts | null;
   readonly supplierName: string;
+  readonly worksiteId: string;
   readonly worksiteLabel: string;
   readonly region: 'flanders' | 'brussels' | 'wallonia' | null;
   readonly deliveredOn: string;
@@ -54,6 +55,12 @@ export function removeBy({ region, facts }: Marked): string | null {
   if (region !== 'brussels') return null;
   const limits = [facts.acceptanceOn, facts.laidOn === null ? null : threeYearsAfter(facts.laidOn)];
   return limits.filter((day) => day !== null).sort()[0] ?? null;
+}
+
+/** The planned acceptance the layers still there share; '' when none is planned or they differ. */
+export function sharedAcceptance(lying: readonly Marked[]): string {
+  const days = new Set(lying.map(({ facts }) => facts.acceptanceOn));
+  return days.size === 1 ? ([...days][0] ?? '') : '';
 }
 
 export type LoadNote =
