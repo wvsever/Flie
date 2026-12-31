@@ -16347,6 +16347,18 @@ export const pagesEn = {
   'street.rule.none': 'Flie read no rule for this place: look in your permit.',
   'street.letterLaw':
     'Read by an AI review, not by a lawyer: Ghent’s conditions for public space (2.6) and its regulation of 2021 on infrastructure works (art. 26), the Brussels ordinance of 3 May 2018 (art. 57) and decree of 4 April 2019 (arts. 27 and 28), and the Walloon decree of 30 April 2009 (art. 30). Your permit can ask more.',
+  'street.showBoard': 'Text for the board at the site',
+  'street.boardLanguage': 'Language of the board',
+  'street.boardAddress': 'Company address on the board',
+  'street.boardClient': 'Client to name on the board',
+  'street.boardNotKept': 'Only for this print; Flie does not save it.',
+  'street.board.ghent':
+    'Ghent asks the company that does the works to put its name, address and telephone number on the fence, easy to read, or elsewhere on the site when there is no fence (police regulation of 1991 on works, art. 9).',
+  'street.board.brussels':
+    'For works with an execution permit, Brussels has its own panels at both ends of the site, with a sheet printed from the region’s system (decree of 4 April 2019, art. 27 and annex 5). This text does not replace them.',
+  'street.board.wallonia':
+    'For works in or under the road, Wallonia asks for a notice during the works that names the client, or the operator of the cables and pipes (decree of 30 April 2009, art. 30). Fill in the client below.',
+  'street.board.none': 'No rule on this board was read for this place. Look in your permit.',
   'street.showLetter': 'Letter to print',
   'street.language': 'Language of the letter',
   'street.language.nl': 'Dutch',

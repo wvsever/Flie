@@ -5,6 +5,7 @@ import { FormField, type FieldOption } from '../shared/form-field';
 import { SiteLogHead } from './site-log-head';
 import { SiteLogPage } from './site-log-page';
 import { SiteParking } from './site-parking';
+import { StreetBoard } from './street-board';
 import { StreetLetterPaper } from './street-letter-paper';
 import {
   cityPlacesSigns,
@@ -42,7 +43,7 @@ type LetterDraft = typeof LETTER;
  */
 @Component({
   selector: 'flie-site-street',
-  imports: [FormField, SiteLogHead, SiteParking, StreetLetterPaper],
+  imports: [FormField, SiteLogHead, SiteParking, StreetBoard, StreetLetterPaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -134,6 +135,7 @@ type LetterDraft = typeof LETTER;
                         [address]="page.address || page.siteLabel"
                         [region]="page.region"
                       />
+                      <flie-street-board [letter]="letter" [place]="page" />
                     </li>
                   } @empty {
                     <li class="muted">{{ i18n.t('street.noLetter') }}</li>

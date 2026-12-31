@@ -168,6 +168,22 @@ describe('SiteStreet (BC103, BC123)', () => {
     await answer(path, STREET);
   });
 
+  it('makes the text for the board, with the address of the invoices, and saves nothing', async () => {
+    await open('admin', STREET);
+    const board = root.querySelector<HTMLDetailsElement>('flie-street-board details');
+    if (board === null) throw new Error('no board');
+    board.open = true;
+    board.dispatchEvent(new Event('toggle'));
+    await answer('/invoices', { settings: { sellerAddress: '1 Example Street (demo)' } });
+    expect(text('[data-board-rule]')).toContain('Ghent asks the company');
+    fill('#field-board-client-l1', 'Client (demo)');
+    const paper = text('flie-street-board article');
+    expect(paper).toContain('1 Example Street (demo)');
+    expect(paper).toContain('Opdrachtgever: Client (demo)');
+    expect(paper).toContain('0000 00 00 01');
+    expect(paper).not.toContain('Kim');
+  });
+
   it('shows that the start moved, and starts a new letter with it', async () => {
     const planned = shiftDays(START, 7);
     await open('admin', {

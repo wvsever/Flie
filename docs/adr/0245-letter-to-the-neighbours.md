@@ -23,8 +23,19 @@ A contractor with a scaffold, crane or container in the street must often tell t
 - Ghent asks the duration in the letter and a copy for shops; the page says so when the end is missing.
 - In Wallonia the duty lies with the client, or the coordinator for coordinated works, and in Ghent with the permit holder.
 
-Not built: the text for the board at the site, and a countdown per region.
+Not built: a countdown per region.
 
 A second AI review of 30 December 2026 compared the rules with the official texts; what it found is corrected here. It was no lawyer's review.
 
 Evidence: [EV-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba](../evidence/ev-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba.md).
+
+## Amendment: the text for the board at the site (31 December 2026)
+
+Accepted by the agent, within [BC103](../belgian-construction/bc103.md). Page only: no migration, no new data.
+
+- **Each letter also gives a text to print for the board,** in Dutch or French: the works, the days, the hindrance, a closure, the company with its address, and the telephone number of the letter.
+- **Nobody's name is on it.** Everybody who passes reads the board, and the rules that were read ask for the company's details.
+- **The address comes from the invoice details,** asked only when the text is opened, and can be changed. The client's name can be typed. Neither is saved.
+- **What was read** (AI reading; no lawyer checked it): in Ghent the company that does the works puts its name, address and telephone number on the fence, or elsewhere on the site without a fence (police regulation of 3 December 1991 on works, art. 9); in Brussels works with an execution permit need the region's own panels with a sheet from its system (decree of 4 April 2019, art. 27 and annex 5), which this text does not replace; in Wallonia a notice during the works names the client or the operator of the cables (decree of 30 April 2009, art. 30). Elsewhere the page says that no rule was read.
+
+Evidence: [EV-7d2c0cf3-12e6-477a-9550-f4ec31df2874](../evidence/ev-7d2c0cf3-12e6-477a-9550-f4ec31df2874.md).

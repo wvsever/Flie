@@ -58,6 +58,12 @@ test('a letter to the neighbours is made and delivered, and signs are put up', a
   await letters.getByLabel('Telephone number').fill('0000 00 00 01');
   await letters.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(letters.locator('[data-letter]')).toContainText('Not delivered yet.');
+  await letters.getByText('Text for the board at the site').click();
+  const board = letters.getByRole('article', { name: 'Text for the board at the site' });
+  await letters.getByLabel('Company address on the board').fill('1 Example Street (demo)');
+  await expect(board).toContainText('Tel. 0000 00 00 01');
+  await expect(board).toContainText('1 Example Street (demo)');
+  await expect(board).not.toContainText('Kim');
   await letters.getByRole('button', { name: /^Delivered today/ }).click();
   await expect(letters.locator('[data-delivered]')).toContainText('Delivered on');
 

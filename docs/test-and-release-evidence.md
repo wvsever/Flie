@@ -336,3 +336,4 @@
 | [EV-3d004eb5-9a2a-45ca-b598-db52bd85903c](evidence/ev-3d004eb5-9a2a-45ca-b598-db52bd85903c.md#ev-3d004eb5-9a2a-45ca-b598-db52bd85903c) | Reminders for the asbestos roof premium (BC111) |
 | [EV-c7a43d6a-c4d2-48f2-b9b4-66527d127619](evidence/ev-c7a43d6a-c4d2-48f2-b9b4-66527d127619.md#ev-c7a43d6a-c4d2-48f2-b9b4-66527d127619) | Own tools abroad that come back in parts (BC122) |
 | [EV-e3aea950-2106-4e00-87bf-f28967f81125](evidence/ev-e3aea950-2106-4e00-87bf-f28967f81125.md#ev-e3aea950-2106-4e00-87bf-f28967f81125) | Subcontractors' work without an invoice (BC96) |
+| [EV-7d2c0cf3-12e6-477a-9550-f4ec31df2874](evidence/ev-7d2c0cf3-12e6-477a-9550-f4ec31df2874.md#ev-7d2c0cf3-12e6-477a-9550-f4ec31df2874) | A text for the board at the site (BC103) |
