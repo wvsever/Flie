@@ -6,6 +6,7 @@ import type { PurchaseOrder } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
+import { PHOTO_UPLOADER, PhotoQueue } from '../offline/photo-queue';
 import { Outbox } from '../offline/outbox';
 import { Session } from '../session/session.service';
 import { must } from '../testing/must';
@@ -19,13 +20,26 @@ describe('Deliveries (BC13)', () => {
   let fixture: ComponentFixture<Deliveries>;
   let root: HTMLElement;
 
+  /** What the phone sent as photos, and whether it has a signal. */
+  const uploads: string[] = [];
+  let signal = true;
+
   async function setUp() {
+    uploads.length = 0;
+    signal = true;
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
         { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+        {
+          provide: PHOTO_UPLOADER,
+          useValue: (url: string) => {
+            uploads.push(url);
+            return Promise.resolve({ status: signal ? 201 : 0, body: null });
+          },
+        },
       ],
     });
     TestBed.inject(Session).user.set({ id: 'u1', displayName: 'Robin', role: 'employee' });
@@ -191,6 +205,31 @@ describe('Deliveries (BC13)', () => {
     await settle(fixture);
     http.expectOne('/api/v1/purchase-orders/expected').flush({ orders: [] });
     await settle(fixture);
+  });
+
+  it('sends a further photo of the damage when the signal is back', async () => {
+    const damaged = purchaseDelivery({ mine: true, damaged: true, damagePhotos: ['f1'] });
+    await render([purchaseOrder({ deliveries: [damaged] })]);
+    const owner = '/purchase-deliveries/d1/damage';
+    expect(root.querySelector('img')?.getAttribute('src')).toBe(`/api/v1${owner}/photos/f1`);
+    signal = false;
+    const queue = TestBed.inject(PhotoQueue);
+    const blob = new Blob([new Uint8Array(10)], { type: 'image/webp' });
+    await queue.add('', blob, undefined, undefined, undefined, owner);
+    window.dispatchEvent(new Event('online'));
+    // Right after the signal is back a send is tried again each second (SignalBack).
+    signal = true;
+    await vi.waitFor(() => {
+      expect(queue.mine()).toEqual([]);
+    }, 4000);
+    expect(uploads.at(-1)).toContain(`/api/v1${owner}/photos/`);
+    await settle(fixture);
+    const again = purchaseDelivery({ ...damaged, damagePhotos: ['f1', 'f2'] });
+    http
+      .expectOne('/api/v1/purchase-orders/expected')
+      .flush({ orders: [purchaseOrder({ deliveries: [again] })] });
+    await settle(fixture);
+    expect(root.querySelectorAll('img')).toHaveLength(2);
   });
 
   it('shows Today’s card when the company chose it, or while a delivery waits', async () => {

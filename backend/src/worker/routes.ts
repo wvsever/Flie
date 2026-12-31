@@ -995,6 +995,9 @@ export type RouteId =
   | 'purchaseDelivery.damage.report'
   | 'purchaseDelivery.damage.remove'
   | 'purchaseDelivery.damageImage'
+  | 'damagePhoto.get'
+  | 'damagePhoto.put'
+  | 'damagePhoto.remove'
   | 'deliveryDamages.list'
   | 'deliveryDamage.update'
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
@@ -2656,6 +2659,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/purchase-deliveries/:id/damage-image',
     methods: { GET: 'purchaseDelivery.damageImage' },
+  },
+  {
+    path: '/purchase-deliveries/:id/damage/photos/:photoId',
+    methods: { GET: 'damagePhoto.get', PUT: 'damagePhoto.put', DELETE: 'damagePhoto.remove' },
   },
   { path: '/delivery-damages', methods: { GET: 'deliveryDamages.list' } },
   {

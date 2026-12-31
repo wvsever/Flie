@@ -102,6 +102,18 @@ test('damaged goods: ticked with a photo without a signal, then the letter to th
   await expect(waiting).toContainText('Waiting to send');
   await phone.setOffline(false);
   await expect(waiting).toBeHidden({ timeout: 20_000 });
+  // Once the office has the report, the worker can add photos to it, also without a signal.
+  const another = worker.getByLabel(`Add photo: ${supplier}`);
+  await expect(another).toBeAttached();
+  await phone.setOffline(true);
+  await another.setInputFiles({ name: 'corner.png', mimeType: 'image/png', buffer: PNG });
+  await expect(worker.getByText('Photo waiting to upload.')).toBeVisible();
+  await phone.setOffline(false);
+  await expect(worker.getByRole('img', { name: `Photo 1 of ${supplier}` })).toBeVisible({
+    timeout: 20_000,
+  });
+  await expect(worker.getByText('Photo waiting to upload.')).toBeHidden();
+  await expectNoAxeViolations(worker);
 
   const office = await browser.newContext();
   const page = await office.newPage();
@@ -113,6 +125,7 @@ test('damaged goods: ticked with a photo without a signal, then the letter to th
   await expect(damage.getByRole('link', { name: 'Show the photo' })).toBeVisible();
   await damage.getByRole('button', { name: 'Letter to the carrier' }).click();
   await expect(damage.locator('.office-paper')).toContainText('One pane broken (demo)');
+  await expect(damage.locator('.office-paper')).toContainText('2 photos of the damage');
   await damage.getByRole('button', { name: /^Change/ }).click();
   await damage.getByLabel('Who brought the goods').selectOption('carrier');
   await damage.getByLabel(/^Letter sent on/).fill(belgianDay());
@@ -122,7 +135,7 @@ test('damaged goods: ticked with a photo without a signal, then the letter to th
   // The letter is still open; now that a carrier is noted it can go by e-mail.
   await damage.getByRole('button', { name: 'Send by e-mail' }).click();
   const text = damage.getByLabel('Text', { exact: true });
-  await expect(text).toHaveValue(/One pane broken \(demo\)[^]*photo of the damage/);
+  await expect(text).toHaveValue(/One pane broken \(demo\)[^]*2 photos of the damage/);
   await text.fill('To: Example Transport (demo)\n\nOne pane broken (demo).');
   await damage.getByLabel('E-mail address').fill('claims@example.invalid');
   await expectNoAxeViolations(page);

@@ -6886,6 +6886,7 @@ export const pagesFr: PageMessages = {
   'damages.sentOn': 'Lettre envoyée le',
   'damages.sentOnHint': 'À remplir après l’envoi.',
   'damages.what': 'Ce qui est endommagé ou manque',
+  'damages.morePhotos': 'Autres photos du dégât, sans personnes',
   'damages.photo': 'Afficher la photo',
   'damages.letter': 'Lettre au transporteur',
   'damages.mailFirst':
@@ -6975,6 +6976,8 @@ export const pagesFr: PageMessages = {
     'Vous pouvez venir examiner les marchandises. Veuillez confirmer cette lettre et nous dire comment vous réglerez le dommage.',
   'damages.doc.photo': 'Annexe : photo du dégât.',
   'damages.doc.photoLater': 'Nous avons une photo du dégât et vous l’envoyons sur demande.',
+  'damages.doc.photos': 'Annexes : {n} photos du dégât.',
+  'damages.doc.photosLater': 'Nous avons {n} photos du dégât et vous les envoyons sur demande.',
   'damages.doc.sign': 'Nom et signature',
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',

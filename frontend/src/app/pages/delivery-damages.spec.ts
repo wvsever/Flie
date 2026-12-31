@@ -20,6 +20,7 @@ const damage = (over: Partial<DeliveryDamage> = {}): DeliveryDamage => ({
   inspectionOffered: false,
   sentOn: null,
   hasImage: true,
+  photos: [],
   orderId: 'o1',
   supplierName: 'Example Windows (demo)',
   reference: null,
@@ -72,9 +73,10 @@ describe('DeliveryDamages (BC116)', () => {
     const fixture = TestBed.createComponent(DeliveryDamages);
     fixture.detectChanges();
     await settle(fixture);
-    http
-      .expectOne('/api/v1/delivery-damages')
-      .flush({ enabled: true, records: [damage({ sentOn: '2027-03-03', broughtBy: null })] });
+    http.expectOne('/api/v1/delivery-damages').flush({
+      enabled: true,
+      records: [damage({ sentOn: '2027-03-03', broughtBy: null, photos: ['f1', 'f2'] })],
+    });
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('[data-deadline]')?.textContent).toContain('Thursday');
@@ -87,6 +89,7 @@ describe('DeliveryDamages (BC116)', () => {
     expect(letter).toContain('Example Transport (demo)');
     expect(letter).toContain('Broken pane (demo)');
     expect(letter).toContain('X.47');
+    expect(letter).toContain('Enclosed: 3 photos of the damage.');
     expect(root.textContent).toContain('first note under Change who brought the goods');
     button('Change').click();
     fixture.detectChanges();

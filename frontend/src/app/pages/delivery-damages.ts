@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RouterLink } from '@angular/router';
 import type { MessageKey } from '../i18n/messages';
 import { lineText } from '../shared/purchases';
+import { DeliveryDamagePhotos } from './delivery-damage-photos';
 import { letterState, type DeliveryDamage } from './delivery-damage-rules';
 import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
@@ -18,7 +19,7 @@ const BLANK = '…………………………';
  */
 @Component({
   selector: 'flie-delivery-damages',
-  imports: [LetterMail, OfficePaper, RegisterForm, RouterLink],
+  imports: [DeliveryDamagePhotos, LetterMail, OfficePaper, RegisterForm, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -104,6 +105,13 @@ const BLANK = '…………………………';
                   </button>
                 </div>
               }
+              <flie-delivery-damage-photos
+                [delivery]="damage.id"
+                [name]="name(damage)"
+                [photos]="damage.photos"
+                [camera]="false"
+                (changed)="refresh()"
+              />
               @if (letter() === damage.id) {
                 <p class="notice small" role="note">{{ i18n.t('damages.letterHint') }}</p>
                 <flie-office-paper
@@ -244,11 +252,17 @@ export default class DeliveryDamages extends RegisterPage<DeliveryDamage> {
     const damage = this.records().find((record) => record.id === this.letter());
     if (damage === undefined) return [];
     return [
-      ...this.paragraphs({ ...damage, hasImage: false }).slice(0, -1),
-      ...(damage.hasImage ? [this.i18n.t('damages.doc.photoLater')] : []),
+      ...this.paragraphs({ ...damage, hasImage: false, photos: [] }).slice(0, -1),
+      ...this.pictures(damage, 'damages.doc.photoLater', 'damages.doc.photosLater'),
       this.company.name(),
     ];
   });
+
+  /** The line about the photos: the report's own and those added later. */
+  private pictures(damage: DeliveryDamage, one: MessageKey, more: MessageKey): string[] {
+    const n = damage.photos.length + (damage.hasImage ? 1 : 0);
+    return n === 0 ? [] : [this.i18n.t(n === 1 ? one : more, { n })];
+  }
 
   protected paragraphs(damage: DeliveryDamage): string[] {
     const t = this.i18n.t.bind(this.i18n);
@@ -270,7 +284,7 @@ export default class DeliveryDamages extends RegisterPage<DeliveryDamage> {
       }),
       t('damages.doc.reserve'),
       ...(damage.kind === 'delay' ? [] : [t('damages.doc.inspect')]),
-      ...(damage.hasImage ? [t('damages.doc.photo')] : []),
+      ...this.pictures(damage, 'damages.doc.photo', 'damages.doc.photos'),
       `${t('damages.doc.sign')}\n${BLANK}`,
     ];
   }

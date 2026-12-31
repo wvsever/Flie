@@ -85,6 +85,7 @@ interface DeliveryColumns {
   withdrawn_by_name: string | null;
   withdrawn_at: string | null;
   damaged: number;
+  damage_photos: string;
   lines: string;
 }
 
@@ -148,6 +149,7 @@ const toDelivery = (r: DeliveryColumns): DeliveryRow => ({
   withdrawnByName: r.withdrawn_by_name,
   withdrawnAt: r.withdrawn_at,
   damaged: r.damaged === 1,
+  damagePhotos: JSON.parse(r.damage_photos) as string[],
   lines: linesOf<DeliveredLine>(r.lines, 'orderLine'),
 });
 
@@ -202,6 +204,8 @@ const ORDERS = `SELECT x.*, ${PLACE_COLUMNS}, u.display_name AS ordered_by_name,
 const DELIVERIES = `SELECT x.*, u.display_name AS recorded_by_name,
     w.display_name AS withdrawn_by_name,
     EXISTS (SELECT 1 FROM delivery_damages m WHERE m.delivery_id = x.id) AS damaged,
+    (SELECT json_group_array(p.id ORDER BY p.created_at, p.id) FROM site_log_photos p
+      WHERE p.damaged_delivery_id = x.id AND p.state = 'stored') AS damage_photos,
     (SELECT json_group_array(json_object('orderLine', l.order_line,
         'quantityThousandths', l.quantity_thousandths))
       FROM purchase_delivery_lines l WHERE l.delivery_id = x.id) AS lines

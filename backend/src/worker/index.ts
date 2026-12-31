@@ -3516,6 +3516,25 @@ async function photoBody(c: Context): Promise<Uint8Array | Response> {
   return bytes.byteLength > PHOTO_MAX_BYTES ? tooLarge() : bytes;
 }
 
+/** Takes a photo of a record as the request's body, under the id the phone chose. */
+const ownedPhotoUpload =
+  (
+    store: (c: Context, upload: siteLogs.PhotoUpload) => ReturnType<typeof siteLogs.uploadLogPhoto>,
+  ): Handler =>
+  async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await photoBody(c);
+    if (bytes instanceof Response) return bytes;
+    const result = await store(c, {
+      ownerId: id(c),
+      photoId: c.params['photoId'] ?? '',
+      declaredType: (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null,
+      bytes,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  };
+
 /** Reading, storing and removing a photo of a record in one of the logs. */
 const logPhotoHandlers = (
   of: (c: Context) => Promise<{ deps: siteLogs.SiteLogDeps; log: siteLogs.PhotoLog }>,
@@ -3533,20 +3552,10 @@ const logPhotoHandlers = (
     const { photo, body } = result.value;
     return photoResponse(c, photo.contentType, photo.sizeBytes, body);
   },
-  put: async (c) => {
-    if (demoRestricted(c.demo)) return demoDisabled(c);
-    if (c.env.FILES === undefined) return noPhotoStorage(c);
-    const bytes = await photoBody(c);
-    if (bytes instanceof Response) return bytes;
+  put: ownedPhotoUpload(async (c, upload) => {
     const { deps, log } = await of(c);
-    const result = await siteLogs.uploadLogPhoto(deps, log, c.actor, {
-      ownerId: id(c),
-      photoId: c.params['photoId'] ?? '',
-      declaredType: (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null,
-      bytes,
-    });
-    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
-  },
+    return siteLogs.uploadLogPhoto(deps, log, c.actor, upload);
+  }),
   remove: siteRead(
     async (c) => {
       const { deps, log } = await of(c);
@@ -6168,6 +6177,7 @@ const recycledDeps = (c: Context): recycledLoads.RecycledLoadDeps => ({
 const deliveryDamageDeps = (c: Context): deliveryDamages.DeliveryDamageDeps => ({
   ...c.sites,
   damages: new D1DeliveryDamageStore(c.env.DB),
+  logPhotos: new D1LogPhotoStore(c.env.DB),
 });
 
 /** Purchase requests, orders and deliveries (BC13, ADR 0086). */
@@ -6265,6 +6275,30 @@ const PURCHASE_HANDLERS = {
       result.value.object.body,
     );
   },
+  'damagePhoto.get': async (c: Context): Promise<Response> => {
+    const result = await deliveryDamages.readDamagePhoto(
+      deliveryDamageDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { contentType, sizeBytes, object } = result.value;
+    return photoResponse(c, contentType, sizeBytes, object.body);
+  },
+  'damagePhoto.put': ownedPhotoUpload((c, upload) =>
+    deliveryDamages.addDamagePhoto(deliveryDamageDeps(c), c.actor, upload),
+  ),
+  'damagePhoto.remove': siteRead(
+    (c) =>
+      deliveryDamages.removeDamagePhoto(
+        deliveryDamageDeps(c),
+        c.actor,
+        id(c),
+        c.params['photoId'] ?? '',
+      ),
+    (value) => value,
+  ),
   'deliveryDamages.list': siteRead(
     (c) => deliveryDamages.listDamages(deliveryDamageDeps(c), c.actor),
     (records) => ({ enabled: true, records }),

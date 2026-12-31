@@ -568,6 +568,12 @@ const OWNERS: Readonly<
   },
   sign: { column: 'sign_record_id', table: 'sign_records', type: 'sign-record' },
   street: { column: 'street_record_id', table: 'street_records', type: 'street-record' },
+  // Goods that arrived damaged (BC116, ADR 0225); the audit names the delivery.
+  damage: {
+    column: 'damaged_delivery_id',
+    table: 'delivery_damages',
+    type: 'purchase-delivery',
+  },
 };
 
 const toPhoto = (row: Row): LogPhoto => ({
@@ -711,9 +717,9 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
          WHERE (p.state = 'reserved' AND p.created_at < ?3)
            OR p.pollution_event_id IN (${pollution}) OR p.sign_record_id IN (${signs})
            OR p.street_record_id IN (${street})
-           -- Its street record went with the permit.
+           -- Its street record went with the permit, or its damaged delivery with the order.
            OR (p.pollution_event_id IS NULL AND p.sign_record_id IS NULL
-             AND p.street_record_id IS NULL)`,
+             AND p.street_record_id IS NULL AND p.damaged_delivery_id IS NULL)`,
       )
       .bind(archivedBefore, signsBefore, reservedBefore, streetBefore),
     db.prepare(pollution).bind(archivedBefore),
