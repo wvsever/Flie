@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { belgianDay, expectNoAxeViolations, signInAs } from './support';
 
 // BC12, ADR 0033: the company's days off in planning. Invented names and dates.
 
@@ -78,7 +78,7 @@ test('an administrator loads a calendar file, plans on a rest day with a reason,
   // Removing the days off takes them off Today; the shift stays planned (see the API tests).
   await admin.goto('/plan/calendar');
   const year = rest.slice(0, 4);
-  if (year !== String(new Date().getFullYear()))
+  if (year !== belgianDay().slice(0, 4))
     await admin.getByRole('button', { name: `${year} →` }).click();
   for (const name of [restName, closureName]) {
     await admin
