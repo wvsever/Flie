@@ -6,6 +6,7 @@ import type {
 
 type Order = ProductSuggestions['orders'][number];
 type Device = ProductSuggestions['devices'][number];
+type Material = ProductSuggestions['materials'][number];
 
 /**
  * Products in a complaint file (BC95, ADR 0220), as the encrypted text the application sealed. Each
@@ -24,8 +25,11 @@ export class D1SuppliedProductStore implements SuppliedProductStore {
       .first<SealedProduct>();
   }
 
-  async suggestions(worksiteId: string): Promise<ProductSuggestions> {
-    const [orders, devices] = await this.db.batch([
+  async suggestions(
+    worksiteId: string | null,
+    workOrderId: string | null,
+  ): Promise<ProductSuggestions> {
+    const [orders, devices, materials] = await this.db.batch([
       this.db
         .prepare(
           `SELECT o.id, o.supplier_name AS supplier, o.reference, o.ordered_on AS orderedOn,
@@ -51,10 +55,27 @@ export class D1SuppliedProductStore implements SuppliedProductStore {
            WHERE name <> '' OR serial IS NOT NULL ORDER BY at DESC, id LIMIT 50`,
         )
         .bind(worksiteId),
+      // The price of an order for this work order first, then the newest one for the same item.
+      this.db
+        .prepare(
+          `SELECT m.id, m.item, m.quantity_thousandths AS quantityThousandths, m.unit,
+             (SELECT l.unit_price_cents FROM purchase_order_lines l
+               JOIN purchase_orders o ON o.id = l.order_id AND o.state <> 'cancelled'
+               WHERE l.unit = m.unit AND lower(trim(l.item)) = lower(trim(m.item))
+                 AND l.unit_price_cents IS NOT NULL
+               ORDER BY o.work_order_id IS m.work_order_id DESC, o.ordered_on DESC, o.id, l.position
+               LIMIT 1) AS priceCents
+           FROM work_order_materials m
+           WHERE m.work_order_id = ? AND m.reverses_id IS NULL
+             AND NOT EXISTS (SELECT 1 FROM work_order_materials r WHERE r.reverses_id = m.id)
+           ORDER BY m.booked_at, m.id LIMIT 50`,
+        )
+        .bind(workOrderId),
     ]);
     return {
       orders: (orders?.results ?? []) as Order[],
       devices: (devices?.results ?? []) as Device[],
+      materials: (materials?.results ?? []) as Material[],
     };
   }
 

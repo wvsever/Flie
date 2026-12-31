@@ -11895,6 +11895,12 @@ export const pagesNl: PageMessages = {
   'suppliedProduct.deliveredHint':
     'De levering is de dag waarop de klant het kreeg, niet de dag van de bestelling of de factuur.',
   'suppliedProduct.costs': 'Je eigen kosten, voor de leverancier',
+  'suppliedProduct.materials': 'Materiaal geboekt op de werkbon van deze klacht',
+  'suppliedProduct.materialLine': '{item}: {quantity} {unit}, {amount}',
+  'suppliedProduct.noPrice': 'geen prijs bekend',
+  'suppliedProduct.materialsHint':
+    'De prijs komt van een bestelling in Flie voor hetzelfde artikel, zonder btw. Laat weg wat niet voor het gebrek nodig was, en vul je uren zelf in: Flie houdt uren bij per werf, niet per werkbon.',
+  'suppliedProduct.takeMaterials': '{amount} overnemen',
   'suppliedProduct.wrong': 'Kijk dit veld na: {field}',
   'suppliedProduct.papers': 'Papieren',
   'suppliedProduct.choiceNot':

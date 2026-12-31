@@ -7,6 +7,7 @@ import { settle } from '../testing/settle';
 import SuppliedProductForFile from './supplied-product';
 import {
   hoursText,
+  materialsTotal,
   minutesOf,
   productLines,
   promisesYear,
@@ -128,7 +129,7 @@ describe('the page', () => {
     supplierReference: null,
     description: 'It leaks (synthetic)',
     product: product(),
-    suggestions: { orders: [], devices: [] },
+    suggestions: { orders: [], devices: [], materials: [] },
     ...over,
   });
   async function open(first: SuppliedProductPage) {
@@ -169,6 +170,28 @@ describe('the page', () => {
       expect(paper()).toContain(part);
   });
 
+  it('offers the material of the work order, and fills it in only when asked', async () => {
+    const line = { id: 'm1', item: 'Valve', quantityThousandths: 1500, unit: 'piece' };
+    const materials = [
+      { ...line, priceCents: 4001 },
+      { ...line, id: 'm2', item: 'Glue', priceCents: null },
+    ];
+    expect(materialsTotal(materials)).toBe(6002);
+    expect(materialsTotal(materials.slice(1))).toBeNull();
+    const { root, field, fixture } = await open(
+      page({ suggestions: { orders: [], devices: [], materials } }),
+    );
+    const list = must(root.querySelector('[data-materials]')).textContent;
+    expect(list).toContain('Valve: 1.5 pieces, €60.02');
+    expect(list).toContain('Glue: 1.5 pieces, no price known');
+    expect(field('materialsCents').value).toBe('');
+    must(
+      [...root.querySelectorAll('button')].find((one) => one.textContent.includes('Take over')),
+    ).click();
+    await settle(fixture);
+    expect(field('materialsCents').value).toBe('60.02');
+  });
+
   it('gives no choice paper for a business, and names no consumer to the supplier', async () => {
     const { root, type } = await open(page({ product: product({ buyer: 'business' }) }));
     expect(root.querySelector('.paper-doc')).toBeNull();
@@ -196,6 +219,7 @@ describe('the page', () => {
             },
           ],
           devices: [{ id: 'd1', name: 'Boiler in the cellar', serial: 'SN-1' }],
+          materials: [],
         },
       }),
     );

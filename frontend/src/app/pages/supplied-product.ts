@@ -20,6 +20,8 @@ import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
   hoursText,
+  materialCents,
+  materialsTotal,
   minutesOf,
   PRODUCT_CENTS,
   PRODUCT_DAYS,
@@ -161,6 +163,22 @@ const draftOf = (product: SuppliedProduct): Draft => ({
                 />
               }
               <h3>{{ i18n.t('suppliedProduct.costs') }}</h3>
+              @if (materials().length > 0) {
+                <p id="supplied-product-materials">{{ i18n.t('suppliedProduct.materials') }}</p>
+                <ul aria-labelledby="supplied-product-materials" data-materials>
+                  @for (line of materials(); track line.id) {
+                    <li>{{ line.text }}</li>
+                  }
+                </ul>
+                <p class="muted small">{{ i18n.t('suppliedProduct.materialsHint') }}</p>
+                @if (materialsSum(); as sum) {
+                  <p>
+                    <button type="button" class="btn btn-secondary" (click)="takeMaterials()">
+                      {{ i18n.t('suppliedProduct.takeMaterials', { amount: sum }) }}
+                    </button>
+                  </p>
+                }
+              }
               @for (field of numberFields; track field) {
                 <flie-form-field
                   [name]="field"
@@ -337,6 +355,33 @@ export default class SuppliedProductForFile implements OnInit {
     })),
   ]);
 
+  /** What was booked on the repair's work order, for the office to judge. */
+  protected readonly materials = computed(() => {
+    const number = new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 3 });
+    return (this.page()?.suggestions?.materials ?? []).map((line) => {
+      const cents = materialCents(line);
+      return {
+        id: line.id,
+        text: this.i18n.t('suppliedProduct.materialLine', {
+          item: line.item,
+          quantity: number.format(line.quantityThousandths / 1000),
+          unit: this.i18n.t(`materials.unit.${line.unit}` as MessageKey),
+          amount:
+            cents === null
+              ? this.i18n.t('suppliedProduct.noPrice')
+              : formatEuro(cents, this.i18n.locale()),
+        }),
+      };
+    });
+  });
+  private readonly materialsCents = computed(() =>
+    materialsTotal(this.page()?.suggestions?.materials ?? []),
+  );
+  protected readonly materialsSum = computed(() => {
+    const cents = this.materialsCents();
+    return cents === null ? null : formatEuro(cents, this.i18n.locale());
+  });
+
   /** What follows from what is stored, never from what is still being typed. */
   protected readonly lines = computed(() => {
     const page = this.page();
@@ -435,6 +480,11 @@ export default class SuppliedProductForFile implements OnInit {
       orderReference: order.reference ?? '',
       deliveryNote: order.deliveryNote ?? '',
     }));
+  }
+
+  protected takeMaterials(): void {
+    const cents = this.materialsCents();
+    if (cents !== null) this.set('materialsCents', amountText(cents));
   }
 
   protected takeDevice(id: string): void {

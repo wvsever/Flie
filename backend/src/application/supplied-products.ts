@@ -6,6 +6,7 @@
  */
 import type { AfterSalesFields } from '../domain/after-sales';
 import type { LocalDate } from '../domain/dates';
+import type { MaterialUnit } from '../domain/materials';
 import { UUID } from '../domain/record-fields';
 import { readSuppliedProduct, type SuppliedProductFields } from '../domain/supplied-products';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
@@ -41,11 +42,21 @@ export interface ProductSuggestions {
     readonly name: string;
     readonly serial: string | null;
   }[];
+  /** Booked on the file's own work order and not undone, with what an order last paid for it. */
+  readonly materials: readonly {
+    readonly id: string;
+    readonly item: string;
+    readonly quantityThousandths: number;
+    readonly unit: MaterialUnit;
+    /** Per unit, without VAT; null when no order in Flie names the same item, unit and a price. */
+    readonly priceCents: number | null;
+  }[];
 }
 
 export interface SuppliedProductStore {
   get(fileId: string): Promise<SealedProduct | null>;
-  suggestions(worksiteId: string): Promise<ProductSuggestions>;
+  /** Null for a file without a site, or without a work order. */
+  suggestions(worksiteId: string | null, workOrderId: string | null): Promise<ProductSuggestions>;
   /** Writes version `value.version`; false when the stored one is not the version before it. */
   save(fileId: string, value: SealedProduct, actorId: string, at: string): Promise<boolean>;
   remove(fileId: string, actorId: string, at: string): Promise<boolean>;
@@ -107,9 +118,7 @@ export async function getSuppliedProduct(
   if (deps.sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
   const [product, suggestions] = await Promise.all([
     stored === null ? null : opened(deps.sealer, fileId, stored),
-    file.worksiteId === null
-      ? { orders: [], devices: [] }
-      : deps.products.suggestions(file.worksiteId),
+    deps.products.suggestions(file.worksiteId, file.workOrderId),
   ]);
   const { reportedOn, supplier, supplierReference, description } = file;
   return ok({
