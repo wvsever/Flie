@@ -227,7 +227,8 @@ describe('whom the company told (BC106)', () => {
         ).all()
       ).results,
     ]);
-    for (const secret of ['Casey', 'K7', 'Fixings']) expect(stored).not.toContain(secret);
+    // 'K7' alone can turn up in the encrypted text by chance; it holds no spaces.
+    for (const secret of ['Casey', 'clip K7', 'Fixings']) expect(stored).not.toContain(secret);
     const path = `/recall-notices/${line['id'] as string}`;
     const saved = await send('PUT', path, { ...line, version: 1, solvedOn: today });
     expect(saved.status).toBe(200);
