@@ -330,3 +330,4 @@
 | [EV-6898ca11-6c97-4f31-86c6-d0e7e1cd012c](evidence/ev-6898ca11-6c97-4f31-86c6-d0e7e1cd012c.md#ev-6898ca11-6c97-4f31-86c6-d0e7e1cd012c) | Late site power and its yearly check on the Overview (BC112) |
 | [EV-3e72b436-94be-48b6-b294-ca3889bb0d27](evidence/ev-3e72b436-94be-48b6-b294-ca3889bb0d27.md#ev-3e72b436-94be-48b6-b294-ca3889bb0d27) | Material from the repair in the claim on a supplier (BC95) |
 | [EV-4783ef37-26b5-4b50-88d7-6f67f9724927](evidence/ev-4783ef37-26b5-4b50-88d7-6f67f9724927.md#ev-4783ef37-26b5-4b50-88d7-6f67f9724927) | Long service in the weekly office e-mail (BC126) |
+| [EV-a69084b8-ec20-48fb-ab0d-b43f44c4cf49](evidence/ev-a69084b8-ec20-48fb-ab0d-b43f44c4cf49.md#ev-a69084b8-ec20-48fb-ab0d-b43f44c4cf49) | The prevention service’s bill from supplier invoices (BC107) |

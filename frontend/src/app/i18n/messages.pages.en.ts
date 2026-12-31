@@ -15691,6 +15691,16 @@ export const pagesEn = {
     'As printed on the bill, without VAT. It changes each year. With at most five workers on 30 November of the year before, a lower minimum rate applies (art. II.3-15, § 2): check which one the service used.',
   'preventionService.billed': 'Fixed amount billed, without VAT (€)',
   'preventionService.invoice': 'Invoice number',
+  'preventionService.source.open': 'Take the amount from supplier invoices',
+  'preventionService.source.none':
+    'No supplier invoice or credit note of the last two years in Flie.',
+  'preventionService.source.supplier': 'Supplier',
+  'preventionService.source.pick': 'Which documents are for this year?',
+  'preventionService.source.hint':
+    'Tick only what belongs to the year you type. An invoice can also hold extra examinations or advice: the fixed amount is then lower, so check it. A credit note is taken off.',
+  'preventionService.source.fill': 'Fill in {amount}',
+  'preventionService.source.filled':
+    '{amount} and the numbers are in the form. Check them, then save.',
   'preventionService.group': 'Rate group (1 to 5)',
   'preventionService.groupHint':
     'Construction as main activity (NACE 41, 42, 43) is group 5 (Code, annex II.3-1). Another main activity can have another group: check your contract or bill.',
