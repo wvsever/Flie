@@ -11683,6 +11683,12 @@ export const pagesEn = {
   'suppliedProduct.deliveredHint':
     'The delivery is the day the customer got it, not the day of the order or the invoice.',
   'suppliedProduct.costs': 'Your own costs, for the supplier',
+  'suppliedProduct.materials': 'Material booked on the work order of this complaint',
+  'suppliedProduct.materialLine': '{item}: {quantity} {unit}, {amount}',
+  'suppliedProduct.noPrice': 'no price known',
+  'suppliedProduct.materialsHint':
+    'The price comes from an order in Flie for the same item, without VAT. Leave out what the defect did not need, and add your hours yourself: Flie keeps hours per site, not per work order.',
+  'suppliedProduct.takeMaterials': 'Take over {amount}',
   'suppliedProduct.wrong': 'Check this field: {field}',
   'suppliedProduct.papers': 'Papers',
   'suppliedProduct.choiceNot':

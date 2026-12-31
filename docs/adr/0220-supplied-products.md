@@ -17,10 +17,21 @@ A boiler or window that the company sold fails after fourteen months. The techni
 
 ## Not built
 
-The guarantee notice before signing: its official form is in Implementing Regulation (EU) 2025/1960, which is not saved. Taking hours and materials over from the work order; an e-mail to the supplier.
+The guarantee notice before signing: its official form is in Implementing Regulation (EU) 2025/1960, which is not saved. Taking hours over from the work order; an e-mail to the supplier (see the amendment, which adds the materials).
 
 ## Consequences
 
 Not known: whether the extra year counts for a product delivered before 3 October 2026, and the time limit for the claim on the supplier. Suspension of the two years is said, not counted. Book 7 replaces these articles on 1 September 2027: review the rules before then. This is an AI reading, checked by a second AI; no lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-7d6f4aac-5009-452f-aeb7-cb770ac8e42c](../evidence/ev-7d6f4aac-5009-452f-aeb7-cb770ac8e42c.md).
+
+## Amendment: material from the repair (31 December 2026)
+
+Accepted by the agent for [BC95](../belgian-construction/bc95.md). No migration and no new personal data.
+
+- **Listed, not filled in.** The page shows what was booked on the complaint's own work order and not undone. **Take over** puts the total in **Materials**; a person can change it before saving. Not everything booked was needed for the defect.
+- **The price** comes from an order in Flie for the same item and unit, without VAT: one for that work order first, otherwise the newest. A cancelled order does not count. A line without a price says so and is not in the total.
+- **Hours are not taken over.** Flie records working time per worker and site, never per work order, so a number would be a guess. The page says this.
+- **No e-mail to the supplier yet.** A sent letter is kept readable ([ADR 0190](0190-letters-by-email.md)), while the facts in this letter are stored encrypted. Sending it needs a sealed copy first.
+
+Evidence: [EV-3e72b436-94be-48b6-b294-ca3889bb0d27](../evidence/ev-3e72b436-94be-48b6-b294-ca3889bb0d27.md).

@@ -12013,6 +12013,12 @@ export const pagesFr: PageMessages = {
   'suppliedProduct.deliveredHint':
     'La livraison est le jour où le client l’a reçu, pas le jour de la commande ou de la facture.',
   'suppliedProduct.costs': 'Vos propres coûts, pour le fournisseur',
+  'suppliedProduct.materials': 'Matériel enregistré sur le bon de travail de cette plainte',
+  'suppliedProduct.materialLine': '{item} : {quantity} {unit}, {amount}',
+  'suppliedProduct.noPrice': 'aucun prix connu',
+  'suppliedProduct.materialsHint':
+    'Le prix vient d’une commande dans Flie pour le même article, hors TVA. Retirez ce qui n’était pas nécessaire pour le défaut et ajoutez vous-même vos heures : Flie tient les heures par chantier, pas par bon de travail.',
+  'suppliedProduct.takeMaterials': 'Reprendre {amount}',
   'suppliedProduct.wrong': 'Vérifiez ce champ : {field}',
   'suppliedProduct.papers': 'Documents',
   'suppliedProduct.choiceNot':

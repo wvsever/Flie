@@ -14919,8 +14919,23 @@ paths:
                       - type: 'null'
                   suggestions:
                     type: object
-                    required: [orders, devices]
+                    required: [orders, devices, materials]
                     properties:
+                      materials:
+                        type: array
+                        description: Booked on the file's own work order and not undone.
+                        items:
+                          type: object
+                          required: [id, item, quantityThousandths, unit, priceCents]
+                          properties:
+                            id: { type: string, format: uuid }
+                            item: { type: string }
+                            quantityThousandths: { type: integer, minimum: 1 }
+                            unit: { type: string }
+                            priceCents:
+                              type: [integer, 'null']
+                              description: >-
+                                Per unit without VAT, from an order that names the same item and unit; null when none does.
                       orders:
                         type: array
                         items:

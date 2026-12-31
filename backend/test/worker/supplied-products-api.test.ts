@@ -204,6 +204,78 @@ describe('products the company supplied', () => {
     ]);
   });
 
+  it('lists the material of the file’s own work order, with the price of an order', async () => {
+    const [work, other] = [crypto.randomUUID(), crypto.randomUUID()];
+    const order = (id: string, on: string, state: string, workOrder: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO purchase_orders (id, worksite_id, work_order_id, supplier_name, ordered_on,
+           request_sha256, state, ordered_by, created_at, closed_by, closed_at)
+         VALUES (?1, ?2, ?3, 'Supplier (synthetic)', ?4, ?5, ?6, ?7, '2027-01-01T00:00:00Z',
+           CASE ?6 WHEN 'ordered' THEN NULL ELSE ?7 END,
+           CASE ?6 WHEN 'ordered' THEN NULL ELSE '2027-01-01T00:00:00Z' END)`,
+      ).bind(id, HARBOUR, workOrder, on, '0'.repeat(64), state, DEMO.admin);
+    const priced = (id: string, item: string, unit: string, cents: number | null) =>
+      env.DB.prepare(
+        `INSERT INTO purchase_order_lines (order_id, position, item, quantity_thousandths, unit, unit_price_cents)
+         VALUES (?1, (SELECT count(*) + 1 FROM purchase_order_lines WHERE order_id = ?1), ?2, 1000, ?3, ?4)`,
+      ).bind(id, item, unit, cents);
+    const booked = (on: string, item: string, quantity: number, reverses: string | null = null) => {
+      const id = crypto.randomUUID();
+      return {
+        id,
+        row: env.DB.prepare(
+          `INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at)
+           VALUES (?, ?, ?, ?, 'piece', ?, ?, '2027-01-01T00:00:00Z')`,
+        ).bind(id, on, item, quantity, reverses, DEMO.admin),
+      };
+    };
+    for (const id of [work, other])
+      await send(
+        'POST',
+        `/worksites/${HARBOUR}/work-orders`,
+        { id, title: 'Repair (synthetic)', plannedOn: today },
+        201,
+      );
+    const [own, newer, cancelled] = [1, 2, 3].map(() => crypto.randomUUID()) as [
+      string,
+      string,
+      string,
+    ];
+    const undone = booked(work, 'Pump', 1000);
+    await env.DB.batch([
+      order(own, addDays(today, -9), 'ordered', work),
+      order(newer, addDays(today, -2), 'ordered', null),
+      order(cancelled, addDays(today, -1), 'cancelled', null),
+      priced(own, 'valve ', 'piece', 4000),
+      priced(newer, 'Valve', 'piece', 9900),
+      priced(newer, 'Seal', 'piece', 250),
+      priced(newer, 'Glue', 'litre', 700),
+      priced(cancelled, 'Seal', 'piece', 1),
+      undone.row,
+      booked(work, 'Pump', -1000, undone.id).row,
+      booked(work, 'Valve', 1500).row,
+      booked(work, 'Seal', 2000).row,
+      booked(work, 'Glue', 1000).row,
+      booked(other, 'Not from here', 1000).row,
+    ]);
+    const materials = async () =>
+      (await json<{ suggestions: { materials: { item: string }[] } }>(await get())).suggestions
+        .materials;
+    expect(await materials()).toEqual([]);
+    await env.DB.prepare('UPDATE after_sales_files SET work_order_id = ?').bind(work).run();
+    const found = await materials();
+    expect(found).toHaveLength(3);
+    expect(found).toEqual(
+      expect.arrayContaining(
+        [
+          { item: 'Valve', quantityThousandths: 1500, unit: 'piece', priceCents: 4000 },
+          { item: 'Seal', quantityThousandths: 2000, unit: 'piece', priceCents: 250 },
+          { item: 'Glue', quantityThousandths: 1000, unit: 'piece', priceCents: null },
+        ].map((line) => expect.objectContaining(line) as unknown),
+      ),
+    );
+  });
+
   it('is in the customer’s export and goes with the customer’s erasure', async () => {
     await put(product());
     const id = crypto.randomUUID();

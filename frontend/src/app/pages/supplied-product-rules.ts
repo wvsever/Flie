@@ -44,6 +44,14 @@ export interface ProductDevice {
   readonly name: string;
   readonly serial: string | null;
 }
+export interface ProductMaterial {
+  readonly id: string;
+  readonly item: string;
+  readonly quantityThousandths: number;
+  readonly unit: string;
+  /** Per unit, without VAT; null when no order in Flie has a price for it. */
+  readonly priceCents: number | null;
+}
 export interface SuppliedProductPage {
   readonly enabled: boolean;
   readonly recorded: boolean;
@@ -55,6 +63,7 @@ export interface SuppliedProductPage {
   readonly suggestions?: {
     readonly orders: readonly ProductOrder[];
     readonly devices: readonly ProductDevice[];
+    readonly materials: readonly ProductMaterial[];
   };
 }
 
@@ -177,3 +186,12 @@ export function minutesOf(typed: string): number | null {
   return Math.round(Number(typed.replace(',', '.')) * 60);
 }
 export const hoursText = (minutes: number): string => String(Math.round(minutes / 0.6) / 100);
+
+/** What a line cost, without VAT; null without a price. */
+export const materialCents = (line: ProductMaterial): number | null =>
+  line.priceCents === null ? null : Math.round((line.quantityThousandths * line.priceCents) / 1000);
+/** The lines with a price added up; null when none has one. */
+export function materialsTotal(lines: readonly ProductMaterial[]): number | null {
+  const known = lines.map(materialCents).filter((cents) => cents !== null);
+  return known.length === 0 ? null : known.reduce((sum, cents) => sum + cents, 0);
+}
