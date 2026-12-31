@@ -10529,6 +10529,8 @@ export const pagesEn = {
   'awayStays.worked': 'Days with approved time: {approved}. Waiting for approval: {waiting}.',
   'awayStays.otherEmployer':
     'On at least one of these days this worker was not recorded as your own employee. Check who pays.',
+  'awayStays.travel':
+    'Daily travel is recorded too on: {days}. Check that this is not travel from home and back, so that it is not paid on top of lodging.',
   'awayStays.empty': 'Nothing recorded for this month.',
   'awayStays.download': 'Download the month (CSV)',
   'awayStays.know': 'What the sector says',

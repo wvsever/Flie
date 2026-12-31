@@ -10827,6 +10827,8 @@ export const pagesFr: PageMessages = {
     'Jours avec du temps approuvé : {approved}. En attente d’approbation : {waiting}.',
   'awayStays.otherEmployer':
     'Au moins un de ces jours, ce travailleur n’était pas enregistré comme votre propre travailleur. Vérifiez qui paie.',
+  'awayStays.travel':
+    'Un déplacement quotidien est aussi enregistré le : {days}. Vérifiez qu’il ne s’agit pas de trajets entre le domicile et le chantier, pour ne pas les payer en plus du logement.',
   'awayStays.empty': 'Rien n’est noté pour ce mois.',
   'awayStays.download': 'Télécharger le mois (CSV)',
   'awayStays.know': 'Ce que dit le secteur',

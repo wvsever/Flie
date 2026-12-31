@@ -22,7 +22,7 @@ When a site is so far from home that a worker cannot go back every day, the empl
 - The payroll file does not repeat these days; the month has a file of its own.
 - A Worker rolled back to the previous version ignores these lines and still deletes them.
 
-Not built: a supervisor or the worker noting the days, a column in the payroll file, a line among what changed after a week was given to payroll, and a check against the daily travel of the same days.
+Not built: a supervisor or the worker noting the days, a column in the payroll file, and a line among what changed after a week was given to payroll. The check against the daily travel of the same days: see the amendment.
 
 **Unknown:** the saved conditions date from 2011; whether a later agreement changed the words of arts. 31 and 32 was not checked against its own text.
 
@@ -31,3 +31,14 @@ Not built: a supervisor or the worker noting the days, a column in the payroll f
 - **A line per day.** Five lines for one week away, with the same answer each time.
 - **Working it out from the distance to the site.** The rule depends on whether going home is possible, which no distance settles.
 - **Storing it readable, like the daily travel.** It says where somebody slept or did not; the owner asked for encryption of new personal data.
+
+## Amendment, 31 December 2026: daily travel on the same days
+
+Somebody who sleeps near the site does not travel from home and back on the days in between. When the office or a supervisor records daily travel for them all the same, the payroll office could pay both.
+
+- **A note beside the stay** names the days between its first and last day on which [daily travel](0077-wage-categories.md) is recorded too, with a link to that page. The first and the last day are left out: the worker travels out and home then.
+- **Advice only.** Nothing is refused or left out of a file, because the kilometres can be right: a drive from the lodging to the site, or a weekend at home. The saved conditions (arts. 31 and 32) say nothing on travel during a stay, and the page claims no rule.
+- **Nothing new is stored or sent.** The page reads the month's daily travel, which administrators already see, and compares on the device. The encrypted lines are not repeated on the travel page.
+- Accepted by the agent. No migration and no new route.
+
+Evidence: [EV-62f449ea-e5aa-4f5b-9a74-f42227191110](../evidence/ev-62f449ea-e5aa-4f5b-9a74-f42227191110.md).
