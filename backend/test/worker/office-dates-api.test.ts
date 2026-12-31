@@ -659,8 +659,13 @@ describe('the weekly office e-mail', () => {
     ).first<{ id: string; workerId: string }>();
     const start = (from: string) =>
       env.DB.batch([
-        env.DB.prepare("UPDATE engagements SET starts_on = '2026-01-01', worker_category = 'manual'"),
-        env.DB.prepare('UPDATE engagements SET starts_on = ? WHERE id = ?').bind(from, own?.id ?? ''),
+        env.DB.prepare(
+          "UPDATE engagements SET starts_on = '2026-01-01', worker_category = 'manual'",
+        ),
+        env.DB.prepare('UPDATE engagements SET starts_on = ? WHERE id = ?').bind(
+          from,
+          own?.id ?? '',
+        ),
       ]);
     await start(anniversary(addDays(today, 32), -15));
     expect(await mail(key(1))).toBe('nothing-due');
