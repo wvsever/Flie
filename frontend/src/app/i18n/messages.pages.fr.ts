@@ -16836,6 +16836,19 @@ export const pagesFr: PageMessages = {
   'street.rule.none': 'Flie n’a lu aucune règle pour ce lieu : regardez votre autorisation.',
   'street.letterLaw':
     'Lu par une IA, pas par un juriste : les conditions de Gand pour l’espace public (2.6) et son règlement de 2021 sur les travaux d’infrastructure (art. 26), l’ordonnance bruxelloise du 3 mai 2018 (art. 57) et l’arrêté du 4 avril 2019 (art. 27 et 28), et le décret wallon du 30 avril 2009 (art. 30). Votre autorisation peut demander plus.',
+  'street.showBoard': 'Texte pour le panneau sur le chantier',
+  'street.boardLanguage': 'Langue du panneau',
+  'street.boardAddress': 'Adresse de l’entreprise sur le panneau',
+  'street.boardClient': 'Maître d’ouvrage sur le panneau',
+  'street.boardNotKept': 'Seulement pour cette impression ; Flie ne le conserve pas.',
+  'street.board.ghent':
+    'Gand demande à l’entreprise qui exécute les travaux d’afficher son nom, son adresse et son numéro de téléphone bien lisiblement sur la clôture, ou ailleurs sur le chantier sans clôture (règlement de police de 1991 sur les travaux, art. 9).',
+  'street.board.brussels':
+    'Pour les travaux avec autorisation d’exécution, Bruxelles a ses propres panneaux aux deux extrémités du chantier, avec une fiche tirée du système de la Région (arrêté du 4 avril 2019, art. 27 et annexe 5). Ce texte ne les remplace pas.',
+  'street.board.wallonia':
+    'Pour les travaux dans ou sous la voirie, la Wallonie demande pendant les travaux une affiche qui identifie le maître d’ouvrage, ou le gestionnaire des câbles et canalisations (décret du 30 avril 2009, art. 30). Remplissez le maître d’ouvrage ci-dessous.',
+  'street.board.none':
+    'Aucune règle sur ce panneau n’a été lue pour ce lieu. Regardez dans votre autorisation.',
   'street.showLetter': 'Lettre à imprimer',
   'street.language': 'Langue de la lettre',
   'street.language.nl': 'Néerlandais',

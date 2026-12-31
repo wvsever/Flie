@@ -240,13 +240,76 @@ const longDay = (language: LetterLanguage, day: string): string =>
     timeZone: 'UTC',
   }).format(new Date(`${day}T00:00:00Z`));
 
+export type BoardRule = 'ghent' | 'brussels' | 'wallonia' | 'none';
+/** Whose rule on a board at the site was read for the place. */
+export function boardRule(place: Place): BoardRule {
+  if (inGhent(place)) return 'ghent';
+  return place.region === 'brussels' || place.region === 'wallonia' ? place.region : 'none';
+}
+
+/** The board's own words. */
+const BOARD_TEXT = {
+  nl: {
+    title: 'Hier werken wij',
+    from: 'Vanaf {start}',
+    until: 'Vermoedelijk tot {end}',
+    client: 'Opdrachtgever: {client}',
+    by: 'Uitvoerder: {company}',
+    phone: 'Vragen of klachten? Tel. {phone}',
+  },
+  fr: {
+    title: 'Travaux en cours',
+    from: 'À partir du {start}',
+    until: 'Fin prévue : {end}',
+    client: 'Maître d’ouvrage : {client}',
+    by: 'Entrepreneur : {company}',
+    phone: 'Questions ou plaintes ? Tél. {phone}',
+  },
+} as const;
+
+type LetterFacts = Pick<
+  NeighbourLetter,
+  'startsOn' | 'endsOn' | 'work' | 'hindrance' | 'fullClosure' | 'contactPhone'
+>;
+const fill = (line: string, values: Readonly<Record<string, string>>): string =>
+  line.replace(/\{(\w+)\}/g, (_, name: string) => values[name] ?? '');
+
+/** The letter's facts for a board that everybody reads: a telephone number, but nobody's name. */
+export function boardText(
+  language: LetterLanguage,
+  letter: LetterFacts,
+  company: string,
+  client: string,
+): {
+  readonly title: string;
+  readonly lines: string[];
+  readonly by: string;
+  readonly phone: string;
+} {
+  const [board, words] = [BOARD_TEXT[language], LETTER_TEXT[language]];
+  return {
+    title: board.title,
+    lines: [
+      letter.work,
+      fill(board.from, { start: longDay(language, letter.startsOn) }),
+      ...(letter.endsOn === null
+        ? []
+        : [fill(board.until, { end: longDay(language, letter.endsOn) })]),
+      ...(letter.hindrance === null
+        ? []
+        : [fill(words.hindrance, { hindrance: letter.hindrance })]),
+      ...(letter.fullClosure ? [words.closure] : []),
+      ...(client === '' ? [] : [fill(board.client, { client })]),
+    ],
+    by: fill(board.by, { company }),
+    phone: fill(board.phone, { phone: letter.contactPhone }),
+  };
+}
+
 /** The subject and the lines of the letter. */
 export function letterText(
   language: LetterLanguage,
-  letter: Pick<
-    NeighbourLetter,
-    'startsOn' | 'endsOn' | 'work' | 'hindrance' | 'fullClosure' | 'contactName' | 'contactPhone'
-  >,
+  letter: LetterFacts & Pick<NeighbourLetter, 'contactName'>,
   address: string,
 ): {
   readonly subject: string;
@@ -255,8 +318,6 @@ export function letterText(
   readonly closing: string;
 } {
   const text = LETTER_TEXT[language];
-  const fill = (line: string, values: Readonly<Record<string, string>>): string =>
-    line.replace(/\{(\w+)\}/g, (_, name: string) => values[name] ?? '');
   const { endsOn, hindrance } = letter;
   return {
     subject: text.subject,

@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { invoiceArchiveUntil } from '../../src/domain/company-choices';
 import { localDateIn } from '../../src/domain/dates';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
@@ -143,8 +144,10 @@ describe('the invoices for a period', () => {
     ).run();
     await approvedReceipt(980);
     const page = await json<InvoicePage>(await invoices(admin, `from=${today()}&to=${today()}`));
-    const year = Number(today().slice(0, 4));
-    expect(page.invoices[0]?.archiveUntil).toBe(`${String(year + 7)}-12-31`);
+    // Late on 31 December the rule already counts the next year (SENT_IN_YEAR_SHIFT_HOURS).
+    expect(page.invoices[0]?.archiveUntil).toBe(
+      invoiceArchiveUntil(today(), new Date().toISOString()),
+    );
   });
 
   it('pages a long period by day and id, and audits each export once', async () => {

@@ -4,6 +4,8 @@ import {
   letterAsked,
   letterRule,
   letterText,
+  boardRule,
+  boardText,
   signsAsked,
   signsLate,
   signsPlaceBy,
@@ -106,6 +108,43 @@ describe('letters to the neighbours', () => {
     const fr = letterText('fr', { ...letter, endsOn: '2027-03-19', hindrance: 'Bruit' }, 'Rue 1');
     expect(fr.lines[1]).toContain('vendredi 19 mars 2027');
     expect(fr.lines).toHaveLength(6);
+  });
+});
+
+describe('the board at the site', () => {
+  it('gives the facts of the letter without the name of whom to call', () => {
+    const letter = {
+      startsOn: '2027-03-08',
+      endsOn: '2027-03-19',
+      work: 'Stelling (demo)',
+      hindrance: 'Bruit',
+      fullClosure: true,
+      contactName: 'Kim (demo)',
+      contactPhone: '0000 00 00 01',
+    };
+    const nl = boardText('nl', { ...letter, endsOn: null, hindrance: null }, 'Bouw (demo)', '');
+    expect(nl.lines).toEqual([
+      'Stelling (demo)',
+      'Vanaf maandag 8 maart 2027',
+      'De straat is tijdens deze werken volledig afgesloten.',
+    ]);
+    expect([nl.by, nl.phone]).toEqual([
+      'Uitvoerder: Bouw (demo)',
+      'Vragen of klachten? Tel. 0000 00 00 01',
+    ]);
+    const fr = boardText('fr', letter, 'Bouw (demo)', 'Client (demo)');
+    expect(fr.lines).toHaveLength(6);
+    expect(fr.lines.at(-1)).toBe('Maître d’ouvrage : Client (demo)');
+    expect(JSON.stringify([nl, fr])).not.toContain('Kim');
+  });
+
+  it('names the rule that was read for the place', () => {
+    expect([GHENT, LEUVEN, BRUSSELS, WALLONIA].map(boardRule)).toEqual([
+      'ghent',
+      'none',
+      'brussels',
+      'wallonia',
+    ]);
   });
 });
 

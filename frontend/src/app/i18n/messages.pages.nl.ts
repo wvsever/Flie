@@ -16644,6 +16644,19 @@ export const pagesNl: PageMessages = {
   'street.rule.none': 'Flie las geen regel voor deze plaats: kijk in je vergunning.',
   'street.letterLaw':
     'Gelezen door een AI, niet door een jurist: de Gentse voorwaarden voor inname van openbaar domein (2.6) en het reglement van 2021 over infrastructuurwerken (art. 26), de Brusselse ordonnantie van 3 mei 2018 (art. 57) en het besluit van 4 april 2019 (art. 27 en 28), en het Waalse decreet van 30 april 2009 (art. 30). Je vergunning kan meer vragen.',
+  'street.showBoard': 'Tekst voor het bord op de werf',
+  'street.boardLanguage': 'Taal van het bord',
+  'street.boardAddress': 'Adres van het bedrijf op het bord',
+  'street.boardClient': 'Opdrachtgever op het bord',
+  'street.boardNotKept': 'Alleen voor deze afdruk; Flie bewaart het niet.',
+  'street.board.ghent':
+    'Gent vraagt dat de uitvoerder van de werken zijn naam, adres en telefoonnummer goed leesbaar op de afsluiting zet, of elders op de werf als er geen afsluiting is (politiereglement van 1991 over werken, art. 9).',
+  'street.board.brussels':
+    'Voor werken met een uitvoeringsvergunning heeft Brussel eigen borden aan het begin en het einde van de werf, met een fiche uit het systeem van het gewest (besluit van 4 april 2019, art. 27 en bijlage 5). Deze tekst vervangt ze niet.',
+  'street.board.wallonia':
+    'Voor werken in of onder de weg vraagt Wallonië tijdens de werken een affiche met de naam van de opdrachtgever, of van de beheerder van de kabels en leidingen (decreet van 30 april 2009, art. 30). Vul de opdrachtgever hieronder in.',
+  'street.board.none':
+    'Voor deze plaats is geen regel over dit bord gelezen. Kijk in je vergunning.',
   'street.showLetter': 'Brief om af te drukken',
   'street.language': 'Taal van de brief',
   'street.language.nl': 'Nederlands',
