@@ -38,7 +38,7 @@ It is a reminder only: nothing blocks a trip or an assignment, workers and super
 
 The **weekly office e-mail** ([ADR 0137](0137-office-registers.md)), where the company switched it on, counts these vehicles by the same rules: a number only, no vehicle. The count joins the statement that reads the others, so the nightly run makes no extra call.
 
-Not built: a service history apart from the costs, and using the readings typed with costs.
+Not built: a service history apart from the costs. Using the readings typed with costs: see the second amendment of 31 December 2026.
 
 ## Amendment, 30 December 2026: a line taken over from an invoice or receipt
 
@@ -73,3 +73,14 @@ Until now the office had to lower the amount of an invoice for a credit note. Th
 - Accepted by the agent. Administrators only; no new route and no personal data.
 
 Evidence: [EV-d60c6d38-f40a-4746-a622-37e733935211](../evidence/ev-d60c6d38-f40a-4746-a622-37e733935211.md).
+
+## Second amendment, 31 December 2026: readings typed with costs count for the next service
+
+A company that records no trips had only the day to go by, although it often types the odometer reading with a fuel or garage invoice.
+
+- **The higher of two readings counts:** the last trip recorded in Flie, or the highest reading typed under **What vehicles cost**. The Overview and the weekly office e-mail use the same rule, with the same margin of 1,000.
+- **Vehicles shows the reading typed with a cost** when it is higher than the last trip's, so that an administrator sees why a reminder appears and can find a typing error. A reading typed too high gives a reminder too early until that line is corrected.
+- **Trips do not change.** A driver's form still starts from the last trip, and neither drivers nor supervisors see the reading from the costs.
+- Accepted by the agent. No migration, no new route and no personal data; `GET /vehicles` (administrators) carries one more field.
+
+Evidence: [EV-9e2285a1-e601-4001-a4c7-fd4d73ec6655](../evidence/ev-9e2285a1-e601-4001-a4c7-fd4d73ec6655.md).

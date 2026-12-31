@@ -178,6 +178,8 @@ export interface VehicleStore {
   ): Promise<boolean>;
   /** The highest reading recorded for each vehicle (or the given ones). */
   lastReadings(vehicleIds?: readonly string[]): Promise<Map<string, number>>;
+  /** The highest reading typed with each vehicle's costs (ADR 0215). */
+  costReadings(): Promise<Map<string, number>>;
   /**
    * The vehicle's trips that could conflict with these readings on that date: overlapping
    * ranges, earlier days ending above the start and later days starting below the end.
@@ -268,6 +270,8 @@ const nowIso = (deps: VehicleDeps): string => new Date(deps.clock.now()).toISOSt
 export interface VehicleView extends Vehicle {
   readonly assignments: readonly (VehicleAssignment & { readonly workerName: string })[];
   readonly lastReading: number | null;
+  /** The highest reading typed with its costs (ADR 0215): for the next service only. */
+  readonly costReading: number | null;
 }
 
 /** Every vehicle with its assignments and last reading; administrators only. */
@@ -277,11 +281,12 @@ export async function listVehicles(
 ): Promise<Result<VehicleView[]>> {
   const allowed = admin(actor);
   if (!allowed.ok) return allowed;
-  const [vehicles, assignments, workers, readings] = await Promise.all([
+  const [vehicles, assignments, workers, readings, costReadings] = await Promise.all([
     deps.vehicles.listVehicles(),
     deps.vehicles.listAssignments(),
     deps.store.listWorkers(),
     deps.vehicles.lastReadings(),
+    deps.vehicles.costReadings(),
   ]);
   const names = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   return ok(
@@ -291,6 +296,7 @@ export async function listVehicles(
         .filter((assignment) => assignment.vehicleId === vehicle.id)
         .map((assignment) => ({ ...assignment, workerName: names.get(assignment.workerId) ?? '' })),
       lastReading: readings.get(vehicle.id) ?? null,
+      costReading: costReadings.get(vehicle.id) ?? null,
     })),
   );
 }

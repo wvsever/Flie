@@ -1,11 +1,12 @@
 import { expect, test } from './fixtures';
-import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { asAdmin, belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 test.use({ freshDataPerTest: true });
 
 // BC45, ADR 0215 amendment: the next service of invented vans, named on the Overview.
 test('next service: typed on Vehicles, named on the Overview, and cleared again', async ({
   page,
+  baseURL,
 }) => {
   const problems = collectProblems(page);
   const van = 'Service van (demo)';
@@ -43,5 +44,29 @@ test('next service: typed on Vehicles, named on the Overview, and cleared again'
   // The other van stays due, so its line shows that the Overview has its answer.
   await expect(lines.filter({ hasText: other })).toBeVisible();
   await expect(lines.filter({ hasText: van })).toHaveCount(0);
+
+  // A reading typed with a cost counts for a van without a trip (ADR 0215).
+  await asAdmin(baseURL, async (api, headers) => {
+    const { vehicles } = (await (await api.get('/api/v1/vehicles', { headers })).json()) as {
+      vehicles: { id: string; label: string }[];
+    };
+    const added = await api.post('/api/v1/vehicle-costs', {
+      headers,
+      data: {
+        id: crypto.randomUUID(),
+        vehicleId: vehicles.find(({ label }) => label === van)?.id,
+        kind: 'fuel',
+        costOn: belgianDay(),
+        amountCents: 5_000,
+        reading: 59_500,
+        note: null,
+      },
+    });
+    expect(added.status()).toBe(201);
+  });
+  await page.goto('/vehicles');
+  await expect(row(van)).toContainText('59,500 km noted with a cost');
+  await page.goto('/');
+  await expect(lines.filter({ hasText: van })).toBeVisible();
   expect(problems).toEqual([]);
 });

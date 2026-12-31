@@ -98,6 +98,16 @@ describe('Vehicles', () => {
     );
   });
 
+  it('shows a reading typed with the costs only when it is higher than the last trip', async () => {
+    await render([{ ...VAN, costReading: 2_500 }]);
+    expect(root.textContent).toContain('Last reading 1,042 km');
+    expect(root.textContent).toContain('2,500 km noted with a cost');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render([{ ...VAN, costReading: 900 }]);
+    expect(root.textContent).not.toContain('noted with a cost');
+  });
+
   it('offers the paper itself to download, by paper, and says when the key is missing', async () => {
     const certificate: VehiclePaper = {
       id: 'p1',
