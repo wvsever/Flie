@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
+import { belgianDay, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 /** Days well ahead, different per browser project, since the projects share one database. */
 function requestedDays(project: string): { first: string; last: string } {
@@ -160,7 +160,7 @@ test('a holiday over a company day off names the day for the worker and the admi
   await expect(review.getByRole('status')).toContainText('Refused.');
   await admin.goto('/plan/calendar');
   const year = off.slice(0, 4);
-  if (year !== String(new Date().getFullYear()))
+  if (year !== belgianDay().slice(0, 4))
     await admin.getByRole('button', { name: `${year} →` }).click();
   await admin
     .getByRole('button', {

@@ -7,6 +7,7 @@ import { pagesFr as fr } from '../i18n/messages.pages.fr';
 import { pagesNl as nl } from '../i18n/messages.pages.nl';
 import { Session } from '../session/session.service';
 import { MAX_NAME, MAX_ORIGIN } from '../shared/calendar';
+import { localToday } from '../shared/today';
 import { settle } from '../testing/settle';
 import { CalendarPage } from './calendar';
 
@@ -97,7 +98,7 @@ describe('CalendarPage', () => {
 
   it("offers Belgium's ten public holidays of the year in one tap, with their legal source", async () => {
     const { http, fixture, root } = await open();
-    const year = new Date().getFullYear();
+    const year = Number(localToday('Europe/Brussels').slice(0, 4));
     expect(root.textContent).toContain(`Add the 10 public holidays of ${String(year)}`);
     const add = [...root.querySelectorAll<HTMLButtonElement>('button')].find((b) =>
       b.textContent.includes('public holidays of'),
@@ -449,6 +450,7 @@ describe('CalendarPage', () => {
     http.expectOne('/api/v1/joint-committees').flush({
       committees: [{ id: 'j1', staffGroup: 'manual', committee: '124', startsOn: '2001-01-01' }],
     });
+    await settle(fixture);
     await goTo(http, fixture, root, 2027);
     const section = root.querySelector<HTMLElement>('.replacement-days');
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
