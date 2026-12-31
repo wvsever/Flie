@@ -6901,6 +6901,10 @@ export const pagesFr: PageMessages = {
   'recycled.laidOn': 'Posé le',
   'recycled.acceptanceOn': 'Réception prévue ou fin du chantier',
   'recycled.acceptanceHint': 'L’aperçu vous le rappelle à partir de 30 jours avant.',
+  'recycled.allAcceptance': 'Réception prévue pour toutes les couches temporaires ici',
+  'recycled.allHint':
+    'Indique ce jour pour les {count} couches temporaires encore notées comme en place ici. Le reste de chaque livraison ne change pas.',
+  'recycled.allSave': 'Appliquer à toutes',
   'recycled.outcome': 'Ce que la couche temporaire est devenue',
   'recycled.outcomeHint':
     'Laissez vide tant qu’elle est en place. À Bruxelles, une couche temporaire doit être entièrement enlevée ; la réutiliser sur le chantier n’est pas une exception.',

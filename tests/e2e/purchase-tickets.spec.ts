@@ -273,6 +273,7 @@ test('recycled material: marked from its delivery, asked for its paper, and clos
   baseURL,
 }) => {
   await order(baseURL, 'Example Crushing (demo)', 'Granulate (demo)', 10);
+  await order(baseURL, 'Second Crusher (demo)', 'Granulate (demo)', 5);
   await asAdmin(baseURL, async (api, headers) => {
     const set = await api.patch(`/api/v1/worksites/${HARBOUR}`, {
       headers,
@@ -297,9 +298,31 @@ test('recycled material: marked from its delivery, asked for its paper, and clos
   await expect(load).toContainText('Check whether the declaration allows this');
   await expect(load).toContainText('Take it away before the acceptance');
   await expectNoAxeViolations(page);
+  // A second load on the same site starts with the same day; then the acceptance is postponed.
+  await page.goto('/purchases');
+  await page
+    .getByRole('region', { name: 'Orders', exact: true })
+    .getByRole('listitem')
+    .filter({ hasText: 'Second Crusher (demo)' })
+    .getByRole('link', { name: 'Recycled material' })
+    .click();
+  await expect(page.getByLabel(/^Planned acceptance or/)).toHaveValue(belgianDay(10));
+  await page.getByLabel('What it is used for').selectOption('access');
+  await page.getByLabel('Is this a temporary layer?').selectOption('yes');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const all = page.getByLabel('Planned acceptance for all temporary layers here');
+  await expect(all).toHaveValue(belgianDay(10));
+  await all.fill(belgianDay(20));
+  await page.getByRole('button', { name: 'Plan for all' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Plan for all' })).toBeDisabled();
+  await load.getByRole('button', { name: /^Change/ }).click();
+  await expect(page.getByLabel(/^Planned acceptance or/)).toHaveValue(belgianDay(20));
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expectNoAxeViolations(page);
   await page.screenshot({ path: 'test-results/recycled-loads.png', fullPage: true });
   await page.goto('/');
-  await page.getByRole('link', { name: /temporary layer of recycled material/ }).click();
+  await page.getByRole('link', { name: /temporary layers? of recycled material/ }).click();
   await load.getByRole('button', { name: /^Change/ }).click();
   await page.getByLabel('Paper that came with it').selectOption('declaration');
   await page.getByLabel('What became of the temporary layer').selectOption('removed');

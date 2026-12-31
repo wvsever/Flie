@@ -29,7 +29,7 @@ export const LAYERS_TO_REMOVE = `(SELECT count(*) FROM recycled_loads r
         AND ${THREE_YEARS('r.laid_on')} <= date(?1, '+${String(REMOVE_AHEAD_DAYS)} days'))))`;
 
 const LOADS = `SELECT d.id, d.delivered_on, d.note_number, d.object_key IS NOT NULL AS has_image,
-    o.supplier_name, s.label AS worksite_label, s.region,
+    o.supplier_name, s.id AS worksite_id, s.label AS worksite_label, s.region,
     (SELECT json_group_array(json_object('item', l.item, 'unit', l.unit,
         'quantityThousandths', t.quantity_thousandths) ORDER BY l.position)
       FROM purchase_delivery_lines t
@@ -46,6 +46,7 @@ interface LoadRow {
   note_number: string | null;
   has_image: number;
   supplier_name: string;
+  worksite_id: string;
   worksite_label: string;
   region: SiteRegion | null;
   items: string;
@@ -79,6 +80,7 @@ const toLoad = (row: LoadRow): RecycledLoad => ({
           outcomeOn: row.outcome_on,
         },
   supplierName: row.supplier_name,
+  worksiteId: row.worksite_id,
   worksiteLabel: row.worksite_label,
   region: row.region,
   deliveredOn: row.delivered_on,

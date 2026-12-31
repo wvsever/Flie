@@ -30660,6 +30660,7 @@ components:
           version,
           facts,
           supplierName,
+          worksiteId,
           worksiteLabel,
           region,
           deliveredOn,
@@ -30675,6 +30676,7 @@ components:
             - $ref: '#/components/schemas/RecycledFacts'
             - type: 'null'
         supplierName: { type: string }
+        worksiteId: { type: string, format: uuid }
         worksiteLabel: { type: string }
         region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
         deliveredOn: { type: string, format: date }

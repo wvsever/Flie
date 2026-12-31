@@ -48,6 +48,8 @@ export interface RecycledLoad {
   /** Null while it is not marked. */
   readonly facts: RecycledFacts | null;
   readonly supplierName: string;
+  /** Two sites can share a label. */
+  readonly worksiteId: string;
   readonly worksiteLabel: string;
   readonly region: SiteRegion | null;
   readonly deliveredOn: LocalDate;

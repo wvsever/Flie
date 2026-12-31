@@ -6707,6 +6707,10 @@ export const pagesEn = {
   'recycled.laidOn': 'Laid on',
   'recycled.acceptanceOn': 'Planned acceptance or end of the site',
   'recycled.acceptanceHint': 'The Overview reminds you from 30 days before.',
+  'recycled.allAcceptance': 'Planned acceptance for all temporary layers here',
+  'recycled.allHint':
+    'Fills in this day for the {count} temporary layers still marked as lying here. Each keeps its other facts.',
+  'recycled.allSave': 'Plan for all',
   'recycled.outcome': 'What became of the temporary layer',
   'recycled.outcomeHint':
     'Leave empty while it still lies there. In Brussels a temporary layer must be removed completely; using it again on the site is no exception.',

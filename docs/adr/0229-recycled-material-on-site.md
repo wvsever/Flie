@@ -31,7 +31,7 @@ An AI review of 30 December 2026 checked these rules against the official texts 
 - A Brussels load without a paper gets no claim that one is required: the Brussels papers start on 13 August 2027.
 - Brudalex is marked in the archive as changing on 13 August 2027; what condition 1 asks before that day is unknown and the page does not say it.
 
-Not built: reading the paper, a file with the declaration itself (the delivery note's photo is linked), and filling in one planned acceptance for all loads of a site.
+Not built: reading the paper, and a file with the declaration itself (the delivery note's photo is linked). One planned acceptance for all loads of a site was added on 31 December 2026, see the amendment below.
 
 ## Alternatives considered
 
@@ -39,3 +39,14 @@ Not built: reading the paper, a file with the declaration itself (the delivery n
 - **Part of the waste register** ([ADR 0115](0115-waste-removals.md)). That records what leaves a site; this is material that arrives as a product.
 
 Evidence: [EV-357dd01e-fab4-4ba8-ab49-020bb1f04b6c](../evidence/ev-357dd01e-fab4-4ba8-ab49-020bb1f04b6c.md). The Dutch and French texts need a native speaker's review.
+
+## Amendment, 31 December 2026: one planned acceptance per site
+
+Accepted by the agent. An acceptance is planned for the site, and it moves for all its layers at once.
+
+- **A site with two or more temporary layers still there** has one field for their planned acceptance. Saving changes each layer that has another day, one after the other, with its own version and its own audit event; after an error, trying again changes only what is left. Removed layers keep their day.
+- **A newly marked load starts with the day** the site's other layers share. When they differ, the field stays empty.
+- The day still belongs to each load, so one of them can have a day of its own. No table for the site, no migration.
+- `GET /recycled-loads` now names the site by its id, because two sites can have the same name; the page grouped them by name before.
+
+Evidence: [EV-58e2cea5-a963-4bb7-baff-f4248c3353ad](../evidence/ev-58e2cea5-a963-4bb7-baff-f4248c3353ad.md).
