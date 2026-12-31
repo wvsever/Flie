@@ -750,8 +750,9 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
       )
       .bind(reservedBefore, permitFilesBefore),
     // The receipts of waste removals (BC52, ADR 0115), the invoices of suppliers (BC38, ADR 0080),
-    // the papers of damage files (BC73, ADR 0139) and the signed copies of quotations (BC69, ADR
-    // 0067): the statement of its own said above. One more table fits in it.
+    // the papers of damage files (BC73, ADR 0139), the signed copies of quotations (BC69, ADR 0067)
+    // and the papers of recycled material (BC104, ADR 0229): the statement of its own said above. It
+    // joins five tables, D1's limit, so a further one needs its own.
     db
       .prepare(
         `SELECT id, objectKey FROM (
@@ -762,7 +763,9 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
          UNION ALL SELECT id, object_key, created_at FROM damage_papers
          WHERE (state = 'reserved' AND created_at < ?1) OR file_id IS NULL
          UNION ALL SELECT id, object_key, created_at FROM quotation_signed_copies
-         WHERE (state = 'reserved' AND created_at < ?1) OR revision_id IS NULL)
+         WHERE (state = 'reserved' AND created_at < ?1) OR revision_id IS NULL
+         UNION ALL SELECT id, object_key, created_at FROM recycled_load_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR delivery_id IS NULL)
          ORDER BY created_at, id LIMIT ${SWEPT_PER_NIGHT * 5}`,
       )
       .bind(reservedBefore),
@@ -841,6 +844,10 @@ export function deleteSweptLogs(db: D1Database, swept: SweptLogs): D1PreparedSta
     ),
     run(
       `DELETE FROM quotation_signed_copies WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM recycled_load_files WHERE object_key ${listed}`,
       swept.attached.map(({ objectKey }) => objectKey),
     ),
     run(

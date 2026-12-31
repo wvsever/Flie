@@ -5123,11 +5123,30 @@ const signedQuotationDeps = async (c: Context): Promise<recordFiles.RecordFileDe
   enabled: () => Promise.resolve(true),
 });
 
+/** The paper goes with a delivery marked as recycled material. */
+const recycledFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'recycled-load'),
+  kind: 'recycled-load',
+  nameOf: async (deliveryId) => {
+    const load = await new D1RecycledLoadStore(c.env.DB).find(deliveryId);
+    return load === null || load.facts === null ? null : `recycled ${load.deliveredOn}`;
+  },
+  enabled: () => Promise.resolve(true),
+});
+
 /** The files of one kind of record; `owner` is what the answer calls the record's id. */
 function recordFileHandlers(
   deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
   owner:
-    'paperId' | 'visitId' | 'inspectionId' | 'removalId' | 'invoiceId' | 'damageId' | 'revisionId',
+    | 'paperId'
+    | 'visitId'
+    | 'inspectionId'
+    | 'removalId'
+    | 'invoiceId'
+    | 'damageId'
+    | 'revisionId'
+    | 'deliveryId',
 ): Record<'list' | 'of' | 'get' | 'put' | 'remove', Handler> {
   const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
     id,
@@ -5177,6 +5196,7 @@ const vehiclePaperFiles = recordFileHandlers(vehiclePaperFileDeps, 'paperId');
 const wasteRemovalFiles = recordFileHandlers(wasteFileDeps, 'removalId');
 const supplierInvoiceFiles = recordFileHandlers(supplierInvoiceFileDeps, 'invoiceId');
 const damagePapers = recordFileHandlers(damagePaperDeps, 'damageId');
+const recycledFiles = recordFileHandlers(recycledFileDeps, 'deliveryId');
 const signedQuotations = recordFileHandlers(signedQuotationDeps, 'revisionId');
 
 /** Files attached to a record (BC37, BC40, BC43, BC45, BC52, BC57, BC61, BC62 and BC67; ADRs 0049, 0111, 0115, 0116, 0137, 0188 and 0189). */
@@ -5209,6 +5229,10 @@ const ATTACHED_FILE_HANDLERS = {
   'damagePaper.get': damagePapers.get,
   'damagePaper.put': damagePapers.put,
   'damagePaper.remove': damagePapers.remove,
+  'recycledFiles.list': recycledFiles.list,
+  'recycledFile.get': recycledFiles.get,
+  'recycledFile.put': recycledFiles.put,
+  'recycledFile.remove': recycledFiles.remove,
   'signedQuotations.of': signedQuotations.of,
   'signedQuotation.get': signedQuotations.get,
   'signedQuotation.put': signedQuotations.put,

@@ -34,7 +34,8 @@ export type RecordKind =
   | 'waste-removal'
   | 'supplier-invoice'
   | 'damage-file'
-  | 'signed-quotation';
+  | 'signed-quotation'
+  | 'recycled-load';
 export interface RecordOwner {
   readonly kind: RecordKind;
   readonly id: string;

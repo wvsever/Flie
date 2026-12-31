@@ -330,6 +330,18 @@ test('recycled material: marked from its delivery, asked for its paper, and clos
   await expect(load).toContainText('No paper noted');
   await expect(load).toContainText('Check whether the declaration allows this');
   await expect(load).toContainText('Take it away before the acceptance');
+  // The declaration itself, stored encrypted and only downloaded.
+  await load.getByText(/^\s*Add the paper as a PDF or photo/).click();
+  await load.locator('input[type=file]').setInputFiles({
+    name: 'declaration.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic declaration'),
+  });
+  const paper = load.getByRole('link', { name: /^Download PDF/ });
+  await expect(paper).toBeVisible();
+  const download = page.waitForEvent('download');
+  await paper.click();
+  expect((await download).suggestedFilename()).toMatch(/^recycled.*\.pdf$/);
   await expectNoAxeViolations(page);
   // A second load on the same site starts with the same day; then the acceptance is postponed.
   await page.goto('/purchases');

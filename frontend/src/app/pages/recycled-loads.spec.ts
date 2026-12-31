@@ -87,6 +87,20 @@ describe('what a region asks of recycled material (BC104)', () => {
 });
 
 describe('RecycledLoads (BC104)', () => {
+  /** Every reading of the page also asks for the papers. */
+  const papers = (http: HttpTestingController, deliveries: readonly string[] = []): void => {
+    http.expectOne('/api/v1/recycled-load-files').flush({
+      files: deliveries.map((deliveryId) => ({
+        id: `file-${deliveryId}`,
+        deliveryId,
+        contentType: 'application/pdf',
+        sizeBytes: 2048,
+        addedAt: '2027-02-10T10:00:00.000Z',
+      })),
+      ready: true,
+    });
+  };
+
   it('opens the delivery it came from, marks it and lists it under its site', async () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
@@ -100,6 +114,7 @@ describe('RecycledLoads (BC104)', () => {
     http
       .expectOne('/api/v1/recycled-loads?delivery=d1')
       .flush({ loads: [], chosen: load({ version: 0, facts: null }) });
+    papers(http);
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
     const pick = (id: string, value: string): void => {
@@ -126,12 +141,17 @@ describe('RecycledLoads (BC104)', () => {
       loads: [load({ facts: facts({ usedFor: 'fill', paper: null }) })],
       chosen: null,
     });
+    papers(http, ['d1', 'other']);
     await settle(fixture);
     expect(root.querySelector('form')).toBeNull();
     const site = must(root.querySelector('[data-site]')).textContent;
     expect(site).toContain('Canal Road, Ghent (demo)');
     expect(site).toContain('Loads without a paper: 1. Temporary layers still there: 1.');
     expect(site).toContain('Check whether the declaration allows this');
+    // Only the papers of this delivery.
+    expect(
+      [...root.querySelectorAll('flie-record-files a')].map((link) => link.getAttribute('href')),
+    ).toEqual(['/api/v1/recycled-loads/d1/files/file-d1']);
     http.verify();
   });
 
@@ -155,6 +175,7 @@ describe('RecycledLoads (BC104)', () => {
       ],
       chosen: null,
     });
+    papers(http);
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelectorAll('[data-site]')).toHaveLength(2);
@@ -176,6 +197,7 @@ describe('RecycledLoads (BC104)', () => {
       await settle(fixture);
     }
     http.expectOne('/api/v1/recycled-loads').flush({ loads: [], chosen: null });
+    papers(http);
     await settle(fixture);
     http.verify();
   });

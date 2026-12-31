@@ -6835,6 +6835,9 @@ export const pagesNl: PageMessages = {
     'Het bewijsstuk van elke gerecycleerde vracht die u aanduidde, en de tijdelijke lagen die er nog liggen. Wilt u er een toevoegen, open dan Aankopen en kies "Gerecycleerd materiaal" naast de levering.',
   'recycled.open': 'Gerecycleerd materiaal',
   'recycled.mark': 'Gerecycleerd of hergebruikt materiaal',
+  'recycled.fileAdd': 'Het papier toevoegen als PDF of foto',
+  'recycled.filesHint':
+    'De grondstofverklaring, de overeenkomst die je tekende of het certificaat. De papieren worden versleuteld bewaard, alleen beheerders kunnen ze openen, en ze verdwijnen samen met de markering of de levering.',
   'recycled.unmark': 'Geen gerecycleerd materiaal',
   'recycled.none': 'Geen enkele levering is aangeduid als gerecycleerd materiaal.',
   'recycled.summary':

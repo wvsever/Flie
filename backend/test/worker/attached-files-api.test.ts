@@ -1269,3 +1269,97 @@ describe('the papers of a damage or theft file (BC73, ADR 0139)', () => {
     },
   );
 });
+
+describe('the papers of recycled material (BC104, ADR 0229)', () => {
+  const LOAD = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000801';
+  const ORDER = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000802';
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const paper = (id: string): string => `/recycled-loads/${LOAD}/files/${id}`;
+  const papers = async (): Promise<unknown> =>
+    (await json(await raw('GET', '/recycled-load-files')))['files'];
+  const deliver = () =>
+    env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO purchase_orders (id, worksite_id, supplier_name, ordered_on, request_sha256, state, ordered_by, created_at)
+         SELECT ?1, id, 'Synthetic Crushing', ?2, ?3, 'ordered', ?4, ?2 FROM worksites LIMIT 1`,
+      ).bind(ORDER, today, 'a'.repeat(64), DEMO.admin),
+      env.DB.prepare(
+        `INSERT INTO purchase_deliveries (id, order_id, delivered_on, state, recorded_by, recorded_at)
+         VALUES (?1, ?2, ?3, 'recorded', ?4, ?3)`,
+      ).bind(LOAD, ORDER, today, DEMO.admin),
+    ]);
+  const mark = () =>
+    send('PUT', `/recycled-loads/${LOAD}`, {
+      version: 0,
+      paper: 'declaration',
+      paperReference: 'SYNTH-104',
+      usedFor: 'fill',
+      temporary: false,
+      place: null,
+      laidOn: today,
+      acceptanceOn: null,
+      outcome: null,
+      outcomeOn: null,
+    });
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', paper(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  it('need a mark, are stored sealed, downloaded, and audited on the delivery', async () => {
+    await deliver();
+    expect((await raw('PUT', paper(crypto.randomUUID()), pdf)).status).toBe(404);
+    await mark();
+    const id = await add();
+    expect(await papers()).toEqual([
+      expect.objectContaining({ id, deliveryId: LOAD, sizeBytes: PDF.length }),
+    ]);
+    const [key = ''] = await keys();
+    expect(await (await env.FILES.get(key))?.text()).not.toContain('Alex');
+    const read = await raw('GET', paper(id));
+    expect(read.headers.get('content-disposition')).toMatch(/^attachment; filename="recycled/);
+    expect(await read.text()).toBe(TEXT);
+    await send('DELETE', paper(id));
+    expect([await papers(), await keys()]).toEqual([[], []]);
+    expect(
+      await rows(
+        "SELECT action, resource_type, resource_id, metadata FROM audit_events WHERE action LIKE 'purchase-delivery.recycled-file-%' ORDER BY action",
+      ),
+    ).toEqual(
+      ['added', 'removed'].map((change) => ({
+        action: `purchase-delivery.recycled-file-${change}`,
+        resource_type: 'purchase-delivery',
+        resource_id: LOAD,
+        metadata: JSON.stringify({ fileId: id }),
+      })),
+    );
+  });
+
+  it('are for administrators only', async () => {
+    await deliver();
+    await mark();
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/recycled-load-files', { cookie })).status).toBe(403);
+      expect((await raw('GET', paper(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', paper(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', paper(id), { cookie })).status).toBe(403);
+    }
+  });
+
+  it.each(['the mark', 'the delivery'])('close and go at night with %s', async (gone) => {
+    await deliver();
+    await mark();
+    const ids = [await add(), await add()];
+    await nightly();
+    expect(await keys()).toHaveLength(2);
+    // Two files lose their owner; the mark is still removed once, with a plain answer.
+    if (gone === 'the mark') await send('DELETE', `/recycled-loads/${LOAD}`);
+    else await env.DB.prepare('DELETE FROM purchase_deliveries WHERE id = ?').bind(LOAD).run();
+    for (const id of ids) expect((await raw('GET', paper(id))).status).toBe(404);
+    expect(await papers()).toEqual([]);
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM recycled_load_files')]).toEqual([[], []]);
+  });
+});

@@ -6899,6 +6899,9 @@ export const pagesFr: PageMessages = {
     'Le document de chaque livraison recyclée que vous avez marquée, et les couches temporaires encore en place. Pour en ajouter une, ouvrez Achats et choisissez « Matériaux recyclés » à côté de la livraison.',
   'recycled.open': 'Matériaux recyclés',
   'recycled.mark': 'Matériau recyclé ou réutilisé',
+  'recycled.fileAdd': 'Ajouter le document en PDF ou en photo',
+  'recycled.filesHint':
+    'La déclaration, l’accord que vous avez signé ou le certificat. Les documents sont conservés chiffrés, seuls les administrateurs peuvent les ouvrir, et ils disparaissent avec la marque ou la livraison.',
   'recycled.unmark': 'Pas un matériau recyclé',
   'recycled.none': 'Aucune livraison n’est marquée comme matériau recyclé.',
   'recycled.summary':

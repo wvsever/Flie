@@ -187,6 +187,7 @@ export class D1RecycledLoadStore implements RecycledLoadStore {
       this.audit('recycled-unmarked', deliveryId, actorId, at, null),
       this.db.prepare('DELETE FROM recycled_loads WHERE delivery_id = ?').bind(deliveryId),
     ]);
-    return removed?.meta.changes === 1;
+    // Files that lose their mark count as changed rows too.
+    return (removed?.meta.changes ?? 0) >= 1;
   }
 }
