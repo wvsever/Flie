@@ -19,6 +19,7 @@ import { PageRun, RunMessage } from '../shared/page-run';
 import { PRINT_AREA_STYLES, printArea } from '../shared/print-area';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
+import { RoofPremiumSource, type RoofTaken } from './roof-premium-source';
 import {
   dateLines,
   exclusions,
@@ -66,7 +67,7 @@ const draftOf = (facts: RoofFacts): Draft =>
  */
 @Component({
   selector: 'flie-roof-premium',
-  imports: [FormField, RouterLink, RunMessage],
+  imports: [FormField, RoofPremiumSource, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The print rules hide the rest of the page, so they cannot be scoped to this component.
   encapsulation: ViewEncapsulation.None,
@@ -121,6 +122,7 @@ const draftOf = (facts: RoofFacts): Draft =>
         @if (page.inFlanders || page.premium !== null) {
           <section class="card" aria-labelledby="roof-premium-facts">
             <h2 id="roof-premium-facts">{{ i18n.t('roofPremium.facts') }}</h2>
+            <flie-roof-premium-source [projectId]="id()" (taken)="take($event)" />
             <form class="form" (submit)="save($event)">
               @for (field of answerFields; track field) {
                 <flie-form-field
@@ -316,6 +318,20 @@ export default class RoofPremiumForProject implements OnInit {
 
   protected set(field: Field, value: string): void {
     this.draft.update((draft) => ({ ...draft, [field]: value }));
+  }
+
+  /** Fills the form in from the project's own papers; the office checks and saves. */
+  protected take({ firstInvoiceOn, ...amounts }: RoofTaken): void {
+    this.draft.update((draft) => ({
+      ...draft,
+      ...Object.fromEntries(
+        Object.entries(amounts).map(([field, value]) => [
+          field,
+          value === null ? '' : amountText(value),
+        ]),
+      ),
+      ...(firstInvoiceOn ? { firstInvoiceOn } : {}),
+    }));
   }
 
   protected tick(paper: RoofPaper): void {

@@ -13,6 +13,7 @@ import {
   type RoofPremium,
   type RoofPremiumPage,
 } from './roof-premium-rules';
+import { roofFrom } from './roof-premium-source';
 
 // BC111, ADR 0218. A synthetic shed of 600 m² in Flanders.
 const premium = (over: Partial<RoofPremium> = {}): RoofPremium => ({
@@ -161,6 +162,75 @@ describe('RoofPremiumForProject', () => {
       disposalCents: 150_050,
       papers: ['removalPrice', 'disposalPrice'],
     });
+  });
+
+  it('fills in what the chosen quotation lines and invoice say, and saves nothing itself', async () => {
+    const { http, fixture, root } = await open({ premium: premium({ disposalCents: 100 }) });
+    const part = must(root.querySelector('details'));
+    part.open = true;
+    part.dispatchEvent(new Event('toggle'));
+    const line = (
+      id: string,
+      unit: string,
+      quantityThousandths: number,
+      unitPriceCents: number,
+    ) => ({
+      ...{ id, unit, quantityThousandths, unitPriceCents },
+      ...{ description: `Line ${id}`, quotationTitle: 'Roof (demo)' },
+    });
+    http.expectOne('/api/v1/projects/p1/billable').flush({
+      quotationLines: [
+        line('a', 'square-metre', 580_000, 750),
+        line('b', 'lump-sum', 1_000, 5_000),
+      ],
+    });
+    const invoice = { projectId: 'p1', kind: 'invoice', issuedOn: '2027-01-05', number: '2027-1' };
+    http.expectOne('/api/v1/invoices').flush({
+      invoices: [
+        invoice,
+        { ...invoice, issuedOn: null },
+        { ...invoice, projectId: 'p2', issuedOn: '2026-01-05' },
+        { ...invoice, kind: 'credit-note', issuedOn: '2027-01-06' },
+      ],
+    });
+    await settle(fixture);
+    const pick = (field: string, value: string): void => {
+      const box = must(root.querySelector<HTMLSelectElement>(`#field-${field}`));
+      box.value = value;
+      box.dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+    };
+    expect(root.querySelectorAll('#field-take-invoice option')).toHaveLength(2);
+    const fillIn = must(part.querySelector('button'));
+    expect(fillIn.disabled).toBe(true);
+    pick('take-a', 'removal');
+    pick('take-invoice', '2027-01-05');
+    fillIn.click();
+    await settle(fixture);
+    const value = (field: string) =>
+      must(root.querySelector<HTMLInputElement>(`#field-${field}`)).value;
+    expect(['clearedDm2', 'removalCents', 'disposalCents', 'firstInvoiceOn'].map(value)).toEqual([
+      '580.00',
+      '4350.00',
+      '1.00',
+      '2027-01-05',
+    ]);
+    expect(part.textContent).toContain('not saved yet');
+    http.verify();
+  });
+
+  it('takes no area from two removal lines, which can lie on one roof', () => {
+    const line = { unit: 'square-metre', quantityThousandths: 10_000, unitPriceCents: 100 };
+    expect(
+      roofFrom(
+        [
+          { ...line, use: 'removal' },
+          { ...line, use: 'removal' },
+          { ...line, use: 'disposal' },
+        ],
+        null,
+      ),
+    ).toEqual({ removalCents: 2_000, disposalCents: 1_000 });
   });
 
   it('gives no sheet for a heated workshop or a project outside Flanders', async () => {

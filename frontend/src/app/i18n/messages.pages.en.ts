@@ -1619,6 +1619,17 @@ export const pagesEn = {
   'roofPremium.facts': 'Facts',
   'roofPremium.yes': 'Yes',
   'roofPremium.no': 'No',
+  'roofPremium.take': 'Take over from the quotation and invoices',
+  'roofPremium.takeHint':
+    'Say which lines of an accepted quotation are the removal and the disposal of the asbestos. Flie then fills in both prices without VAT, the area of a single removal line in m², and the day of the first invoice. Check them and save. Fill in yourself when the quotation was signed.',
+  'roofPremium.takeFailed':
+    'The quotation and invoices could not be read. Close this part and open it again.',
+  'roofPremium.takeNoLine': 'This project has no accepted quotation line.',
+  'roofPremium.takeFill': 'Fill in below',
+  'roofPremium.takeDone': 'Filled in below, not saved yet.',
+  'roofPremium.use.none': 'Do not use',
+  'roofPremium.use.removal': 'Removal',
+  'roofPremium.use.disposal': 'Disposal',
   'roofPremium.areas': 'Areas and prices',
   'roofPremium.areasHint':
     'The amount follows from the roof area. Count a roof with both an asbestos covering and an asbestos underlay once; the m² per kind are for the papers.',

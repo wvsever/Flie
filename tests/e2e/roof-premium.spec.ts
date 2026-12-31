@@ -35,6 +35,9 @@ test('an administrator works out the premium of an asbestos roof', async ({ page
   const advice = page.locator('[data-advice]');
   await expect(advice).toContainText('Fill in what you know.');
 
+  await page.getByText('Take over from the quotation and invoices').click();
+  await expect(page.getByText('This project has no accepted quotation line.')).toBeVisible();
+
   await page.getByLabel('Is the building heated?').selectOption('no');
   await page.getByLabel('Roof area cleared of asbestos (m²)').fill('600');
   await page.getByLabel('Asbestos corrugated sheets (m²)').fill('600');
