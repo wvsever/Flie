@@ -284,6 +284,27 @@ class DispatchDeduplication(unittest.TestCase):
             self.assertFalse(q.dispatch_branch_ci("branch", "head"))
             self.assertEqual(dispatch.call_count, 2)
 
+    def test_pushed_head_whose_own_ci_is_listed_late_is_not_dispatched(self):
+        own = {"id": 7, "head_sha": "head", "head_branch": "branch", "event": "pull_request",
+               "status": "queued", "conclusion": None, "created_at": "2026-12-31T21:26:26Z"}
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep") as sleep, \
+                patch.object(q, "ci_runs", side_effect=[[], [], [own]]), \
+                patch.object(q, "dispatch_ci") as dispatch:
+            self.assertTrue(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_not_called()
+            self.assertEqual(q.CI_DISPATCH_RECEIPTS, {})
+            self.assertEqual(sleep.call_count, 2)
+
+    def test_head_without_any_ci_is_dispatched_after_the_bounded_recheck(self):
+        with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
+                patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
+                patch.object(q, "ci_runs", return_value=[]) as runs, \
+                patch.object(q, "dispatch_ci", side_effect=lambda ref: self.assertEqual(
+                    runs.call_count, 1 + q.CI_LISTING_RECHECKS)) as dispatch:
+            self.assertFalse(q.dispatch_branch_ci("branch", "head"))
+            dispatch.assert_called_once_with("branch")
+
     def test_visibility_receipt_is_not_green_and_does_not_cover_changed_head(self):
         with patch.object(q, "CI_DISPATCH_RECEIPTS", q.OrderedDict()), \
                 patch.object(q, "monotonic", return_value=100), patch.object(q, "sleep"), \
@@ -344,8 +365,9 @@ class DispatchDeduplication(unittest.TestCase):
                  "event": "workflow_dispatch", "status": "in_progress"}
         other_branch = dict(other, id=2, head_sha="a", head_branch="other")
         new = dict(other, id=3, head_sha="a")
-        with patch.object(q, "ci_runs", side_effect=[[other, other_branch], [other, other_branch, new]]), \
-                patch.object(q, "dispatch_ci") as dispatch:
+        before = [[other, other_branch]] * (1 + q.CI_LISTING_RECHECKS)
+        with patch.object(q, "ci_runs", side_effect=[*before, [other, other_branch, new]]), \
+                patch.object(q, "sleep"), patch.object(q, "dispatch_ci") as dispatch:
             self.assertTrue(q.dispatch_branch_ci("branch", "a"))
             dispatch.assert_called_once_with("branch")
 

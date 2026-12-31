@@ -1173,6 +1173,7 @@ def recover_blocked_candidate(pr, owner, base):
 
 
 CI_DISPATCH_VISIBILITY_SECONDS = 90
+CI_LISTING_RECHECKS = 2
 CI_DISPATCH_RECEIPT_LIMIT = 128
 CI_DISPATCH_RECEIPTS = OrderedDict()
 
@@ -1213,6 +1214,14 @@ def dispatch_branch_ci(branch, head):
     if len(CI_DISPATCH_RECEIPTS) >= CI_DISPATCH_RECEIPT_LIMIT:
         notice("CI dispatch deferred: exact-head visibility receipt capacity")
         return False
+    # A push starts its own pull_request CI, listed some seconds later (PR #2034, 31 Dec 2026). Look again
+    # before a second full run competes with it for runners; a listed run is still judged by the next admission.
+    if not before:
+        for _ in range(CI_LISTING_RECHECKS):
+            sleep(5)
+            if relevant_runs(ci_runs(head), head, branch):
+                notice(f"CI dispatch avoided: {branch} {head[:12]} now lists its own CI")
+                return True
     # Record before the POST: a lost response may still create a run.
     CI_DISPATCH_RECEIPTS[key] = (current, before)
     dispatch_ci(branch)
