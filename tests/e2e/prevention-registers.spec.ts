@@ -1,5 +1,6 @@
 import { expect, test, type Page } from './fixtures';
 import {
+  asAdmin,
   belgianDay,
   collectProblems,
   expectNoAxeViolations,
@@ -32,14 +33,40 @@ async function addOrder(page: Page, title: string): Promise<string> {
 
 test('the office checks the prevention service’s bill and prints its formal notice', async ({
   page,
+  baseURL,
 }) => {
   const problems = collectProblems(page);
+  const number = `SYNTH-${crypto.randomUUID().slice(0, 8)}`;
+  await asAdmin(baseURL, async (api, headers) => {
+    const response = await api.post('/api/v1/supplier-invoices', {
+      headers,
+      data: {
+        id: crypto.randomUUID(),
+        kind: 'invoice',
+        companyNumber: '0876543270',
+        supplierName: 'Prevention Example (synthetic)',
+        number,
+        issuedOn: belgianDay(-20),
+        dueOn: null,
+        netCents: 999_900,
+        vatCents: 0,
+        projectId: null,
+      },
+    });
+    expect(response.ok()).toBe(true);
+  });
   await signInAs(page, /Alex Admin/);
   await page.goto('/settings/prevention');
   await page.getByRole('link', { name: "The prevention service's bill" }).click();
   await page.getByLabel('Year', { exact: true }).fill(belgianDay().slice(0, 4));
   await page.getByLabel('Rate per worker for a full year (€)').fill('120,00');
-  await page.getByLabel('Fixed amount billed, without VAT (€)').fill('9999,00');
+  await page.getByRole('button', { name: 'Take the amount from supplier invoices' }).click();
+  await page.getByLabel('Supplier', { exact: true }).selectOption('prevention example (synthetic)');
+  await page.getByRole('checkbox', { name: number }).check();
+  await page.getByRole('button', { name: 'Fill in €9,999.00' }).click();
+  await expect(page.getByLabel('Fixed amount billed, without VAT (€)')).toHaveValue('9999.00');
+  await expect(page.getByLabel('Invoice number')).toHaveValue(number);
+  await expectNoAxeViolations(page);
   await page.getByLabel('Rate group (1 to 5)').fill('5');
   await page.getByLabel('Last visit of the service').fill(belgianDay(-760));
   await page.getByRole('button', { name: 'Save', exact: true }).click();

@@ -2,6 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { localToday } from '../shared/today';
+import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import PreventionService from './prevention-service';
 
@@ -59,6 +61,42 @@ describe('PreventionService (BC107)', () => {
     expect(root.querySelector('[data-expected]')?.textContent).toContain('€240.00');
     expect(root.querySelector('[data-difference]')?.textContent).toContain('same amount');
     http.verify(); // The tick stays on the page.
+  });
+
+  it('takes the amount and the numbers from supplier invoices, and keeps what was typed', async () => {
+    const { root, fixture, http } = await open([]);
+    const field = (name: string) => must(root.querySelector<HTMLInputElement>(`#service-${name}`));
+    field('year').value = '2025';
+    field('year').dispatchEvent(new Event('input'));
+    const button = (text: string) =>
+      must([...root.querySelectorAll('button')].find((one) => one.textContent.includes(text)));
+    button('Take the amount').click();
+    const document = (id: string, kind: string, netCents: number) => ({
+      id,
+      kind,
+      number: id,
+      supplierName: 'Prevent (demo)',
+      issuedOn: localToday('Europe/Brussels'),
+      netCents,
+    });
+    http.expectOne('/api/v1/supplier-invoices').flush({
+      invoices: [document('S-1', 'invoice', 30_000), document('S-2', 'credit-note', 6_000)],
+    });
+    await settle(fixture);
+    const supplier = must(root.querySelector<HTMLSelectElement>('#service-supplier'));
+    expect(supplier.value).toBe(''); // No contract names the service.
+    supplier.value = 'prevent (demo)';
+    supplier.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(button('Fill in').disabled).toBe(true);
+    for (const one of root.querySelectorAll<HTMLInputElement>('fieldset input')) one.click();
+    await settle(fixture);
+    button('Fill in €240.00').click();
+    await settle(fixture);
+    expect(field('billedCents').value).toBe('240.00');
+    expect(field('invoiceNumber').value).toBe('S-1 + S-2');
+    expect(field('year').value).toBe('2025');
+    http.verify(); // Nothing is sent before saving.
   });
 
   it('asks for the rate group instead of naming a visit day', async () => {

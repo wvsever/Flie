@@ -15974,6 +15974,16 @@ export const pagesNl: PageMessages = {
     'Zoals op de rekening staat, zonder btw. Het verandert elk jaar. Met hoogstens vijf werknemers op 30 november van het jaar ervoor geldt een lager minimumtarief (art. II.3-15, § 2): kijk na welk tarief de dienst gebruikte.',
   'preventionService.billed': 'Aangerekend vast bedrag, zonder btw (€)',
   'preventionService.invoice': 'Factuurnummer',
+  'preventionService.source.open': 'Bedrag uit leveranciersfacturen halen',
+  'preventionService.source.none':
+    'Geen leveranciersfactuur of creditnota van de laatste twee jaar in Flie.',
+  'preventionService.source.supplier': 'Leverancier',
+  'preventionService.source.pick': 'Welke documenten horen bij dit jaar?',
+  'preventionService.source.hint':
+    'Vink alleen aan wat bij het jaar hoort dat je invult. Op een factuur kunnen ook extra onderzoeken of adviezen staan: het vaste bedrag ligt dan lager, dus kijk het na. Een creditnota gaat ervan af.',
+  'preventionService.source.fill': '{amount} invullen',
+  'preventionService.source.filled':
+    '{amount} en de nummers staan in het formulier. Kijk ze na en bewaar.',
   'preventionService.group': 'Tariefgroep (1 tot 5)',
   'preventionService.groupHint':
     'Bouwnijverheid als hoofdactiviteit (NACE 41, 42, 43) is groep 5 (Codex, bijlage II.3-1). Een andere hoofdactiviteit kan een andere groep hebben: kijk op je contract of rekening.',

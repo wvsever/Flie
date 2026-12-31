@@ -16152,6 +16152,16 @@ export const pagesFr: PageMessages = {
     'Tel qu’indiqué sur la facture, hors TVA. Il change chaque année. Avec cinq travailleurs au plus au 30 novembre de l’année précédente, un tarif minimal réduit s’applique (art. II.3-15, § 2) : vérifiez lequel le service a utilisé.',
   'preventionService.billed': 'Montant forfaitaire facturé, hors TVA (€)',
   'preventionService.invoice': 'Numéro de facture',
+  'preventionService.source.open': 'Reprendre le montant des factures fournisseurs',
+  'preventionService.source.none':
+    'Aucune facture fournisseur ni note de crédit des deux dernières années dans Flie.',
+  'preventionService.source.supplier': 'Fournisseur',
+  'preventionService.source.pick': 'Quels documents concernent cette année ?',
+  'preventionService.source.hint':
+    'Cochez uniquement ce qui concerne l’année que vous saisissez. Une facture peut aussi comprendre des examens ou des conseils supplémentaires : le montant forfaitaire est alors plus bas, vérifiez-le. Une note de crédit est déduite.',
+  'preventionService.source.fill': 'Remplir {amount}',
+  'preventionService.source.filled':
+    '{amount} et les numéros sont dans le formulaire. Vérifiez-les, puis enregistrez.',
   'preventionService.group': 'Groupe tarifaire (1 à 5)',
   'preventionService.groupHint':
     'La construction comme activité principale (NACE 41, 42, 43) relève du groupe 5 (Code, annexe II.3-1). Une autre activité principale peut relever d’un autre groupe : vérifiez votre contrat ou facture.',

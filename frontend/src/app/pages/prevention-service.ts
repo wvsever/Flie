@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Employer, Worker } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { formatEuro } from '../shared/expense-receipts';
 import { FormField as Field } from '../shared/form-field';
+import { amountText } from '../shared/quotations';
 import { OfficePaper } from './office-paper';
+import { PreventionServiceInvoice, type BilledInvoices } from './prevention-service-invoice';
 import { kindState, type PreventionDocument } from './prevention-rules';
 import {
   countedWorkers,
@@ -29,7 +31,7 @@ import { RegisterPage } from './register-page';
  */
 @Component({
   selector: 'flie-prevention-service',
-  imports: [Field, OfficePaper, RegisterForm, RouterLink],
+  imports: [Field, OfficePaper, PreventionServiceInvoice, RegisterForm, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -56,6 +58,11 @@ import { RegisterPage } from './register-page';
               i18n.t(editing() === null ? 'preventionService.add' : 'preventionService.changing')
             }}
           </h2>
+          <flie-prevention-service-invoice
+            [today]="today()"
+            [organisation]="contract()?.organisation ?? null"
+            (chosen)="take($event)"
+          />
           <flie-register-form
             prefix="service"
             [fields]="fields()"
@@ -200,6 +207,7 @@ export default class PreventionService extends RegisterPage<ServiceYear> {
   protected readonly claimed = computed(() =>
     this.services().filter((service) => this.asked().has(service)),
   );
+  private readonly form = viewChild(RegisterForm);
   private readonly workers = signal<readonly Worker[]>([]);
   private readonly employers = signal<readonly Employer[]>([]);
   private readonly documents = signal<readonly PreventionDocument[]>([]);
@@ -262,7 +270,7 @@ export default class PreventionService extends RegisterPage<ServiceYear> {
         })
       : null,
   );
-  private readonly contract = computed(
+  protected readonly contract = computed(
     () => kindState(this.documents(), 'external-service', this.today()).document,
   );
   protected readonly visitText = computed(() => {
@@ -355,6 +363,11 @@ export default class PreventionService extends RegisterPage<ServiceYear> {
   protected override reset(): void {
     super.reset();
     this.value.set({ year: Number(this.today().slice(0, 4)) });
+  }
+  /** Beside what was typed already, so the year and the rate stay. */
+  protected take({ billedCents, invoiceNumber }: BilledInvoices): void {
+    this.form()?.set({ name: 'billedCents' }, amountText(billedCents));
+    this.form()?.set({ name: 'invoiceNumber' }, invoiceNumber);
   }
   protected serviceKey(service: IncludedService): MessageKey {
     return `preventionService.service.${service}`;

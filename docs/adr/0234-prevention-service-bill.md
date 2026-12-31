@@ -22,7 +22,7 @@ A company pays its external prevention service a fixed amount per worker per yea
 - With an own adviser of level I or II the formal notice offers only what art. II.3-16, § 2 always covers.
 - How apprentices, students and flexi-job workers count is not settled; the page says so.
 
-Not built: linking the supplier invoice. A reminder for the next visit was added on 30 December 2026, see the amendment below.
+Taking the amount from a supplier invoice was added on 31 December 2026, and a reminder for the next visit on 30 December 2026; see the amendments below.
 
 ## Alternatives considered
 
@@ -40,3 +40,14 @@ Accepted by the agent. The Overview and the weekly office e-mail ([ADR 0137](013
 - No migration and no new choice. The line says nothing about whether the service is in default: the visit may have taken place without being typed.
 
 Evidence: [EV-d7182cb6-d931-4d66-a21d-ec8d99478ba6](../evidence/ev-d7182cb6-d931-4d66-a21d-ec8d99478ba6.md).
+
+## Amendment, 31 December 2026: the amount from supplier invoices
+
+Accepted by the agent. The form can take the billed amount and the numbers from supplier invoices already in Flie ([ADR 0080](0080-supplier-invoices.md)).
+
+- **The office ticks the documents** of the last two years from one supplier. Flie starts with the name in the contract under Prevention documents when exactly one supplier fits, and adds up the amounts without VAT; a credit note is taken off.
+- **It fills in the form and nothing more.** The year, the rate and everything typed stay. No link is stored, so deleting an invoice changes nothing here.
+- **The page says to check the amount**, because an invoice can also hold extra examinations or advice, and Flie does not read its lines.
+- The list is read only when somebody asks for it. No migration, no new choice, no new personal data.
+
+Evidence: [EV-a69084b8-ec20-48fb-ab0d-b43f44c4cf49](../evidence/ev-a69084b8-ec20-48fb-ab0d-b43f44c4cf49.md).
