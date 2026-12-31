@@ -12395,6 +12395,49 @@ export const pagesEn = {
   'damage.doc.askRest':
     'You have paid {amount}. Please tell us how you worked out this amount, and whether another payment follows.',
   'damage.doc.sign': 'For the company:',
+  'fuelFile.title': 'Costs from a fuel card file',
+  'fuelFile.hint':
+    'Open the file that goes with your fuel card, charging or toll invoice. Flie adds it up per vehicle and month.',
+  'fuelFile.choose': 'File of the card company (CSV)',
+  'fuelFile.chooseHint':
+    'Most card companies offer one beside the invoice. An Excel file does not work: save it as CSV first.',
+  'fuelFile.private':
+    'The file stays on this device and is gone when you leave the page. Flie keeps one line per vehicle and month: no driver, card, place or time.',
+  'fuelFile.notTable': 'This is not a CSV file with column names.',
+  'fuelFile.tooLarge': 'The file is larger than 10 MB. Choose a shorter period.',
+  'fuelFile.damaged':
+    'The columns do not line up. Download the file again, or save it as CSV once more.',
+  'fuelFile.columns': 'Which column is what?',
+  'fuelFile.columnsHint':
+    'Every card company makes its file in its own way. Flie chose columns by their names. Check them with the lines below.',
+  'fuelFile.column.day': 'Day',
+  'fuelFile.column.vehicle': 'Number plate or card',
+  'fuelFile.column.amount': 'Amount without VAT',
+  'fuelFile.column.reading': 'Odometer reading',
+  'fuelFile.column.currency': 'Currency',
+  'fuelFile.amountHint': 'If the file only has amounts with VAT, the lines will be too high.',
+  'fuelFile.readingHint':
+    'Drivers often type it at the pump. Choose “Not in the file” when the readings are wrong.',
+  'fuelFile.problem.columns': 'Choose the columns with the day, the vehicle and the amount.',
+  'fuelFile.problem.day': 'Flie cannot read “{value}” as a day up to today. Choose another column.',
+  'fuelFile.problem.amount': 'Flie cannot tell which amount “{value}” is. Choose another column.',
+  'fuelFile.problem.currency': 'Not every amount in this file is in euro.',
+  'fuelFile.skipped': 'Rows without a day or an amount, such as a total, are left out: {count}.',
+  'fuelFile.unknown': 'Which vehicle is this?',
+  'fuelFile.unknownHint':
+    'These are not the plate or name of a vehicle in use in Flie. Choose the vehicle, or leave it empty to leave the rows out. Flie does not remember the choice.',
+  'fuelFile.unknownLabel': '{value} · rows: {count} · {amount}',
+  'fuelFile.noValue': 'Nothing filled in',
+  'fuelFile.lines': 'Lines to save',
+  'fuelFile.none': 'No line yet: no row belongs to a vehicle.',
+  'fuelFile.line': '{vehicle}, {month}',
+  'fuelFile.details': '{amount} · rows: {count}, last on {day}',
+  'fuelFile.recorded': 'Recorded already',
+  'fuelFile.other':
+    '{amount} of this kind is recorded for this month already. Check that you do not count it twice.',
+  'fuelFile.total': 'Lines chosen: {count}, {amount}',
+  'fuelFile.save': 'Save the chosen lines',
+  'fuelFile.saved': 'Lines saved.',
   'vehicleCosts.title': 'What vehicles cost',
   'vehicleCosts.hint':
     'One line per invoice or receipt, with the total per vehicle and year. Do not note who drove.',

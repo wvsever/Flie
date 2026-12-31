@@ -33,6 +33,9 @@ import type { CostSource } from './vehicle-cost-source-rules';
         <p>
           <a routerLink="/vehicles">{{ i18n.t('vehicles.title') }}</a>
         </p>
+        <p>
+          <a routerLink="/vehicle-costs/file">{{ i18n.t('fuelFile.title') }}</a>
+        </p>
       </header>
       @if (message(); as message) {
         <p
