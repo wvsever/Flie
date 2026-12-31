@@ -17032,10 +17032,10 @@ paths:
   /street-reminders:
     get:
       operationId: listStreetReminders
-      summary: Letters whose work has not started, and signs not up yet or still standing (BC103, BC123).
+      summary: Letters whose work has not started, and signs not up yet or still standing (BC103, BC123); site power to claim for or check (BC112).
       description: >-
         Letters for administrators; signs also for each site's own supervisors today. Without a name, a number or a
-        letter's text. The page works out whether a last day passed or the start moved.
+        letter's text. Site power for administrators. The page works out whether a last day passed or the start moved.
       responses:
         '200':
           description: What the Overview asks about; empty while the choices are off or without a key.
@@ -17043,12 +17043,46 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [today, letters, parking]
+                required: [today, letters, parking, power]
                 properties:
                   today: { type: string, format: date }
                   letters:
                     { type: array, items: { $ref: '#/components/schemas/OpenNeighbourLetter' } }
                   parking: { type: array, items: { $ref: '#/components/schemas/OpenParkingSigns' } }
+                  power:
+                    type: array
+                    maxItems: 200
+                    items:
+                      type: object
+                      required:
+                        [
+                          id,
+                          worksiteId,
+                          siteLabel,
+                          region,
+                          kind,
+                          promisedOn,
+                          connectedOn,
+                          claimedOn,
+                          checkedOn,
+                          endedOn,
+                        ]
+                      properties:
+                        id: { type: string, format: uuid }
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        region:
+                          { type: [string, 'null'], enum: [flanders, wallonia, brussels, null] }
+                        kind:
+                          {
+                            type: [string, 'null'],
+                            enum: [temporary, other, study, dwelling, null],
+                          }
+                        promisedOn: { type: [string, 'null'], format: date }
+                        connectedOn: { type: [string, 'null'], format: date }
+                        claimedOn: { type: [string, 'null'], format: date }
+                        checkedOn: { type: [string, 'null'], format: date }
+                        endedOn: { type: [string, 'null'], format: date }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/pumping:

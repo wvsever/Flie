@@ -386,6 +386,68 @@ describe('site power (BC112)', () => {
   });
 });
 
+describe('site power on the Overview (BC112)', () => {
+  it('lists late connections to claim for and checks that come near, for the office', async () => {
+    const card = {
+      kind: null,
+      reference: null,
+      askedOn: null,
+      promisedOn: from(-10),
+      connectedOn: from(-2),
+      claimedOn: null,
+      checkedOn: null,
+      report: null,
+      endAskedOn: null,
+      endedOn: null,
+    };
+    type Open = { power: Body[] };
+    const open = async (cookie = admin): Promise<unknown[]> =>
+      (await get<Open>('/street-reminders', cookie)).power.map(({ id }) => id);
+    await choose({ sitePower: true });
+    const set = (sql: string, ...values: unknown[]) =>
+      env.DB.prepare(`UPDATE ${sql}`)
+        .bind(...values)
+        .run();
+    await set('worksites SET region = NULL WHERE id = ?', HARBOUR);
+    const id = await add(`/worksites/${HARBOUR}/power-cards`, card);
+    expect(await open()).toEqual([]);
+    await set("worksites SET region = 'flanders' WHERE id = ?", HARBOUR);
+    expect((await get<Open>('/street-reminders')).power).toEqual([
+      {
+        id,
+        worksiteId: HARBOUR,
+        siteLabel: expect.any(String) as unknown,
+        region: 'flanders',
+        kind: null,
+        promisedOn: from(-10),
+        connectedOn: from(-2),
+        claimedOn: null,
+        checkedOn: null,
+        endedOn: null,
+      },
+    ]);
+    expect(await open(sam)).toEqual([]);
+    // The connection can have ended: the claim is still there.
+    await set('site_power_cards SET ended_on = ?', DAY);
+    expect(await open()).toEqual([id]);
+    await set('site_power_cards SET promised_on = ?, connected_on = ?', from(-60), from(-31));
+    expect(await open()).toEqual([]);
+    // A check a year ago counts in every region, while the connection stands.
+    await set('site_power_cards SET checked_on = ?', from(-364));
+    expect(await open()).toEqual([]);
+    await set('site_power_cards SET ended_on = NULL');
+    expect(await open()).toEqual([id]);
+    await set('site_power_cards SET checked_on = ?', from(-300));
+    expect(await open()).toEqual([]);
+    await set('site_power_cards SET checked_on = ?', from(-400));
+    await choose({ sitePower: false });
+    expect(await open()).toEqual([]);
+    await choose({ sitePower: true });
+    await set("worksites SET state = 'archived' WHERE id = ?", HARBOUR);
+    expect(await open()).toEqual([]);
+  });
+});
+
 describe('tachographs (BC119)', () => {
   const lorry = `/vehicles/${LORRY}/tachograph`;
   const days = { needed: true, downloadedOn: from(-10), inspectedOn: from(-100) };

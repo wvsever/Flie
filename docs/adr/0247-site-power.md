@@ -26,7 +26,7 @@ So the agreed day decides when there is one, and the card counts from that day o
 ## Consequences
 
 - The legal term without an agreed day is not worked out: it depends on the day of payment and on working days, and the card does not ask for them.
-- No Overview line: the days stand on the site's page, in the ready-to-start check and at archiving.
+- No Overview line at first; see the second amendment of 31 December 2026 below.
 - Whether the contractor is the "applicant" of the decree and the "network user" of the decision at once was not settled; the page says that this is an AI's reading.
 - A site board, site cables or a generator need the check also when the power comes from the customer; only tools plugged into the customer's socket need no card.
 
@@ -47,3 +47,14 @@ Accepted by the agent. While a claim can still be made, administrators see a let
 Flie sends nothing and stores no letter. No migration and no new choice.
 
 Evidence: [EV-ecf547f2-6a56-4dba-8be5-fbf78ef1ac77](../evidence/ev-ecf547f2-6a56-4dba-8be5-fbf78ef1ac77.md).
+
+## Second amendment, 31 December 2026: the Overview
+
+Accepted by the agent. While `sitePower` is on, administrators see on the Overview, with a link to the site's card:
+
+- **A late connection in Flanders** until the last day to claim, also when the connection has ended since. After that day the right is lost, which is why it no longer waits on the site's page alone. A card without an agreed day gives no line, because Flie cannot tell whether it was late.
+- **The yearly check** of a connection that has not ended, from thirty days before its day and until a new check is recorded. The thirty days are the agent's choice. A card without any check stays a question of the ready-to-start check.
+
+`GET /street-reminders` gives the cards under `power`, so the Overview makes no extra request. No migration and no new choice.
+
+Evidence: [EV-6898ca11-6c97-4f31-86c6-d0e7e1cd012c](../evidence/ev-6898ca11-6c97-4f31-86c6-d0e7e1cd012c.md).

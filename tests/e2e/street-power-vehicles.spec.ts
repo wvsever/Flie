@@ -104,6 +104,10 @@ test('a site connection that came late, and its check', async ({ page }) => {
   await page.getByLabel('Installation checked on').fill(belgianDay(-10));
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(card).toContainText('next check by');
+  await page.goto('/');
+  const line = page.locator('[data-street]').getByText('the power was connected 8 days late');
+  await expect(line).toBeVisible();
+  await line.click();
   await card.getByText('Letter to claim the compensation').click();
   const letter = card.getByRole('article', { name: 'Letter to claim the compensation' });
   await expect(letter).toContainText('factuur: Q-1 (demo)');

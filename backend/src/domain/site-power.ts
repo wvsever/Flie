@@ -4,6 +4,7 @@
  * next yearly check are worked out in the browser, as advice. Pure functions, no I/O.
  */
 import type { LocalDate } from './dates';
+import type { SiteRegion } from './sites';
 import { day, oneOf, pastDay, reading, refuse, text, type Body, type Read } from './record-fields';
 
 /**
@@ -48,6 +49,17 @@ export const readSitePower = (body: Body, today: LocalDate): Read<SitePowerCard>
       endedOn,
     };
   });
+
+/** A card with a claim that can still be made or a yearly check that comes near; the browser counts. */
+export interface OpenPower extends Pick<
+  SitePowerCard,
+  'kind' | 'promisedOn' | 'connectedOn' | 'claimedOn' | 'checkedOn' | 'endedOn'
+> {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly region: SiteRegion | null;
+}
 
 /** A connection somebody uses or waits for that day, with the check of its installation. */
 export interface ReadyPower {

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { SiteRegion } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
+import { powerLines, type PowerCard } from './site-power-rules';
 import {
   letterAsked,
   signsAsked,
@@ -28,14 +29,19 @@ type OpenSigns = OnSite &
   Pick<ParkingSigns, 'startsOn' | 'startsTime' | 'hoursBefore' | 'upOn'> & {
     readonly validUntil: string;
   };
+type OpenPower = Pick<OnSite, 'id' | 'worksiteId' | 'siteLabel' | 'region'> &
+  Pick<PowerCard, 'kind' | 'promisedOn' | 'connectedOn' | 'claimedOn' | 'checkedOn' | 'endedOn'>;
 interface Reminders {
   readonly today: string;
   readonly letters: readonly OpenLetter[];
   readonly parking: readonly OpenSigns[];
+  /** Absent from the previous version of the server. */
+  readonly power?: readonly OpenPower[];
 }
 interface Line {
   readonly id: string;
   readonly worksiteId: string;
+  readonly part: 'street' | 'power';
   readonly text: string;
 }
 
@@ -45,7 +51,8 @@ const NAMED = 5;
 /**
  * The Overview's lines about street permits: neighbours who were told another start than the plan
  * has, a letter whose last day is near (BC103, ADR 0245), and signs for parking places to put up or
- * take away (BC123, ADR 0246). A failure leaves the lines out.
+ * take away (BC123, ADR 0246). For the office also site power that came late, while a claim can still
+ * be made, and its yearly check (BC112, ADR 0247). A failure leaves the lines out.
  */
 @Component({
   selector: 'flie-street-reminder',
@@ -61,7 +68,7 @@ const NAMED = 5;
       <ul class="notice rows" data-street>
         @for (line of lines().slice(0, named); track line.id) {
           <li>
-            <a [routerLink]="['/sites', line.worksiteId, 'street']">{{ line.text }}</a>
+            <a [routerLink]="['/sites', line.worksiteId, line.part]">{{ line.text }}</a>
           </li>
         }
         @if (lines().length > named) {
@@ -83,8 +90,27 @@ export class StreetReminder implements OnInit {
   }
 
   private async load(): Promise<void> {
-    const { today, letters, parking } = await this.api.get<Reminders>('/street-reminders');
-    this.lines.set([...this.letterLines(letters, today), ...this.signLines(parking, today)]);
+    const { today, letters, parking, power } = await this.api.get<Reminders>('/street-reminders');
+    this.lines.set([
+      ...this.powerLines(power ?? [], today),
+      ...this.letterLines(letters, today),
+      ...this.signLines(parking, today),
+    ]);
+  }
+
+  private powerLines(cards: readonly OpenPower[], today: string): Line[] {
+    return cards.flatMap((card) =>
+      powerLines(card, card.region, today).map((line) => ({
+        id: `${card.id}-${line.asked}`,
+        worksiteId: card.worksiteId,
+        part: 'power',
+        text: this.i18n.t(`power.open.${line.asked}`, {
+          site: card.siteLabel,
+          day: this.i18n.formatLocalDate(line.day),
+          days: line.asked === 'claim' ? line.days : 0,
+        }),
+      })),
+    );
   }
 
   /** One line per permit, whatever the number of its letters. */
@@ -99,6 +125,7 @@ export class StreetReminder implements OnInit {
         {
           id: permitId,
           worksiteId: first.worksiteId,
+          part: 'street',
           text:
             found.told === null
               ? this.i18n.t(
@@ -129,6 +156,7 @@ export class StreetReminder implements OnInit {
             {
               id: signs.id,
               worksiteId: signs.worksiteId,
+              part: 'street',
               text: this.i18n.t(`street.open.${asked}`, {
                 site: signs.siteLabel,
                 moment:
