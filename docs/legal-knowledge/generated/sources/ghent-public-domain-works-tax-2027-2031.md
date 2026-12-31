@@ -4,7 +4,7 @@
 
 - Source ID: ghent-public-domain-works-tax-2027-2031
 - Authority: LEGISLATION
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED
 - SHA-256: 63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3
 - Recorded effective from: 2027-01-01

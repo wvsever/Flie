@@ -4,7 +4,7 @@
 
 - Source ID: pc200-cao-2026-10-08-construction-white-collar-pension
 - Authority: CAO
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED
 - SHA-256: e0baf63e424a821acf65013450f2d27ebef6550c44c98a3419d96401fde9ec86
 - Recorded effective from: 2027-01-01

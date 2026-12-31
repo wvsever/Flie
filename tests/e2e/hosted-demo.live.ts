@@ -20,7 +20,8 @@ test('hosted demo authentication, personas and read-only role boundaries', async
   context,
   baseURL,
 }, testInfo) => {
-  test.setTimeout(30_000);
+  // A new release's first pages can be slow (cold start), so page loads wait up to 15 seconds.
+  test.setTimeout(90_000);
   await page.addInitScript(() => {
     localStorage.setItem('flie.language', 'en');
   });
@@ -41,7 +42,9 @@ test('hosted demo authentication, personas and read-only role boundaries', async
 
   const signInStarted = performance.now();
   await page.goto('/sign-in');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Try Flie');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Try Flie', {
+    timeout: 15_000,
+  });
   const signInReadyMs = Math.round(performance.now() - signInStarted);
   const navigation = await page.evaluate(() => {
     const entry = performance.getEntriesByType('navigation')[0];
@@ -79,14 +82,16 @@ test('hosted demo authentication, personas and read-only role boundaries', async
     const persona = list.personas.find((person) => person.role === role);
     if (persona === undefined) throw new Error(`Demo has no active ${role} persona`);
     await page.goto('/persona');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose who to be');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose who to be', {
+      timeout: 15_000,
+    });
     await page.getByText(label, { exact: true }).click();
     const personaStarted = performance.now();
     await page
       .getByRole('button', { name: `Continue as ${persona.displayName}, ${label}` })
       .click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello', {
-      timeout: 5_000,
+      timeout: 15_000,
     });
     console.log(
       'Hosted persona ready:',
