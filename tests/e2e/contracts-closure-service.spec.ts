@@ -7,6 +7,8 @@ import { asAdmin, belgianDay, expectNoAxeViolations, setCompanyChoices, signInAs
 test.use({ freshDataPerTest: true });
 
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const OWN_COMPANY = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
 const year = Number(belgianDay().slice(0, 4));
 
 async function expectFits(page: Page): Promise<void> {
@@ -58,6 +60,59 @@ test('a temporary contract: recorded, asked about, on the Overview and removed',
   await page.getByRole('button', { name: /^Yes, remove / }).click();
   await expect(page.locator('#register-notice')).toHaveText('Removed.');
   await expect(page.getByText('There are no contracts on the list yet.')).toBeVisible();
+});
+
+test('the plan names somebody planned after a temporary contract', async ({ page, baseURL }) => {
+  await setCompanyChoices(baseURL, { temporaryContracts: true });
+  const name = 'Temp Example (demo)';
+  await asAdmin(baseURL, async (api, headers) => {
+    const post = async (path: string, data: object): Promise<{ id: string }> => {
+      const answer = await api.post(`/api/v1${path}`, { headers, data });
+      expect(answer.ok(), await answer.text()).toBe(true);
+      return (await answer.json()) as { id: string };
+    };
+    const { id: workerId } = await post('/workers', {
+      displayName: name,
+      employerId: OWN_COMPANY,
+      startsOn: '2026-01-05',
+    });
+    await post(`/worksites/${HARBOUR}/assignments`, {
+      workerId,
+      siteRole: 'crew',
+      startsOn: '2026-01-05',
+    });
+    await post('/plan/shifts', {
+      id: crypto.randomUUID(),
+      workerId,
+      worksiteId: HARBOUR,
+      date: belgianDay(),
+      startsAt: '07:00',
+      endsAt: '15:00',
+    });
+    const { engagements } = (await (
+      await api.get('/api/v1/contract-kinds', { headers })
+    ).json()) as {
+      engagements: { id: string; workerId: string }[];
+    };
+    await post('/contract-kinds', {
+      id: crypto.randomUUID(),
+      workerId,
+      engagementId: engagements.find((one) => one.workerId === workerId)?.id,
+      kind: 'fixed-term',
+      endsOn: belgianDay(-1),
+      signedOn: null,
+    });
+  });
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/plan');
+  const card = page.getByRole('region', { name: 'Temporary contracts' });
+  await expect(card.getByText(`${name}: planned on`)).toHaveCount(2);
+  await expect(card.getByText('after the last day of the contract')).toBeVisible();
+  await expect(card.getByText('no signing day is recorded')).toBeVisible();
+  await expectFits(page);
+  await card.screenshot({ path: 'test-results/plan-contracts.png' });
+  await card.getByRole('link', { name: 'Temporary contracts' }).click();
+  await expect(page).toHaveURL(/temporary-contracts/);
 });
 
 test('the building holiday: who has too few days', async ({ page, baseURL }) => {

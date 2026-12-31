@@ -16619,6 +16619,12 @@ export const pagesFr: PageMessages = {
   'tempContracts.empty': 'La liste ne contient pas encore de contrats.',
   'tempContracts.ends': 'dernier jour {date}',
   'tempContracts.signed': 'signé le {date}',
+  'tempContracts.plan.after-end':
+    '{name} : planning le {dates}, après le dernier jour du contrat, le {last}. Si le travail continue, la loi peut appliquer les règles de la durée indéterminée. Convenez d’abord de la suite.',
+  'tempContracts.plan.after-two-years':
+    '{name} : planning le {dates}, mais un remplacement peut durer deux ans au plus, sauf rares exceptions : jusqu’au {last}. Demandez d’abord à votre secrétariat social.',
+  'tempContracts.plan.unsigned':
+    '{name} : planning le {dates}, mais aucun jour de signature n’est indiqué pour le contrat temporaire. Il doit être signé au plus tard au début du travail.',
   'tempContracts.note.unsigned': 'Non signé. Le travail commence le {date} : faites signer avant.',
   'tempContracts.note.unsigned-late':
     'Non signé, alors que le travail a commencé. Demandez à votre secrétariat social que faire.',

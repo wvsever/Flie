@@ -22,7 +22,7 @@ A temporary contract that is signed late, or one too many in a row, can be treat
 - Nothing blocks planning. Supervisors and workers see none of it.
 - A Worker rolled back to the previous version ignores these records and still deletes them.
 
-Not built: a note beside the plan, permission in advance for up to three years (art. 10bis, § 3, named in the text only), and the exceptions for replacements longer than two years.
+A note beside the plan was added on 31 December 2026, see the amendment below. Not built: permission in advance for up to three years (art. 10bis, § 3, named in the text only), and the exceptions for replacements longer than two years.
 
 The sector agreement of 13 September 2007 (85650/CO/124) has no end date and no later one in the register of the FPS Employment of 24 December 2026.
 
@@ -36,3 +36,14 @@ The sector agreement of 13 September 2007 (85650/CO/124) has no end date and no 
 ## Amendment, 30 December 2026: in the weekly e-mail
 
 Accepted by the agent within [BC121](../belgian-construction/bc121.md). While the company choices for temporary contracts and the weekly office e-mail are on, that e-mail counts the contracts the Overview counts: not signed from a week before the start, ending within four weeks, past their last day, or a replacement near two years. It gives a number and never a person or a kind of contract. The records are opened for that count only; without the right key nothing is counted. The rule stands in `contract-kinds.ts` too, because the nightly run has no browser; a test compares both. Long service is not in the e-mail. Evidence: [EV-729bdacf-1f38-4a99-8c32-a43ec11dbc3d](../evidence/ev-729bdacf-1f38-4a99-8c32-a43ec11dbc3d.md).
+
+## Amendment, 31 December 2026: beside the plan
+
+Accepted by the agent within [BC121](../belgian-construction/bc121.md). Going on after the last day is decided when the week is planned, so the Plan page names it there.
+
+- **Three notes** for the week on screen, each with its days: planned after the contract's last day (art. 11), planned after two years of a replacement without a last day (art. 11ter), and planned while no signing day is recorded (art. 9). The words are those of the contracts page: the law *can* apply other rules, never that it did.
+- **A day counts for the engagement that started last before it**, so a recorded next contract ends the note. An engagement that is over needs no note: the server refuses a shift without one.
+- **Advice only:** the plan still publishes. Only administrators open the Plan page, and `GET /contract-kinds` already answers only them.
+- Worked out in the browser from that list, which is empty while the choice is off. No migration, no new endpoint, no new personal data.
+
+Evidence: [EV-888395b0-3c6f-4f16-87f5-4e570b9f2c74](../evidence/ev-888395b0-3c6f-4f16-87f5-4e570b9f2c74.md).

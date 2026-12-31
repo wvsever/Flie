@@ -29,6 +29,7 @@ import { ReadyCheckSection } from './ready-check';
 import { SitePermitGaps } from './site-permit-gaps';
 import { PlanVehiclePapers } from './plan-vehicle-papers';
 import { PlanApprentices } from './plan-apprentices';
+import { PlanContracts } from './plan-contracts';
 import { PlanStudents } from './plan-students';
 import { PlanEarlyStarts } from './plan-early-starts';
 import { PlanPartTime } from './plan-part-time';
@@ -85,6 +86,7 @@ interface Plan {
     PlanSafety,
     PlanVehiclePapers,
     PlanApprentices,
+    PlanContracts,
     PlanStudents,
     PlanEarlyStarts,
     PlanPartTime,
@@ -480,6 +482,7 @@ interface Plan {
           />
           <flie-plan-apprentices [shifts]="plan()?.shifts ?? []" />
           <flie-plan-students [shifts]="plan()?.shifts ?? []" [week]="week()" />
+          <flie-plan-contracts [shifts]="plan()?.shifts ?? []" />
           <flie-plan-early-starts [shifts]="plan()?.shifts ?? []" />
           <flie-plan-working-time [plan]="plan()" [sites]="sites()" [week]="week()" />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />

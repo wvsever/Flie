@@ -16139,6 +16139,12 @@ export const pagesEn = {
   'tempContracts.empty': 'There are no contracts on the list yet.',
   'tempContracts.ends': 'last day {date}',
   'tempContracts.signed': 'signed on {date}',
+  'tempContracts.plan.after-end':
+    '{name}: planned on {dates}, after the last day of the contract, {last}. If the work goes on, the law can apply the rules for a contract without an end. Agree on what comes next first.',
+  'tempContracts.plan.after-two-years':
+    '{name}: planned on {dates}, but a replacement may last at most two years, with few exceptions: until {last}. Ask your payroll office first.',
+  'tempContracts.plan.unsigned':
+    '{name}: planned on {dates}, but no signing day is recorded for the temporary contract. It must be signed at the latest when the work starts.',
   'tempContracts.note.unsigned':
     'Not signed. The work starts on {date}: have it signed before then.',
   'tempContracts.note.unsigned-late':
