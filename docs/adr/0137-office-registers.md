@@ -128,3 +128,7 @@ Accepted by the agent. One more count while `longService` is on: workers who rea
 ## Amendment, 31 December 2026: asbestos roof premiums
 
 Accepted by the agent. One more count: premiums for an asbestos roof with a last day within 60 days, or passed less than a month ago ([ADR 0218](0218-asbestos-roof-premium.md), BC111). Never a project. Evidence: [EV-3d004eb5-9a2a-45ca-b598-db52bd85903c](../evidence/ev-3d004eb5-9a2a-45ca-b598-db52bd85903c.md).
+
+## Amendment, 31 December 2026: public works terms and a late authority
+
+Accepted by the agent. Two more counts, by the rules of the Overview: public works contracts whose term ends within 30 days or has ended ([ADR 0222](0222-days-of-the-contract-term.md), BC97), and lines about an authority that pays late, stopped the works or ordered no start ([ADR 0221](0221-authority-late-on-public-works.md), BC117). Never a project. Evidence: [EV-3974effe-8681-449e-8db3-bd669701e102](../evidence/ev-3974effe-8681-449e-8db3-bd669701e102.md).

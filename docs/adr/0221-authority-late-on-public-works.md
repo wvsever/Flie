@@ -26,7 +26,7 @@ When the authority of a public contract orders no start, stops the works or pays
 
 ## Consequences
 
-Not built: a count in the weekly e-mail, and contracts between private parties (the Overview: amendment below). Open doubts: whether the notice may be sent before the thirty days are over, whether exactly one twentieth is enough, whether the weekend rule also saves a period that ends a right, and what the contract documents change. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
+Not built: contracts between private parties (the Overview and the weekly e-mail: amendments below). Open doubts: whether the notice may be sent before the thirty days are over, whether exactly one twentieth is enough, whether the weekend rule also saves a period that ends a right, and what the contract documents change. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-d07632df-e085-45f2-99de-17df4e2d04d3](../evidence/ev-d07632df-e085-45f2-99de-17df4e2d04d3.md).
 
@@ -41,3 +41,9 @@ Accepted by the agent. Administrators see on the Overview, with a link to the co
 `GET /public-terms` gives the days under `waiting`, without the amount of a claim; the browser counts with the rules of the page. Completed works ask only about claims. No migration and no new choice.
 
 Evidence: [EV-0e0888e4-56f9-45dd-9f9a-7c666f126863](../evidence/ev-0e0888e4-56f9-45dd-9f9a-7c666f126863.md).
+
+## Amendment, 31 December 2026: a late authority in the weekly e-mail
+
+Accepted by the agent. The weekly office e-mail counts the lines the Overview shows about an authority, at most one of each kind per contract. No project or amount is named. The nightly run has no browser, so the rules that decide whether a line shows stand a second time in `public-term-dates.ts`; `public-term-dates.test.ts` compares the two, as [ADR 0116](0116-maintenance-register.md) did for maintenance. No migration.
+
+Evidence: [EV-3974effe-8681-449e-8db3-bd669701e102](../evidence/ev-3974effe-8681-449e-8db3-bd669701e102.md).

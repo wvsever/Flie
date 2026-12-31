@@ -10,6 +10,7 @@ import { DECLARATION_DAYS_AHEAD, GUARANTEE_DAYS_AHEAD } from '../../application/
 import { PLANNED_SITES, STARTERS } from './crew-dates';
 import { INVOICES_UNANSWERED } from './d1-invoice-answer-store';
 import { DATED_HELD } from './d1-held-amount-store';
+import { publicTermStatements, toRunning, toWaiting } from './d1-public-term-store';
 import { DATED_ROOFS } from './d1-roof-premium-store';
 import { roofStepDue, type DatedRoof } from '../../domain/roof-premiums';
 import { DATED_CONTRACTS } from './d1-maintenance-contract-store';
@@ -244,6 +245,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
       engagements,
       seniority,
       committees,
+      running,
+      waiting,
       ...dated
     ] = await this.db.batch([
       this.select(week),
@@ -264,6 +267,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       ownEngagements(this.db),
       this.seniority.listStatement(),
       this.db.prepare(COMMITTEES),
+      ...publicTermStatements(this.db),
       ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
     const after = handed?.results[0] as
@@ -298,6 +302,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
         ).length,
       },
       paperwork: readPaperwork(open, holds),
+      publicTerms: toRunning(running?.results ?? []),
+      publicWaiting: toWaiting(waiting?.results ?? []),
       tenders: ((tenders?.results ?? []) as TenderRow[]).map(toTender),
       letters: (letters?.results ?? []) as WaitingLetter[],
       visits: {
