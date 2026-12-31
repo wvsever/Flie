@@ -8875,6 +8875,13 @@ export const pagesFr: PageMessages = {
   'uninvoiced.ordersHint':
     'Commandes livrées auxquelles aucune facture de fournisseur n’est liée dans Flie. Votre fournisseur a le même dernier jour pour facturer. Si vous devez vous-même la TVA (autoliquidation, comme pour des travaux immobiliers) et que la facture n’est pas arrivée ce jour-là, vous devez établir vous-même un document au plus tard ce même jour (arrêté royal n° 1, article 9). Demandez à votre comptable.',
   'uninvoiced.delivered': 'Dernière livraison le {day}',
+  'uninvoiced.subcontractors': 'Sous-traitants sur chantier, pas encore de facture',
+  'uninvoiced.subcontractorsHint':
+    'Jours avant ce mois où des personnes d’un sous-traitant ont enregistré du temps dans Flie, après la date de la dernière facture de cette entreprise dans Flie pour le projet. Flie ne voit pas quels jours une facture couvre, et ignore les personnes qui n’enregistrent pas de temps ici. Le même dernier jour et le même document en cas d’autoliquidation valent que pour les livraisons : le 15 du mois qui suit le travail. Demandez à votre comptable.',
+  'uninvoiced.oneDay': '1 jour : {from}',
+  'uninvoiced.someDays': '{count} jours, du {from} au {to}',
+  'uninvoiced.noNumber':
+    'Aucun numéro d’entreprise n’est noté pour cette entreprise ; Flie ne trouve donc pas ses factures.',
   'officeReminder.uninvoiced':
     '{count} projets ont du travail terminé d’un mois précédent qui n’est pas encore facturé.',
   'officeReminder.uninvoiced.one':

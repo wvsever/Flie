@@ -22,7 +22,7 @@ An AI review of 30 December 2026 checked these rules against the official texts 
 - A Worker rolled back to the previous version ignores the table and the two indexes.
 - **Not read:** the royal decree of 18 December 2026 changing royal decree no. 1 (numac 2026009630). Its text could not be downloaded; the next attempt is planned for January 2027. The 15th must be compared with it before a release.
 
-Not built: a subcontractor's work received without an invoice. The link opens the invoices page with the project chosen; the draft then takes several lines at once (amendment below).
+The link opens the invoices page with the project chosen; the draft then takes several lines at once (amendment below).
 
 ## Alternatives considered
 
@@ -42,3 +42,16 @@ Status: accepted by the agent on 30 December 2026, within [BC96](../belgian-cons
 - **Rejected:** one request for all lines. It would need its own rules for a partial refusal, for the few lines a draft has.
 
 Evidence: [EV-3c8b026f-4398-4be0-9903-cb7df4c603d1](../evidence/ev-3c8b026f-4398-4be0-9903-cb7df4c603d1.md#ev-3c8b026f-4398-4be0-9903-cb7df4c603d1).
+
+## Amendment: subcontractors' work without an invoice (31 December 2026)
+
+Status: accepted by the agent on 31 December 2026, within [BC96](../belgian-construction/bc96.md). No migration and no new data.
+
+- **What.** The page also lists, per subcontractor and project, how many days its people registered time on a site after the date of that company's last invoice in Flie, with the first and last of those days.
+- **An invoice covers the days up to its own date.** Flie cannot read which work an invoice bills. An invoice linked to another project does not count; one without a project does, because it can be for this one. A credit note changes nothing. So the list asks a question and proves nothing, and the page says so.
+- **Only days before the running month**, back to the page's 366 days. Agencies are left out: their hours are compared per week ([ADR 0038](0038-agency-workers.md)).
+- **Matched on the company number.** Without one the days stay listed and the page says why.
+- **Only registered time.** Planned days do not count, because a plan does not show that somebody came. A subcontractor whose people register nothing in Flie is not listed.
+- **No worker is named,** and there is no count on the Overview or in the weekly e-mail, because the list depends on what subcontractors register.
+
+Evidence: [EV-e3aea950-2106-4e00-87bf-f28967f81125](../evidence/ev-e3aea950-2106-4e00-87bf-f28967f81125.md).

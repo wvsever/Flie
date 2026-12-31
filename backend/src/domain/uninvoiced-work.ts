@@ -7,6 +7,86 @@ import type { LocalDate } from './dates';
 import { monthsLater } from './maintenance-dates';
 import { addDays } from './timesheets';
 
+/** Hours in which people of a subcontractor started on a site, from what they registered in Flie. */
+export interface SubcontractStart {
+  readonly employerId: string;
+  readonly employerName: string;
+  /** Null without a company number on the company's page: no invoice can be found then. */
+  readonly companyNumber: string | null;
+  readonly projectId: string | null;
+  readonly projectLabel: string | null;
+  readonly worksiteLabel: string;
+  /** The hour, as an instant. */
+  readonly at: string;
+}
+export interface LatestInvoice {
+  readonly companyNumber: string;
+  /** Null for invoices no project was chosen for. */
+  readonly projectId: string | null;
+  readonly issuedOn: LocalDate;
+}
+/** Days of one subcontractor on one project after its last invoice for it. */
+export interface SubcontractDays {
+  readonly employerId: string;
+  readonly employerName: string;
+  readonly hasNumber: boolean;
+  readonly projectLabel: string | null;
+  readonly worksiteLabels: readonly string[];
+  readonly days: number;
+  readonly firstOn: LocalDate;
+  readonly lastOn: LocalDate;
+}
+
+/**
+ * Work received without an invoice, up to the running month. Flie cannot read which days an invoice
+ * bills, so one covers the days up to its own date: of the same project, or of any project when
+ * nobody chose one.
+ */
+export function subcontractWithoutInvoice(
+  starts: readonly SubcontractStart[],
+  invoices: readonly LatestInvoice[],
+  from: LocalDate,
+  before: LocalDate,
+  dayOf: (at: string) => LocalDate,
+): SubcontractDays[] {
+  const groups = new Map<
+    string,
+    { readonly first: SubcontractStart; readonly days: Set<LocalDate>; readonly sites: Set<string> }
+  >();
+  for (const start of starts) {
+    const day = dayOf(start.at);
+    const billed = invoices.some(
+      ({ companyNumber, projectId, issuedOn }) =>
+        companyNumber === start.companyNumber &&
+        (projectId === null || projectId === start.projectId) &&
+        issuedOn >= day,
+    );
+    if (billed || day < from || day >= before) continue;
+    const key = `${start.employerId}/${start.projectId ?? start.worksiteLabel}`;
+    const group = groups.get(key) ?? { first: start, days: new Set(), sites: new Set() };
+    group.days.add(day);
+    group.sites.add(start.worksiteLabel);
+    groups.set(key, group);
+  }
+  return [...groups.values()]
+    .map(({ first, days, sites }) => {
+      const sorted = [...days].sort();
+      return {
+        employerId: first.employerId,
+        employerName: first.employerName,
+        hasNumber: first.companyNumber !== null,
+        projectLabel: first.projectLabel,
+        worksiteLabels: [...sites].sort(),
+        days: days.size,
+        firstOn: sorted.at(0) ?? from,
+        lastOn: sorted.at(-1) ?? from,
+      };
+    })
+    .sort(
+      (a, b) => a.firstOn.localeCompare(b.firstOn) || a.employerName.localeCompare(b.employerName),
+    );
+}
+
 export const WORK_KINDS = [
   'hours',
   'work-orders',
