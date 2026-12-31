@@ -11964,6 +11964,18 @@ export const pagesEn = {
   'handoverReminder.warranty': '{project}: warranty {name} ends on {date}',
   'handoverReminder.energy': '{project}: file the energy declaration by {date}',
   'handoverReminder.energyLate': '{project}: the energy declaration was due by {date}',
+  'handoverReminder.roof.activate':
+    '{project}: the customer must request the asbestos roof premium by {date}',
+  'handoverReminder.roof.activateLate':
+    '{project}: the last day to request the asbestos roof premium was {date}',
+  'handoverReminder.roof.notify':
+    '{project}: report the new solar panels for the asbestos roof premium by {date}',
+  'handoverReminder.roof.notifyLate':
+    '{project}: the last day to report the new solar panels for the asbestos roof premium was {date}',
+  'handoverReminder.roof.ask':
+    '{project}: the customer must ask for the payment of the asbestos roof premium by {date}',
+  'handoverReminder.roof.askLate':
+    '{project}: the last day to ask for the payment of the asbestos roof premium was {date}',
   'handoverReminder.held': 'Amounts held back that need attention: {count}',
   'choices.afterSales.title': 'Complaints and repairs after handover',
   'choices.afterSales.question': 'Does the company keep customers’ complaints and repairs in Flie?',

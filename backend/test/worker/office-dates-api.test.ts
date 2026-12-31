@@ -733,6 +733,26 @@ describe('the weekly office e-mail', () => {
     expect(await mail(undefined)).toBe('nothing-due');
   });
 
+  it('counts an asbestos roof premium with a last day near, without its project (BC111)', async () => {
+    await choose({ officeMail: true });
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE project_id = ?")
+      .bind(PROJECT)
+      .run();
+    const save = (version: number, over: object) =>
+      made('PUT', `/projects/${PROJECT}/roof-premium`, {
+        version,
+        activationOn: addDays(today, -200),
+        serviceOn: addDays(today, -70),
+        ...over,
+      });
+    await save(0, {});
+    expect(await mail(undefined)).toContain(
+      'Asbestos roof premiums with a last day near or just passed: 1',
+    );
+    await save(1, { heated: true });
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
   it('counts visits only with the right key and while the choice is on', async () => {
     await choose({ officeMail: true, inspectionVisits: true });
     await visit(addDays(today, 31));

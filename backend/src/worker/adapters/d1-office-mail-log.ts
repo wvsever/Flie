@@ -10,6 +10,8 @@ import { DECLARATION_DAYS_AHEAD, GUARANTEE_DAYS_AHEAD } from '../../application/
 import { PLANNED_SITES, STARTERS } from './crew-dates';
 import { INVOICES_UNANSWERED } from './d1-invoice-answer-store';
 import { DATED_HELD } from './d1-held-amount-store';
+import { DATED_ROOFS } from './d1-roof-premium-store';
+import { roofStepDue, type DatedRoof } from '../../domain/roof-premiums';
 import { DATED_CONTRACTS } from './d1-maintenance-contract-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
@@ -120,7 +122,7 @@ const CREW = `SELECT ${PLANNED_SITES} AS plannedSites,
  * end within 60 days, and open repairs whose next step was due. Money held back and maintenance
  * contracts come as dates and amounts, because their rules are worked out in code. With them the
  * installed devices nobody told the operator or agency about, and the energy declarations the
- * company has to file within 60 days or should have.
+ * company has to file within 60 days or should have; asbestos roof premiums come as their facts.
  */
 const HANDED_OVER = `SELECT
   (SELECT count(*) FROM project_acceptances
@@ -132,7 +134,7 @@ const HANDED_OVER = `SELECT
   ${INSTALLER_NOTICES_DUE} AS notices,
   (SELECT count(*) FROM ${ENERGY_DECLARATIONS_OPEN}
    WHERE lastOn <= date(?1, '+${String(DECLARATION_DAYS_AHEAD)} days')) AS energyDeclarations,
-  ${DATED_HELD} AS held, ${DATED_CONTRACTS} AS agreements`;
+  ${DATED_ROOFS} AS roofs, ${DATED_HELD} AS held, ${DATED_CONTRACTS} AS agreements`;
 
 /** The kinds of contract on the company's own engagements that are not over on the day ?1. */
 const OPEN_CONTRACTS = `SELECT s.id, s.worker_id, s.engagement_id, s.sealed, s.version,
@@ -270,6 +272,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
           repairs: number;
           notices: number;
           energyDeclarations: number;
+          roofs: string;
           held: string;
           agreements: string;
         }
@@ -290,6 +293,9 @@ export class D1OfficeMailLog implements OfficeMailLog {
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,
         energyDeclarations: after?.energyDeclarations ?? 0,
+        roofPremiums: (JSON.parse(after?.roofs ?? '[]') as DatedRoof[]).filter(
+          (facts) => roofStepDue(facts, today) !== null,
+        ).length,
       },
       paperwork: readPaperwork(open, holds),
       tenders: ((tenders?.results ?? []) as TenderRow[]).map(toTender),

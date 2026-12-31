@@ -120,6 +120,8 @@ export interface OfficeCounts {
   readonly layers: number;
   /** Energy declarations the company has to file within 60 days, or late (BC101). */
   readonly energyDeclarations: number;
+  /** Asbestos roof premiums with a last day near or just passed (BC111). */
+  readonly roofPremiums: number;
   /** Temporary contracts to sign, or that end soon (BC121). */
   readonly temporaryContracts: number;
   /** Building holidays whose six-week day is within two weeks (BC109). */
@@ -189,6 +191,7 @@ const KINDS = [
   'uninvoiced',
   'layers',
   'energyDeclarations',
+  'roofPremiums',
   'temporaryContracts',
   'closures',
   'serviceVisit',
@@ -254,6 +257,7 @@ export const NOTHING_DUE: OfficeCounts = {
   uninvoiced: 0,
   layers: 0,
   energyDeclarations: 0,
+  roofPremiums: 0,
   temporaryContracts: 0,
   closures: 0,
   serviceVisit: 0,
@@ -391,6 +395,7 @@ const WORDS: Readonly<
       uninvoiced: 'Projects with finished work not invoiced yet',
       layers: 'Temporary layers of recycled material that must go soon',
       energyDeclarations: 'Energy declarations the company must file soon, or that are late',
+      roofPremiums: 'Asbestos roof premiums with a last day near or just passed',
       temporaryContracts: 'Temporary contracts to sign, or that end soon',
       closures: 'Building holidays to check: who has too few holiday days',
       serviceVisit: 'Visit of the external prevention service due soon, or not recorded in time',
@@ -465,6 +470,7 @@ const WORDS: Readonly<
       layers: 'Tijdelijke lagen van gerecycleerd materiaal die binnenkort weg moeten',
       energyDeclarations:
         'EPB-aangiften die het bedrijf binnenkort moet indienen, of die te laat zijn',
+      roofPremiums: 'Premies voor een asbestdak met een laatste dag dichtbij of net voorbij',
       temporaryContracts: 'Tijdelijke contracten om te tekenen, of die binnenkort eindigen',
       closures: 'Bouwverlof om na te kijken: wie heeft te weinig verlofdagen',
       serviceVisit:
@@ -540,6 +546,8 @@ const WORDS: Readonly<
       uninvoiced: 'Projets avec du travail terminé pas encore facturé',
       layers: 'Couches temporaires de matériaux recyclés à enlever bientôt',
       energyDeclarations: 'Déclarations PEB que l’entreprise doit bientôt introduire, ou en retard',
+      roofPremiums:
+        'Primes pour un toit en amiante dont un dernier jour approche ou vient de passer',
       temporaryContracts: 'Contrats temporaires à signer, ou qui se terminent bientôt',
       closures: 'Congés du bâtiment à vérifier : qui a trop peu de jours de congé',
       serviceVisit: 'Visite du service externe de prévention à faire bientôt, ou pas notée à temps',
