@@ -6715,6 +6715,18 @@ export const pagesNl: PageMessages = {
   'contest.solved': 'opgelost op {day}',
   'contest.agree': 'Niets te betwisten',
   'contest.agreeNamed': 'Niets te betwisten aan factuur {number}',
+  'contest.others': 'Andere facturen van deze leverancier in dezelfde brief',
+  'contest.othersHint':
+    'Vink ze aan voor je opslaat. Elke factuur houdt haar eigen betwiste bedrag en krijgt deze brief en de dag ervan. Blijf op deze pagina tot de brief verstuurd is; anders vul je de dag zelf in bij elke factuur.',
+  'contest.othersNone': 'Deze leverancier heeft geen andere open factuur die je kunt betwisten.',
+  'contest.othersSent':
+    'Over die factuur is al een brief verstuurd. Open die factuur om hem te zien.',
+  'contest.amountOf': 'Betwist bedrag op {number}, met btw',
+  'contest.notNamed':
+    'De brief noemt factuur {numbers} niet. Zet ze in de tekst, of stel de brief opnieuw op uit de cijfers.',
+  'contest.doc.subjects': 'Wij betwisten {count} van uw facturen',
+  'contest.tooLong':
+    'Deze brief is langer dan {max} tekens. Haal er een factuur uit of kort de tekst in.',
   'contest.doc.to': 'Aan: {name}',
   'contest.doc.subject': 'Uw factuur {number} van {date}, {amount} met btw',
   'contest.doc.part': 'Wij betwisten deze factuur gedeeltelijk, voor {amount} met btw:',

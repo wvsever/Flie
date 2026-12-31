@@ -169,6 +169,81 @@ describe('contesting a supplier invoice (BC124)', () => {
     expect(root.textContent).toContain('first switches on “Letters by e-mail”');
   });
 
+  it('contests a second invoice of the supplier in the same letter, each with its own amount', async () => {
+    await setUp();
+    const fixture = TestBed.createComponent(InvoiceContest);
+    fixture.componentRef.setInput('id', 'i1');
+    fixture.detectChanges();
+    http.expectOne(`${PATH}/answer`).flush({ invoice: INVOICE, answer: null });
+    http.expectOne(`${PATH}/order`).flush(MATCH);
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const part = must(root.querySelector('details'));
+    part.open = true;
+    part.dispatchEvent(new Event('toggle'));
+    const second = { ...INVOICE, id: 'i2', number: 'F-2' };
+    const listedInvoice = { ...second, openCents: 15_125, disputedCents: 0, approval: null };
+    http.expectOne('/api/v1/supplier-invoices-to-pay').flush({
+      documents: [
+        { ...listedInvoice, id: 'i1', number: 'F-1' },
+        listedInvoice,
+        { ...listedInvoice, id: 'i3', companyNumber: '0123456749' },
+        { ...listedInvoice, id: 'i4', approval: 'approved' },
+        { ...listedInvoice, id: 'i5', disputedCents: 100 },
+        { ...listedInvoice, id: 'i6', kind: 'credit-note' },
+      ],
+    });
+    await settle(fixture);
+    const boxes = part.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    expect(boxes).toHaveLength(1);
+    const other = '/api/v1/supplier-invoices/i2';
+    must(boxes[0]).click();
+    http.expectOne(`${other}/answer`).flush({ invoice: second, answer: null });
+    http.expectOne(`${other}/order`).flush({ ...MATCH, orders: [], invoice: second });
+    await settle(fixture);
+    const save = must(root.querySelector<HTMLButtonElement>('button[type="submit"]'));
+    // Nothing says what is wrong with the second one: a person fills that in.
+    expect(save.disabled).toBe(true);
+    type(fixture, '#contest-amount-i2', '10');
+    const letter = must(root.querySelector<HTMLTextAreaElement>('#contest-letter')).value;
+    expect(letter).toContain('We contest 2 of your invoices');
+    expect(letter).toContain('for €30.25 with VAT');
+    expect(letter).toMatch(/F-2[^]*for €10\.00 with VAT/);
+    type(fixture, '#contest-letter', 'About F-1 only.');
+    expect(root.textContent).toContain('does not name invoice F-2');
+    expect(save.disabled).toBe(true);
+    type(fixture, '#contest-letter', 'About F-1 and F-2.');
+    must(root.querySelector('form')).dispatchEvent(new Event('submit'));
+    const facts = { answer: 'contested', answeredOn: null, letter: 'About F-1 and F-2.' };
+    const saved = async (url: string, invoice: object, cents: number): Promise<void> => {
+      await settle(fixture);
+      const sent = http.expectOne({ method: 'PUT', url: `${url}/answer` });
+      expect(sent.request.body).toMatchObject({ ...facts, version: 0, disputedCents: cents });
+      const answer = { ...facts, disputedCents: cents, solvedOn: null, version: 1 };
+      sent.flush({ invoice, answer });
+    };
+    await saved(other, second, 1_000);
+    await saved(PATH, INVOICE, 3_025);
+    await settle(fixture);
+    // Both hold the letter, so it can go by e-mail; the server then dates the first one only.
+    http.expectOne(MAILS).flush({ enabled: true, from: 'office@example.invalid', mails: [] });
+    await settle(fixture);
+    const page = fixture.componentInstance as unknown as { refresh: () => void };
+    page.refresh();
+    const mailed = { ...facts, answeredOn: '2026-12-05', disputedCents: 3_025, solvedOn: null };
+    http.expectOne(`${PATH}/answer`).flush({ invoice: INVOICE, answer: { ...mailed, version: 2 } });
+    await settle(fixture);
+    const dated = http.expectOne({ method: 'PUT', url: `${other}/answer` });
+    expect(dated.request.body).toMatchObject({
+      version: 1,
+      answeredOn: '2026-12-05',
+      disputedCents: 1_000,
+    });
+    dated.flush({ invoice: second, answer: { ...mailed, disputedCents: 1_000, version: 2 } });
+    await settle(fixture);
+    http.match(MAILS);
+  });
+
   it('e-mails only the letter as it was saved, and shows it as the answer', async () => {
     await setUp();
     const fixture = TestBed.createComponent(InvoiceContest);

@@ -4,6 +4,8 @@
  * on what differs. A start for the letter only: a person decides. Pure functions.
  */
 import type { InvoiceMatch, PurchaseOrder } from '../api/models';
+import { parseAmountCents } from '../shared/quotations';
+import type { PayableDocument } from './supplier-to-pay-rules';
 
 type ContestedDocument = InvoiceMatch['invoice'];
 export interface ContestedInvoice extends ContestedDocument {
@@ -97,4 +99,42 @@ export function disputedCents(
     tooMany.reduce((sum, line) => sum + (line.netCents ?? 0), priceCents),
   );
   return net <= 0 ? null : Math.round((net * (netCents + vatCents)) / netCents);
+}
+
+/** Another invoice of the same supplier in the same letter. */
+export interface OtherInvoice {
+  readonly invoice: ContestedInvoice;
+  readonly match: InvoiceMatch;
+  readonly version: number;
+  /** As typed. */
+  readonly amount: string;
+  /** What the server holds since this page saved it. */
+  readonly saved: { readonly cents: number; readonly letter: string } | null;
+}
+
+/** The typed amount in dispute: more than nothing, and at most the whole invoice. */
+export function contestedCents(
+  amount: string,
+  { netCents, vatCents }: Pick<ContestedInvoice, 'netCents' | 'vatCents'>,
+): number | null {
+  const cents = parseAmountCents(amount);
+  return cents !== null && cents > 0 && cents <= netCents + vatCents ? cents : null;
+}
+export const otherCents = ({ amount, invoice }: OtherInvoice): number | null =>
+  contestedCents(amount, invoice);
+
+/** The same supplier's invoices with something to pay, not approved and with nothing in dispute. */
+export function alsoContestable(
+  documents: readonly PayableDocument[],
+  { id, companyNumber }: Pick<ContestedInvoice, 'id' | 'companyNumber'>,
+): PayableDocument[] {
+  return documents.filter(
+    (one) =>
+      one.kind === 'invoice' &&
+      one.id !== id &&
+      one.companyNumber === companyNumber &&
+      one.openCents > 0 &&
+      one.approval !== 'approved' &&
+      (one.disputedCents ?? 0) === 0,
+  );
 }

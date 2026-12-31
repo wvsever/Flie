@@ -6589,6 +6589,18 @@ export const pagesEn = {
   'contest.solved': 'solved on {day}',
   'contest.agree': 'Nothing to object',
   'contest.agreeNamed': 'Nothing to object to invoice {number}',
+  'contest.others': 'Other invoices of this supplier in the same letter',
+  'contest.othersHint':
+    'Tick them before you save. Each invoice keeps its own amount in dispute and gets this letter and its day. Stay on this page until the letter is sent; otherwise you fill in the day at each invoice yourself.',
+  'contest.othersNone': 'This supplier has no other open invoice that can be contested.',
+  'contest.othersSent':
+    'A letter about that invoice was already sent. Open that invoice to see it.',
+  'contest.amountOf': 'Amount in dispute on {number}, with VAT',
+  'contest.notNamed':
+    'The letter does not name invoice {numbers}. Add it to the text, or draft the letter again from the figures.',
+  'contest.doc.subjects': 'We contest {count} of your invoices',
+  'contest.tooLong':
+    'This letter is longer than {max} characters. Take an invoice out or shorten the text.',
   'contest.doc.to': 'To: {name}',
   'contest.doc.subject': 'Your invoice {number} of {date}, {amount} with VAT',
   'contest.doc.part': 'We dispute this invoice in part, for {amount} with VAT:',

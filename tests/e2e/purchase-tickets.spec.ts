@@ -190,15 +190,47 @@ test('a supplier’s invoice for more than arrived is contested, and that part i
     });
     expect(matched.ok(), await matched.text()).toBe(true);
   });
+  const second = crypto.randomUUID();
+  await asAdmin(baseURL, async (api, headers) => {
+    const added = await api.post('/api/v1/supplier-invoices', {
+      headers,
+      data: {
+        id: second,
+        kind: 'invoice',
+        companyNumber: '0876543270',
+        supplierName: supplier,
+        number: 'SYNTH-125',
+        issuedOn: belgianDay(),
+        netCents: 5_000,
+        vatCents: 0,
+      },
+    });
+    expect(added.ok(), await added.text()).toBe(true);
+  });
   const mails = await mailed(page);
   const problems = await admin(page, '/withholding-checks/supplier-invoices');
   await page.getByRole('link', { name: 'Contest invoice SYNTH-124' }).click();
   await expect(page.getByLabel(/^Amount in dispute/)).toHaveValue('30.25');
   await expect(page.locator('#contest-letter')).toHaveValue(/Board \(demo\)/);
+  await page.getByText('Other invoices of this supplier in the same letter').click();
+  await page.getByRole('checkbox', { name: /SYNTH-125/ }).check();
+  await page.getByLabel(/^Amount in dispute on SYNTH-125/).fill('10');
+  await expect(page.locator('#contest-letter')).toHaveValue(/SYNTH-125/);
+  // Flie knows no reason for the second one: a letter with that line still open cannot be e-mailed.
+  const letter = await page.locator('#contest-letter').inputValue();
+  await page
+    .locator('#contest-letter')
+    .fill(letter.replace('- …………………………', '- Not delivered (demo)'));
   await page.getByLabel(/^Sent on/).fill(belgianDay());
   await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.locator('[data-answer]')).toContainText('30.25');
+  await asAdmin(baseURL, async (api, headers) => {
+    const answer = await api.get(`/api/v1/supplier-invoices/${second}/answer`, { headers });
+    expect(await answer.json()).toMatchObject({
+      answer: { answer: 'contested', answeredOn: belgianDay(), disputedCents: 1_000 },
+    });
+  });
   const mail = page.locator('[data-letter-mail]');
   await mail.getByRole('button', { name: 'Send by e-mail' }).click();
   await expect(mail.getByLabel('Text', { exact: true })).toHaveValue(/Board \(demo\)/);
@@ -213,7 +245,8 @@ test('a supplier’s invoice for more than arrived is contested, and that part i
   await expect(page.getByRole('main')).toContainText(supplier);
   await expectNoAxeViolations(page);
   await page.goto('/withholding-checks/supplier-invoices/to-pay');
-  await expect(page.getByRole('main')).toContainText('121.00');
+  // 151.25 less 30.25, and 50.00 less 10.00.
+  await expect(page.getByRole('main')).toContainText('161.00');
   expect(problems).toEqual([]);
 });
 
