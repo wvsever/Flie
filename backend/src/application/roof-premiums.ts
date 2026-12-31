@@ -2,7 +2,8 @@
  * The Flemish premium for an asbestos roof replaced under solar panels, per project (BC111, ADR 0218), for administrators.
  * Nothing reads these facts to refuse anything, and Flie applies for no premium.
  */
-import { readRoofPremium, type RoofPremiumFields } from '../domain/roof-premiums';
+import type { LocalDate } from '../domain/dates';
+import { readRoofPremium, type RoofPremiumFields, type RoofStepDue } from '../domain/roof-premiums';
 import { holds, UUID } from '../domain/record-fields';
 import type { Actor } from './identity-ports';
 import { administrator, asBody } from './records';
@@ -15,8 +16,13 @@ export interface RoofPremium extends RoofPremiumFields {
 }
 export interface RoofPremiumFacts {
   readonly premium: RoofPremium | null;
-  /** Whether an active site of the project is recorded in Flanders. */
+  /** Whether a site of the project, also a closed one, is recorded in Flanders. */
   readonly inFlanders: boolean;
+}
+
+export interface RoofPremiumDue extends RoofStepDue {
+  readonly projectId: string;
+  readonly projectLabel: string;
 }
 
 export interface RoofPremiumStore {
@@ -24,6 +30,8 @@ export interface RoofPremiumStore {
   /** Writes version `value.version`; false when the stored one is not the version before it. */
   save(value: RoofPremium, actorId: string, at: string): Promise<boolean>;
   remove(projectId: string, actorId: string, at: string): Promise<boolean>;
+  /** Projects with a last day of the premium near or just passed, first day first. */
+  due(today: LocalDate): Promise<RoofPremiumDue[]>;
 }
 
 export interface RoofPremiumDeps extends SiteDeps {

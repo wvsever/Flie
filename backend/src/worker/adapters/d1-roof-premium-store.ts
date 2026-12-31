@@ -1,9 +1,18 @@
 import type {
   RoofPremium,
+  RoofPremiumDue,
   RoofPremiumFacts,
   RoofPremiumStore,
 } from '../../application/roof-premiums';
-import type { RoofPremiumFields } from '../../domain/roof-premiums';
+import type { LocalDate } from '../../domain/dates';
+import { roofStepDue, type DatedRoof, type RoofPremiumFields } from '../../domain/roof-premiums';
+
+/** Premiums not asked for yet, of a project with a site in Flanders; also after the works. */
+const OPEN_ROOFS = `project_roof_premiums r JOIN projects p ON p.id = r.project_id
+  WHERE json_extract(r.facts, '$.paymentAskedOn') IS NULL
+    AND EXISTS (SELECT 1 FROM worksites w WHERE w.project_id = r.project_id AND w.region = 'flanders')`;
+/** Their facts for the weekly office e-mail, without a project (BC111). */
+export const DATED_ROOFS = `(SELECT json_group_array(json(r.facts)) FROM ${OPEN_ROOFS})`;
 
 /**
  * The asbestos roof premium of a project (BC111, ADR 0218). Each change is written with an audit
@@ -22,7 +31,7 @@ export class D1RoofPremiumStore implements RoofPremiumStore {
         .bind(projectId),
       this.db
         .prepare(
-          `SELECT EXISTS (SELECT 1 FROM worksites WHERE project_id = ? AND state = 'active'
+          `SELECT EXISTS (SELECT 1 FROM worksites WHERE project_id = ?
              AND region = 'flanders') AS flanders`,
         )
         .bind(projectId),
@@ -36,6 +45,20 @@ export class D1RoofPremiumStore implements RoofPremiumStore {
           : { projectId, ...(JSON.parse(row.facts) as RoofPremiumFields), version: row.version },
       inFlanders: site?.flanders === 1,
     };
+  }
+
+  async due(today: LocalDate): Promise<RoofPremiumDue[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT r.project_id AS projectId, p.label AS projectLabel, r.facts FROM ${OPEN_ROOFS} LIMIT 500`,
+      )
+      .all<{ projectId: string; projectLabel: string; facts: string }>();
+    return rows.results
+      .flatMap(({ projectId, projectLabel, facts }) => {
+        const next = roofStepDue(JSON.parse(facts) as DatedRoof, today);
+        return next === null ? [] : [{ projectId, projectLabel, ...next }];
+      })
+      .sort((a, b) => a.lastOn.localeCompare(b.lastOn));
   }
 
   /** Written only when the statement before it changed a row. */

@@ -112,6 +112,32 @@ describe('the asbestos roof premium (BC111, ADR 0218)', () => {
       { action: 'project.roof-premium-removed', metadata: '{}' },
     ]);
   });
+
+  it('names the next last day on the Overview, also once the site is closed', async () => {
+    const due = async (): Promise<unknown> =>
+      (await get<{ roofPremiums: unknown }>('/handover-reminders')).roofPremiums;
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE project_id = ?")
+      .bind(PROJECT)
+      .run();
+    // Three months after the panels went into service.
+    await put(PATH, { version: 0, activationOn: ago(200), serviceOn: ago(70) });
+    expect(await due()).toMatchObject([
+      { projectId: PROJECT, projectLabel: expect.any(String) as string, step: 'notify' },
+    ]);
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE project_id = ?")
+      .bind(PROJECT)
+      .run();
+    expect(await due()).toHaveLength(1);
+    expect(await get(PATH)).toMatchObject({ inFlanders: true });
+    await put(PATH, { version: 1, serviceOn: ago(70), notifiedOn: ago(60), paymentAskedOn: today });
+    expect(await due()).toEqual([]);
+    await put(PATH, { version: 2, serviceOn: ago(70), notifiedOn: ago(60) });
+    expect(await due()).toMatchObject([{ step: 'ask' }]);
+    await env.DB.prepare("UPDATE worksites SET region = 'wallonia' WHERE project_id = ?")
+      .bind(PROJECT)
+      .run();
+    expect(await due()).toEqual([]);
+  });
 });
 
 describe('the Flemish energy declaration (BC101, ADR 0217)', () => {

@@ -12300,6 +12300,18 @@ export const pagesFr: PageMessages = {
   'handoverReminder.energy': '{project} : introduisez la déclaration PEB au plus tard le {date}',
   'handoverReminder.energyLate':
     '{project} : la déclaration PEB était à introduire au plus tard le {date}',
+  'handoverReminder.roof.activate':
+    '{project} : le client doit demander la prime pour le toit en amiante au plus tard le {date}',
+  'handoverReminder.roof.activateLate':
+    '{project} : le dernier jour pour demander la prime pour le toit en amiante était le {date}',
+  'handoverReminder.roof.notify':
+    '{project} : déclarez les nouveaux panneaux solaires pour la prime du toit en amiante au plus tard le {date}',
+  'handoverReminder.roof.notifyLate':
+    '{project} : le dernier jour pour déclarer les nouveaux panneaux solaires pour la prime du toit en amiante était le {date}',
+  'handoverReminder.roof.ask':
+    '{project} : le client doit demander le paiement de la prime pour le toit en amiante au plus tard le {date}',
+  'handoverReminder.roof.askLate':
+    '{project} : le dernier jour pour demander le paiement de la prime pour le toit en amiante était le {date}',
   'handoverReminder.held': 'Retenues à suivre : {count}',
   'choices.afterSales.title': 'Plaintes et réparations après réception',
   'choices.afterSales.question':
