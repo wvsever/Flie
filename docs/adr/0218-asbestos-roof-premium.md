@@ -17,7 +17,7 @@ Flanders pays "een premie van 12 euro per m2 dakoppervlakte voor de gelijktijdig
 
 ## Not built
 
-Taking the areas, prices and declaration number over from the invoice, the quotation and the asbestos record; the sector protocol for asbestos removal, which asks fewer papers.
+Taking the m² per kind and the declaration number over from the asbestos record; the sector protocol for asbestos removal, which asks fewer papers.
 
 ## Consequences
 
@@ -36,3 +36,15 @@ Accepted by the agent within [BC111](../belgian-construction/bc111.md).
 - **No reminder** for a building the answers rule out, or once the payment is asked. As on the page, a day typed ahead counts as done.
 
 No migration, no new data. Evidence: [EV-3d004eb5-9a2a-45ca-b598-db52bd85903c](../evidence/ev-3d004eb5-9a2a-45ca-b598-db52bd85903c.md).
+
+## Amendment, 31 December 2026: prices, area and first invoice from the project's own papers
+
+Accepted by the agent within [BC111](../belgian-construction/bc111.md). Page only: no migration, no new data.
+
+- **The office says which lines of an accepted quotation are the removal and the disposal.** Flie guesses nothing from their words. It then fills in both prices without VAT.
+- **The area comes from one removal line in m².** With more than one it stays as it was, because a covering and its underlay lie on one roof and count once.
+- **The first invoice for the removal** is chosen from the project's issued invoices; Flie does not know which one bills it.
+- **Nothing is saved** until the office saves the form. A field nothing was chosen for keeps what was typed.
+- **The day the quotation was signed stays typed**: Flie records when a quotation was accepted, which can be another day.
+
+Evidence: [EV-94770fe0-ff37-42f3-b92f-a19f6133c4db](../evidence/ev-94770fe0-ff37-42f3-b92f-a19f6133c4db.md).

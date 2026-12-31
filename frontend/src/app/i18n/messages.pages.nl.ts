@@ -1645,6 +1645,17 @@ export const pagesNl: PageMessages = {
   'roofPremium.facts': 'Feiten',
   'roofPremium.yes': 'Ja',
   'roofPremium.no': 'Nee',
+  'roofPremium.take': 'Overnemen uit de offerte en facturen',
+  'roofPremium.takeHint':
+    'Zeg welke lijnen van een aanvaarde offerte het verwijderen en het afvoeren van het asbest zijn. Flie vult dan beide prijzen zonder btw in, de oppervlakte van één verwijderlijn in m² en de dag van de eerste factuur. Kijk ze na en bewaar. Vul zelf in wanneer de offerte is ondertekend.',
+  'roofPremium.takeFailed':
+    'De offerte en facturen konden niet gelezen worden. Sluit dit deel en open het opnieuw.',
+  'roofPremium.takeNoLine': 'Dit project heeft geen lijn van een aanvaarde offerte.',
+  'roofPremium.takeFill': 'Hieronder invullen',
+  'roofPremium.takeDone': 'Hieronder ingevuld, nog niet bewaard.',
+  'roofPremium.use.none': 'Niet gebruiken',
+  'roofPremium.use.removal': 'Verwijderen',
+  'roofPremium.use.disposal': 'Afvoeren',
   'roofPremium.areas': 'Oppervlaktes en prijzen',
   'roofPremium.areasHint':
     'Het bedrag volgt uit de dakoppervlakte. Tel een dak met asbest in de bedekking en in het onderdak één keer; de m² per soort dienen voor de papieren.',

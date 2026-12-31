@@ -1665,6 +1665,17 @@ export const pagesFr: PageMessages = {
   'roofPremium.facts': 'Faits',
   'roofPremium.yes': 'Oui',
   'roofPremium.no': 'Non',
+  'roofPremium.take': 'Reprendre du devis et des factures',
+  'roofPremium.takeHint':
+    'Indiquez quelles lignes d’un devis accepté sont l’enlèvement et l’évacuation de l’amiante. Flie remplit alors les deux prix hors TVA, la surface d’une seule ligne d’enlèvement en m² et le jour de la première facture. Vérifiez et enregistrez. Remplissez vous-même le jour de la signature du devis.',
+  'roofPremium.takeFailed':
+    'Le devis et les factures n’ont pas pu être lus. Fermez cette partie et ouvrez-la à nouveau.',
+  'roofPremium.takeNoLine': 'Ce projet n’a aucune ligne de devis accepté.',
+  'roofPremium.takeFill': 'Remplir ci-dessous',
+  'roofPremium.takeDone': 'Rempli ci-dessous, pas encore enregistré.',
+  'roofPremium.use.none': 'Ne pas utiliser',
+  'roofPremium.use.removal': 'Enlèvement',
+  'roofPremium.use.disposal': 'Évacuation',
   'roofPremium.areas': 'Surfaces et prix',
   'roofPremium.areasHint':
     'Le montant dépend de la surface du toit. Comptez une seule fois un toit dont la couverture et la sous-toiture contiennent de l’amiante ; les m² par type servent pour les documents.',
