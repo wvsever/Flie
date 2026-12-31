@@ -45,6 +45,25 @@ describe('work not invoiced yet', () => {
     fixture.detectChanges();
   });
 
+  it('names subcontractors on site after their last invoice', async () => {
+    const one = {
+      employerId: 'e',
+      employerName: 'Roofer (demo)',
+      hasNumber: true,
+      projectLabel: 'Harbour',
+      worksiteLabels: ['Quay', 'Shed'],
+      days: 3,
+      firstOn: '2020-11-02',
+      lastOn: '2020-11-06',
+    };
+    const other = { ...one, employerName: 'Tiler (demo)', hasNumber: false, days: 1 };
+    await answer({ ...list([]), subcontractors: [one, other] });
+    const row = (name: string) => host().querySelector(`[data-subcontractor="${name}"]`);
+    expect(row('Roofer (demo)')?.textContent).toMatch(/Harbour · Quay, Shed · 3 days, from/);
+    expect(row('Roofer (demo)')?.querySelector('[data-no-number]')).toBeNull();
+    expect(row('Tiler (demo)')?.textContent).toMatch(/1 day:.*No company number/s);
+  });
+
   it('shows the hours of a project, the day to invoice by and orders without an invoice', async () => {
     await answer(
       list(

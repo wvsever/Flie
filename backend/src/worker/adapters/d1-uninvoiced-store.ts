@@ -10,8 +10,11 @@ import {
   monthStart,
   openPeriods,
   projectsToInvoice,
+  subcontractWithoutInvoice,
   type BilledContract,
+  type LatestInvoice,
   type OpenWork,
+  type SubcontractStart,
 } from '../../domain/uninvoiced-work';
 import { liveOrigin } from './d1-invoice-store';
 
@@ -120,6 +123,38 @@ const CONTRACT_VALUE = `SELECT * FROM (SELECT p.id AS projectId,
       EXISTS (SELECT 1 ${billed('progress', 'p.id', 'draft')}) AS onDraft
     FROM projects p WHERE p.state = 'active' AND p.contract_value_excl_vat_cents IS NOT NULL)
   WHERE cents > 0`;
+
+/**
+ * The hours in which somebody of another company started on a site, never who: the site as linked
+ * later, without voided starts, with the starts a supervisor added. Agencies are left out: their
+ * hours are compared per week on their own page (BC15).
+ */
+const SUBCONTRACT = `WITH starts AS (
+    SELECT e.worker_id, e.occurred_at, COALESCE(k.worksite_id, e.worksite_id) AS worksite_id
+    FROM time_events e LEFT JOIN time_corrections k ON k.event_id = e.id
+    WHERE e.event_type = 'start' AND e.occurred_at >= date(?1, '-1 day')
+      AND e.occurred_at < date(?2, '+1 day')
+      AND NOT EXISTS (SELECT 1 FROM time_adjustments v
+        WHERE v.target_event_id = e.id AND v.kind = 'void')
+    UNION ALL SELECT d.worker_id, d.occurred_at, d.worksite_id FROM time_adjustments d
+    WHERE d.kind = 'add' AND d.event_type = 'start' AND d.occurred_at >= date(?1, '-1 day')
+      AND d.occurred_at < date(?2, '+1 day'))
+  SELECT DISTINCT m.id AS employerId, m.display_name AS employerName, o.number AS companyNumber,
+    p.id AS projectId, p.label AS projectLabel, s.label AS worksiteLabel,
+    substr(t.occurred_at, 1, 13) || ':00:00Z' AS at
+  FROM starts t JOIN worksites s ON s.id = t.worksite_id
+    JOIN engagements g ON g.worker_id = t.worker_id AND g.starts_on <= substr(t.occurred_at, 1, 10)
+      AND (g.ends_on IS NULL OR g.ends_on >= substr(t.occurred_at, 1, 10))
+    JOIN employers m ON m.id = g.employer_id AND m.own_company = 0 AND m.temporary_agency = 0
+    LEFT JOIN projects p ON p.id = s.project_id
+    LEFT JOIN employer_official_ids o ON o.employer_id = m.id AND o.kind = 'enterprise'
+  LIMIT 20000`;
+
+/** The last invoice of each supplier, per project it was linked to. */
+const LAST_INVOICES = `SELECT company_number AS companyNumber, project_id AS projectId,
+    max(issued_on) AS issuedOn
+  FROM supplier_invoices WHERE kind = 'invoice' AND issued_on >= ?1
+  GROUP BY company_number, project_id`;
 
 const DISMISSALS = `SELECT project_id AS projectId, kind, through, reason
   FROM uninvoiced_dismissals`;
@@ -237,8 +272,12 @@ export class D1UninvoicedStore implements UninvoicedStore {
            GROUP BY o.id ORDER BY lastDeliveredOn, o.id LIMIT 500`,
         )
         .bind(from),
+      this.db.prepare(SUBCONTRACT).bind(from, monthStart(today)),
+      this.db.prepare(LAST_INVOICES).bind(from),
     ]);
-    const [extras, values, projects, without, orders] = results.slice(dated.length);
+    const [extras, values, projects, without, orders, starts, invoices] = results.slice(
+      dated.length,
+    );
     const { work, dismissals } = readDatedWork(results, from, before, timeZone);
     const undated = (kind: OpenWork['kind'], rows: D1Result | undefined): OpenWork[] =>
       ((rows?.results ?? []) as Partial<OpenWork>[]).map(
@@ -252,6 +291,13 @@ export class D1UninvoicedStore implements UninvoicedStore {
       ).map((row) => ({ ...row, archived: row.archived === 1 })),
       ordersWithoutProject: (without?.results[0] as { n: number } | undefined)?.n ?? 0,
       orders: (orders?.results ?? []) as OrderWithoutInvoice[],
+      subcontractors: subcontractWithoutInvoice(
+        (starts?.results ?? []) as unknown as SubcontractStart[],
+        (invoices?.results ?? []) as unknown as LatestInvoice[],
+        from,
+        monthStart(today),
+        (at) => localDateIn(new Date(at), timeZone),
+      ),
     };
   }
 

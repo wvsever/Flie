@@ -13,6 +13,7 @@ import {
   workLines,
   type Dismissal,
   type OpenWork,
+  type SubcontractDays,
   type WorkLine,
 } from '../domain/uninvoiced-work';
 import type { Actor } from './identity-ports';
@@ -56,6 +57,7 @@ export interface UninvoicedStore {
       /** Accepted work orders on a site without a project, which no invoice can name. */
       readonly ordersWithoutProject: number;
       readonly orders: readonly OrderWithoutInvoice[];
+      readonly subcontractors: readonly SubcontractDays[];
     }
   >;
   /** False when there is no such project. */
@@ -82,6 +84,8 @@ export interface UninvoicedList {
   }[];
   readonly ordersWithoutProject: number;
   readonly orders: readonly OrderWithoutInvoice[];
+  /** Days of subcontractors on site after their last invoice, up to the running month. */
+  readonly subcontractors: readonly SubcontractDays[];
 }
 
 export async function listUninvoiced(
@@ -112,6 +116,7 @@ export async function listUninvoiced(
       .sort((a, b) => first(a.id).localeCompare(first(b.id)) || a.label.localeCompare(b.label)),
     ordersWithoutProject: found.ordersWithoutProject,
     orders: found.orders,
+    subcontractors: found.subcontractors,
   });
 }
 

@@ -8785,6 +8785,13 @@ export const pagesNl: PageMessages = {
   'uninvoiced.ordersHint':
     'Bestellingen met een levering waaraan in Flie geen leveranciersfactuur gekoppeld is. Uw leverancier heeft dezelfde uiterste dag om te factureren. Bent u zelf de btw verschuldigd (verlegging, zoals bij werk aan gebouwen) en is de factuur er die dag nog niet, dan moet u uiterlijk op diezelfde dag zelf een stuk opmaken (koninklijk besluit nr. 1, artikel 9). Vraag het uw boekhouder.',
   'uninvoiced.delivered': 'Laatste levering {day}',
+  'uninvoiced.subcontractors': 'Onderaannemers op de werf, nog geen factuur',
+  'uninvoiced.subcontractorsHint':
+    'Dagen vóór deze maand waarop mensen van een onderaannemer tijd registreerden in Flie, na de datum van de laatste factuur van dat bedrijf in Flie voor het project. Flie ziet niet welke dagen een factuur dekt, en mist mensen die hier geen tijd registreren. Dezelfde uiterste dag en hetzelfde stuk bij verlegging gelden als bij leveringen: de 15e van de maand na het werk. Vraag het uw boekhouder.',
+  'uninvoiced.oneDay': '1 dag: {from}',
+  'uninvoiced.someDays': '{count} dagen, van {from} tot {to}',
+  'uninvoiced.noNumber':
+    'Voor dit bedrijf is geen ondernemingsnummer genoteerd, dus Flie vindt zijn facturen niet.',
   'officeReminder.uninvoiced':
     '{count} projecten hebben afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
   'officeReminder.uninvoiced.one':

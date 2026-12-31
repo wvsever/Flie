@@ -36,11 +36,23 @@ interface UninvoicedList {
     readonly projectLabel: string | null;
     readonly lastDeliveredOn: string;
   }[];
+  /** Absent from an older server. */
+  readonly subcontractors?: readonly {
+    readonly employerId: string;
+    readonly employerName: string;
+    readonly hasNumber: boolean;
+    readonly projectLabel: string | null;
+    readonly worksiteLabels: readonly string[];
+    readonly days: number;
+    readonly firstOn: string;
+    readonly lastOn: string;
+  }[];
 }
 
 /**
  * Finished work without an invoice (BC96, ADR 0227), for administrators: per project what no issued
- * invoice bills and the day to invoice by, and orders that arrived without a supplier's invoice.
+ * invoice bills and the day to invoice by, orders that arrived without a supplier's
+ * invoice, and days of subcontractors on site after their last invoice.
  */
 @Component({
   selector: 'flie-uninvoiced-work',
@@ -202,6 +214,42 @@ interface UninvoicedList {
                         })
                       )
                     }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+            <p>
+              <a routerLink="/withholding-checks/supplier-invoices">{{
+                i18n.t('supplierInvoices.title')
+              }}</a>
+            </p>
+          </section>
+        }
+        @if (listed.subcontractors?.length) {
+          <section class="card" aria-labelledby="uninvoiced-subcontractors">
+            <h2 id="uninvoiced-subcontractors">{{ i18n.t('uninvoiced.subcontractors') }}</h2>
+            <p class="muted small">{{ i18n.t('uninvoiced.subcontractorsHint') }}</p>
+            <ul class="rows">
+              @for (one of listed.subcontractors; track $index) {
+                <li class="row" [attr.data-subcontractor]="one.employerName">
+                  <div class="row-main">
+                    <span class="row-title">{{ one.employerName }}</span>
+                    <span class="row-meta">{{
+                      names(
+                        one.projectLabel,
+                        one.worksiteLabels.join(', '),
+                        i18n.t(one.days === 1 ? 'uninvoiced.oneDay' : 'uninvoiced.someDays', {
+                          count: one.days,
+                          from: i18n.formatLocalDate(one.firstOn),
+                          to: i18n.formatLocalDate(one.lastOn),
+                        })
+                      )
+                    }}</span>
+                    @if (!one.hasNumber) {
+                      <span class="row-meta" data-no-number>{{
+                        i18n.t('uninvoiced.noNumber')
+                      }}</span>
+                    }
                   </div>
                 </li>
               }

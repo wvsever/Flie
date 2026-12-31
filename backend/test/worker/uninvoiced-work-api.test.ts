@@ -29,6 +29,7 @@ interface Listed {
   projects: { id: string; label: string; archived: boolean; lines: WorkLine[] }[];
   ordersWithoutProject: number;
   orders: { id: string; supplierName: string; lastDeliveredOn: string }[];
+  subcontractors: { employerName: string; days: number }[];
 }
 const list = async (): Promise<Listed> => {
   const response = await send('/uninvoiced-work');
@@ -227,6 +228,75 @@ describe('finished work that is not invoiced yet (BC96)', () => {
       ).bind(crypto.randomUUID(), id, WEEK, 'b'.repeat(64), DEMO.admin, at),
     ]);
     expect((await list()).orders).toEqual([expect.objectContaining({ id, lastDeliveredOn: WEEK })]);
+  });
+
+  it('names a subcontractor on site after its last invoice, never who was there', async () => {
+    const [employer, worker] = [crypto.randomUUID(), crypto.randomUUID()];
+    const start = (day: string, hour: string, sequence: number, id = crypto.randomUUID()) =>
+      env.DB.prepare(
+        `INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by)
+         VALUES (?1, ?2, ?3, 'start', ?4, ?4, ?5, ?6)`,
+      ).bind(id, worker, sequence, `${day}T${hour}:00:00.000Z`, SITE, DEMO.admin);
+    const voided = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO employers (id, display_name, created_at, updated_at) VALUES (?1, 'Roofer (synthetic)', ?2, ?2)",
+      ).bind(employer, at),
+      env.DB.prepare(
+        "INSERT INTO workers (id, display_name, created_at, updated_at) VALUES (?1, 'Kim (synthetic)', ?2, ?2)",
+      ).bind(worker, at),
+      env.DB.prepare(
+        `INSERT INTO engagements (id, worker_id, employer_id, starts_on, created_at, updated_at)
+         VALUES (?1, ?2, ?3, '2020-01-01', ?4, ?4)`,
+      ).bind(crypto.randomUUID(), worker, employer, at),
+      start(WEEK, '08', 1),
+      // After a break elsewhere: still one day.
+      start(WEEK, '12', 2),
+      start(addDays(WEEK, 2), '08', 3),
+      start(addDays(WEEK, 3), '08', 4, voided),
+      // The running month is not over.
+      start(monthStart(today), '08', 5),
+      env.DB.prepare(
+        `INSERT INTO time_adjustments (id, worker_id, kind, occurred_at, target_event_id, reason, actor_user_id, created_at)
+         VALUES (?1, ?2, 'void', ?3, ?4, 'Not there (synthetic)', ?5, ?3)`,
+      ).bind(crypto.randomUUID(), worker, at, voided, DEMO.admin),
+    ]);
+    const found = async () => (await list()).subcontractors;
+    const expected = {
+      employerId: employer,
+      employerName: 'Roofer (synthetic)',
+      hasNumber: false,
+      worksiteLabels: [expect.any(String)],
+      days: 2,
+      firstOn: WEEK,
+      lastOn: addDays(WEEK, 2),
+    };
+    expect(await found()).toEqual([expect.objectContaining(expected)]);
+    expect(JSON.stringify(await list())).not.toMatch(new RegExp(`Kim|${worker}`));
+
+    const invoice = (issuedOn: string, project: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO supplier_invoices (id, kind, company_number, supplier_name, number, issued_on, net_cents, vat_cents, project_id, recorded_by, recorded_at)
+         VALUES (?, 'invoice', '0123456749', 'Roofer (synthetic)', ?, ?, 1000, 0, ?, ?, ?)`,
+      ).bind(crypto.randomUUID(), crypto.randomUUID(), issuedOn, project, DEMO.admin, at);
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO employer_official_ids (employer_id, kind, number, updated_by, updated_at) VALUES (?, 'enterprise', '0123456749', ?, ?)",
+      ).bind(employer, DEMO.admin, at),
+      invoice(WEEK, PROJECT),
+    ]);
+    expect(await found()).toMatchObject([
+      { hasNumber: true, days: 1, firstOn: addDays(WEEK, 2), lastOn: addDays(WEEK, 2) },
+    ]);
+    // Without a project chosen, an invoice can be for this one.
+    await invoice(addDays(WEEK, 2), null).run();
+    expect(await found()).toEqual([]);
+    // An agency has its own page.
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM supplier_invoices'),
+      env.DB.prepare('UPDATE employers SET temporary_agency = 1 WHERE id = ?').bind(employer),
+    ]);
+    expect(await found()).toEqual([]);
   });
 
   it('is for administrators only', async () => {

@@ -8619,6 +8619,13 @@ export const pagesEn = {
   'uninvoiced.ordersHint':
     'Orders with a delivery that no supplier invoice in Flie is linked to. Your supplier has the same last day to invoice by. When you owe the VAT yourself (reverse charge, as for work on buildings) and the invoice has not come by that day, you must make a document yourself by that same day (royal decree no. 1, article 9). Ask your accountant.',
   'uninvoiced.delivered': 'Last delivery {day}',
+  'uninvoiced.subcontractors': 'Subcontractors on site, no invoice yet',
+  'uninvoiced.subcontractorsHint':
+    'Days before this month on which people of a subcontractor registered time in Flie, after the date of that company’s last invoice in Flie for the project. Flie cannot see which days an invoice covers, and it misses people who register no time here. The same last day and the same document for reverse charge apply as for deliveries: the 15th of the month after the work. Ask your accountant.',
+  'uninvoiced.oneDay': '1 day: {from}',
+  'uninvoiced.someDays': '{count} days, from {from} to {to}',
+  'uninvoiced.noNumber':
+    'No company number is recorded for this company, so Flie cannot find its invoices.',
   'officeReminder.uninvoiced':
     '{count} projects have finished work of an earlier month that is not invoiced yet.',
   'officeReminder.uninvoiced.one':

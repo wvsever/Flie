@@ -14345,7 +14345,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [from, projects, ordersWithoutProject, orders]
+                required: [from, projects, ordersWithoutProject, orders, subcontractors]
                 properties:
                   from: { type: string, format: date, description: The first day looked at. }
                   projects:
@@ -14386,6 +14386,37 @@ paths:
                         worksiteLabel: { type: string }
                         projectLabel: { type: [string, 'null'] }
                         lastDeliveredOn: { type: string, format: date }
+                  subcontractors:
+                    type: array
+                    description: >-
+                      Days before this month on which people of another company, no agency, registered time on a site,
+                      after the date of its last invoice for that project. Never who.
+                    items:
+                      type: object
+                      required:
+                        [
+                          employerId,
+                          employerName,
+                          hasNumber,
+                          projectLabel,
+                          worksiteLabels,
+                          days,
+                          firstOn,
+                          lastOn,
+                        ]
+                      properties:
+                        employerId: { type: string, format: uuid }
+                        employerName: { type: string }
+                        hasNumber:
+                          {
+                            type: boolean,
+                            description: False without a company number to find invoices by.,
+                          }
+                        projectLabel: { type: [string, 'null'] }
+                        worksiteLabels: { type: array, items: { type: string } }
+                        days: { type: integer, minimum: 1 }
+                        firstOn: { type: string, format: date }
+                        lastOn: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /uninvoiced-work/{id}:
