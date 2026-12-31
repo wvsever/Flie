@@ -6776,6 +6776,18 @@ export const pagesFr: PageMessages = {
   'contest.solved': 'réglé le {day}',
   'contest.agree': 'Rien à contester',
   'contest.agreeNamed': 'Rien à contester sur la facture {number}',
+  'contest.others': 'Autres factures de ce fournisseur dans la même lettre',
+  'contest.othersHint':
+    'Cochez-les avant d’enregistrer. Chaque facture garde son propre montant contesté et reçoit cette lettre et son jour. Restez sur cette page jusqu’à l’envoi de la lettre ; sinon, vous remplissez vous-même le jour pour chaque facture.',
+  'contest.othersNone': 'Ce fournisseur n’a pas d’autre facture ouverte que vous pouvez contester.',
+  'contest.othersSent':
+    'Une lettre sur cette facture a déjà été envoyée. Ouvrez cette facture pour la voir.',
+  'contest.amountOf': 'Montant contesté sur {number}, TVA comprise',
+  'contest.notNamed':
+    'La lettre ne cite pas la facture {numbers}. Ajoutez-la au texte, ou rédigez à nouveau la lettre à partir des chiffres.',
+  'contest.doc.subjects': 'Nous contestons {count} de vos factures',
+  'contest.tooLong':
+    'Cette lettre dépasse {max} caractères. Retirez une facture ou raccourcissez le texte.',
   'contest.doc.to': 'À : {name}',
   'contest.doc.subject': 'Votre facture {number} du {date}, {amount} TVA comprise',
   'contest.doc.part': 'Nous contestons cette facture en partie, pour {amount} TVA comprise :',

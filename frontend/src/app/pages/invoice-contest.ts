@@ -15,18 +15,25 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { amountText as quantityText } from '../shared/purchases';
-import { amountText, parseAmountCents } from '../shared/quotations';
+import { amountText } from '../shared/quotations';
 import { TextField } from '../shared/text-field';
 import { localToday } from '../shared/today';
+import { InvoiceContestOthers } from './invoice-contest-others';
 import {
+  contestedCents,
   differencesOf,
   disputedCents,
+  otherCents,
+  type ContestedInvoice,
   type InvoiceAnswerView,
   type InvoiceAnswer,
+  type OtherInvoice,
 } from './invoice-contest-rules';
 import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
 
+/** The server keeps no longer letter. */
+const LETTER_MAX = 6000;
 /** The last line of a printed letter: a place to sign, whatever its language. */
 const SIGN_HERE = /[^\n]*\n…+\s*$/;
 
@@ -36,7 +43,7 @@ const SIGN_HERE = /[^\n]*\n…+\s*$/;
  */
 @Component({
   selector: 'flie-invoice-contest',
-  imports: [LetterMail, OfficePaper, RouterLink, TextField],
+  imports: [InvoiceContestOthers, LetterMail, OfficePaper, RouterLink, TextField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -78,6 +85,13 @@ const SIGN_HERE = /[^\n]*\n…+\s*$/;
               [value]="amount()"
               (valueChange)="amount.set($event)"
             />
+            @if (open() && (view.answer?.answeredOn ?? null) === null) {
+              <flie-invoice-contest-others
+                [invoice]="view.invoice"
+                [chosen]="others()"
+                (changed)="others.set($event)"
+              />
+            }
             <div class="field">
               <label class="field-label" for="contest-letter">{{ i18n.t('contest.letter') }}</label>
               <span id="contest-letter-hint" class="muted small">{{
@@ -87,11 +101,21 @@ const SIGN_HERE = /[^\n]*\n…+\s*$/;
                 id="contest-letter"
                 rows="16"
                 required
-                maxlength="6000"
+                [attr.maxlength]="max"
                 aria-describedby="contest-letter-hint"
                 [value]="letter()"
                 (input)="typed.set($any($event.target).value)"
               ></textarea>
+              @if (letter().trim().length > max) {
+                <p class="notice notice-error" role="alert">
+                  {{ i18n.t('contest.tooLong', { max }) }}
+                </p>
+              }
+              @if (notNamed(); as numbers) {
+                <p class="notice notice-error" role="alert">
+                  {{ i18n.t('contest.notNamed', { numbers }) }}
+                </p>
+              }
               @if (typed() !== null) {
                 <div>
                   <button
@@ -171,11 +195,14 @@ export default class InvoiceContest implements OnInit {
 
   /** The invoice, from the address. */
   readonly id = input.required<string>();
+  protected readonly max = LETTER_MAX;
   protected readonly view = signal<InvoiceAnswerView | null>(null);
   private readonly match = signal<InvoiceMatch | null>(null);
   protected readonly amount = signal('');
   /** The letter as a person changed it; null while Flie still drafts it from the figures. */
   protected readonly typed = signal<string | null>(null);
+  /** Other invoices of this supplier in the same letter; each gets this answer too. */
+  protected readonly others = signal<readonly OtherInvoice[]>([]);
   protected readonly sentOn = signal('');
   protected readonly solvedOn = signal('');
   protected readonly busy = signal(false);
@@ -187,15 +214,24 @@ export default class InvoiceContest implements OnInit {
     return invoice === undefined ? 0 : invoice.netCents + invoice.vatCents;
   });
   private readonly cents = computed(() => {
-    const cents = parseAmountCents(this.amount());
-    return cents !== null && cents > 0 && cents <= this.total() ? cents : null;
+    const invoice = this.view()?.invoice;
+    return invoice === undefined ? null : contestedCents(this.amount(), invoice);
   });
   protected readonly letter = computed(() => this.typed() ?? this.draft());
+  /** An invoice the letter does not name is not contested by it. */
+  protected readonly notNamed = computed(() =>
+    this.others()
+      .filter(({ invoice }) => !this.letter().includes(invoice.number))
+      .map(({ invoice }) => invoice.number)
+      .join(', '),
+  );
   protected readonly body = computed(() => {
     const view = this.view();
     const cents = this.cents();
     const letter = this.letter().trim();
-    if (view === null || cents === null || letter === '') return null;
+    if (view === null || cents === null || letter === '' || letter.length > LETTER_MAX) return null;
+    if (this.notNamed() !== '') return null;
+    if (this.others().some((other) => otherCents(other) === null)) return null;
     return {
       version: view.answer?.version ?? 0,
       answer: 'contested',
@@ -218,18 +254,19 @@ export default class InvoiceContest implements OnInit {
       this.letter().trim() === answer.letter &&
       this.cents() === answer.disputedCents &&
       this.sentOn() === (answer.answeredOn ?? '') &&
-      this.solvedOn() === '';
+      this.solvedOn() === '' &&
+      this.others().every(
+        (other) => other.saved?.letter === answer.letter && other.saved.cents === otherCents(other),
+      );
     return saved ? [answer.letter.replace(SIGN_HERE, this.company.name())] : null;
   });
   protected readonly subject = computed(() => {
     const invoice = this.view()?.invoice;
-    return invoice === undefined
-      ? ''
-      : this.i18n.t('contest.doc.subject', {
-          number: invoice.number,
-          date: this.i18n.formatLocalDate(invoice.issuedOn),
-          amount: this.euro(this.total()),
-        });
+    if (invoice === undefined) return '';
+    const others = this.others().length;
+    return others === 0
+      ? this.named(invoice)
+      : this.i18n.t('contest.doc.subjects', { count: others + 1 });
   });
   protected readonly about = computed(() => {
     const invoice = this.view()?.invoice;
@@ -272,6 +309,13 @@ export default class InvoiceContest implements OnInit {
   private get path(): string {
     return `/supplier-invoices/${this.id()}/answer`;
   }
+  private named({ number, issuedOn, netCents, vatCents }: ContestedInvoice): string {
+    return this.i18n.t('contest.doc.subject', {
+      number,
+      date: this.i18n.formatLocalDate(issuedOn),
+      amount: this.euro(netCents + vatCents),
+    });
+  }
   private euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
   }
@@ -290,16 +334,11 @@ export default class InvoiceContest implements OnInit {
   }
 
   /** From the figures Flie has; a reason it does not know stays open on the paper. */
-  private readonly draft = computed((): string => {
-    const invoice = this.view()?.invoice;
-    if (invoice === undefined) return '';
+  private reasons(match: InvoiceMatch | null): string[] {
     const t = this.i18n.t.bind(this.i18n);
-    const match = this.match();
-    const { tooMany, priceCents } =
-      match === null ? { tooMany: [], priceCents: 0 } : differencesOf(match);
-    const disputed = this.cents();
-    const rest = disputed === null ? 0 : this.total() - disputed;
-    const reasons = [
+    if (match === null) return [];
+    const { tooMany, priceCents } = differencesOf(match);
+    return [
       ...tooMany.map((line) =>
         t(line.netCents === null ? 'contest.doc.tooMany' : 'contest.doc.tooManyPriced', {
           item: line.item,
@@ -311,10 +350,18 @@ export default class InvoiceContest implements OnInit {
       ),
       ...(priceCents === 0 ? [] : [t('contest.doc.price', { amount: this.euro(priceCents) })]),
     ];
+  }
+
+  /** What is in dispute on one invoice, why, and what is not. */
+  private dispute(
+    { netCents, vatCents }: ContestedInvoice,
+    disputed: number | null,
+    match: InvoiceMatch | null,
+  ): string[] {
+    const t = this.i18n.t.bind(this.i18n);
+    const rest = disputed === null ? 0 : netCents + vatCents - disputed;
+    const reasons = this.reasons(match);
     return [
-      `${this.company.name()}\n${this.i18n.formatLocalDate(this.today())}`,
-      t('contest.doc.to', { name: invoice.supplierName }),
-      this.subject(),
       [
         t(rest === 0 && disputed !== null ? 'contest.doc.whole' : 'contest.doc.part', {
           amount: disputed === null ? '…………' : this.euro(disputed),
@@ -322,17 +369,65 @@ export default class InvoiceContest implements OnInit {
         ...(reasons.length === 0 ? ['…………………………'] : reasons).map((reason) => `- ${reason}`),
       ].join('\n'),
       ...(rest === 0 ? [] : [t('contest.doc.rest', { amount: this.euro(rest) })]),
+    ];
+  }
+
+  private readonly draft = computed((): string => {
+    const invoice = this.view()?.invoice;
+    if (invoice === undefined) return '';
+    const t = this.i18n.t.bind(this.i18n);
+    const others = this.others();
+    return [
+      `${this.company.name()}\n${this.i18n.formatLocalDate(this.today())}`,
+      t('contest.doc.to', { name: invoice.supplierName }),
+      this.subject(),
+      ...(others.length === 0 ? [] : [this.named(invoice)]),
+      ...this.dispute(invoice, this.cents(), this.match()),
+      ...others.flatMap((other) => [
+        this.named(other.invoice),
+        ...this.dispute(other.invoice, otherCents(other), other.match),
+      ]),
       t('contest.doc.ask'),
       `${t('contest.doc.sign')}\n…………………………`,
     ].join('\n\n');
   });
 
-  /** After an e-mail: its day and its words are now the answer. */
+  /** After an e-mail: its day and its words are now the answer, for every invoice it names. */
   protected refresh(): void {
     void this.run(async () => {
-      this.show(await this.api.get<InvoiceAnswerView>(this.path));
+      const view = await this.api.get<InvoiceAnswerView>(this.path);
+      this.show(view);
+      const { answeredOn, letter } = view.answer ?? { answeredOn: null, letter: null };
+      if (answeredOn !== null && letter !== null) await this.saveOthers(answeredOn, letter);
       return null;
     });
+  }
+
+  /** One after the other, so that a refusal leaves the rest as it was. */
+  private async saveOthers(answeredOn: string | null, letter: string): Promise<void> {
+    for (const other of this.others()) {
+      const cents = otherCents(other);
+      if (cents === null) continue;
+      const { answer } = await this.api.send<InvoiceAnswerView>(
+        'PUT',
+        `/supplier-invoices/${other.invoice.id}/answer`,
+        {
+          version: other.version,
+          answer: 'contested',
+          answeredOn,
+          disputedCents: cents,
+          letter,
+          solvedOn: null,
+        },
+      );
+      this.others.update((others) =>
+        others.map((one) =>
+          one.invoice.id === other.invoice.id
+            ? { ...one, version: answer?.version ?? one.version, saved: { cents, letter } }
+            : one,
+        ),
+      );
+    }
   }
 
   protected save(event: Event): Promise<void> {
@@ -340,6 +435,8 @@ export default class InvoiceContest implements OnInit {
     const body = this.body();
     if (body === null || this.busy()) return Promise.resolve();
     return this.run(async () => {
+      // This invoice last: the page says "saved" only when all of them are.
+      await this.saveOthers(body.answeredOn, body.letter);
       this.show(await this.api.send<InvoiceAnswerView>('PUT', this.path, body));
       return body.answeredOn === null ? 'contest.savedDraft' : 'office.saved';
     });

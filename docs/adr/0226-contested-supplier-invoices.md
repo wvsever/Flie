@@ -22,7 +22,7 @@ An AI review of 30 December 2026 checked these rules against the official texts 
 - A Worker rolled back to the previous version ignores the answers and asks the whole invoice again.
 - Recording a payment of a contested invoice stays possible: nothing is blocked.
 
-Not built: contesting several invoices in one letter, sending it by Peppol, and reading the supplier's reply. Since 30 December 2026 the office can e-mail the letter ([ADR 0190](0190-letters-by-email.md), last amendment).
+Several invoices in one letter came on 31 December 2026, see the amendment below. Not built: sending it by Peppol, and reading the supplier's reply. Since 30 December 2026 the office can e-mail the letter ([ADR 0190](0190-letters-by-email.md), last amendment).
 
 ## Alternatives considered
 
@@ -30,3 +30,17 @@ Not built: contesting several invoices in one letter, sending it by Peppol, and 
 - **Leaving the whole invoice out of the payments.** Rejected: what is not in dispute stays due.
 
 Evidence: [EV-950aff28-37de-43fa-a81c-7bc649130fa0](../evidence/ev-950aff28-37de-43fa-a81c-7bc649130fa0.md). The Dutch and French texts need a native speaker's review.
+
+## Amendment, 31 December 2026: several invoices in one letter
+
+Accepted by the agent within [BC124](../belgian-construction/bc124.md). Page only: no migration.
+
+- **On the letter's page** the office ticks other open invoices of the same supplier (same company number). Approved invoices and invoices with something in dispute are not offered, and one whose letter was already sent is refused, because that letter is the proof.
+- **Each invoice keeps its own answer**: its own amount in dispute, and the same letter and day. So the payments, the reminder and the list work as before. The letter is stored once per invoice.
+- **Every ticked invoice must be named** in the letter by its number, or the page does not save.
+- **By e-mail** the server dates the invoice the letter was sent from; the page then dates the others. When the page is closed in between, the others stay drafts, which the list still shows.
+- The page saves the others first and this invoice last, so it says "saved" only when all are.
+
+Rejected: a letter as a record of its own that points to invoices. It needs a migration and a second rule for what is in dispute, for the same result.
+
+Evidence: [EV-1deeac52-b9a3-4861-8685-8ae7fe62a465](../evidence/ev-1deeac52-b9a3-4861-8685-8ae7fe62a465.md).
