@@ -34,7 +34,7 @@ export type CsvPayments =
     }
   | { readonly problem: CsvProblem; readonly value?: string };
 
-const plain = (name: string): string =>
+export const plain = (name: string): string =>
   name
     .normalize('NFD')
     .replace(/\p{Mark}/gu, '')
@@ -123,7 +123,7 @@ export function proposeColumns(
   };
 }
 
-const cell = (row: readonly string[], column: number | null): string =>
+export const cell = (row: readonly string[], column: number | null): string =>
   column === null ? '' : tidy(row[column] ?? '');
 const filled = (row: readonly string[]): boolean => row.some((value) => value.trim() !== '');
 
@@ -160,7 +160,7 @@ export function readTable(text: string, direction: Direction = 'in'): BankTable 
 }
 
 /** Day first, as Belgian banks write it, or the year first. */
-function csvDay(value: string): string | null {
+export function csvDay(value: string): string | null {
   const text = value.replace(/[ T]\d{1,2}:\d{2}.*$/, '');
   const first = /^(\d{1,2})([/.-])(\d{1,2})\2(\d{4})$/.exec(text);
   const day =
@@ -170,13 +170,14 @@ function csvDay(value: string): string | null {
   return isRealDay(day) ? day : null;
 }
 
-const bare = (value: string): string => value.replace(/\s|€|EUR/g, '').replace(/^(.*)-$/, '-$1');
+export const bare = (value: string): string =>
+  value.replace(/\s|€|EUR/g, '').replace(/^(.*)-$/, '-$1');
 
 /**
  * Which mark comes before the cents, over the whole column; null when the values disagree or none
  * tells. "1.250" alone may be a thousand or one and a quarter.
  */
-function decimalMark(values: readonly string[]): '.' | ',' | null {
+export function decimalMark(values: readonly string[]): '.' | ',' | null {
   const told = new Set<string>();
   let unclear = false;
   for (const value of values) {
@@ -193,7 +194,7 @@ function decimalMark(values: readonly string[]): '.' | ',' | null {
   return told.has('.') ? '.' : ',';
 }
 
-function csvCents(value: string, mark: '.' | ','): number | null {
+export function csvCents(value: string, mark: '.' | ','): number | null {
   const [cents, group] = mark === ',' ? [',', '\\.'] : ['\\.', ','];
   const match = new RegExp(
     `^([+-]?)(\\d{1,3}(?:${group}\\d{3})+|\\d{1,12})(?:${cents}(\\d{1,2})0*)?$`,

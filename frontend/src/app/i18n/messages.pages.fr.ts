@@ -12737,6 +12737,53 @@ export const pagesFr: PageMessages = {
   'damage.doc.askRest':
     'Vous avez payé {amount}. Veuillez nous dire comment vous avez calculé ce montant et si un autre paiement suivra.',
   'damage.doc.sign': 'Pour l’entreprise :',
+  'fuelFile.title': 'Coûts d’un fichier de carte carburant',
+  'fuelFile.hint':
+    'Ouvrez le fichier joint à la facture de votre carte carburant, de recharge ou de péage. Flie additionne par véhicule et par mois.',
+  'fuelFile.choose': 'Fichier de la société de cartes (CSV)',
+  'fuelFile.chooseHint':
+    'La plupart des sociétés de cartes en proposent un avec la facture. Un fichier Excel ne convient pas : enregistrez-le d’abord en CSV.',
+  'fuelFile.private':
+    'Le fichier reste sur cet appareil et disparaît quand vous quittez la page. Flie garde une ligne par véhicule et par mois : ni conducteur, ni carte, ni lieu, ni heure.',
+  'fuelFile.notTable': 'Ce n’est pas un fichier CSV avec des noms de colonnes.',
+  'fuelFile.tooLarge': 'Le fichier dépasse 10 Mo. Choisissez une période plus courte.',
+  'fuelFile.damaged':
+    'Les colonnes ne correspondent pas. Téléchargez à nouveau le fichier, ou enregistrez-le encore une fois en CSV.',
+  'fuelFile.columns': 'Quelle colonne contient quoi ?',
+  'fuelFile.columnsHint':
+    'Chaque société de cartes fait son fichier à sa manière. Flie a choisi les colonnes d’après leur nom. Vérifiez-les avec les lignes ci-dessous.',
+  'fuelFile.column.day': 'Jour',
+  'fuelFile.column.vehicle': 'Plaque ou carte',
+  'fuelFile.column.amount': 'Montant hors TVA',
+  'fuelFile.column.reading': 'Kilométrage',
+  'fuelFile.column.currency': 'Devise',
+  'fuelFile.amountHint':
+    'Si le fichier ne contient que des montants TVA comprise, les lignes seront trop élevées.',
+  'fuelFile.readingHint':
+    'Les conducteurs le tapent souvent à la pompe. Choisissez « Pas dans le fichier » si les relevés sont faux.',
+  'fuelFile.problem.columns': 'Choisissez les colonnes du jour, du véhicule et du montant.',
+  'fuelFile.problem.day':
+    'Flie ne peut pas lire « {value} » comme un jour jusqu’à aujourd’hui. Choisissez une autre colonne.',
+  'fuelFile.problem.amount':
+    'Flie ne sait pas quel montant est « {value} ». Choisissez une autre colonne.',
+  'fuelFile.problem.currency': 'Tous les montants de ce fichier ne sont pas en euros.',
+  'fuelFile.skipped':
+    'Les rangées sans jour ou sans montant, comme un total, ne comptent pas : {count}.',
+  'fuelFile.unknown': 'De quel véhicule s’agit-il ?',
+  'fuelFile.unknownHint':
+    'Ce n’est ni la plaque ni le nom d’un véhicule en service dans Flie. Choisissez le véhicule, ou laissez vide pour ne pas reprendre ces rangées. Flie ne retient pas ce choix.',
+  'fuelFile.unknownLabel': '{value} · rangées : {count} · {amount}',
+  'fuelFile.noValue': 'Rien d’indiqué',
+  'fuelFile.lines': 'Lignes à enregistrer',
+  'fuelFile.none': 'Pas encore de ligne : aucune rangée n’appartient à un véhicule.',
+  'fuelFile.line': '{vehicle}, {month}',
+  'fuelFile.details': '{amount} · rangées : {count}, la dernière le {day}',
+  'fuelFile.recorded': 'Déjà noté',
+  'fuelFile.other':
+    '{amount} de ce type est déjà noté pour ce mois. Vérifiez que rien n’est compté deux fois.',
+  'fuelFile.total': 'Lignes choisies : {count}, {amount}',
+  'fuelFile.save': 'Enregistrer les lignes choisies',
+  'fuelFile.saved': 'Lignes enregistrées.',
   'vehicleCosts.title': 'Coût des véhicules',
   'vehicleCosts.hint':
     'Une ligne par facture ou ticket, avec le total par véhicule et par an. Ne notez pas qui conduisait.',
