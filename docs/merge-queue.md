@@ -52,7 +52,7 @@ The worker reads the latest CI run of the exact head ([ADR 0062](adr/0062-ci-rou
 | Latest run | Decision |
 |---|---|
 | Latest `pull_request` run held for approval | `queue:waiting`; the held runs are approved ([above](#synchronization-and-ci)) |
-| None, or one that ended without starting a job (an expired approval) | `queue:waiting`; one `ci.yml` run is dispatched on the branch, at most three per head, and the worker waits until GitHub lists it so the next sweep does not dispatch it again |
+| None, or one that ended without starting a job (an expired approval) | `queue:waiting`; one `ci.yml` run is dispatched on the branch, at most three per head, and the worker waits until GitHub lists it so the next sweep does not dispatch it again. A head without any run is looked up again for about 10 seconds first, because GitHub lists the run that a push started some seconds late |
 | Running (an unfinished `pull_request` run of the head counts even when a newer dispatched run finished) for less than `FLIE_MERGE_QUEUE_CI_STUCK_MINUTES` (default 120) | `queue:waiting`; holds the synchronization of later PRs |
 | Running for longer | `queue:waiting` with the run's age; no longer holds later PRs |
 | Failed for a verified infrastructure cause | `queue:waiting`; the failed jobs of that run are re-run on the same head, up to `FLIE_MERGE_QUEUE_INFRA_RETRIES` times (default 2, 0 to 5) |
