@@ -621,6 +621,55 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(1))).toBe('nothing-due');
   });
 
+  it('counts public works whose term ends soon and whose authority is late, never which (BC97, BC117)', async () => {
+    await choose({ officeMail: true });
+    await env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO public_contracts (project_id, authority, guarantee_basis_points,
+           warranty_months, processing_days, concluded_on, updated_at)
+         VALUES (?, 'Town of Example (synthetic)', 500, 12, 30, ?, ?)`,
+      ).bind(PROJECT, addDays(today, -200), today),
+      env.DB.prepare(
+        `INSERT INTO public_terms (project_id, term_count, term_unit, saturdays, term_criterion,
+           extra_days, accepted_days, stoppages, start_on, version, updated_at)
+         VALUES (?, 200, 'calendar', 0, 0, 0, '[]', '[]', ?, 1, ?)`,
+      ).bind(PROJECT, addDays(today, -60), today),
+    ]);
+    const set = (sql: string, ...values: unknown[]) =>
+      env.DB.prepare(`UPDATE ${sql}`)
+        .bind(...values)
+        .run();
+    expect(await mail(undefined)).toBe('nothing-due');
+    await set('public_terms SET term_count = 80');
+    let text = await mail(undefined);
+    expect(text).toContain('Public works contracts whose term ends soon, or has ended: 1');
+    expect(text).toContain('1 office dates to look at');
+    // A stop to report within two weeks and a claim paid late are two lines about the authority.
+    await set(
+      'public_terms SET stoppages = ?',
+      JSON.stringify([{ from: addDays(today, -20), restartedOn: null }]),
+    );
+    await env.DB.prepare(
+      `INSERT INTO public_claims (id, project_id, label, amount_cents, received_on, updated_at)
+       VALUES ('c1', ?, '1', 100, ?, ?)`,
+    )
+      .bind(PROJECT, addDays(today, -90), today)
+      .run();
+    text = await mail(undefined);
+    expect(text).toContain(
+      'Public works where the authority pays late, stopped the works or ordered no start: 2',
+    );
+    expect(text).toContain('3 office dates to look at');
+    expect(text).not.toContain('Town of Example');
+    // Once the works are completed, only the claim still asks for a look.
+    await set('public_contracts SET completed_on = ?', today);
+    text = await mail(undefined);
+    expect(text).toContain('ordered no start: 1');
+    expect(text).not.toContain('whose term ends soon');
+    await set('public_claims SET paid_on = ?', today);
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
   it('counts temporary contracts with the right key, never whose (BC121)', async () => {
     await choose({ officeMail: true, temporaryContracts: true });
     const { results } = await env.DB.prepare(

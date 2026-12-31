@@ -40,6 +40,90 @@ const ranges = (json: string): TimeRange[] => {
   return [...new Map(each.map((one) => [`${one.startsAt}-${one.endsAt}`, one])).values()];
 };
 
+type RunningRow = TermRow & { project_id: string; days_off: string };
+type WaitingRow = Pick<
+  TermRow,
+  'label' | 'value_cents' | 'version' | 'start_letter_on' | 'start_on' | 'large_works'
+> & {
+  project_id: string;
+  processing_days: number;
+  verification_days: number | null;
+  concluded_on: string | null;
+  stoppages: string;
+  claims: string;
+};
+
+// The days off are those `facts` reads: for the whole company or a region of the project.
+const RUNNING = `SELECT t.*, p.label, c.project_id,
+           (SELECT json_group_array(DISTINCT json_object('from', e.starts_on, 'to', e.ends_on))
+            FROM calendar_entries e
+            WHERE e.worksite_id IS NULL AND e.ends_on >= t.start_on AND (e.region IS NULL
+              OR e.region IN (SELECT region FROM worksites WHERE project_id = c.project_id)))
+             AS days_off
+         FROM public_terms t JOIN public_contracts c ON c.project_id = t.project_id
+           JOIN projects p ON p.id = c.project_id
+         WHERE p.state = 'active' AND c.completed_on IS NULL AND c.provisional_on IS NULL
+           AND t.start_on IS NOT NULL AND t.term_count IS NOT NULL
+         ORDER BY p.label, p.id LIMIT 200`;
+const WAITING = `SELECT * FROM (SELECT p.id AS project_id, p.label,
+             p.contract_value_excl_vat_cents AS value_cents, c.processing_days, c.verification_days,
+             CASE WHEN c.completed_on IS NULL AND c.provisional_on IS NULL
+               THEN c.concluded_on END AS concluded_on,
+             t.version, t.start_letter_on, t.start_on, t.large_works,
+             CASE WHEN c.completed_on IS NULL AND c.provisional_on IS NULL
+               THEN COALESCE(t.stoppages, '[]') ELSE '[]' END AS stoppages,
+             (SELECT json_group_array(json_object('label', k.label, 'receivedOn', k.received_on,
+                'recordOn', k.record_on, 'invoiceOn', k.invoice_on,
+                'suspendedDays', k.suspended_days, 'paidOn', NULL,
+                'slowNoticeOn', k.slow_notice_on) ORDER BY k.received_on, k.id)
+              FROM public_claims k WHERE k.project_id = c.project_id AND k.paid_on IS NULL
+                AND c.buyer <> 'undertaking') AS claims
+           FROM public_contracts c JOIN projects p ON p.id = c.project_id
+             LEFT JOIN public_terms t ON t.project_id = c.project_id
+           WHERE p.state = 'active')
+         WHERE claims <> '[]' OR stoppages <> '[]'
+           OR (concluded_on IS NOT NULL AND start_on IS NULL)
+         ORDER BY label, project_id LIMIT 200`;
+
+/** The running terms and the waiting contracts, also read by the weekly office e-mail. */
+export const publicTermStatements = (
+  db: D1Database,
+): [D1PreparedStatement, D1PreparedStatement] => [db.prepare(RUNNING), db.prepare(WAITING)];
+export const toRunning = (rows: readonly unknown[]): RunningTerm[] =>
+  (rows as RunningRow[]).map((row) => ({
+    projectId: row.project_id,
+    projectLabel: row.label,
+    term: {
+      termCount: row.term_count,
+      termUnit: row.term_unit,
+      saturdays: row.saturdays === 1,
+      startOn: row.start_on,
+      extraDays: row.extra_days,
+      acceptedDays: JSON.parse(row.accepted_days) as string[],
+      stoppages: JSON.parse(row.stoppages) as Stoppage[],
+    },
+    daysOff: JSON.parse(row.days_off) as RunningTerm['daysOff'],
+  }));
+export const toWaiting = (rows: readonly unknown[]): WaitingContract[] =>
+  (rows as WaitingRow[]).map((row) => ({
+    projectId: row.project_id,
+    projectLabel: row.label,
+    valueCents: row.value_cents,
+    processingDays: row.processing_days,
+    verificationDays: row.verification_days,
+    concludedOn: row.concluded_on,
+    term:
+      row.version === null
+        ? null
+        : {
+            startLetterOn: row.start_letter_on,
+            startOn: row.start_on,
+            largeWorks: row.large_works === null ? null : row.large_works === 1,
+            stoppages: JSON.parse(row.stoppages) as Stoppage[],
+          },
+    claims: JSON.parse(row.claims) as WaitingContract['claims'],
+  }));
+
 /**
  * The term of a public works contract (BC97 and BC117, ADRs 0221 and 0222). Each change is written
  * with an audit event on the project, which holds the version and never a day.
@@ -117,92 +201,11 @@ export class D1PublicTermStore implements PublicTermStore {
   }
 
   async running(): Promise<readonly RunningTerm[]> {
-    // The days off are those `facts` reads: for the whole company or a region of the project.
-    const { results } = await this.db
-      .prepare(
-        `SELECT t.*, p.label, c.project_id,
-           (SELECT json_group_array(DISTINCT json_object('from', e.starts_on, 'to', e.ends_on))
-            FROM calendar_entries e
-            WHERE e.worksite_id IS NULL AND e.ends_on >= t.start_on AND (e.region IS NULL
-              OR e.region IN (SELECT region FROM worksites WHERE project_id = c.project_id)))
-             AS days_off
-         FROM public_terms t JOIN public_contracts c ON c.project_id = t.project_id
-           JOIN projects p ON p.id = c.project_id
-         WHERE p.state = 'active' AND c.completed_on IS NULL AND c.provisional_on IS NULL
-           AND t.start_on IS NOT NULL AND t.term_count IS NOT NULL
-         ORDER BY p.label, p.id LIMIT 200`,
-      )
-      .all<TermRow & { project_id: string; days_off: string }>();
-    return results.map((row) => ({
-      projectId: row.project_id,
-      projectLabel: row.label,
-      term: {
-        termCount: row.term_count,
-        termUnit: row.term_unit,
-        saturdays: row.saturdays === 1,
-        startOn: row.start_on,
-        extraDays: row.extra_days,
-        acceptedDays: JSON.parse(row.accepted_days) as string[],
-        stoppages: JSON.parse(row.stoppages) as Stoppage[],
-      },
-      daysOff: JSON.parse(row.days_off) as RunningTerm['daysOff'],
-    }));
+    return toRunning((await this.db.prepare(RUNNING).all()).results);
   }
 
   async waiting(): Promise<readonly WaitingContract[]> {
-    const { results } = await this.db
-      .prepare(
-        `SELECT * FROM (SELECT p.id AS project_id, p.label,
-             p.contract_value_excl_vat_cents AS value_cents, c.processing_days, c.verification_days,
-             CASE WHEN c.completed_on IS NULL AND c.provisional_on IS NULL
-               THEN c.concluded_on END AS concluded_on,
-             t.version, t.start_letter_on, t.start_on, t.large_works,
-             CASE WHEN c.completed_on IS NULL AND c.provisional_on IS NULL
-               THEN COALESCE(t.stoppages, '[]') ELSE '[]' END AS stoppages,
-             (SELECT json_group_array(json_object('label', k.label, 'receivedOn', k.received_on,
-                'recordOn', k.record_on, 'invoiceOn', k.invoice_on,
-                'suspendedDays', k.suspended_days, 'paidOn', NULL,
-                'slowNoticeOn', k.slow_notice_on) ORDER BY k.received_on, k.id)
-              FROM public_claims k WHERE k.project_id = c.project_id AND k.paid_on IS NULL
-                AND c.buyer <> 'undertaking') AS claims
-           FROM public_contracts c JOIN projects p ON p.id = c.project_id
-             LEFT JOIN public_terms t ON t.project_id = c.project_id
-           WHERE p.state = 'active')
-         WHERE claims <> '[]' OR stoppages <> '[]'
-           OR (concluded_on IS NOT NULL AND start_on IS NULL)
-         ORDER BY label, project_id LIMIT 200`,
-      )
-      .all<
-        Pick<
-          TermRow,
-          'label' | 'value_cents' | 'version' | 'start_letter_on' | 'start_on' | 'large_works'
-        > & {
-          project_id: string;
-          processing_days: number;
-          verification_days: number | null;
-          concluded_on: string | null;
-          stoppages: string;
-          claims: string;
-        }
-      >();
-    return results.map((row) => ({
-      projectId: row.project_id,
-      projectLabel: row.label,
-      valueCents: row.value_cents,
-      processingDays: row.processing_days,
-      verificationDays: row.verification_days,
-      concludedOn: row.concluded_on,
-      term:
-        row.version === null
-          ? null
-          : {
-              startLetterOn: row.start_letter_on,
-              startOn: row.start_on,
-              largeWorks: row.large_works === null ? null : row.large_works === 1,
-              stoppages: JSON.parse(row.stoppages) as Stoppage[],
-            },
-      claims: JSON.parse(row.claims) as WaitingContract['claims'],
-    }));
+    return toWaiting((await this.db.prepare(WAITING).all()).results);
   }
 
   /** Written only when the statement before it changed a row. */

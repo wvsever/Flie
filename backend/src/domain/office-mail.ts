@@ -64,6 +64,10 @@ export interface OfficeCounts {
   readonly asbestos: number;
   /** Dates of public tenders due within two weeks, or just missed (BC58). */
   readonly tenders: number;
+  /** Public works contracts whose term ends within 30 days, or has ended (BC97). */
+  readonly publicTerms: number;
+  /** Public works where the authority pays late, stopped the works or ordered no start (BC117). */
+  readonly publicAuthority: number;
   /** Contracts with private customers with a last day to meet (BC24). */
   readonly contracts: number;
   /** Letters about vehicle fines still to answer or to pay (BC60). */
@@ -147,6 +151,8 @@ const KINDS = [
   'ownAgreements',
   'publicLetters',
   'publicAdvances',
+  'publicTerms',
+  'publicAuthority',
   'pumping',
   'receipts',
   'register',
@@ -213,6 +219,8 @@ export const NOTHING_DUE: OfficeCounts = {
   ownAgreements: 0,
   publicLetters: 0,
   publicAdvances: 0,
+  publicTerms: 0,
+  publicAuthority: 0,
   pumping: 0,
   receipts: 0,
   register: 0,
@@ -399,6 +407,9 @@ const WORDS: Readonly<
       temporaryContracts: 'Temporary contracts to sign, or that end soon',
       closures: 'Building holidays to check: who has too few holiday days',
       serviceVisit: 'Visit of the external prevention service due soon, or not recorded in time',
+      publicTerms: 'Public works contracts whose term ends soon, or has ended',
+      publicAuthority:
+        'Public works where the authority pays late, stopped the works or ordered no start',
       longService: 'Workers who reach 15, 25, 30 or 35 years of service soon',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
@@ -475,6 +486,9 @@ const WORDS: Readonly<
       closures: 'Bouwverlof om na te kijken: wie heeft te weinig verlofdagen',
       serviceVisit:
         'Bezoek van de externe preventiedienst dat binnenkort moet gebeuren, of niet op tijd genoteerd is',
+      publicTerms: 'Overheidsopdrachten waarvan de termijn binnenkort eindigt, of voorbij is',
+      publicAuthority:
+        'Overheidsopdrachten waar het bestuur te laat betaalt, het werk stillegde of geen start beval',
       longService: 'Werknemers die binnenkort 15, 25, 30 of 35 jaar in dienst zijn',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
@@ -551,6 +565,9 @@ const WORDS: Readonly<
       temporaryContracts: 'Contrats temporaires à signer, ou qui se terminent bientôt',
       closures: 'Congés du bâtiment à vérifier : qui a trop peu de jours de congé',
       serviceVisit: 'Visite du service externe de prévention à faire bientôt, ou pas notée à temps',
+      publicTerms: 'Marchés publics dont le délai se termine bientôt, ou est dépassé',
+      publicAuthority:
+        'Marchés publics où l’administration paie en retard, a arrêté le chantier ou n’a pas ordonné le début',
       longService: 'Travailleurs qui atteignent bientôt 15, 25, 30 ou 35 ans de service',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',

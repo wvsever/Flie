@@ -27,6 +27,7 @@ import {
   type DatedHeld,
 } from '../domain/handover-dates';
 import { contractNeedsLook, type RunningContract } from '../domain/contract-kinds';
+import { authorityLinesDue, termEndsSoon } from '../domain/public-term-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
 import { requestOpen } from '../domain/worker-requests';
@@ -38,6 +39,7 @@ import { answerThreshold } from './invoice-answers';
 import { openVisitsDue, type OpenVisits } from './inspection-visits';
 import { serviceDays, type ServiceFacts } from './long-service';
 import type { MailSender } from './mail-ports';
+import type { RunningTerm, WaitingContract } from './public-terms';
 import { CLAIM_WITHIN_DAYS, pumpingSeason, type PlannedSite } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
 import { undeclaredSince } from './payment-holds';
@@ -54,6 +56,9 @@ export interface OfficeMailOpen {
   readonly counts: OfficeCounts;
   readonly paperwork: PaperworkFound;
   readonly tenders: readonly TenderFields[];
+  /** Public works contracts under way (BC97), and those whose authority may be late (BC117). */
+  readonly publicTerms: readonly RunningTerm[];
+  readonly publicWaiting: readonly WaitingContract[];
   /** Letters about vehicle fines that are open or contested. */
   readonly letters: readonly WaitingLetter[];
   /** The open visits by an inspectorate; stored encrypted, so read only when they count. */
@@ -157,6 +162,11 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
     claims: choices.bankruptcyFiles ? found.counts.claims : 0,
     pumping: choices.pumpingLog && pumpingSeason(today) ? found.counts.pumping : 0,
     tenders: found.tenders.reduce((sum, tender) => sum + tenderDatesDue(tender, today), 0),
+    publicTerms: found.publicTerms.filter((term) => termEndsSoon(term, today)).length,
+    publicAuthority: found.publicWaiting.reduce(
+      (sum, contract) => sum + authorityLinesDue(contract, today),
+      0,
+    ),
     letters: choices.vehicleLetters
       ? found.letters.filter((letter) => letterWaits(letter, today)).length
       : 0,
