@@ -12615,6 +12615,51 @@ export const pagesNl: PageMessages = {
   'damage.doc.askRest':
     'U betaalde {amount}. Wilt u ons laten weten hoe u aan dit bedrag komt en of er nog een betaling volgt?',
   'damage.doc.sign': 'Voor de onderneming:',
+  'fuelFile.title': 'Kosten uit een tankkaartbestand',
+  'fuelFile.hint':
+    'Open het bestand bij de factuur van je tankkaart, laadpas of tol. Flie telt het op per voertuig en per maand.',
+  'fuelFile.choose': 'Bestand van de kaartmaatschappij (CSV)',
+  'fuelFile.chooseHint':
+    'De meeste kaartmaatschappijen geven er een bij de factuur. Een Excel-bestand werkt niet: bewaar het eerst als CSV.',
+  'fuelFile.private':
+    'Het bestand blijft op dit toestel en is weg als je de pagina verlaat. Flie bewaart één regel per voertuig en maand: geen bestuurder, kaart, plaats of uur.',
+  'fuelFile.notTable': 'Dit is geen CSV-bestand met kolomnamen.',
+  'fuelFile.tooLarge': 'Het bestand is groter dan 10 MB. Kies een kortere periode.',
+  'fuelFile.damaged':
+    'De kolommen kloppen niet. Download het bestand opnieuw, of bewaar het nog eens als CSV.',
+  'fuelFile.columns': 'Welke kolom is wat?',
+  'fuelFile.columnsHint':
+    'Elke kaartmaatschappij maakt haar bestand op haar eigen manier. Flie koos kolommen volgens hun naam. Kijk ze na met de regels hieronder.',
+  'fuelFile.column.day': 'Dag',
+  'fuelFile.column.vehicle': 'Nummerplaat of kaart',
+  'fuelFile.column.amount': 'Bedrag zonder btw',
+  'fuelFile.column.reading': 'Kilometerstand',
+  'fuelFile.column.currency': 'Munt',
+  'fuelFile.amountHint':
+    'Staan er alleen bedragen met btw in het bestand, dan zijn de regels te hoog.',
+  'fuelFile.readingHint':
+    'Bestuurders typen die vaak aan de pomp. Kies “Niet in het bestand” als de standen niet kloppen.',
+  'fuelFile.problem.columns': 'Kies de kolommen met de dag, het voertuig en het bedrag.',
+  'fuelFile.problem.day':
+    'Flie kan “{value}” niet lezen als een dag tot en met vandaag. Kies een andere kolom.',
+  'fuelFile.problem.amount': 'Flie weet niet welk bedrag “{value}” is. Kies een andere kolom.',
+  'fuelFile.problem.currency': 'Niet elk bedrag in dit bestand is in euro.',
+  'fuelFile.skipped': 'Rijen zonder dag of bedrag, zoals een totaal, tellen niet mee: {count}.',
+  'fuelFile.unknown': 'Welk voertuig is dit?',
+  'fuelFile.unknownHint':
+    'Dit is niet de nummerplaat of naam van een voertuig in gebruik in Flie. Kies het voertuig, of laat het leeg om de rijen niet mee te nemen. Flie onthoudt de keuze niet.',
+  'fuelFile.unknownLabel': '{value} · rijen: {count} · {amount}',
+  'fuelFile.noValue': 'Niets ingevuld',
+  'fuelFile.lines': 'Regels om te bewaren',
+  'fuelFile.none': 'Nog geen regel: geen enkele rij hoort bij een voertuig.',
+  'fuelFile.line': '{vehicle}, {month}',
+  'fuelFile.details': '{amount} · rijen: {count}, laatste op {day}',
+  'fuelFile.recorded': 'Al genoteerd',
+  'fuelFile.other':
+    'Voor deze maand is al {amount} van deze soort genoteerd. Kijk na of je niets dubbel telt.',
+  'fuelFile.total': 'Gekozen regels: {count}, {amount}',
+  'fuelFile.save': 'De gekozen regels bewaren',
+  'fuelFile.saved': 'Regels bewaard.',
   'vehicleCosts.title': 'Wat voertuigen kosten',
   'vehicleCosts.hint':
     'Eén regel per factuur of kassabon, met het totaal per voertuig en per jaar. Noteer niet wie reed.',
