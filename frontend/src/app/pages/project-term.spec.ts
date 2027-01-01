@@ -417,7 +417,16 @@ describe('the days of a private contract’s term', () => {
     });
     http.expectOne('/api/v1/public-terms').flush({
       waiting: [],
-      unanswered: [{ id: 'r1', projectId: 'p3', projectLabel: 'Barn', askedOn: '2027-03-05' }],
+      unanswered: [
+        { id: 'r1', projectId: 'p3', projectLabel: 'Barn', askedOn: '2027-03-05' },
+        {
+          id: 'r2',
+          projectId: 'p4',
+          projectLabel: 'Quay',
+          askedOn: '2027-03-05',
+          page: 'public-term',
+        },
+      ],
       terms: [
         {
           projectId: 'p1',
@@ -439,6 +448,8 @@ describe('the days of a private contract’s term', () => {
     const unanswered = must(root(fixture).querySelector('[data-request-reminder] li'));
     expect(unanswered.querySelector('a')?.getAttribute('href')).toBe('/projects/p3/term');
     expect(unanswered.textContent).toContain('asked on 5 Mar 2027');
+    const other = must(root(fixture).querySelector('[data-request-reminder] li:last-child a'));
+    expect(other.getAttribute('href')).toBe('/projects/p4/public-term');
     const items = [...root(fixture).querySelectorAll('[data-term-reminder] li')];
     expect(items.map((item) => item.querySelector('a')?.getAttribute('href'))).toEqual([
       '/projects/p2/term',

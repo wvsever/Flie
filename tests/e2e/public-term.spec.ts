@@ -65,12 +65,24 @@ test('the office follows the term of a public contract and a stop', async ({ pag
   await page.reload();
   await expect(stops.locator('[data-stop]')).toHaveCount(1);
 
-  // The Overview names the term while no completion is noted.
+  // What was asked of the authority, still without an answer after two weeks.
+  const requests = page.getByRole('region', { name: 'Extra days you asked for' });
+  await requests.getByLabel('Day you asked').fill(belgianDay(-15));
+  await requests.getByLabel('Days you asked for').fill('5');
+  await requests.getByRole('button', { name: 'Save' }).click();
+  await expect(requests.locator('[data-request]')).toContainText('No answer noted yet.');
+  expect(await fits(page)).toBe(true);
+  await expectNoAxeViolations(page);
+
+  // The Overview names the term while no completion is noted, and the request.
   await page.goto('/');
   const reminder = page.locator('[data-term-reminder]');
   await expect(reminder).toContainText('the term ended on 27 Apr 2026');
   expect(await fits(page)).toBe(true);
   await expectNoAxeViolations(page);
+  await expect(
+    page.locator('[data-request-reminder]').getByRole('link', { name: label }),
+  ).toHaveAttribute('href', `/projects/${id}/public-term`);
   await reminder.getByRole('link', { name: label }).click();
   await expect(status).toContainText('The term ended on');
 });

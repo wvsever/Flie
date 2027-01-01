@@ -126,6 +126,36 @@ describe('PublicTermPage (BC97 and BC117)', () => {
     expect(words(root.querySelector('article'))).toContain('Town (demo)');
   });
 
+  it('lists the days asked of the authority, once a term is recorded', async () => {
+    const { http, fixture, root } = await open(FACTS);
+    const request = {
+      id: 'r1',
+      version: 1,
+      projectId: 'p1',
+      askedOn: ago(20),
+      days: 5,
+      reason: 'Cables in the way (demo)',
+      agreedDays: 3,
+      answeredOn: ago(2),
+    };
+    http.expectOne('/api/v1/term-requests').flush({ enabled: true, records: [request] });
+    await settle(fixture);
+    const list = root.querySelector('[aria-labelledby="term-requests"]');
+    expect(words(list)).toContain('Cables in the way (demo)');
+    expect(words(list?.querySelector('[data-more-agreed]') ?? null)).toContain(
+      'The authority agreed to 3 extra days in this list, and the term above counts 0.',
+    );
+    expect(words(list)).toContain('Days the authority agreed to');
+    expect(words(list)).not.toContain('customer');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const none = await open({ ...FACTS, term: null });
+    none.http.expectNone('/api/v1/term-requests');
+  });
+
   it('asks for the facts first, and sends none that cannot be read', async () => {
     const { http, root, type, submit } = await open({ ...FACTS, term: null });
     expect(words(root)).toContain('Fill in the start day and the length of the term.');

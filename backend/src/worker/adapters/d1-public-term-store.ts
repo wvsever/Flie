@@ -240,7 +240,8 @@ export class D1PublicTermStore implements PublicTermStore {
   async unanswered(today: string): Promise<readonly UnansweredRequest[]> {
     const { results } = await this.db
       .prepare(
-        `SELECT r.id, r.project_id AS projectId, p.label AS projectLabel, r.asked_on AS askedOn
+        `SELECT r.id, r.project_id AS projectId, p.label AS projectLabel, r.asked_on AS askedOn,
+           iif(c.project_id IS NULL, 'term', 'public-term') AS page
          FROM ${TERM_REQUESTS_WAITING} ORDER BY r.asked_on, r.id LIMIT 200`,
       )
       .bind(today)

@@ -16,8 +16,8 @@ export interface TermRequest {
 }
 
 /**
- * The extra days asked of a private customer and the answers (BC97, ADR 0222 amendment of 1 January
- * 2027), for administrators. The term never follows the list: the office fills in the agreed days
+ * The extra days asked of a private customer, or of the authority of a public contract, and the
+ * answers (BC97, ADR 0222 amendments of 1 January 2027), for administrators. The term never follows the list: the office fills in the agreed days
  * itself, and the list says when it holds more days than the term.
  */
 @Component({
@@ -27,7 +27,9 @@ export interface TermRequest {
   template: `
     <section class="card" aria-labelledby="term-requests">
       <h2 id="term-requests">{{ i18n.t('termRequests.title') }}</h2>
-      <p class="muted small">{{ i18n.t('termRequests.hint') }}</p>
+      <p class="muted small">
+        {{ i18n.t(authority() ? 'termRequests.authority.hint' : 'termRequests.hint') }}
+      </p>
       @if (message(); as message) {
         <p
           class="notice"
@@ -40,7 +42,12 @@ export interface TermRequest {
       @if (enabled()) {
         @if (agreed() > extraDays()) {
           <p class="notice" data-more-agreed>
-            {{ i18n.t('termRequests.more', { agreed: agreed(), term: extraDays() }) }}
+            {{
+              i18n.t(authority() ? 'termRequests.authority.more' : 'termRequests.more', {
+                agreed: agreed(),
+                term: extraDays(),
+              })
+            }}
           </p>
         }
         <ul class="rows">
@@ -97,6 +104,8 @@ export class ProjectTermRequests extends RegisterPage<TermRequest> {
   readonly projectId = input.required<string>();
   /** The extra days filled in with the term. */
   readonly extraDays = input.required<number>();
+  /** Whether the authority of a public contract answers, and not a private customer. */
+  readonly authority = input(false);
 
   /** This project's requests, those without an answer first. */
   protected readonly own = computed(() => {
@@ -124,8 +133,8 @@ export class ProjectTermRequests extends RegisterPage<TermRequest> {
       },
       {
         name: 'agreedDays',
-        label: 'termRequests.agreedDays',
-        hint: 'termRequests.agreedHint',
+        label: this.authority() ? 'termRequests.authority.agreedDays' : 'termRequests.agreedDays',
+        hint: this.authority() ? 'termRequests.authority.agreedHint' : 'termRequests.agreedHint',
         ...days,
         min: 0,
       },
@@ -154,7 +163,8 @@ export class ProjectTermRequests extends RegisterPage<TermRequest> {
 
   protected override save(fields: FieldValues): Promise<void> {
     if ((fields['agreedDays'] === null) !== (fields['answeredOn'] === null)) {
-      this.message.set({ text: this.i18n.t('termRequests.both'), error: true });
+      const key = this.authority() ? 'termRequests.authority.both' : 'termRequests.both';
+      this.message.set({ text: this.i18n.t(key), error: true });
       return Promise.resolve();
     }
     return super.save({ ...fields, projectId: this.projectId() });

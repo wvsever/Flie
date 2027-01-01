@@ -17,6 +17,7 @@ import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
 import { REQUEST_LANGUAGES, type RequestLanguage } from './chain-request-text';
 import { OfficePaper } from './office-paper';
+import { ProjectTermRequests } from './project-term-requests';
 import type { PublicClaim, PublicContract } from './public-contract-rules';
 import {
   lateDays,
@@ -89,7 +90,7 @@ const wholeDays = (text: string): number | null =>
  */
 @Component({
   selector: 'flie-public-term',
-  imports: [FormField, OfficePaper, RouterLink, RunMessage],
+  imports: [FormField, OfficePaper, ProjectTermRequests, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -374,6 +375,14 @@ const wholeDays = (text: string): number | null =>
               [attr.lang]="language()"
             />
           </section>
+        }
+
+        @if (facts.term; as term) {
+          <flie-project-term-requests
+            [projectId]="id()"
+            [extraDays]="term.extraDays"
+            [authority]="true"
+          />
         }
       }
     </div>

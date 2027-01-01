@@ -12664,7 +12664,7 @@ paths:
   /term-requests:
     get:
       operationId: listTermRequests
-      summary: Extra days asked of customers about a contract's term, latest first (administrators, BC97, ADR 0222).
+      summary: Extra days asked of customers and authorities about a contract's term, latest first (administrators, BC97, ADR 0222).
       responses:
         '200':
           description: Its lines; enabled is always true here.
@@ -14424,16 +14424,20 @@ paths:
                   unanswered:
                     type: array
                     description: >-
-                      Extra days asked of a private customer at least 14 days ago without an answer noted, oldest first
-                      (BC97). At most 200.
+                      Extra days asked of a customer or an authority at least 14 days ago without an answer noted, oldest
+                      first (BC97). At most 200.
                     items:
                       type: object
-                      required: [id, projectId, projectLabel, askedOn]
+                      required: [id, projectId, projectLabel, askedOn, page]
                       properties:
                         id: { type: string, format: uuid }
                         projectId: { type: string, format: uuid }
                         projectLabel: { type: string }
                         askedOn: { type: string, format: date }
+                        page:
+                          type: string
+                          enum: [term, public-term]
+                          description: The page of the project that holds the list.
                   waiting:
                     type: array
                     description: >-

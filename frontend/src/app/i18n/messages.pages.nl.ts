@@ -13959,7 +13959,7 @@ export const pagesNl: PageMessages = {
   'projectTerm.extra.change':
     'Volgens onze telling eindigt de termijn dan op {day} in plaats van op {from}.',
   'projectTerm.extra.note': 'Noteer dit in de lijst met vragen',
-  'termRequests.reminder': 'Extra dagen die je een klant vroeg, al twee weken zonder antwoord:',
+  'termRequests.reminder': 'Extra dagen die je vroeg, al twee weken zonder antwoord:',
   'termRequests.reminder.asked':
     'gevraagd op {day}. Vraag het opnieuw, of noteer het antwoord op die pagina.',
   'termRequests.title': 'Extra dagen die je vroeg',
@@ -13983,6 +13983,15 @@ export const pagesNl: PageMessages = {
     'Vul zowel het aantal toegestane dagen als de dag van het antwoord in, of geen van beide.',
   'termRequests.more':
     'De klant stond in deze lijst {agreed} extra dagen toe, en de termijn hierboven telt er {term}. Pas “Extra dagen die de klant toestond” hierboven aan als ze moeten meetellen.',
+  'termRequests.authority.hint':
+    'Wat je het bestuur vroeg en wat het antwoordde. De termijn verandert niet vanzelf: vul de dagen die het bestuur toestond hierboven in. Deze lijst vervangt geen brief aan het bestuur.',
+  'termRequests.authority.agreedDays': 'Aantal dagen dat het bestuur toestond',
+  'termRequests.authority.agreedHint':
+    '0 als het bestuur weigerde. Laat leeg zolang er geen antwoord is.',
+  'termRequests.authority.both':
+    'Vul zowel het aantal toegestane dagen als de dag van het antwoord in, of geen van beide.',
+  'termRequests.authority.more':
+    'Het bestuur stond in deze lijst {agreed} extra dagen toe, en de termijn hierboven telt er {term}. Pas “Extra dagen die het bestuur toestond” hierboven aan als ze moeten meetellen.',
   'projectTerm.reminder.ended':
     'de termijn eindigde op {day}. Zijn de werken voltooid, noteer de dag dan op die pagina.',
   'publicTerm.reminder': 'Uitvoeringstermijnen die binnenkort eindigen of voorbij zijn:',

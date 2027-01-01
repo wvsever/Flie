@@ -13721,7 +13721,7 @@ export const pagesEn = {
   'projectTerm.extra.calendar': 'Extra calendar days we ask for: {days}.',
   'projectTerm.extra.change': 'By our count, the term then ends on {day} instead of {from}.',
   'projectTerm.extra.note': 'Note this in the list of requests',
-  'termRequests.reminder': 'Extra days you asked a customer for, without an answer for two weeks:',
+  'termRequests.reminder': 'Extra days you asked for, without an answer for two weeks:',
   'termRequests.reminder.asked': 'asked on {day}. Ask again, or note the answer on that page.',
   'termRequests.title': 'Extra days you asked for',
   'termRequests.hint':
@@ -13744,6 +13744,15 @@ export const pagesEn = {
     'Fill in both the days the customer agreed to and the day of the answer, or neither.',
   'termRequests.more':
     'The customer agreed to {agreed} extra days in this list, and the term above counts {term}. Change “Extra days the customer agreed to” above if they should count.',
+  'termRequests.authority.hint':
+    'What you asked the authority and what it answered. The term does not change by itself: fill in the days the authority agreed to above. This list replaces no letter to the authority.',
+  'termRequests.authority.agreedDays': 'Days the authority agreed to',
+  'termRequests.authority.agreedHint':
+    '0 if the authority refused. Leave empty while there is no answer.',
+  'termRequests.authority.both':
+    'Fill in both the days the authority agreed to and the day of the answer, or neither.',
+  'termRequests.authority.more':
+    'The authority agreed to {agreed} extra days in this list, and the term above counts {term}. Change “Extra days the authority agreed to” above if they should count.',
   'projectTerm.reminder.ended':
     'the term ended on {day}. If the works are completed, note the day on that page.',
   'publicTerm.reminder': 'Terms of contracts that end soon or have ended:',
