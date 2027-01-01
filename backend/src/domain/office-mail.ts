@@ -114,6 +114,8 @@ export interface OfficeCounts {
   readonly tachographs: number;
   /** Drivers' cards to download, or that end soon (BC119). */
   readonly driverCards: number;
+  /** Late site power to claim for, and yearly checks of it near or past (BC112). */
+  readonly sitePower: number;
   /** Days that come back at the company's own buildings (BC100, BC120). */
   readonly premises: number;
   /** The company's own pay days, near or late (BC105). */
@@ -196,6 +198,7 @@ const KINDS = [
   'services',
   'tachographs',
   'driverCards',
+  'sitePower',
   'premises',
   'payDays',
   'headcount',
@@ -266,6 +269,7 @@ export const NOTHING_DUE: OfficeCounts = {
   services: 0,
   tachographs: 0,
   driverCards: 0,
+  sitePower: 0,
   premises: 0,
   payDays: 0,
   headcount: 0,
@@ -406,6 +410,7 @@ const WORDS: Readonly<
       services: 'Vehicles due for a service',
       tachographs: 'Tachographs to download or have inspected',
       driverCards: 'Drivers’ tachograph cards to download or renew',
+      sitePower: 'Site power that came late, or needs its yearly check',
       premises: 'Checks and exercises for our own buildings',
       payDays: 'Our own pay days for social security, stamps, VAT or a payment plan',
       headcount: 'What may change now the company nears 20 or 50 people',
@@ -485,6 +490,7 @@ const WORDS: Readonly<
       services: 'Voertuigen die onderhoud nodig hebben',
       tachographs: 'Tachografen om uit te lezen of te laten inspecteren',
       driverCards: 'Bestuurderskaarten om uit te lezen of te vernieuwen',
+      sitePower: 'Werfstroom die te laat kwam, of een jaarlijkse keuring nodig heeft',
       premises: 'Controles en oefeningen voor onze eigen gebouwen',
       payDays: 'Onze eigen betaaldagen voor RSZ, zegels, btw of een afbetalingsplan',
       headcount: 'Wat kan veranderen nu het bedrijf 20 of 50 mensen nadert',
@@ -567,6 +573,8 @@ const WORDS: Readonly<
       services: 'Véhicules à faire entretenir',
       tachographs: 'Tachygraphes à télécharger ou à faire inspecter',
       driverCards: 'Cartes de conducteur à télécharger ou à renouveler',
+      sitePower:
+        'Électricité de chantier raccordée en retard, ou dont le contrôle annuel est à faire',
       premises: 'Contrôles et exercices pour nos propres bâtiments',
       payDays: 'Nos échéances ONSS, timbres, TVA ou plan de paiement',
       headcount: 'Ce qui peut changer quand l’entreprise approche de 20 ou 50 personnes',

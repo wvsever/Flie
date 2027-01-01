@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
 import worker from '../../src/worker/index';
 import {
   call,
@@ -427,7 +428,7 @@ describe('the company choice and the years', () => {
   });
 
   it('deletes a site’s rounds, photos and notices once its latest day is past the years', async () => {
-    const year = new Date().getUTCFullYear();
+    const year = Number(localDateIn(new Date(), 'Europe/Brussels').slice(0, 4));
     await switchTo({ neighbourPhotoYears: 2, neighbourPhotos: true });
     const old = await round(admin, { takenOn: `${String(year - 3)}-12-31` });
     const front = await place(old.id, admin);

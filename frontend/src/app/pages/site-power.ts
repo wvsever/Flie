@@ -4,6 +4,7 @@ import { FormField } from '../shared/form-field';
 import { SiteLogHead } from './site-log-head';
 import { SiteLogPage } from './site-log-page';
 import { SitePowerClaim } from './site-power-claim';
+import type { PowerCard, PowerPage } from './site-power-models';
 import {
   claimPaidBy,
   claimWithoutDay,
@@ -11,8 +12,6 @@ import {
   nextPowerCheck,
   POWER_KINDS,
   powerDelay,
-  type PowerCard,
-  type PowerPage,
 } from './site-power-rules';
 
 const CARD = {

@@ -205,6 +205,7 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
           () => true,
         )
       : 0,
+    sitePower: choices.sitePower ? found.counts.sitePower : 0,
     closures: choices.leaveBalance ? found.counts.closures : 0,
     notices: choices.installerNotices ? found.counts.notices : 0,
     repairs: choices.afterSales ? found.counts.repairs : 0,

@@ -71,6 +71,8 @@ describe('InvoiceExportPage', () => {
       if (input === null) throw new Error(`no ${id}`);
       input.value = value;
       input.dispatchEvent(new Event('input'));
+      // The first day is the least the second field takes.
+      fixture.detectChanges();
     }
   }
 

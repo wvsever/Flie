@@ -3,7 +3,7 @@
  * Decree (art. 4.1.11/2 and 4.1.11/3) and the Energy Decision (art. 3.1.43, §§ 1 and 4). It names no
  * total: the amounts are indexed and the figures are not stored in Flie.
  */
-import type { PowerCard } from './site-power-rules';
+import type { PowerCard } from './site-power-models';
 
 export type LateConnection = Pick<
   PowerCard,
