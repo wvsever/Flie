@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import type { ApprovedExtra } from './project-term-rules';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
 
@@ -13,6 +14,8 @@ export interface TermRequest {
   /** 0 when the customer refused. */
   readonly agreedDays: number | null;
   readonly answeredOn: string | null;
+  /** The extra work it is about, by its quotation. */
+  readonly extraId: string | null;
 }
 
 /**
@@ -55,6 +58,9 @@ export interface TermRequest {
             <li class="row" data-request>
               <div class="row-main" [id]="'request-' + one.id">
                 <p>{{ name(one) }}</p>
+                @if (titleOf(one); as title) {
+                  <p class="small">{{ i18n.t('termRequests.about', { title }) }}</p>
+                }
                 @if (one.reason) {
                   <p class="small">{{ one.reason }}</p>
                 }
@@ -106,9 +112,11 @@ export class ProjectTermRequests extends RegisterPage<TermRequest> {
   readonly extraDays = input.required<number>();
   /** Whether the authority of a public contract answers, and not a private customer. */
   readonly authority = input(false);
+  /** The approved extra work a request can be about; a public contract's page gives none. */
+  readonly extras = input<readonly ApprovedExtra[]>([]);
 
   /** This project's requests, those without an answer first. */
-  protected readonly own = computed(() => {
+  readonly own = computed(() => {
     const own = this.records().filter(({ projectId }) => projectId === this.projectId());
     return [
       ...own.filter(({ answeredOn }) => answeredOn === null),
@@ -139,17 +147,43 @@ export class ProjectTermRequests extends RegisterPage<TermRequest> {
         min: 0,
       },
       { name: 'answeredOn', label: 'termRequests.answeredOn', ...past },
+      ...(this.choices().length === 0
+        ? []
+        : [
+            {
+              name: 'extraId',
+              label: 'termRequests.extra' as const,
+              type: 'select' as const,
+              options: this.choices(),
+            },
+          ]),
     ];
   });
 
+  /** The extras to choose from, with the one a changed request already names. */
+  private readonly choices = computed(() => {
+    const listed = this.extras().map(({ id, title }) => ({ value: id, label: title }));
+    const named = this.editing()?.extraId ?? null;
+    return named === null || listed.some(({ value }) => value === named)
+      ? listed
+      : [...listed, { value: named, label: this.i18n.t('termRequests.extraOther') }];
+  });
+
   /** Fills the form with what the letter asks for; the office still saves it. */
-  note(asked: { readonly reason: string; readonly days: number }): void {
+  note(asked: {
+    readonly reason: string;
+    readonly days: number;
+    readonly extraId: string | null;
+  }): void {
     this.message.set(null);
     this.editing.set(null);
     this.value.set({ askedOn: this.today(), ...asked });
     this.focusForm();
   }
 
+  protected titleOf({ extraId }: TermRequest): string | null {
+    return this.extras().find(({ id }) => id === extraId)?.title ?? null;
+  }
   protected name({ days, askedOn }: TermRequest): string {
     return this.i18n.t('termRequests.line', { days, day: this.date(askedOn) });
   }

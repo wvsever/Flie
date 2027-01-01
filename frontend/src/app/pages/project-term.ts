@@ -239,9 +239,15 @@ const wholeDays = (text: string): number | null =>
               [projectId]="id()"
               [facts]="facts"
               [today]="today()"
+              [requests]="requests.own()"
               (noted)="requests.note($event)"
             />
-            <flie-project-term-requests #requests [projectId]="id()" [extraDays]="term.extraDays" />
+            <flie-project-term-requests
+              #requests
+              [projectId]="id()"
+              [extraDays]="term.extraDays"
+              [extras]="facts.extras"
+            />
           }
         }
       }

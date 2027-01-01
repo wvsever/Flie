@@ -30,6 +30,7 @@ const ASKED: TermRequest = {
   reason: 'Late choice of tiles',
   agreedDays: null,
   answeredOn: null,
+  extraId: null,
 };
 // Monday 1 March 2027, 40 working days: the example of BC97, without its decree.
 const TERM: ProjectTerm = {
@@ -301,7 +302,7 @@ describe('the days of a private contract’s term', () => {
   });
 
   it('puts approved extra work in the reason, once and under what was typed', async () => {
-    const extras = [{ title: 'Dormer', approvedOn: '2027-03-08' }];
+    const extras = [{ id: 'q1', title: 'Dormer', approvedOn: '2027-03-08' }];
     const fixture = await open(facts({}, { extras }));
     const page = root(fixture);
     const part = must(page.querySelector<HTMLDetailsElement>('section details'));
@@ -322,6 +323,55 @@ describe('the days of a private contract’s term', () => {
       'A late choice of tiles.\nYou approved the extra work “Dormer” on 8 Mar 2027.',
     );
     expect(page.querySelector('flie-office-paper')?.textContent).toContain('“Dormer”');
+  });
+
+  it('links a request to the extra work in its reason, and says what was asked before', async () => {
+    const extras = [
+      { id: 'q1', title: 'Dormer', approvedOn: '2027-03-08' },
+      { id: 'q2', title: 'Gutter', approvedOn: '2027-03-07' },
+    ];
+    const fixture = await open(facts({}, { extras }), [
+      { ...ASKED, extraId: 'q2' },
+      { ...ASKED, id: 'r2', extraId: 'gone' },
+    ]);
+    const page = root(fixture);
+    const rows = [...page.querySelectorAll('[data-request]')].map(({ textContent }) => textContent);
+    expect(rows[0]).toContain('About the extra work “Gutter”.');
+    expect(rows[1]).not.toContain('About the extra work');
+    const part = must(page.querySelector<HTMLDetailsElement>('section details'));
+    part.open = true;
+    part.dispatchEvent(new Event('toggle'));
+    await settle(fixture);
+    const before = page.querySelectorAll('[data-asked-before]');
+    expect(before).toHaveLength(1);
+    expect(must(before[0]).closest('li')?.textContent).toContain('“Gutter”');
+    expect(must(before[0]).textContent).toContain('Extra days asked on 5 Mar 2027: 4');
+    const takes = [...part.querySelectorAll('button')];
+    must(takes[0]).click();
+    type(page, 'extra-asked', '3');
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/letter-mails?kind=contract-term&subjectId=p1')
+      .flush({ enabled: false, suggested: null, mails: [] });
+    const button = (text: string): HTMLButtonElement =>
+      must(
+        [...page.querySelectorAll('button')].find(({ textContent }) => textContent.includes(text)),
+      );
+    const chosen = (): string =>
+      must(page.querySelector<HTMLSelectElement>('#term-request-extraId')).value;
+    button('Note this in the list').click();
+    await settle(fixture);
+    expect(chosen()).toBe('q1');
+    // With two extras in the reason the office chooses.
+    must(takes[1]).click();
+    await settle(fixture);
+    button('Note this in the list').click();
+    await settle(fixture);
+    expect(chosen()).toBe('');
+    // A link to work that is no longer listed is kept.
+    must(page.querySelectorAll<HTMLButtonElement>('[data-request] button')[2]).click();
+    await settle(fixture);
+    expect(chosen()).toBe('gone');
   });
 
   it('lists the requests of this project, and says when more was agreed than counted', async () => {

@@ -13744,6 +13744,9 @@ export const pagesEn = {
     'Fill in both the days the customer agreed to and the day of the answer, or neither.',
   'termRequests.more':
     'The customer agreed to {agreed} extra days in this list, and the term above counts {term}. Change “Extra days the customer agreed to” above if they should count.',
+  'termRequests.extra': 'Extra work it is about',
+  'termRequests.extraOther': 'Other extra work',
+  'termRequests.about': 'About the extra work “{title}”.',
   'termRequests.authority.hint':
     'What you asked the authority and what it answered. The term does not change by itself: fill in the days the authority agreed to above. This list replaces no letter to the authority.',
   'termRequests.authority.agreedDays': 'Days the authority agreed to',

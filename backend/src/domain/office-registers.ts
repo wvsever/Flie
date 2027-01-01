@@ -637,6 +637,8 @@ export const REGISTERS = {
       // 0 when the customer refused; empty while there is no answer.
       agreedDays: { column: 'agreed_days', type: 'number', min: 0, max: 3650 },
       answeredOn: { column: 'answered_on', type: 'day', past: true },
+      // The extra work it is about (ADR 0163), by its quotation.
+      extraId: { column: 'extra_id', type: 'id' },
     },
     audit: ['projectId'],
     order: 'asked_on DESC, created_at DESC, id',

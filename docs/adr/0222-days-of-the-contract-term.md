@@ -103,7 +103,7 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **What.** The letter that asks for extra days lists the extra work of the project that the customer approved ([ADR 0163](0163-extra-work-approved-by-the-customer.md)), up to the twenty newest. One press puts a sentence with its title and the day of approval under what the office typed; the office can still change it.
 - **The newest accepted version counts.** An extra whose newest accepted version has no approval is not listed.
 - **No number of days is proposed.** The approval says nothing about time, so the office types it. No price is shown, and the page of a site never gets this list.
-- **It does not say whether days were asked before** for an extra, because the list of requests (last amendment below) is not linked to an extra.
+- **It did not say whether days were asked before** for an extra; the last amendment below adds that.
 
 Evidence: [EV-737b66a4-cb37-4169-bb4d-8619608f3dee](../evidence/ev-737b66a4-cb37-4169-bb4d-8619608f3dee.md).
 
@@ -116,7 +116,7 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **The term does not follow the list.** The office fills in the agreed days itself, as before. When the list holds more agreed days than the term counts, the page says so. Fewer is no fault: days can have been agreed before the list existed.
 - **Administrators only,** as one of the office's plain registers ([ADR 0137](0137-office-registers.md)). The form asks for no names, so nothing is encrypted; the audit names the project, never the reason. A request goes with its project.
 
-Not built: a link to the extra work it is about. Such a list for public works followed in the last amendment below.
+Such a list for public works, and a link to the extra work it is about, followed in the amendments below.
 
 Evidence: [EV-e4306164-b747-4826-9e68-6cc460bb8806](../evidence/ev-e4306164-b747-4826-9e68-6cc460bb8806.md).
 
@@ -154,3 +154,15 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 Not built: taking a request over from a letter on this page, because that letter names no number of days.
 
 Evidence: [EV-a50136ff-c6a0-4f6a-ad94-23709de1c532](../evidence/ev-a50136ff-c6a0-4f6a-ad94-23709de1c532.md).
+
+## Amendment: which extra work a request is about (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md) and [BC10](../belgian-construction/bc10.md). Migration 0367.
+
+- **What.** A request in the list can name the approved extra work it is about. The letter for extra days then shows under each extra which days were asked for it before, so the office does not ask twice or forget one.
+- **Taken over from the letter.** When the reason holds the sentence of exactly one extra, noting the request fills that extra in. With two, the office chooses, because a request names one at most.
+- **It warns of nothing and blocks nothing.** Asking again for the same extra can be right.
+- **Private contracts only.** The page of a public contract offers no extras; a link made before a project was marked as public stays.
+- **The server checks that the quotation exists,** not that it is an extra of the same project: only administrators write here, and a page shows a title only for its own project's extras.
+
+Evidence: [EV-026c06ea-d305-4184-a6b3-d519a008bcd1](../evidence/ev-026c06ea-d305-4184-a6b3-d519a008bcd1.md).

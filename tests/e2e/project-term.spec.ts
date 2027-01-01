@@ -97,6 +97,10 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
   await expect(requests.getByLabel('Days you asked for')).toHaveValue('2');
   await requests.getByRole('button', { name: 'Save' }).click();
   await expect(requests.locator('[data-request]')).toContainText('No answer noted yet.');
+  await expect(requests.locator('[data-request]')).toContainText(
+    'About the extra work “Roof window”.',
+  );
+  await expect(page.locator('[data-asked-before]')).toContainText(': 2');
   await requests.getByRole('button', { name: /^Change Extra days asked/ }).click();
   // The form shows the request in the next frame; what is typed before that is lost.
   await expect(requests.getByRole('heading', { name: 'Change the request' })).toBeVisible();

@@ -14132,6 +14132,9 @@ export const pagesFr: PageMessages = {
     'Indiquez à la fois le nombre de jours accordés et le jour de la réponse, ou aucun des deux.',
   'termRequests.more':
     'Le client a accordé {agreed} jours supplémentaires dans cette liste, et le délai ci-dessus en compte {term}. Modifiez « Jours supplémentaires accordés par le client » ci-dessus s’ils doivent compter.',
+  'termRequests.extra': 'Travaux supplémentaires concernés',
+  'termRequests.extraOther': 'Autres travaux supplémentaires',
+  'termRequests.about': 'Concerne les travaux supplémentaires « {title} ».',
   'termRequests.authority.hint':
     'Ce que vous avez demandé à l’autorité et ce qu’elle a répondu. Le délai ne change pas tout seul : indiquez ci-dessus les jours accordés par l’autorité. Cette liste ne remplace aucune lettre à l’autorité.',
   'termRequests.authority.agreedDays': 'Nombre de jours accordés par l’autorité',

@@ -46,7 +46,7 @@ export class D1ProjectTermStore implements ProjectTermStore {
       // The newest accepted version of each extra, with the customer's approval of that version.
       this.db
         .prepare(
-          `SELECT r.title, a.answered_on AS approvedOn
+          `SELECT q.id, r.title, a.answered_on AS approvedOn
            FROM quotations q JOIN quotation_extras e ON e.quotation_id = q.id
              JOIN quotation_revisions r ON r.quotation_id = q.id AND r.state = 'accepted'
              JOIN quotation_answers a ON a.revision_id = r.id AND a.answer = 'approved'

@@ -37,12 +37,18 @@ export interface CountedTerm {
   readonly weather: readonly TermWeather[];
   readonly daysOff: readonly DaysOff[];
 }
+/** Extra work the customer approved (ADR 0163), by its quotation. */
+export interface ApprovedExtra {
+  readonly id: string;
+  readonly title: string;
+  readonly approvedOn: string;
+}
 export interface ProjectTermFacts extends CountedTerm {
   readonly projectLabel: string;
   readonly publicContract: boolean;
   readonly term: ProjectTerm | null;
   /** Extra work the customer approved, the newest first. */
-  readonly extras: readonly { readonly title: string; readonly approvedOn: string }[];
+  readonly extras: readonly ApprovedExtra[];
 }
 
 /** The days of delay so far, or until the works were completed; null while there is none. */
