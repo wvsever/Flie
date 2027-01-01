@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import VehicleFuelFile from './vehicle-fuel-file';
+import { cardFingerprint } from './vehicle-fuel-file-rules';
 
 // BC45, ADR 0215 amendment: everything in the file is invented.
 const van = (id: string, plate: string | null) => ({
@@ -24,25 +25,30 @@ const FILE = [
   '05/11/2025;CARD-7;20,00;;Synthetic Driver',
 ].join('\n');
 
-async function open() {
+async function open(cards: unknown[] = []) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
   });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(VehicleFuelFile);
   const root = fixture.nativeElement as HTMLElement;
-  const answer = async (records: unknown[]): Promise<void> => {
+  const answer = async (records: unknown[], cards: unknown[] = []): Promise<void> => {
     await settle(fixture);
     http.expectOne({ method: 'GET', url: '/api/v1/vehicle-costs' }).flush({
       enabled: true,
       records,
     });
     await settle(fixture);
+    http.expectOne({ method: 'GET', url: '/api/v1/vehicle-cards' }).flush({
+      enabled: true,
+      records: cards,
+    });
+    await settle(fixture);
   };
   fixture.detectChanges();
   await settle(fixture);
   http.expectOne('/api/v1/vehicles').flush({ vehicles: [van('v1', '1-ABC-123'), van('v2', null)] });
-  await answer([]);
+  await answer([], cards);
   const choose = async (content: string): Promise<void> => {
     const input = must(root.querySelector<HTMLInputElement>('#fuel-file'));
     Object.defineProperty(input, 'files', {
@@ -115,6 +121,82 @@ describe('costs from a fuel card file (BC45)', () => {
     expect(root.querySelector('[role=status]')?.textContent).toContain('Lines saved.');
     expect(rows().every((one) => one.includes('Recorded already'))).toBe(true);
     expect(save().disabled).toBe(true);
+  });
+
+  it('remembers the vehicle of a card only when asked, without its number', async () => {
+    const { http, fixture, root, answer, choose, save, pick } = await open();
+    await choose(FILE);
+    await pick('field-fuel-unknown-0', 'v2');
+    const remember = must(
+      root.querySelector<HTMLInputElement>('[aria-describedby=fuel-remember-hint]'),
+    );
+    expect(remember.checked).toBe(false);
+    remember.click();
+    await settle(fixture);
+    save().click();
+    await settle(fixture);
+    for (const id of ['v2', 'v1']) {
+      const line = http.expectOne({ method: 'POST', url: '/api/v1/vehicle-costs' });
+      expect(line.request.body).toMatchObject({ vehicleId: id });
+      line.flush({});
+      await settle(fixture);
+    }
+    const kept = http.expectOne({ method: 'POST', url: '/api/v1/vehicle-cards' });
+    const body = kept.request.body as { id: string; vehicleId: string; fingerprint: string };
+    expect(body).toEqual({
+      id: body.id,
+      vehicleId: 'v2',
+      fingerprint: await cardFingerprint('card 7'),
+    });
+    expect(body.fingerprint).toMatch(/^[0-9a-f]{64}$/);
+    kept.flush({});
+    await answer([], [{ ...body, version: 1 }]);
+    expect(root.querySelector('[data-card]')?.textContent).toContain('Van v2');
+  });
+
+  it('fills in a remembered vehicle, and gives the card to another one', async () => {
+    const card = {
+      id: 'c1',
+      version: 3,
+      vehicleId: 'v2',
+      fingerprint: await cardFingerprint('CARD-7'),
+    };
+    const { http, fixture, root, answer, choose, rows, save, pick } = await open([card]);
+    await choose(FILE);
+    await vi.waitFor(async () => {
+      await settle(fixture);
+      expect(rows()).toHaveLength(2);
+    });
+    const select = must(root.querySelector<HTMLSelectElement>('#field-fuel-unknown-0'));
+    expect(select.value).toBe('v2');
+    await pick('field-fuel-unknown-0', 'v1');
+    must(root.querySelector<HTMLInputElement>('[aria-describedby=fuel-remember-hint]')).click();
+    await settle(fixture);
+    save().click();
+    await settle(fixture);
+    http.expectOne({ method: 'POST', url: '/api/v1/vehicle-costs' }).flush({});
+    await settle(fixture);
+    const moved = http.expectOne({ method: 'PUT', url: '/api/v1/vehicle-cards/c1' });
+    expect(moved.request.body).toEqual({
+      vehicleId: 'v1',
+      fingerprint: card.fingerprint,
+      version: 3,
+    });
+    moved.flush({});
+    await answer([], [{ ...card, vehicleId: 'v1', version: 4 }]);
+  });
+
+  it('leaves a remembered vehicle that is no longer in use to the office', async () => {
+    const card = {
+      id: 'c1',
+      version: 1,
+      vehicleId: 'gone',
+      fingerprint: await cardFingerprint('CARD-7'),
+    };
+    const { root, choose, rows } = await open([card]);
+    await choose(FILE);
+    expect(rows()).toHaveLength(1);
+    expect(must(root.querySelector<HTMLSelectElement>('#field-fuel-unknown-0')).value).toBe('');
   });
 
   it('says what is wrong with a file or a column', async () => {

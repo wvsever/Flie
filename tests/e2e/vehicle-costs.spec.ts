@@ -125,7 +125,7 @@ test('a fuel card file becomes one line per vehicle and month', async ({ page })
   await page.getByRole('link', { name: 'What vehicles cost' }).click();
   await page.getByRole('link', { name: 'Costs from a fuel card file' }).click();
   const day = belgianDay().split('-').reverse().join('/');
-  await page.getByLabel('File of the card company (CSV)').setInputFiles({
+  const file = {
     name: 'synthetic-card.csv',
     mimeType: 'text/csv',
     buffer: Buffer.from(
@@ -136,20 +136,31 @@ test('a fuel card file becomes one line per vehicle and month', async ({ page })
         ';;80,25;;',
       ].join('\r\n'),
     ),
-  });
+  };
+  await page.getByLabel('File of the card company (CSV)').setInputFiles(file);
   const line = page.locator('[data-fuel]').filter({ hasText: van });
   await expect(line).toContainText('50.25');
   await page.getByLabel(/^SYNTH-CARD-7/).selectOption({ label: van });
   await expect(line).toContainText('80.25');
   await expect(line).toContainText('41,200 km');
   await expect(page.getByText('Synthetic Driver')).toHaveCount(0);
+  await page.getByLabel('Remember the vehicles I chose for the next file').check();
   await page.getByLabel('Supplier or invoice number (optional)').fill('SYNTH-CARD-INV');
   await expectNoAxeViolations(page);
   await page.screenshot({ path: 'test-results/fuel-file.png', fullPage: true });
   await page.getByRole('button', { name: 'Save the chosen lines' }).click();
   await expect(page.getByRole('status')).toContainText('Lines saved.');
   await expect(line).toContainText('Recorded already');
+  await expect(page.locator('[data-card]').filter({ hasText: van })).toBeVisible();
   await expectNoAxeViolations(page);
+  // The next file: the card's vehicle is filled in.
+  await page.reload();
+  await page.getByLabel('File of the card company (CSV)').setInputFiles(file);
+  await expect(page.getByLabel(/^SYNTH-CARD-7/).locator('option:checked')).toHaveText(van);
+  await expect(line).toContainText('80.25');
+  page.once('dialog', (dialog) => void dialog.accept());
+  await page.getByRole('button', { name: `Remove the card of ${van}` }).click();
+  await expect(page.locator('[data-card]').filter({ hasText: van })).toHaveCount(0);
   await page.getByRole('link', { name: 'What vehicles cost' }).click();
   await expect(page.locator('[data-cost]').filter({ hasText: 'SYNTH-CARD-INV' })).toContainText(
     '80.25',

@@ -357,6 +357,10 @@ export type RouteId =
   | 'projectReference.remove'
   | 'projectReferences.finished'
   | 'project.referenceAnswer.save'
+  | 'vehicleCards.list'
+  | 'vehicleCards.add'
+  | 'vehicleCard.update'
+  | 'vehicleCard.remove'
   | 'heatPumpModels.list'
   | 'heatPumpModels.add'
   | 'heatPumpModel.update'
@@ -1599,6 +1603,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/work-rules-copies/:id',
     methods: { PUT: 'workRulesCopy.update', DELETE: 'workRulesCopy.remove' },
+  },
+  {
+    path: '/vehicle-cards',
+    methods: { GET: 'vehicleCards.list', POST: 'vehicleCards.add' },
+  },
+  {
+    path: '/vehicle-cards/:id',
+    methods: { PUT: 'vehicleCard.update', DELETE: 'vehicleCard.remove' },
   },
   {
     path: '/heat-pump-models',

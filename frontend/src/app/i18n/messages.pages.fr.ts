@@ -12767,7 +12767,7 @@ export const pagesFr: PageMessages = {
   'fuelFile.chooseHint':
     'La plupart des sociétés de cartes en proposent un avec la facture. Un fichier Excel ne convient pas : enregistrez-le d’abord en CSV.',
   'fuelFile.private':
-    'Le fichier reste sur cet appareil et disparaît quand vous quittez la page. Flie garde une ligne par véhicule et par mois : ni conducteur, ni carte, ni lieu, ni heure.',
+    'Le fichier reste sur cet appareil et disparaît quand vous quittez la page. Flie garde une ligne par véhicule et par mois : ni conducteur, ni carte, ni lieu, ni heure. Si vous lui faites retenir une carte, il garde aussi une empreinte de cette carte.',
   'fuelFile.notTable': 'Ce n’est pas un fichier CSV avec des noms de colonnes.',
   'fuelFile.tooLarge': 'Le fichier dépasse 10 Mo. Choisissez une période plus courte.',
   'fuelFile.damaged':
@@ -12794,7 +12794,7 @@ export const pagesFr: PageMessages = {
     'Les rangées sans jour ou sans montant, comme un total, ne comptent pas : {count}.',
   'fuelFile.unknown': 'De quel véhicule s’agit-il ?',
   'fuelFile.unknownHint':
-    'Ce n’est ni la plaque ni le nom d’un véhicule en service dans Flie. Choisissez le véhicule, ou laissez vide pour ne pas reprendre ces rangées. Flie ne retient pas ce choix.',
+    'Ce n’est ni la plaque ni le nom d’un véhicule en service dans Flie. Choisissez le véhicule, ou laissez vide pour ne pas reprendre ces rangées. Un véhicule que vous avez fait retenir est déjà rempli.',
   'fuelFile.unknownLabel': '{value} · rangées : {count} · {amount}',
   'fuelFile.noValue': 'Rien d’indiqué',
   'fuelFile.lines': 'Lignes à enregistrer',
@@ -12806,6 +12806,13 @@ export const pagesFr: PageMessages = {
     '{amount} de ce type est déjà noté pour ce mois. Vérifiez que rien n’est compté deux fois.',
   'fuelFile.total': 'Lignes choisies : {count}, {amount}',
   'fuelFile.save': 'Enregistrer les lignes choisies',
+  'fuelFile.remember': 'Retenir les véhicules que j’ai choisis pour le prochain fichier',
+  'fuelFile.rememberHint':
+    'Seulement pour une carte ou un appareil qui reste avec un seul véhicule. Flie garde une empreinte pour la reconnaître, pas le numéro. Cela se fait quand vous enregistrez les lignes.',
+  'fuelFile.cards': 'Cartes retenues',
+  'fuelFile.cardsHint':
+    'Flie remplit ces véhicules quand il revoit la même carte. Retirez une carte qui passe à un autre véhicule ou qui prend fin.',
+  'fuelFile.cardOf': 'la carte de {vehicle}',
   'fuelFile.saved': 'Lignes enregistrées.',
   'vehicleCosts.title': 'Coût des véhicules',
   'vehicleCosts.hint':

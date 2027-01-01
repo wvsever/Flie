@@ -12425,7 +12425,7 @@ export const pagesEn = {
   'fuelFile.chooseHint':
     'Most card companies offer one beside the invoice. An Excel file does not work: save it as CSV first.',
   'fuelFile.private':
-    'The file stays on this device and is gone when you leave the page. Flie keeps one line per vehicle and month: no driver, card, place or time.',
+    'The file stays on this device and is gone when you leave the page. Flie keeps one line per vehicle and month: no driver, card, place or time. If you let it remember a card, it also keeps a fingerprint of that card.',
   'fuelFile.notTable': 'This is not a CSV file with column names.',
   'fuelFile.tooLarge': 'The file is larger than 10 MB. Choose a shorter period.',
   'fuelFile.damaged':
@@ -12448,7 +12448,7 @@ export const pagesEn = {
   'fuelFile.skipped': 'Rows without a day or an amount, such as a total, are left out: {count}.',
   'fuelFile.unknown': 'Which vehicle is this?',
   'fuelFile.unknownHint':
-    'These are not the plate or name of a vehicle in use in Flie. Choose the vehicle, or leave it empty to leave the rows out. Flie does not remember the choice.',
+    'These are not the plate or name of a vehicle in use in Flie. Choose the vehicle, or leave it empty to leave the rows out. A vehicle you had Flie remember is filled in.',
   'fuelFile.unknownLabel': '{value} · rows: {count} · {amount}',
   'fuelFile.noValue': 'Nothing filled in',
   'fuelFile.lines': 'Lines to save',
@@ -12460,6 +12460,13 @@ export const pagesEn = {
     '{amount} of this kind is recorded for this month already. Check that you do not count it twice.',
   'fuelFile.total': 'Lines chosen: {count}, {amount}',
   'fuelFile.save': 'Save the chosen lines',
+  'fuelFile.remember': 'Remember the vehicles I chose for the next file',
+  'fuelFile.rememberHint':
+    'Only for a card or device that stays with one vehicle. Flie keeps a fingerprint to recognise it, not the number. It is kept when you save the lines.',
+  'fuelFile.cards': 'Remembered cards',
+  'fuelFile.cardsHint':
+    'Flie fills in these vehicles when it sees the same card again. Remove a card when it goes to another vehicle or ends.',
+  'fuelFile.cardOf': 'the card of {vehicle}',
   'fuelFile.saved': 'Lines saved.',
   'vehicleCosts.title': 'What vehicles cost',
   'vehicleCosts.hint':
