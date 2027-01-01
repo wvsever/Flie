@@ -15,6 +15,7 @@ import {
   type BankTable as CsvTable,
 } from './bank-csv';
 import { signedCents, type CostKind, type VehicleCost } from './vehicle-cost-rules';
+import type { ReceivedInvoice } from './vehicle-cost-source-rules';
 
 export const FUEL_FIELDS = ['day', 'vehicle', 'amount', 'reading', 'currency'] as const;
 export type FuelField = (typeof FUEL_FIELDS)[number];
@@ -223,6 +224,36 @@ export function fuelLines(
     .filter(({ cents }) => cents !== 0)
     .sort((a, b) => a.costOn.localeCompare(b.costOn) || a.key.localeCompare(b.key));
   return { lines, unknown };
+}
+
+export interface FuelInvoice extends ReceivedInvoice {
+  readonly vatCents: number;
+}
+/**
+ * `with-vat`: the file comes to the invoice with VAT, so the wrong column was chosen. `rounding`: no
+ * more than the half cent that each row can be rounded by.
+ */
+export type InvoiceOutcome = 'same' | 'rounding' | 'with-vat' | 'more' | 'less';
+
+/** The file beside its invoice; the difference is above zero when the invoice is higher. */
+export function compareWithInvoice(
+  fileCents: number,
+  rowCount: number,
+  { netCents, vatCents }: Pick<FuelInvoice, 'netCents' | 'vatCents'>,
+): { readonly outcome: InvoiceOutcome; readonly differenceCents: number } {
+  const differenceCents = netCents - fileCents;
+  const near = (cents: number): boolean => Math.abs(cents) * 2 <= rowCount;
+  const outcome =
+    differenceCents === 0
+      ? 'same'
+      : near(differenceCents)
+        ? 'rounding'
+        : vatCents > 0 && near(netCents + vatCents - fileCents)
+          ? 'with-vat'
+          : differenceCents > 0
+            ? 'more'
+            : 'less';
+  return { outcome, differenceCents };
 }
 
 /** Whether this very line is recorded, and what else of its kind the month already has. */
