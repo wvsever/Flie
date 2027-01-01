@@ -12645,7 +12645,7 @@ export const pagesNl: PageMessages = {
   'fuelFile.chooseHint':
     'De meeste kaartmaatschappijen geven er een bij de factuur. Een Excel-bestand werkt niet: bewaar het eerst als CSV.',
   'fuelFile.private':
-    'Het bestand blijft op dit toestel en is weg als je de pagina verlaat. Flie bewaart één regel per voertuig en maand: geen bestuurder, kaart, plaats of uur.',
+    'Het bestand blijft op dit toestel en is weg als je de pagina verlaat. Flie bewaart één regel per voertuig en maand: geen bestuurder, kaart, plaats of uur. Laat je een kaart onthouden, dan bewaart het ook een vingerafdruk van die kaart.',
   'fuelFile.notTable': 'Dit is geen CSV-bestand met kolomnamen.',
   'fuelFile.tooLarge': 'Het bestand is groter dan 10 MB. Kies een kortere periode.',
   'fuelFile.damaged':
@@ -12670,7 +12670,7 @@ export const pagesNl: PageMessages = {
   'fuelFile.skipped': 'Rijen zonder dag of bedrag, zoals een totaal, tellen niet mee: {count}.',
   'fuelFile.unknown': 'Welk voertuig is dit?',
   'fuelFile.unknownHint':
-    'Dit is niet de nummerplaat of naam van een voertuig in gebruik in Flie. Kies het voertuig, of laat het leeg om de rijen niet mee te nemen. Flie onthoudt de keuze niet.',
+    'Dit is niet de nummerplaat of naam van een voertuig in gebruik in Flie. Kies het voertuig, of laat het leeg om de rijen niet mee te nemen. Een voertuig dat je Flie liet onthouden, is al ingevuld.',
   'fuelFile.unknownLabel': '{value} · rijen: {count} · {amount}',
   'fuelFile.noValue': 'Niets ingevuld',
   'fuelFile.lines': 'Regels om te bewaren',
@@ -12682,6 +12682,13 @@ export const pagesNl: PageMessages = {
     'Voor deze maand is al {amount} van deze soort genoteerd. Kijk na of je niets dubbel telt.',
   'fuelFile.total': 'Gekozen regels: {count}, {amount}',
   'fuelFile.save': 'De gekozen regels bewaren',
+  'fuelFile.remember': 'Onthoud de voertuigen die ik koos voor het volgende bestand',
+  'fuelFile.rememberHint':
+    'Alleen voor een kaart of toestel dat bij één voertuig blijft. Flie bewaart een vingerafdruk om die te herkennen, niet het nummer. Dat gebeurt als je de regels bewaart.',
+  'fuelFile.cards': 'Onthouden kaarten',
+  'fuelFile.cardsHint':
+    'Flie vult deze voertuigen in als het dezelfde kaart opnieuw ziet. Verwijder een kaart die naar een ander voertuig gaat of stopt.',
+  'fuelFile.cardOf': 'de kaart van {vehicle}',
   'fuelFile.saved': 'Regels bewaard.',
   'vehicleCosts.title': 'Wat voertuigen kosten',
   'vehicleCosts.hint':

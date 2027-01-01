@@ -253,6 +253,7 @@ export const AUDIT_RECORD_TYPES = [
   'fire-drill',
   'project-reference',
   'dust-kind',
+  'vehicle-card',
   'heat-pump-model',
   'work-rules-copy',
   'work-rules-change',

@@ -354,3 +354,4 @@
 | [EV-6a76e382-704c-4f45-a149-8f3c375e727c](evidence/ev-6a76e382-704c-4f45-a149-8f3c375e727c.md#ev-6a76e382-704c-4f45-a149-8f3c375e727c) | A company list of heat pump models (BC98) |
 | [EV-c623203b-6680-4e14-bd03-45f133cdfe02](evidence/ev-c623203b-6680-4e14-bd03-45f133cdfe02.md#ev-c623203b-6680-4e14-bd03-45f133cdfe02) | The proof line of an appliance (BC98) |
 | [EV-d9aa4a0c-2707-4a88-a76b-cad2f9b5f95b](evidence/ev-d9aa4a0c-2707-4a88-a76b-cad2f9b5f95b.md#ev-d9aa4a0c-2707-4a88-a76b-cad2f9b5f95b) | Asking for the final acceptance (BC65) |
+| [EV-8c5b3128-c165-410b-b9fc-1c13a16c78c9](evidence/ev-8c5b3128-c165-410b-b9fc-1c13a16c78c9.md#ev-8c5b3128-c165-410b-b9fc-1c13a16c78c9) | A fuel card stays with its vehicle (BC45) |

@@ -160,6 +160,21 @@ function vehicleOf(value: string, vehicles: readonly FuelVehicle[]): FuelVehicle
   return undefined;
 }
 
+/** A card the office had Flie remember: a line of `GET /vehicle-cards`. */
+export interface VehicleCard {
+  readonly id: string;
+  readonly version: number;
+  readonly vehicleId: string;
+  readonly fingerprint: string;
+}
+
+/** What Flie keeps of a card: the same for another spacing, and never the number itself. */
+export async function cardFingerprint(value: string): Promise<string> {
+  const text = new TextEncoder().encode(`flie-vehicle-card:${bareName(value)}`);
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', text));
+  return [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 const sum = (rows: readonly { readonly cents: number }[]): number =>
   rows.reduce((total, { cents }) => total + cents, 0);
 const groups = <T>(all: readonly T[], keyOf: (one: T) => string): [string, T[]][] => {

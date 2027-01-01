@@ -117,6 +117,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'work-rules-change': 'SELECT 1 FROM work_rules_changes r WHERE r.id = a.resource_id',
   'work-rules-copy': 'SELECT 1 FROM work_rules_copies r WHERE r.id = a.resource_id',
   'dust-kind': 'SELECT 1 FROM dust_kinds r WHERE r.id = a.resource_id',
+  'vehicle-card': 'SELECT 1 FROM vehicle_cards r WHERE r.id = a.resource_id',
   'heat-pump-model': 'SELECT 1 FROM heat_pump_models r WHERE r.id = a.resource_id',
   'vehicle-tachograph': 'SELECT 1 FROM vehicle_tachographs r WHERE r.vehicle_id = a.resource_id',
   'equipment-abroad': 'SELECT 1 FROM equipment_abroad r WHERE r.id = a.resource_id',

@@ -445,6 +445,18 @@ export const REGISTERS = {
     order: 'cost_on DESC, created_at DESC, id',
     max: 10_000,
   },
+  /** Which vehicle a fuel card belongs to (BC45): a fingerprint made in the browser, not the number. */
+  vehicleCards: {
+    table: 'vehicle_cards',
+    resource: 'vehicle-card',
+    fields: {
+      vehicleId: { column: 'vehicle_id', type: 'id', required: true },
+      fingerprint: { column: 'fingerprint', type: 'text', max: 64, required: true },
+    },
+    audit: ['vehicleId'],
+    order: 'created_at, id',
+    max: 1000,
+  },
   /** Our own yards, workshops and offices (BC100, ADR 0230). A count left empty is not known. */
   ownPremises: {
     table: 'own_premises',

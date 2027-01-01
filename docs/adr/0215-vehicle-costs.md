@@ -91,11 +91,23 @@ A fuel card's invoice covers all vans, and the office typed every van's share by
 
 - **Read on the device.** A page of its own, **Costs from a fuel card file**, reads the file in the browser with the reader of the bank's CSV files ([ADR 0178](0178-matching-a-bank-file.md)). It proposes a column for the day, the plate, the amount without VAT, the odometer and the currency by their names; the office checks them. Flie claims to know no company's file. An amount or day that can be read in two ways is refused.
 - **One line per vehicle and month**, on the month's last day in the file, with the last reading typed at the pump. Single purchases are not kept: they would fill the register and show where and when somebody drove.
-- **No driver, card, place or time is stored or shown.** The list of columns shows names only, without an example. A plate or card that matches no vehicle in use is shown, so that the office can choose the vehicle; that choice is not remembered.
+- **No driver, card, place or time is stored or shown.** The list of columns shows names only, without an example. A plate or card that matches no vehicle in use is shown, so that the office can choose the vehicle; that choice is not remembered (it can be since 1 January 2027, see below).
 - **Twice the same.** A line with the same vehicle, kind, day and amount is shown as recorded and is not saved again. When the month has other lines of that kind, the line says so and starts unticked.
 - **Corrections** are taken off the month; a month below zero becomes money back.
 - Accepted by the agent. Administrators only; no migration, no new route and no personal data.
 
-Not built: Excel files, remembering which card belongs to which vehicle, and comparing the file with the invoice.
+Not built: Excel files, and comparing the file with the invoice.
 
 Evidence: [EV-20ed7da2-0c84-4aef-a60f-46edb498185d](../evidence/ev-20ed7da2-0c84-4aef-a60f-46edb498185d.md).
+
+## Amendment, 1 January 2027: a card stays with its vehicle
+
+Many files name a card and no plate. The office then chose the same vehicles again every month.
+
+- **Only when asked.** Under **Which vehicle is this?** the office can tick that Flie remembers the vehicles it chose. The tick starts off for every file, because some cards move between vans. It takes effect when the lines are saved.
+- **A fingerprint, not the number** (`vehicle_cards`, migration 0361). The browser makes a SHA-256 of the value, without its spaces and capitals, and sends that and the vehicle. Somebody with the database could still test a number they guess, so it is protection against reading, not a secret.
+- **The office sees what is filled in** and can choose another vehicle for one file. With the tick, the card goes to the new vehicle. A plate or name that Flie knows goes first, and a vehicle no longer in use is not filled in.
+- **Remembered cards** are listed by vehicle with a button to remove each. They also go with their vehicle. The audit names the vehicle only.
+- Accepted by the agent. Administrators only, at most 1,000 cards. The previous Worker ignores the table.
+
+Evidence: [EV-8c5b3128-c165-410b-b9fc-1c13a16c78c9](../evidence/ev-8c5b3128-c165-410b-b9fc-1c13a16c78c9.md).

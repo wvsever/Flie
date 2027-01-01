@@ -6,22 +6,24 @@ import { formatEuro } from '../shared/expense-receipts';
 import { FormField } from '../shared/form-field';
 import { readTable, type BankTable as CsvTable } from './bank-csv';
 import { BANK_FILE_MAX_BYTES, decodeBankFile } from './bank-file-rules';
-import { RegisterPage } from './register-page';
+import { RegisterPage, type Register } from './register-page';
 import { COST_KINDS, kindKey, type CostKind, type VehicleCost } from './vehicle-cost-rules';
 import {
   alreadyRecorded,
+  cardFingerprint,
   FUEL_FIELDS,
   fuelLines,
   proposeFuelColumns,
   readFuelRows,
   type FuelField,
   type FuelLine,
+  type VehicleCard,
 } from './vehicle-fuel-file-rules';
 
 /**
  * The file of a fuel card, charging card or toll company as costs of vehicles (BC45, ADR 0215
  * amendment), for administrators. It is read on the device; only a total per vehicle and month
- * that the office chooses is stored.
+ * that the office chooses is stored and, if asked, a fingerprint of a card with its vehicle.
  */
 @Component({
   selector: 'flie-vehicle-fuel-file',
@@ -113,11 +115,24 @@ import {
                     kind="select"
                     [label]="one.label"
                     [options]="vehicleOptions()"
-                    [value]="chosen()[one.value] ?? ''"
+                    [value]="given()[one.value] ?? ''"
                     (valueChange)="assign(one.value, $event)"
                   />
                 }
               </div>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  aria-describedby="fuel-remember-hint"
+                  [checked]="remember()"
+                  [disabled]="busy()"
+                  (change)="remember.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('fuelFile.remember') }}</span>
+              </label>
+              <p id="fuel-remember-hint" class="muted small">
+                {{ i18n.t('fuelFile.rememberHint') }}
+              </p>
             </section>
           }
           <section class="card" aria-labelledby="fuel-lines">
@@ -166,6 +181,32 @@ import {
           </section>
         }
       }
+      @if (cards().length > 0) {
+        <section class="card" aria-labelledby="fuel-cards">
+          <h2 id="fuel-cards">{{ i18n.t('fuelFile.cards') }}</h2>
+          <p class="muted">{{ i18n.t('fuelFile.cardsHint') }}</p>
+          <ul class="rows">
+            @for (card of cards(); track card.id) {
+              <li class="row" data-card>
+                <span class="row-main">{{ name(card.vehicleId) }}</span>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [attr.aria-label]="
+                    i18n.t('office.removeOne', {
+                      name: i18n.t('fuelFile.cardOf', { vehicle: name(card.vehicleId) }),
+                    })
+                  "
+                  [disabled]="busy()"
+                  (click)="forget(card)"
+                >
+                  {{ i18n.t('office.remove') }}
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
     </div>
   `,
 })
@@ -182,6 +223,28 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
   protected readonly note = signal('');
   /** The vehicle the office gave to a plate or card that Flie does not know. */
   protected readonly chosen = signal<Readonly<Record<string, string>>>({});
+  /** The cards Flie remembers, and the fingerprint of each unknown value in this file. */
+  protected readonly cards = signal<readonly VehicleCard[]>([]);
+  private readonly prints = signal<Readonly<Record<string, string>>>({});
+  protected readonly remember = signal(false);
+  /** The office's choice, or else the remembered vehicle while that one is in use. */
+  protected readonly given = computed((): Readonly<Record<string, string>> => {
+    const inUse = new Set(
+      this.vehicles()
+        .filter(({ state }) => state === 'active')
+        .map(({ id }) => id),
+    );
+    const byPrint = new Map(
+      this.cards()
+        .filter(({ vehicleId }) => inUse.has(vehicleId))
+        .map(({ fingerprint, vehicleId }) => [fingerprint, vehicleId]),
+    );
+    const remembered = Object.entries(this.prints()).flatMap(([value, print]) => {
+      const vehicleId = byPrint.get(print);
+      return vehicleId === undefined ? [] : [[value, vehicleId] as const];
+    });
+    return { ...Object.fromEntries(remembered), ...this.chosen() };
+  });
   /** What the office ticked or unticked, instead of what Flie proposes. */
   private readonly ticked = signal<Readonly<Record<string, boolean>>>({});
   /** The id each line is sent under: after a lost answer the same line is not added twice. */
@@ -207,7 +270,7 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
     return fuelLines(
       file === null || 'problem' in file ? [] : file.rows,
       this.vehicles(),
-      this.chosen(),
+      this.given(),
     );
   });
   protected readonly unknown = computed(() =>
@@ -282,6 +345,11 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
     this.vehicles.set((await this.api.get<{ vehicles: VehicleView[] }>('/vehicles')).vehicles);
   }
 
+  protected override async load(): Promise<void> {
+    await super.load();
+    this.cards.set((await this.api.get<Register<VehicleCard>>('/vehicle-cards')).records);
+  }
+
   protected columnKey(field: FuelField): MessageKey {
     return `fuelFile.column.${field}`;
   }
@@ -295,6 +363,7 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
     this.columns.update((columns) =>
       columns === null ? null : { ...columns, [field]: value === '' ? null : Number(value) },
     );
+    void this.recognise();
   }
   protected assign(value: string, vehicleId: string): void {
     this.chosen.update((all) => ({ ...all, [value]: vehicleId }));
@@ -309,7 +378,7 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
   private vehicle(id: string): VehicleView | undefined {
     return this.vehicles().find((one) => one.id === id);
   }
-  private name(id: string): string {
+  protected name(id: string): string {
     const vehicle = this.vehicle(id);
     if (vehicle === undefined) return '…';
     return vehicle.plate === null ? vehicle.label : `${vehicle.label} (${vehicle.plate})`;
@@ -326,6 +395,8 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
     this.table.set(null);
     this.chosen.set({});
     this.ticked.set({});
+    this.prints.set({});
+    this.remember.set(false);
     this.note.set('');
     try {
       const table =
@@ -333,6 +404,7 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
           ? null
           : readTable(decodeBankFile(await file.arrayBuffer()));
       this.table.set(table);
+      await this.recognise();
       if (table === null)
         this.fail(file.size > BANK_FILE_MAX_BYTES ? 'fuelFile.tooLarge' : 'fuelFile.notTable');
     } catch {
@@ -341,6 +413,19 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
       // The same file can be chosen again.
       input.value = '';
     }
+  }
+  /** Makes the fingerprints of what is not a vehicle's plate or name, to find it among the cards. */
+  private async recognise(): Promise<void> {
+    const made = await Promise.all(
+      this.found()
+        .unknown.filter(({ value }) => value.trim() !== '' && !(value in this.prints()))
+        .map(async ({ value }) => [value, await cardFingerprint(value)] as const),
+    );
+    this.prints.update((all) => ({ ...all, ...Object.fromEntries(made) }));
+  }
+  protected forget(card: VehicleCard): Promise<void> {
+    const name = this.i18n.t('fuelFile.cardOf', { vehicle: this.name(card.vehicleId) });
+    return this.remove(card, name, '/vehicle-cards');
   }
   private fail(key: MessageKey): void {
     this.message.set({ text: this.i18n.t(key), error: true });
@@ -352,6 +437,7 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
     return this.run(async () => {
       try {
         for (const line of lines) await this.send(line);
+        if (this.remember()) await this.keepCards();
       } catch (error: unknown) {
         await this.load();
         throw error;
@@ -359,6 +445,19 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
       this.ticked.set({});
       return 'fuelFile.saved';
     });
+  }
+  /** Remembers the vehicles the office chose; a card that had another one goes to the new one. */
+  private async keepCards(): Promise<void> {
+    const kept = new Map(this.cards().map((card) => [card.fingerprint, card]));
+    for (const { value } of this.found().unknown) {
+      const [vehicleId, fingerprint] = [this.chosen()[value] ?? '', this.prints()[value]];
+      if (vehicleId === '' || fingerprint === undefined) continue;
+      const before = kept.get(fingerprint) ?? null;
+      if (before?.vehicleId === vehicleId) continue;
+      await this.store('/vehicle-cards', before, { vehicleId, fingerprint });
+      // Two spellings of one card in a file count once.
+      if (before === null) kept.set(fingerprint, { id: '', version: 0, vehicleId, fingerprint });
+    }
   }
   private async send({ vehicleId, costOn, cents, reading }: FuelLine): Promise<void> {
     const fields = {

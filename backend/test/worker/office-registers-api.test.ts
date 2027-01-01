@@ -181,6 +181,7 @@ describe('office registers', () => {
     '/vehicle-loads',
     '/vehicle-costs',
     '/dust-kinds',
+    '/vehicle-cards',
     '/heat-pump-models',
     '/work-rules-copies',
     '/work-rules-changes',
@@ -1261,6 +1262,27 @@ describe('keeping the work rules up to date (BC108, ADR 0236)', () => {
         }),
       ),
     ).toEqual([422, 'reference', 'unknown']);
+  });
+});
+
+describe('remembered fuel cards (BC45, ADR 0215)', () => {
+  it('keeps one vehicle per fingerprint, and never a number', async () => {
+    const [first, other] = [await van(), await van()];
+    const fingerprint = 'a1'.repeat(32);
+    const card = await add('/vehicle-cards', { vehicleId: first, fingerprint });
+    const refused = async (fields: Fields): Promise<number> =>
+      (await api('POST', '/vehicle-cards', { id: crypto.randomUUID(), ...fields })).status;
+    expect(await refused({ vehicleId: other, fingerprint })).toBe(409);
+    expect(await refused({ vehicleId: first, fingerprint: 'SYNTH-CARD-7' })).toBe(422);
+    expect(await refused({ vehicleId: first, fingerprint: 'G'.repeat(64) })).toBe(422);
+    expect(await refused({ vehicleId: NOWHERE, fingerprint: 'b2'.repeat(32) })).toBe(422);
+    const path = `/vehicle-cards/${card.id}`;
+    expect((await api('PUT', path, { ...card, vehicleId: other })).status).toBe(200);
+    expect((await list('/vehicle-cards')).records).toMatchObject([
+      { id: card.id, vehicleId: other, fingerprint, version: 2 },
+    ]);
+    await env.DB.prepare('DELETE FROM vehicles WHERE id = ?').bind(other).run();
+    expect((await list('/vehicle-cards')).records).toEqual([]);
   });
 });
 
