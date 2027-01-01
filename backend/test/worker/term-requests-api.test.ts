@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
+import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // BC97, ADR 0222: the extra days asked of a customer and the answers, for administrators.
@@ -79,6 +80,38 @@ describe('extra days asked of a customer', () => {
       ...fields({ projectId: NOWHERE }),
     });
     expect(response.status).toBe(422);
+  });
+
+  it('reminds of a request without an answer after two weeks', async () => {
+    const overview = async (): Promise<Fields[]> =>
+      (await json<{ unanswered: Fields[] }>(await send('GET', '/api/v1/public-terms'))).unanswered;
+    const mailed = async (): Promise<number> =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts.termRequests;
+    const id = crypto.randomUUID();
+    const askedOn = addDays(today, -13);
+    expect((await send('POST', PATH, { id, ...fields({ askedOn }) })).status).toBe(201);
+    const term = await send('PUT', `/api/v1/projects/${PROJECT}/term`, {
+      termCount: 40,
+      termUnit: 'working',
+      saturdays: false,
+      startOn: addDays(today, -30),
+      extraDays: 0,
+      completedOn: null,
+      acceptedDays: [],
+      version: 0,
+    });
+    expect(term.status, await term.clone().text()).toBe(200);
+    expect([await overview(), await mailed()]).toEqual([[], 0]);
+    const earlier = { askedOn: addDays(today, -14) };
+    const change = (over: Fields, version: number) =>
+      send('PUT', `${PATH}/${id}`, { ...fields({ ...earlier, ...over }), version });
+    expect((await change({}, 1)).status).toBe(200);
+    expect(await overview()).toEqual([
+      { id, projectId: PROJECT, projectLabel: expect.any(String) as string, ...earlier },
+    ]);
+    expect(await mailed()).toBe(1);
+    expect((await change({ agreedDays: 0, answeredOn: today }, 2)).status).toBe(200);
+    expect([await overview(), await mailed()]).toEqual([[], 0]);
   });
 
   it('is for administrators', async () => {

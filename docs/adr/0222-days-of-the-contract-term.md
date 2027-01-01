@@ -116,6 +116,16 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **The term does not follow the list.** The office fills in the agreed days itself, as before. When the list holds more agreed days than the term counts, the page says so. Fewer is no fault: days can have been agreed before the list existed.
 - **Administrators only,** as one of the office's plain registers ([ADR 0137](0137-office-registers.md)). The form asks for no names, so nothing is encrypted; the audit names the project, never the reason. A request goes with its project.
 
-Not built: a reminder of a request without an answer, such a list for public works, and a link to the extra work it is about.
+Not built: such a list for public works, and a link to the extra work it is about.
 
 Evidence: [EV-e4306164-b747-4826-9e68-6cc460bb8806](../evidence/ev-e4306164-b747-4826-9e68-6cc460bb8806.md).
+
+## Amendment: a request without an answer for two weeks (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md). No migration.
+
+- **What.** The Overview names a project whose customer was asked for extra days 14 days ago or more without an answer noted, and the weekly office e-mail counts them ([ADR 0137](0137-office-registers.md)). The line goes once the office notes the answer or removes the request.
+- **Fourteen days are an office rhythm,** not a period from the contract or the law. Saying nothing is never read as agreeing or refusing.
+- **Only where the list can be opened:** an active project with a private term. It stays after the works are completed, because the answer still decides how late they were.
+
+Evidence: [EV-0cd83ce1-cddc-4629-a604-fdfe8f414adc](../evidence/ev-0cd83ce1-cddc-4629-a604-fdfe8f414adc.md).
