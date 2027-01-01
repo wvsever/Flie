@@ -3,6 +3,7 @@ import { readTable } from './bank-csv';
 import type { VehicleCost } from './vehicle-cost-rules';
 import {
   alreadyRecorded,
+  compareWithInvoice,
   fuelLines,
   proposeFuelColumns,
   readFuelRows,
@@ -175,5 +176,21 @@ describe('a fuel card’s file', () => {
     });
     const elsewhere = [cost({ vehicleId: 'v2' }), cost({ kind: 'tax' })];
     expect(alreadyRecorded(line, 'fuel', elsewhere)).toEqual({ same: false, otherCents: 0 });
+  });
+});
+
+describe('a fuel file beside its invoice (BC45)', () => {
+  it('tells rounding, a column with VAT and a real difference apart', () => {
+    const of = (fileCents: number, rows: number) =>
+      compareWithInvoice(fileCents, rows, { netCents: 10_000, vatCents: 2_100 });
+    expect(of(10_000, 4)).toEqual({ outcome: 'same', differenceCents: 0 });
+    // Four rows can be off by half a cent each.
+    expect(of(9_998, 4)).toEqual({ outcome: 'rounding', differenceCents: 2 });
+    expect(of(9_997, 4).outcome).toBe('more');
+    expect(of(10_003, 4).outcome).toBe('less');
+    expect(of(12_100, 1).outcome).toBe('with-vat');
+    expect(of(12_102, 4).outcome).toBe('with-vat');
+    expect(of(12_103, 4).outcome).toBe('less');
+    expect(compareWithInvoice(500, 1, { netCents: 400, vatCents: 0 }).outcome).toBe('less');
   });
 });

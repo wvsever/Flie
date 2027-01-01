@@ -12689,6 +12689,22 @@ export const pagesNl: PageMessages = {
   'fuelFile.cardsHint':
     'Flie vult deze voertuigen in als het dezelfde kaart opnieuw ziet. Verwijder een kaart die naar een ander voertuig gaat of stopt.',
   'fuelFile.cardOf': 'de kaart van {vehicle}',
+  'fuelFile.invoice.title': 'Het bestand en de factuur',
+  'fuelFile.fileTotal': 'Het hele bestand komt op {amount}, in {count} rijen.',
+  'fuelFile.invoice.open': 'Vergelijken met de leveranciersfactuur in Flie',
+  'fuelFile.invoice.label': 'Leveranciersfactuur',
+  'fuelFile.invoice.hint':
+    'Zonder btw, van het voorbije jaar. De leverancier en het nummer komen bij de regels. Er wordt niets gekoppeld.',
+  'fuelFile.invoice.none': 'Er staat geen leveranciersfactuur van het voorbije jaar in Flie.',
+  'fuelFile.invoice.same': 'Het bestand en de factuur zijn gelijk: {file}.',
+  'fuelFile.invoice.rounding':
+    'Het bestand komt op {file} en de factuur op {invoice}. Een verschil van {difference} kan komen door het afronden van elke rij.',
+  'fuelFile.invoice.with-vat':
+    'Het bestand komt op {file}: dat is de factuur met btw. Kies de kolom met het bedrag zonder btw.',
+  'fuelFile.invoice.more':
+    'De factuur is {difference} hoger dan het bestand: {invoice} tegenover {file}. Zoek kosten die niet in het bestand staan, zoals een kaartbijdrage, en kijk de periode na.',
+  'fuelFile.invoice.less':
+    'Het bestand is {difference} hoger dan de factuur: {file} tegenover {invoice}. Kijk de periode na, de kolom met het bedrag, en of er een korting is gegeven.',
   'fuelFile.saved': 'Regels bewaard.',
   'vehicleCosts.title': 'Wat voertuigen kosten',
   'vehicleCosts.hint':

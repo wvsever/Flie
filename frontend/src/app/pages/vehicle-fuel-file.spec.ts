@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { localToday } from '../shared/today';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import VehicleFuelFile from './vehicle-fuel-file';
@@ -197,6 +198,44 @@ describe('costs from a fuel card file (BC45)', () => {
     await choose(FILE);
     expect(rows()).toHaveLength(1);
     expect(must(root.querySelector<HTMLSelectElement>('#field-fuel-unknown-0')).value).toBe('');
+  });
+
+  it('lays the file beside its invoice, and takes over the number as the note', async () => {
+    const { http, fixture, root, choose, pick, save } = await open();
+    await choose(FILE);
+    expect(root.textContent).toContain('The whole file comes to €100.00, in 3 rows.');
+    must(root.querySelector<HTMLButtonElement>('flie-vehicle-fuel-invoice button')).click();
+    await settle(fixture);
+    const invoice = (id: string, netCents: number, over: object = {}) => ({
+      id,
+      kind: 'invoice',
+      number: `F-${id}`,
+      supplierName: 'Card Example (synthetic)',
+      issuedOn: localToday('Europe/Brussels'),
+      netCents,
+      vatCents: 0,
+      ...over,
+    });
+    http.expectOne('/api/v1/supplier-invoices').flush({
+      invoices: [
+        invoice('1', 10_000),
+        invoice('2', 11_250),
+        invoice('3', 10_000, { kind: 'credit-note' }),
+        invoice('4', 10_000, { issuedOn: '2020-01-01' }),
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelectorAll('#field-fuel-invoice option')).toHaveLength(3);
+    const answer = () => root.querySelector('[data-invoice-answer]')?.textContent;
+    await pick('field-fuel-invoice', '2');
+    expect(answer()).toContain('The invoice is €12.50 higher than the file');
+    await pick('field-fuel-invoice', '1');
+    expect(answer()).toContain('are the same: €100.00');
+    save().click();
+    await settle(fixture);
+    expect(
+      http.expectOne({ method: 'POST', url: '/api/v1/vehicle-costs' }).request.body,
+    ).toMatchObject({ note: 'Card Example (synthetic) F-1' });
   });
 
   it('says what is wrong with a file or a column', async () => {

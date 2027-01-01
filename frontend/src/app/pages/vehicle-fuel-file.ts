@@ -19,6 +19,7 @@ import {
   type FuelLine,
   type VehicleCard,
 } from './vehicle-fuel-file-rules';
+import { VehicleFuelInvoice } from './vehicle-fuel-invoice';
 
 /**
  * The file of a fuel card, charging card or toll company as costs of vehicles (BC45, ADR 0215
@@ -27,7 +28,7 @@ import {
  */
 @Component({
   selector: 'flie-vehicle-fuel-file',
-  imports: [FormField, RouterLink],
+  imports: [FormField, RouterLink, VehicleFuelInvoice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -104,6 +105,16 @@ import {
           </div>
         </section>
         @if (problem() === null) {
+          <section class="card" aria-labelledby="fuel-invoice-title">
+            <h2 id="fuel-invoice-title">{{ i18n.t('fuelFile.invoice.title') }}</h2>
+            <p>{{ fileTotal() }}</p>
+            <flie-vehicle-fuel-invoice
+              [today]="today()"
+              [fileCents]="fileCents()"
+              [rowCount]="rowCount()"
+              (chosen)="nameInvoice($event)"
+            />
+          </section>
           @if (unknown().length > 0) {
             <section class="card" aria-labelledby="fuel-unknown">
               <h2 id="fuel-unknown">{{ i18n.t('fuelFile.unknown') }}</h2>
@@ -247,6 +258,8 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
   });
   /** What the office ticked or unticked, instead of what Flie proposes. */
   private readonly ticked = signal<Readonly<Record<string, boolean>>>({});
+  /** The note taken over from an invoice last. */
+  private named = '';
   /** The id each line is sent under: after a lost answer the same line is not added twice. */
   private readonly ids = new Map<string, string>();
 
@@ -265,13 +278,22 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
     const file = this.file();
     return file === null || 'problem' in file ? 0 : file.skipped;
   });
-  private readonly found = computed(() => {
+  private readonly fileRows = computed(() => {
     const file = this.file();
-    return fuelLines(
-      file === null || 'problem' in file ? [] : file.rows,
-      this.vehicles(),
-      this.given(),
-    );
+    return file === null || 'problem' in file ? [] : file.rows;
+  });
+  protected readonly rowCount = computed(() => this.fileRows().length);
+  protected readonly fileCents = computed(() =>
+    this.fileRows().reduce((sum, { cents }) => sum + cents, 0),
+  );
+  protected readonly fileTotal = computed(() =>
+    this.i18n.t('fuelFile.fileTotal', {
+      amount: this.euro(this.fileCents()),
+      count: this.rowCount(),
+    }),
+  );
+  private readonly found = computed(() => {
+    return fuelLines(this.fileRows(), this.vehicles(), this.given());
   });
   protected readonly unknown = computed(() =>
     this.found().unknown.map(({ value, count, cents }) => ({
@@ -367,6 +389,11 @@ export default class VehicleFuelFile extends RegisterPage<VehicleCost> {
   }
   protected assign(value: string, vehicleId: string): void {
     this.chosen.update((all) => ({ ...all, [value]: vehicleId }));
+  }
+  /** The invoice's supplier and number become the note, unless the office typed one itself. */
+  protected nameInvoice(name: string): void {
+    if (this.note().trim() === '' || this.note() === this.named) this.note.set(name);
+    this.named = name;
   }
   protected toggle(key: string, on: boolean): void {
     this.ticked.update((all) => ({ ...all, [key]: on }));

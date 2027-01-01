@@ -12813,6 +12813,23 @@ export const pagesFr: PageMessages = {
   'fuelFile.cardsHint':
     'Flie remplit ces véhicules quand il revoit la même carte. Retirez une carte qui passe à un autre véhicule ou qui prend fin.',
   'fuelFile.cardOf': 'la carte de {vehicle}',
+  'fuelFile.invoice.title': 'Le fichier et sa facture',
+  'fuelFile.fileTotal': 'Le fichier entier s’élève à {amount}, en {count} rangées.',
+  'fuelFile.invoice.open': 'Comparer avec la facture fournisseur dans Flie',
+  'fuelFile.invoice.label': 'Facture fournisseur',
+  'fuelFile.invoice.hint':
+    'Hors TVA, de la dernière année. Le fournisseur et le numéro accompagnent les lignes. Rien n’est lié.',
+  'fuelFile.invoice.none':
+    'Aucune facture fournisseur de la dernière année ne se trouve dans Flie.',
+  'fuelFile.invoice.same': 'Le fichier et la facture sont identiques : {file}.',
+  'fuelFile.invoice.rounding':
+    'Le fichier s’élève à {file} et la facture à {invoice}. Une différence de {difference} peut venir de l’arrondi de chaque rangée.',
+  'fuelFile.invoice.with-vat':
+    'Le fichier s’élève à {file} : c’est la facture TVA comprise. Choisissez la colonne du montant hors TVA.',
+  'fuelFile.invoice.more':
+    'La facture dépasse le fichier de {difference} : {invoice} contre {file}. Cherchez des frais absents du fichier, comme une cotisation de carte, et vérifiez la période.',
+  'fuelFile.invoice.less':
+    'Le fichier dépasse la facture de {difference} : {file} contre {invoice}. Vérifiez la période, la colonne du montant et si une remise a été accordée.',
   'fuelFile.saved': 'Lignes enregistrées.',
   'vehicleCosts.title': 'Coût des véhicules',
   'vehicleCosts.hint':

@@ -96,7 +96,7 @@ A fuel card's invoice covers all vans, and the office typed every van's share by
 - **Corrections** are taken off the month; a month below zero becomes money back.
 - Accepted by the agent. Administrators only; no migration, no new route and no personal data.
 
-Not built: Excel files, and comparing the file with the invoice.
+Not built: Excel files. Comparing the file with the invoice: see the last amendment.
 
 Evidence: [EV-20ed7da2-0c84-4aef-a60f-46edb498185d](../evidence/ev-20ed7da2-0c84-4aef-a60f-46edb498185d.md).
 
@@ -111,3 +111,15 @@ Many files name a card and no plate. The office then chose the same vehicles aga
 - Accepted by the agent. Administrators only, at most 1,000 cards. The previous Worker ignores the table.
 
 Evidence: [EV-8c5b3128-c165-410b-b9fc-1c13a16c78c9](../evidence/ev-8c5b3128-c165-410b-b9fc-1c13a16c78c9.md).
+
+## Second amendment, 1 January 2027: the file beside its invoice
+
+Nothing told the office whether a card company's file held everything it was billed, or whether it had chosen the column with VAT.
+
+- **Costs from a fuel card file** says what the whole file comes to, rows without a vehicle included. On request it lists the supplier invoices of the last year ([ADR 0080](0080-supplier-invoices.md)) and compares the one chosen, without VAT.
+- **Five answers:** the same; a difference that rounding explains, at most half a cent per row; the file equals the invoice with VAT, so another column is needed; the invoice is higher; the file is higher. The last two say where to look, such as a card fee or another period. Flie does not know the reason.
+- **The supplier and number become the note** of the lines, unless the office typed one.
+- **Nothing is linked, kept or blocked.** One invoice only; credit notes are not offered.
+- Accepted by the agent. Administrators only; no migration, no new route and no personal data.
+
+Evidence: [EV-8a787140-78c6-440d-83bd-913e30572e07](../evidence/ev-8a787140-78c6-440d-83bd-913e30572e07.md).

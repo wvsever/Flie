@@ -12467,6 +12467,22 @@ export const pagesEn = {
   'fuelFile.cardsHint':
     'Flie fills in these vehicles when it sees the same card again. Remove a card when it goes to another vehicle or ends.',
   'fuelFile.cardOf': 'the card of {vehicle}',
+  'fuelFile.invoice.title': 'The file and its invoice',
+  'fuelFile.fileTotal': 'The whole file comes to {amount}, in {count} rows.',
+  'fuelFile.invoice.open': 'Compare with the supplier invoice in Flie',
+  'fuelFile.invoice.label': 'Supplier invoice',
+  'fuelFile.invoice.hint':
+    'Without VAT, of the last year. Its supplier and number go with the lines. Nothing is linked.',
+  'fuelFile.invoice.none': 'No supplier invoice of the last year is in Flie.',
+  'fuelFile.invoice.same': 'The file and the invoice are the same: {file}.',
+  'fuelFile.invoice.rounding':
+    'The file comes to {file} and the invoice to {invoice}. A difference of {difference} can come from rounding each row.',
+  'fuelFile.invoice.with-vat':
+    'The file comes to {file}: that is the invoice with VAT. Choose the column with the amount without VAT.',
+  'fuelFile.invoice.more':
+    'The invoice is {difference} higher than the file: {invoice} against {file}. Look for costs that are not in the file, such as a card fee, and check the period.',
+  'fuelFile.invoice.less':
+    'The file is {difference} higher than the invoice: {file} against {invoice}. Check the period, the column with the amount, and whether a discount was given.',
   'fuelFile.saved': 'Lines saved.',
   'vehicleCosts.title': 'What vehicles cost',
   'vehicleCosts.hint':
