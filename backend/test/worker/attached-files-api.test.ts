@@ -1363,3 +1363,91 @@ describe('the papers of recycled material (BC104, ADR 0229)', () => {
     expect([await keys(), await rows('SELECT id FROM recycled_load_files')]).toEqual([[], []]);
   });
 });
+
+describe('the papers of a fire file (BC120, ADR 0233)', () => {
+  const PREMISE = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000901';
+  const PART = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000902';
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const paper = (id: string): string => `/fire-parts/${PART}/files/${id}`;
+  const papers = async (): Promise<unknown> =>
+    (await json(await raw('GET', '/fire-part-files')))['files'];
+  const facts = { premiseId: PREMISE, part: 'evacuation-plan', updatedOn: null };
+  const keep = async (): Promise<void> => {
+    await env.DB.prepare(
+      `INSERT INTO own_premises (id, name, region, created_at, updated_at)
+       VALUES (?1, 'Synthetic yard', 'flanders', ?2, ?2)`,
+    )
+      .bind(PREMISE, AT)
+      .run();
+    await send(
+      'POST',
+      '/fire-parts',
+      { id: PART, ...facts, keptAt: 'Red folder', notForUs: null },
+      201,
+    );
+  };
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', paper(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  it('need a part that is kept, are stored sealed, downloaded, and audited', async () => {
+    expect((await raw('PUT', paper(crypto.randomUUID()), pdf)).status).toBe(404);
+    await keep();
+    const id = await add();
+    expect(await papers()).toEqual([
+      expect.objectContaining({ id, partId: PART, sizeBytes: PDF.length }),
+    ]);
+    const [key = ''] = await keys();
+    expect(await (await env.FILES.get(key))?.text()).not.toContain('Alex');
+    const read = await raw('GET', paper(id));
+    expect(read.headers.get('content-disposition')).toMatch(/^attachment; filename="fire/);
+    expect(await read.text()).toBe(TEXT);
+
+    // Not for us any more: the paper stays to open or remove, and no other can be added.
+    const away = { ...facts, keptAt: null, notForUs: 'Rented out', version: 1 };
+    await send('PUT', `/fire-parts/${PART}`, away);
+    expect((await raw('PUT', paper(crypto.randomUUID()), pdf)).status).toBe(404);
+    expect((await raw('GET', paper(id))).status).toBe(200);
+    await send('DELETE', paper(id));
+    expect([await papers(), await keys()]).toEqual([[], []]);
+    expect(
+      await rows(
+        "SELECT action, resource_id, metadata FROM audit_events WHERE action LIKE 'fire-part.file-%' ORDER BY action",
+      ),
+    ).toEqual(
+      ['added', 'removed'].map((change) => ({
+        action: `fire-part.file-${change}`,
+        resource_id: PART,
+        metadata: JSON.stringify({ fileId: id }),
+      })),
+    );
+  });
+
+  it('are for administrators only', async () => {
+    await keep();
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/fire-part-files', { cookie })).status).toBe(403);
+      expect((await raw('GET', paper(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', paper(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', paper(id), { cookie })).status).toBe(403);
+    }
+  });
+
+  it.each([`/fire-parts/${PART}`, `/own-premises/${PREMISE}`])(
+    'close and go at night once %s is removed',
+    async (gone) => {
+      await keep();
+      const ids = [await add(), await add()];
+      await nightly();
+      expect(await keys()).toHaveLength(2);
+      await send('DELETE', gone);
+      for (const id of ids) expect((await raw('GET', paper(id))).status).toBe(404);
+      expect(await papers()).toEqual([]);
+      await nightly();
+      expect([await keys(), await rows('SELECT id FROM fire_part_files')]).toEqual([[], []]);
+    },
+  );
+});

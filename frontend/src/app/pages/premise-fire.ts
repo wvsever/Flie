@@ -19,6 +19,7 @@ import {
   type Premise,
   type PremiseCheck,
 } from './premise-rules';
+import { RecordFileList, type FirePartFiles, type RecordFile } from './record-files';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage, type Register } from './register-page';
 
@@ -29,7 +30,7 @@ import { RegisterPage, type Register } from './register-page';
  */
 @Component({
   selector: 'flie-premise-fire',
-  imports: [RouterLink, RegisterForm, PremiseChecks, OfficePaper],
+  imports: [RouterLink, RegisterForm, PremiseChecks, OfficePaper, RecordFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -138,12 +139,24 @@ import { RegisterPage, type Register } from './register-page';
           <section class="card" aria-labelledby="fire-parts">
             <h2 id="fire-parts">{{ i18n.t('fireFile.parts') }}</h2>
             <p class="muted">{{ i18n.t('fireFile.partsHint') }}</p>
+            <p class="muted">{{ i18n.t('fireFile.filesHint') }}</p>
             <ul class="rows">
               @for (line of lines(); track line.part) {
                 <li class="row" [attr.data-part]="line.part">
                   <div class="row-main">
                     <span class="row-title">{{ line.name }}</span>
                     <span class="row-meta">{{ line.details }}</span>
+                    @if (line.id; as id) {
+                      <flie-record-files
+                        [base]="path"
+                        [record]="id"
+                        [name]="line.name"
+                        add="paperFiles.add"
+                        [files]="filesOf(id)"
+                        [ready]="stored().ready"
+                        (changed)="refreshFiles()"
+                      />
+                    }
                     @if (filling() === line.part) {
                       <flie-register-form
                         prefix="part"
@@ -179,6 +192,15 @@ import { RegisterPage, type Register } from './register-page';
                     <div class="row-main">
                       <span class="row-title">{{ line.name }}</span>
                       <span class="row-meta">{{ line.record.notForUs }}</span>
+                      <flie-record-files
+                        [base]="path"
+                        [record]="line.record.id"
+                        [name]="line.name"
+                        add="paperFiles.add"
+                        [files]="filesOf(line.record.id)"
+                        [ready]="false"
+                        (changed)="refreshFiles()"
+                      />
                     </div>
                     <div class="row-actions">
                       <button
@@ -247,6 +269,8 @@ export default class PremiseFire extends RegisterPage<FirePart> {
       return [
         {
           part,
+          /** Null while nothing is recorded: a paper needs a record. */
+          id: record?.id ?? null,
           name: this.i18n.t(`fireFile.part.${part}`),
           details:
             record === null
@@ -312,11 +336,27 @@ export default class PremiseFire extends RegisterPage<FirePart> {
       this.api.get<Register<Premise>>('/own-premises'),
       this.api.get<Register<PremiseCheck>>('/premise-checks'),
       this.api.get<Register<FireDrill>>('/fire-drills'),
+      this.loadFiles(),
       super.load(),
     ]);
     this.premise.set(premises.records.find(({ id }) => id === this.premiseId) ?? null);
     this.checks.set(checks.records);
     this.drills.set(drills.records.filter(({ premiseId }) => premiseId === this.premiseId));
+  }
+
+  /** The papers of every building's parts, as the server holds them. */
+  protected readonly stored = signal<FirePartFiles>({ files: [], ready: true });
+  protected filesOf(id: string): RecordFile[] {
+    return this.stored().files.filter(({ partId }) => partId === id);
+  }
+  private async loadFiles(): Promise<void> {
+    this.stored.set(await this.api.get<FirePartFiles>('/fire-part-files'));
+  }
+  protected async refreshFiles(): Promise<void> {
+    await this.run(async () => {
+      await this.loadFiles();
+      return null;
+    });
   }
 
   protected figures({ minutes, people }: FireDrill): string {

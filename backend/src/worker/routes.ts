@@ -347,6 +347,10 @@ export type RouteId =
   | 'headcountTick.remove'
   | 'fireParts.list'
   | 'fireParts.add'
+  | 'firePartFiles.list'
+  | 'firePartFile.get'
+  | 'firePartFile.put'
+  | 'firePartFile.remove'
   | 'firePart.update'
   | 'firePart.remove'
   | 'fireDrills.list'
@@ -1550,6 +1554,11 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'headcountTick.update', DELETE: 'headcountTick.remove' },
   },
   { path: '/fire-parts', methods: { GET: 'fireParts.list', POST: 'fireParts.add' } },
+  { path: '/fire-part-files', methods: { GET: 'firePartFiles.list' } },
+  {
+    path: '/fire-parts/:id/files/:fileId',
+    methods: { GET: 'firePartFile.get', PUT: 'firePartFile.put', DELETE: 'firePartFile.remove' },
+  },
   { path: '/fire-parts/:id', methods: { PUT: 'firePart.update', DELETE: 'firePart.remove' } },
   { path: '/fire-drills', methods: { GET: 'fireDrills.list', POST: 'fireDrills.add' } },
   { path: '/fire-drills/:id', methods: { PUT: 'fireDrill.update', DELETE: 'fireDrill.remove' } },

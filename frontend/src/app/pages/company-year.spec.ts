@@ -74,7 +74,14 @@ async function render<T>(page: Type<T>, answers: Record<string, unknown>) {
         const path = request.request.url.replace('/api/v1', '');
         request.flush(
           // A new object each time, as from the server.
-          structuredClone(answers[path] ?? (path === '/vehicles' ? { vehicles: [] } : list())),
+          structuredClone(
+            answers[path] ??
+              (path === '/vehicles'
+                ? { vehicles: [] }
+                : path === '/fire-part-files'
+                  ? { files: [], ready: true }
+                  : list()),
+          ),
         );
       }
       await settle(fixture);
@@ -317,6 +324,38 @@ describe('PremiseFire (BC120)', () => {
       keptAt: 'Red folder (demo)',
       notForUs: null,
     });
+  });
+});
+
+describe('the papers of a fire file (BC120)', () => {
+  it('go with a part that is recorded, and stay to remove on one that is not for us', async () => {
+    const part = (id: string, name: string, over: object) => ({
+      ...{ id, version: 1, premiseId: 'y1', part: name, keptAt: null, updatedOn: null },
+      ...{ notForUs: null, ...over },
+    });
+    const file = (id: string, partId: string) => ({
+      ...{ id, partId, contentType: 'application/pdf', sizeBytes: 2048 },
+      addedAt: '2026-05-05T08:00:00.000Z',
+    });
+    const page = await render(PremiseFire, {
+      '/own-premises': list(YARD),
+      '/fire-parts': list(
+        part('f1', 'evacuation-plan', { keptAt: 'Red folder (demo)' }),
+        part('f2', 'derogations', { notForUs: 'Rented out' }),
+      ),
+      '/fire-part-files': { files: [file('a', 'f1'), file('b', 'f2')], ready: true },
+    });
+    const links = (at: string): (string | null)[] =>
+      [...page.root.querySelectorAll(`${at} [data-paper-file] a`)].map((one) =>
+        one.getAttribute('href'),
+      );
+    expect(links('[data-part="evacuation-plan"]')).toEqual(['/api/v1/fire-parts/f1/files/a']);
+    expect(links('[data-left]')).toEqual(['/api/v1/fire-parts/f2/files/b']);
+    // Only the part that is kept takes another paper.
+    expect(page.root.querySelectorAll('input[type=file]')).toHaveLength(1);
+    expect(
+      page.root.querySelector('[data-part="evacuation-plan"] input[type=file]'),
+    ).not.toBeNull();
   });
 });
 
