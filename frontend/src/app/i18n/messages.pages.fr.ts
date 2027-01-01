@@ -14051,6 +14051,19 @@ export const pagesFr: PageMessages = {
   'projectTerm.extraDays': 'Jours supplémentaires accordés par le client',
   'projectTerm.completedOn': 'Jour où les travaux ont été achevés',
   'projectTerm.completedHint': 'Flie arrête alors de compter et ne vous le rappelle plus.',
+  'projectTerm.delayEuro': 'Ce que coûte un jour de retard selon le contrat, en euros',
+  'projectTerm.delayHint': 'Laissez vide si votre contrat ne fixe pas de montant.',
+  'projectTerm.delayUnit': 'Ce montant compte par',
+  'projectTerm.delayMax': 'Le montant maximal pour un retard, en euros',
+  'projectTerm.delayMaxHint': 'Laissez vide si votre contrat ne fixe pas de maximum.',
+  'projectTerm.badAmount':
+    'Indiquez les montants en euros, par exemple 50 ou 62,50. Un maximum demande un montant par jour.',
+  'projectTerm.cost.working': 'À {rate} par jour ouvrable, ce retard revient à {total}.',
+  'projectTerm.cost.calendar': 'À {rate} par jour de calendrier, ce retard revient à {total}.',
+  'projectTerm.cost.capped':
+    'À {rate} par jour, ce retard atteint le maximum de votre contrat : {total}.',
+  'projectTerm.cost.hint':
+    'Une estimation à partir de ce que vous avez indiqué. Votre contrat décide, par exemple si le client doit d’abord vous mettre en demeure et quels retards ne sont pas de votre faute.',
   'projectTerm.weatherCalendar':
     'Flie ne déduit pas les intempéries d’un délai en jours de calendrier. Si votre contrat le fait, ajoutez ces jours aux jours supplémentaires.',
   'projectTerm.weatherHint':

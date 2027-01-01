@@ -58,7 +58,7 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **A table of its own** (`project_terms`). `public_terms` belongs to a public works contract and goes with it. A project marked as public later keeps its private term, which can then only be removed; its page points to the public one.
 - **The Overview and the weekly e-mail** count these terms as well. A line goes once the day of completion is filled in, or the project is archived.
 
-Not built: what a delay costs under the contract, and parts with their own term. No legal text was read for this: nothing here states a rule of law.
+Not built: parts with their own term. What a delay costs under the contract followed in the last amendment below. No legal text was read for this: nothing here states a rule of law.
 
 Evidence: [EV-2664db64-cbf3-4616-9b08-0ea8038c6161](../evidence/ev-2664db64-cbf3-4616-9b08-0ea8038c6161.md).
 
@@ -129,3 +129,14 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **Only where the list can be opened:** an active project with a private term. It stays after the works are completed, because the answer still decides how late they were.
 
 Evidence: [EV-0cd83ce1-cddc-4629-a604-fdfe8f414adc](../evidence/ev-0cd83ce1-cddc-4629-a604-fdfe8f414adc.md).
+
+## Amendment: what a delay costs under a private contract (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md). Migration 0366.
+
+- **What.** The office can fill in the amount per day of delay from its contract, whether that counts working or calendar days, and the maximum when there is one. Once the term has passed, the page multiplies and says when the maximum is reached.
+- **Only what the contract says.** Flie proposes no amount, percentage or maximum, and states no rule of law: no legal text was read for this. The page says that the contract decides, for example whether the customer must give notice first.
+- **An estimate, not a debt.** The total is worked out in the browser and not stored, and it goes on no invoice, letter or cost list.
+- **Administrators only.** The page of a site still shows days, never an amount.
+
+Evidence: [EV-c4867a16-b6be-45f1-8c8d-0a7ceb103792](../evidence/ev-c4867a16-b6be-45f1-8c8d-0a7ceb103792.md).

@@ -367,3 +367,4 @@
 | [EV-d41582cf-8556-404a-bcbe-3e7bfb5544af](evidence/ev-d41582cf-8556-404a-bcbe-3e7bfb5544af.md#ev-d41582cf-8556-404a-bcbe-3e7bfb5544af) | The paper itself with a part of the fire file (BC120) |
 | [EV-e4306164-b747-4826-9e68-6cc460bb8806](evidence/ev-e4306164-b747-4826-9e68-6cc460bb8806.md#ev-e4306164-b747-4826-9e68-6cc460bb8806) | Extra days asked of a private customer, and the answers (BC97) |
 | [EV-0cd83ce1-cddc-4629-a604-fdfe8f414adc](evidence/ev-0cd83ce1-cddc-4629-a604-fdfe8f414adc.md#ev-0cd83ce1-cddc-4629-a604-fdfe8f414adc) | Reminder of extra days a customer did not answer about (BC97) |
+| [EV-c4867a16-b6be-45f1-8c8d-0a7ceb103792](evidence/ev-c4867a16-b6be-45f1-8c8d-0a7ceb103792.md#ev-c4867a16-b6be-45f1-8c8d-0a7ceb103792) | What a delay costs under a private contract (BC97) |

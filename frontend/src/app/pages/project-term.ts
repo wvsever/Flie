@@ -14,10 +14,18 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { PageRun, RunMessage } from '../shared/page-run';
+import { formatEuro } from '../shared/expense-receipts';
+import { amountText } from '../shared/quotations';
 import { localToday } from '../shared/today';
+import { parseCents } from './register-form';
 import { ProjectTermLetter } from './project-term-letter';
 import { ProjectTermRequests } from './project-term-requests';
-import { privateTermLines, type ProjectTerm, type ProjectTermFacts } from './project-term-rules';
+import {
+  delayCost,
+  privateTermLines,
+  type ProjectTerm,
+  type ProjectTermFacts,
+} from './project-term-rules';
 import { weatherDays, type WeatherDay } from './public-term-rules';
 
 const EMPTY = {
@@ -27,6 +35,9 @@ const EMPTY = {
   saturdays: 'no',
   extraDays: '',
   completedOn: '',
+  delayEuro: '',
+  delayUnit: 'calendar',
+  delayMax: '',
 };
 type Draft = Readonly<Record<keyof typeof EMPTY, string>>;
 /** A whole number of days; null when it is not one. */
@@ -68,6 +79,10 @@ const wholeDays = (text: string): number | null =>
                   <li>{{ line }}</li>
                 }
               </ul>
+              @if (cost(); as cost) {
+                <p data-delay-cost>{{ cost }}</p>
+                <p class="muted small">{{ i18n.t('projectTerm.cost.hint') }}</p>
+              }
             } @else {
               <p>{{ i18n.t('publicTerm.none') }}</p>
             }
@@ -129,6 +144,32 @@ const wholeDays = (text: string): number | null =>
                 [max]="today()"
                 [value]="draft().completedOn"
                 (valueChange)="set('completedOn', $event)"
+              />
+              <flie-form-field
+                name="delay-euro"
+                mode="decimal"
+                [label]="i18n.t('projectTerm.delayEuro')"
+                [hint]="i18n.t('projectTerm.delayHint')"
+                [max]="12"
+                [value]="draft().delayEuro"
+                (valueChange)="set('delayEuro', $event)"
+              />
+              <flie-form-field
+                name="delay-unit"
+                kind="select"
+                [label]="i18n.t('projectTerm.delayUnit')"
+                [options]="delayUnits()"
+                [value]="draft().delayUnit"
+                (valueChange)="set('delayUnit', $event)"
+              />
+              <flie-form-field
+                name="delay-max"
+                mode="decimal"
+                [label]="i18n.t('projectTerm.delayMax')"
+                [hint]="i18n.t('projectTerm.delayMaxHint')"
+                [max]="12"
+                [value]="draft().delayMax"
+                (valueChange)="set('delayMax', $event)"
               />
               <p>
                 <button type="submit" class="btn btn-primary" [disabled]="run.busy()">
@@ -226,6 +267,18 @@ export class ProjectTermPage implements OnInit {
     const facts = this.facts();
     return facts === null ? [] : privateTermLines(facts, this.today(), this.i18n);
   });
+  protected readonly cost = computed(() => {
+    const facts = this.facts();
+    const cost = facts === null ? null : delayCost(facts, this.today());
+    const term = facts?.term;
+    if (cost === null || !term?.delayCents) return null;
+    const unit = term.delayUnit === 'working' ? 'working' : 'calendar';
+    return this.i18n.t(cost.capped ? 'projectTerm.cost.capped' : `projectTerm.cost.${unit}`, {
+      days: cost.days,
+      rate: formatEuro(term.delayCents, this.i18n.locale()),
+      total: formatEuro(cost.cents, this.i18n.locale()),
+    });
+  });
   protected readonly weather = computed(() => {
     const facts = this.facts();
     return facts === null || facts.term === null
@@ -237,6 +290,12 @@ export class ProjectTermPage implements OnInit {
       ['', 'records.unknown'],
       ['working', 'publicTerm.unit.working'],
       ['calendar', 'publicTerm.unit.calendar'],
+    ]),
+  );
+  protected readonly delayUnits = computed(() =>
+    this.choices([
+      ['calendar', 'publicTerm.unit.calendar'],
+      ['working', 'publicTerm.unit.working'],
     ]),
   );
   protected readonly answers = computed(() =>
@@ -294,6 +353,14 @@ export class ProjectTermPage implements OnInit {
       this.run.message.set({ text: this.i18n.t('publicTerm.badLength'), error: true });
       return;
     }
+    const [delayEuro, delayMax] = [draft.delayEuro.trim(), draft.delayMax.trim()];
+    const delayCents = delayEuro === '' ? null : parseCents(delayEuro);
+    const delayMaxCents = delayMax === '' ? null : parseCents(delayMax);
+    // An amount that is no number or zero, or a maximum without an amount per day.
+    if ((delayEuro !== '' && !delayCents) || (delayMax !== '' && !(delayMaxCents && delayCents))) {
+      this.run.message.set({ text: this.i18n.t('projectTerm.badAmount'), error: true });
+      return;
+    }
     this.refill = true;
     void this.put({
       termCount,
@@ -303,16 +370,19 @@ export class ProjectTermPage implements OnInit {
       extraDays,
       completedOn: draft.completedOn || null,
       acceptedDays: this.facts()?.term?.acceptedDays ?? [],
+      delayCents,
+      delayUnit:
+        delayCents === null ? null : draft.delayUnit === 'working' ? 'working' : 'calendar',
+      delayMaxCents,
     });
   }
 
   protected accept(day: string, accepted: boolean): Promise<boolean> {
     const term = this.facts()?.term ?? null;
     if (term === null) return Promise.resolve(false);
-    const { termCount, termUnit, saturdays, startOn, extraDays, completedOn } = term;
-    const stored = { termCount, termUnit, saturdays, startOn, extraDays, completedOn };
     const others = term.acceptedDays.filter((one) => one !== day);
-    return this.put({ ...stored, acceptedDays: accepted ? [...others, day] : others });
+    // `put` sets the version; the server takes the project from the path.
+    return this.put({ ...term, acceptedDays: accepted ? [...others, day] : others });
   }
   protected async acceptOther(event: Event): Promise<void> {
     event.preventDefault();
@@ -346,6 +416,9 @@ export class ProjectTermPage implements OnInit {
             saturdays: term.saturdays ? 'yes' : 'no',
             extraDays: term.extraDays === 0 ? '' : String(term.extraDays),
             completedOn: term.completedOn ?? '',
+            delayEuro: term.delayCents ? amountText(term.delayCents) : '',
+            delayUnit: term.delayUnit ?? 'calendar',
+            delayMax: term.delayMaxCents ? amountText(term.delayMaxCents) : '',
           },
     );
   }

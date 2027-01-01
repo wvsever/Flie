@@ -29,9 +29,9 @@ export interface ProjectTermFacts extends Pick<
   /** The last twenty; for administrators only, so a site page never gets them. */
   readonly extras: readonly ApprovedExtra[];
 }
-/** What a site page gets of it: days only, without the version (BC97). */
+/** What a site page gets of it: days only, never the version or what a delay costs (BC97). */
 export interface SiteProjectTerm extends Pick<ProjectTermFacts, 'weather' | 'daysOff'> {
-  readonly term: ProjectTermFields;
+  readonly term: Omit<ProjectTermFields, 'delayCents' | 'delayUnit' | 'delayMaxCents'>;
 }
 /** Null while the office typed no term, and for a public works contract. */
 export function siteProjectTerm(facts: ProjectTermFacts | null): SiteProjectTerm | null {

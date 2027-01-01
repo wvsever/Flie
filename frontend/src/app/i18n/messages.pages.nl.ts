@@ -13905,6 +13905,19 @@ export const pagesNl: PageMessages = {
   'projectTerm.extraDays': 'Extra dagen die de klant toestond',
   'projectTerm.completedOn': 'Dag waarop de werken voltooid waren',
   'projectTerm.completedHint': 'Flie stopt dan met tellen en herinnert je er niet meer aan.',
+  'projectTerm.delayEuro': 'Wat een dag vertraging kost volgens het contract, in euro',
+  'projectTerm.delayHint': 'Laat leeg als je contract geen bedrag vastlegt.',
+  'projectTerm.delayUnit': 'Dat bedrag telt per',
+  'projectTerm.delayMax': 'Het hoogste bedrag voor vertraging, in euro',
+  'projectTerm.delayMaxHint': 'Laat leeg als je contract geen maximum vastlegt.',
+  'projectTerm.badAmount':
+    'Vul de bedragen in euro in, bijvoorbeeld 50 of 62,50. Bij een maximum hoort een bedrag per dag.',
+  'projectTerm.cost.working': 'Aan {rate} per werkdag komt deze vertraging op {total}.',
+  'projectTerm.cost.calendar': 'Aan {rate} per kalenderdag komt deze vertraging op {total}.',
+  'projectTerm.cost.capped':
+    'Aan {rate} per dag bereikt deze vertraging het maximum in je contract: {total}.',
+  'projectTerm.cost.hint':
+    'Een raming op basis van wat je invulde. Je contract beslist, bijvoorbeeld of de klant je eerst in gebreke moet stellen en welke vertraging niet jouw fout is.',
   'projectTerm.weatherCalendar':
     'Flie trekt geen slecht weer af van een termijn in kalenderdagen. Doet je contract dat wel, tel die dagen dan bij de extra dagen.',
   'projectTerm.weatherHint':
