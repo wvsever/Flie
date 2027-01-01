@@ -48,6 +48,7 @@ const appliance = (over: Partial<Appliance> = {}): Appliance => ({
   sealed: null,
   residential: null,
   leakDetection: null,
+  marketProof: null,
   endedOn: null,
   version: 1,
   visits: [],
@@ -281,6 +282,26 @@ describe('ApplianceDetail', () => {
     http.expectOne(URL).flush({ enabled: true, appliances: [appliance()] });
     await settle(fixture);
     expect(root.querySelector('[role="status"] a')?.getAttribute('href')).toBe('/sites/s1');
+  });
+
+  it('asks for the proof of a heat pump placed after its end date, and shows it once noted', async () => {
+    const pump = appliance({
+      kind: 'heat-pump',
+      fuel: null,
+      powerWatts: null,
+      gasGroup: 'hfc',
+      visits: [visit({ kind: 'installed', doneOn: '2027-01-15' })],
+    });
+    const open = await detail(pump);
+    expect(open.root.textContent).toContain('No proof is noted yet');
+    expect(open.root.querySelector<HTMLInputElement>('#appliance-market-proof')?.value).toBe('');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const noted = await detail({ ...pump, marketProof: 'Letter SYNTH-9' });
+    expect(noted.root.textContent).toContain('end date: Letter SYNTH-9.');
+    expect(noted.root.textContent).not.toContain('No proof is noted yet');
   });
 
   it('works out the leak loss of the year, and counts a Brussels boiler', async () => {

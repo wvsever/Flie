@@ -36,3 +36,15 @@ Accepted by the agent within [BC98](../belgian-construction/bc98.md).
 - **Rollback:** the previous version ignores the table.
 
 Rejected: reading the model from a line's words, because a name in a description is no proof of the device. Evidence: [EV-6a76e382-704c-4f45-a149-8f3c375e727c](../evidence/ev-6a76e382-704c-4f45-a149-8f3c375e727c.md).
+
+## Amendment, 1 January 2027: the proof line of an appliance
+
+Accepted by the agent within [BC98](../belgian-construction/bc98.md).
+
+- **One field on an appliance in service** ([ADR 0116](0116-maintenance-register.md); `market_proof`, migration 0360), for heat pumps and cooling: where the supplier's document is kept that shows it was on the market before its end date (art. 13(19)). A reference, never a copy.
+- **The page of the appliance says that it is open** when the register holds an installation on or after the first end date of its kind: 1 January 2027 for a heat pump (annex IV, 9(b)), 1 January 2029 for an air conditioner (9(c)). A refrigerant that is not a fluorinated gas, or a GWP under 150 worked out from the plate, shows nothing.
+- **It says "some split systems of this kind"**, because the register does not hold whether the device is a split system. Nothing is blocked and nothing says that a device may run.
+- **Not shown to the technician on site:** it is the office's paper.
+- **Rollback:** the previous version ignores the column.
+
+Evidence: [EV-c623203b-6680-4e14-bd03-45f133cdfe02](../evidence/ev-c623203b-6680-4e14-bd03-45f133cdfe02.md).

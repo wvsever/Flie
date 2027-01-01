@@ -24,6 +24,7 @@ import {
   leakLoss,
   lossAdvice,
   maintenanceTasks,
+  marketProofAsked,
   missingOnCopy,
   reportBy,
   regionNote,
@@ -159,6 +160,9 @@ interface Fact {
               </button>
             </form>
           </section>
+        }
+        @if (marketProof(appliance); as line) {
+          <p class="notice" role="note">{{ line }}</p>
         }
         @if (appliance.endedOn === null) {
           <flie-appliance-letter
@@ -445,6 +449,19 @@ export class ApplianceDetail implements OnInit {
 
   private siteLabel(appliance: Appliance): string {
     return this.sites().find((site) => site.id === appliance.worksiteId)?.label ?? '';
+  }
+
+  /** Where the proof is, or that it is still open for a device placed after an end date (BC98). */
+  protected marketProof(appliance: Appliance): string | null {
+    if (appliance.marketProof !== null)
+      return this.i18n.t('maintenance.marketProof.kept', { where: appliance.marketProof });
+    const asked = marketProofAsked(appliance);
+    return asked === null
+      ? null
+      : this.i18n.t('maintenance.marketProof.open', {
+          date: this.day(asked.placedOn),
+          from: this.day(asked.from),
+        });
   }
 
   protected subtitle(appliance: Appliance): string {

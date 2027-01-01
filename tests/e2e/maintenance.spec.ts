@@ -69,6 +69,12 @@ test('an administrator follows a boiler and prints the owner’s copy of a top-u
     .getByRole('region', { name: 'Appliances', exact: true })
     .getByRole('link', { name: 'Heat pump (demo)' })
     .click();
+  await page.getByText('Change these facts').click();
+  await page
+    .getByLabel('Proof that it was on the market before its European end date (optional)')
+    .fill('Supplier letter SYNTH-9');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('end date: Supplier letter SYNTH-9.')).toBeVisible();
   await page.getByLabel('What was done').selectOption('refrigerant-added');
   await page.getByLabel('Quantity (kg)').fill('0.3');
   await page.getByRole('button', { name: 'Record visit' }).click();

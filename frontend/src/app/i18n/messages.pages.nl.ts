@@ -10279,6 +10279,14 @@ export const pagesNl: PageMessages = {
   'maintenance.sealed': 'Geëtiketteerd als hermetisch gesloten',
   'maintenance.residential': 'In een woongebouw',
   'maintenance.leakDetection': 'Met een lekkagedetectiesysteem',
+  'maintenance.marketProof':
+    'Bewijs dat het vóór de Europese einddatum in de handel was (optioneel)',
+  'maintenance.marketProofHint':
+    'Waar het document van de leverancier ligt, bijvoorbeeld het nummer en de map. Alleen voor een toestel dat op of na zijn einddatum geplaatst is.',
+  'maintenance.marketProof.kept':
+    'Bewijs dat het vóór de Europese einddatum in de handel was: {where}. De exploitant, meestal de klant, bewaart het minstens vijf jaar.',
+  'maintenance.marketProof.open':
+    'Geplaatst op {date}. Sinds {from} mogen sommige splitsystemen van deze soort alleen in bedrijf gesteld worden met bewijs dat ze daarvoor al in de handel waren, tenzij de veiligheidsregels op die plek geen andere keuze laten. Er is nog geen bewijs genoteerd: vraag het aan de leverancier en noteer onder Deze gegevens wijzigen waar het ligt.',
   'maintenance.endedOn': 'Niet meer in onderhoud sinds (optioneel)',
   'maintenance.unknown': 'Niet bekend',
   'maintenance.yes': 'Ja',

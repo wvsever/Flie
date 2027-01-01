@@ -80,6 +80,8 @@ export interface Appliance {
   readonly sealed: boolean | null;
   readonly residential: boolean | null;
   readonly leakDetection: boolean | null;
+  /** Where the proof is that it was on the market before its European end date (BC98). */
+  readonly marketProof: string | null;
   readonly endedOn: string | null;
   readonly version: number;
   /** Latest first. */
@@ -183,6 +185,26 @@ export function regionNote(
   if (region === null) return null;
   if (kind !== 'boiler') return `leak.${region}`;
   return region === 'brussels' ? 'service.brussels' : null;
+}
+
+/** Regulation (EU) 2024/573, annex IV, 9(b) and 9(c): the first end date a split system can have. */
+const MARKET_ENDS = { 'heat-pump': '2027-01-01', 'air-conditioner': '2029-01-01' } as const;
+/**
+ * The day a heat pump or air conditioner was placed when that start-up may need proof that it was
+ * on the market before (art. 13(19)), with the first end date of its kind. The register does not
+ * hold whether it is a split system, so it may need none; null when it surely does not.
+ */
+export function marketProofAsked(
+  appliance: Pick<Appliance, 'kind' | 'gasGroup' | 'chargeGrams' | 'co2eKg' | 'visits'>,
+): { readonly placedOn: string; readonly from: string } | null {
+  const { kind, gasGroup, chargeGrams, co2eKg, visits } = appliance;
+  if (kind !== 'heat-pump' && kind !== 'air-conditioner') return null;
+  if (gasGroup === 'none') return null;
+  // The GWP that follows from the plate; under 150 the first end date is in 2035. The plate rounds.
+  if (chargeGrams !== null && co2eKg !== null && (co2eKg * 1000) / chargeGrams < 140) return null;
+  const from = MARKET_ENDS[kind];
+  const placedOn = visits.find((visit) => visit.kind === 'installed')?.doneOn;
+  return placedOn !== undefined && placedOn >= from ? { placedOn, from } : null;
 }
 
 /**

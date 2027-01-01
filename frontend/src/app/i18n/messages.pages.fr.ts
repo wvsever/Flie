@@ -10377,6 +10377,14 @@ export const pagesFr: PageMessages = {
   'maintenance.sealed': 'Étiqueté comme hermétiquement scellé',
   'maintenance.residential': 'Dans un bâtiment résidentiel',
   'maintenance.leakDetection': 'Avec un système de détection des fuites',
+  'maintenance.marketProof':
+    'Preuve de mise sur le marché avant la date de fin européenne (facultatif)',
+  'maintenance.marketProofHint':
+    'Où se trouve le document du fournisseur, par exemple son numéro et le dossier. Seulement pour un appareil placé à sa date de fin ou après.',
+  'maintenance.marketProof.kept':
+    'Preuve de mise sur le marché avant la date de fin européenne : {where}. L’exploitant, le plus souvent le client, la conserve au moins cinq ans.',
+  'maintenance.marketProof.open':
+    'Placé le {date}. Depuis le {from}, certains systèmes split de ce type ne peuvent être mis en service qu’avec la preuve qu’ils étaient déjà sur le marché avant, sauf si les règles de sécurité à cet endroit ne laissent pas d’autre choix. Aucune preuve n’est encore notée : demandez-la au fournisseur et notez sous Modifier ces données où elle se trouve.',
   'maintenance.endedOn': 'Plus suivi depuis le (facultatif)',
   'maintenance.unknown': 'Inconnu',
   'maintenance.yes': 'Oui',

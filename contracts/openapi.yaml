@@ -30853,6 +30853,10 @@ components:
         sealed: { type: [boolean, 'null'], description: Labelled as hermetically sealed. }
         residential: { type: [boolean, 'null'] }
         leakDetection: { type: [boolean, 'null'] }
+        marketProof:
+          type: [string, 'null']
+          maxLength: 120
+          description: Where the proof is that it was on the market before its European end date. Not for a boiler.
         endedOn: { type: [string, 'null'], format: date, description: Not after today. }
     AcceptanceFields:
       type: object

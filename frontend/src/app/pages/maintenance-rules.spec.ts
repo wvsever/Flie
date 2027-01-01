@@ -4,6 +4,7 @@ import {
   leakLoss,
   lossAdvice,
   maintenanceTasks,
+  marketProofAsked,
   missingOnCopy,
   regionNote,
   reportBy,
@@ -49,6 +50,7 @@ const boiler = (over: Partial<Appliance> = {}): Appliance => ({
   sealed: null,
   residential: null,
   leakDetection: null,
+  marketProof: null,
   endedOn: null,
   version: 1,
   visits: [],
@@ -334,5 +336,33 @@ describe('maintenance rules', () => {
       ['unknown', 'unknown', null],
       ['elsewhere', 'unknown', null],
     ]);
+  });
+});
+
+describe('marketProofAsked', () => {
+  const placed = (doneOn: string, over: Partial<Appliance> = {}): Appliance =>
+    cooling({
+      kind: 'heat-pump',
+      chargeGrams: null,
+      co2eKg: null,
+      visits: [visit('installed', doneOn)],
+      ...over,
+    });
+  it.each<[string, Appliance, string | null]>([
+    ['a heat pump the day before', placed('2026-12-31'), null],
+    ['a heat pump from that day', placed('2027-01-01'), '2027-01-01'],
+    ['an air conditioner in 2028', placed('2028-12-31', { kind: 'air-conditioner' }), null],
+    [
+      'an air conditioner from 2029',
+      placed('2029-01-01', { kind: 'air-conditioner' }),
+      '2029-01-01',
+    ],
+    ['a cold store', placed('2030-01-01', { kind: 'refrigeration' }), null],
+    ['propane', placed('2027-02-01', { gasGroup: 'none' }), null],
+    ['R-32 by its plate', placed('2027-02-01', { chargeGrams: 1_200, co2eKg: 810 }), '2027-01-01'],
+    ['a GWP under 150', placed('2027-02-01', { chargeGrams: 1_200, co2eKg: 2 }), null],
+    ['no installation noted', placed('2027-02-01', { visits: [] }), null],
+  ])('%s', (_name, appliance, from) => {
+    expect(marketProofAsked(appliance)?.from ?? null).toBe(from);
   });
 });

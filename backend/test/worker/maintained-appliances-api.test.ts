@@ -182,6 +182,21 @@ describe('appliances in service', () => {
     );
   });
 
+  it('keeps where the proof is that a heat pump was on the market before', async () => {
+    await choose(true);
+    const facts = cooler({ kind: 'heat-pump' });
+    const id = await add(facts);
+    expect((await list()).appliances[0]?.['marketProof']).toBeNull();
+    const marketProof = 'Supplier letter SYNTH-9, folder 3';
+    expect((await put(`${PATH}/${id}`, { ...facts, marketProof, version: 1 })).status).toBe(200);
+    expect((await list()).appliances[0]).toMatchObject({ marketProof, version: 2 });
+    expect(
+      await reasonOf(
+        await put(`${PATH}/${id}`, { ...facts, marketProof: 'x'.repeat(121), version: 2 }),
+      ),
+    ).toEqual([422, 'marketProof', 'length']);
+  });
+
   it('keeps a refrigerant top-up with an unknown reason as unknown', async () => {
     await choose(true);
     const id = await add(cooler());
@@ -198,6 +213,7 @@ describe('appliances in service', () => {
     [{ label: ' ' }, 'label', 'required'],
     [{ worksiteId: '00000000-0000-4000-8000-000000000000' }, 'worksiteId', 'unknown'],
     [{ refrigerant: 'R-32' }, 'refrigerant', 'not-allowed'],
+    [{ marketProof: 'SYNTH-INV-9' }, 'marketProof', 'not-allowed'],
     [{ powerWatts: 0 }, 'powerWatts', 'range'],
     [{ endedOn: addDays(today, 1) }, 'endedOn', 'not-after-today'],
   ])('refuses the appliance %j', async (over, field, reason) => {

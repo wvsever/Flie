@@ -36,6 +36,7 @@ const TEXTS = [
   'sealed',
   'residential',
   'leakDetection',
+  'marketProof',
   'endedOn',
 ] as const;
 type Draft = Record<(typeof TEXTS)[number], string>;
@@ -211,6 +212,21 @@ const asBoolean = (value: string): boolean | null => (value === '' ? null : valu
             </div>
           }
         </div>
+        <div class="field">
+          <label class="field-label" for="appliance-market-proof">{{
+            i18n.t('maintenance.marketProof')
+          }}</label>
+          <input
+            id="appliance-market-proof"
+            maxlength="120"
+            aria-describedby="appliance-market-proof-hint"
+            [value]="draft().marketProof"
+            (input)="set('marketProof', $any($event.target).value)"
+          />
+          <span id="appliance-market-proof-hint" class="muted small">{{
+            i18n.t('maintenance.marketProofHint')
+          }}</span>
+        </div>
       }
       <div class="form-row">
         <div class="field grow">
@@ -306,6 +322,7 @@ export class ApplianceForm {
       sealed: answer(one?.sealed ?? null),
       residential: answer(one?.residential ?? null),
       leakDetection: answer(one?.leakDetection ?? null),
+      marketProof: one?.marketProof ?? '',
       endedOn: one?.endedOn ?? '',
     };
   });
@@ -358,6 +375,7 @@ export class ApplianceForm {
       sealed: only(!boiler, asBoolean(draft.sealed)),
       residential: only(!boiler, asBoolean(draft.residential)),
       leakDetection: only(!boiler, asBoolean(draft.leakDetection)),
+      marketProof: only(!boiler, text(draft.marketProof)),
       endedOn: text(draft.endedOn),
     });
   }
