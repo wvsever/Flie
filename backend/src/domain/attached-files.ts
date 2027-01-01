@@ -15,6 +15,7 @@ import {
   uuid,
   type Body,
   type Read,
+  UUID,
 } from './record-fields';
 
 /**
@@ -70,13 +71,28 @@ export function readDocument(body: Body): Read<DocumentFields & { readonly id: s
   });
 }
 
+/** How many further sites a document can be for, beside its first. */
+export const FURTHER_SITES_MAX = 20;
+
+function furtherSites(value: unknown): string[] | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value) || value.length > FURTHER_SITES_MAX)
+    return refuse('alsoWorksiteIds', 'range');
+  const ids = value.map((one: unknown) =>
+    typeof one === 'string' && UUID.test(one) ? one : refuse('alsoWorksiteIds', 'unknown'),
+  );
+  return [...new Set(ids)];
+}
+
 /**
- * The new access of a document; null closes it to the sites again. The one site it is for: null for
- * every site of the project, undefined to leave that as it is.
+ * The new access of a document; null closes it to the sites again. The site it is for: null for
+ * every site of the project, undefined to leave that as it is. The further sites beside it:
+ * undefined to leave them while the first one stays.
  */
 export function readSiteAccess(body: Body): Read<{
   readonly siteAccess: SiteAccess | null;
   readonly onlyWorksiteId: string | null | undefined;
+  readonly alsoWorksiteIds: readonly string[] | undefined;
 }> {
   return reading(() =>
     body['siteAccess'] === undefined
@@ -85,6 +101,7 @@ export function readSiteAccess(body: Body): Read<{
           siteAccess: oneOf(body, 'siteAccess', SITE_ACCESS),
           onlyWorksiteId:
             body['onlyWorksiteId'] === undefined ? undefined : uuid(body, 'onlyWorksiteId'),
+          alsoWorksiteIds: furtherSites(body['alsoWorksiteIds']),
         },
   );
 }

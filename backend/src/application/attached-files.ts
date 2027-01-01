@@ -38,13 +38,21 @@ export interface AttachedFile<O extends OwnerRef = FileOwner> {
   readonly document: DocumentFields | null;
   /** Who on the project's sites may open a document; absent or null: nobody there. */
   readonly siteAccess?: SiteAccess | null;
-  /** The one site of the project a document is for; absent or null: every site. */
+  /** The site of the project a document is for; absent or null: every site. */
   readonly onlyWorksiteId?: string | null;
+  /** The further sites it is for beside that one. */
+  readonly alsoWorksiteIds?: readonly string[];
   readonly objectKey: string;
   /** Null while a document is only announced. */
   readonly content: FileContent | null;
   readonly state: 'reserved' | 'stored';
   readonly createdAt: string;
+}
+
+/** The sites a document is for; without a first site every site, and then no further ones. */
+export interface DocumentSites {
+  readonly onlyWorksiteId: string | null;
+  readonly alsoWorksiteIds: readonly string[];
 }
 
 /** Where the files of some kinds of records are listed. */
@@ -78,7 +86,7 @@ export interface AttachedFileStore extends FileStore {
     id: string,
     projectId: string,
     access: SiteAccess | null,
-    onlyWorksiteId: string | null,
+    sites: DocumentSites,
     actorId: string,
     at: string,
   ): Promise<boolean>;

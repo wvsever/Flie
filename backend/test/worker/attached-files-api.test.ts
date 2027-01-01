@@ -331,6 +331,7 @@ describe('documents of a project', () => {
         addedAt: expect.any(String) as string,
         siteAccess: null,
         onlyWorksiteId: null,
+        alsoWorksiteIds: [],
         replacesId: null,
         replaced: false,
       },
@@ -586,6 +587,53 @@ describe('documents of a project', () => {
     await access(newer, { siteAccess: 'supervisors', onlyWorksiteId: YARD });
     await access(drawing, { siteAccess: 'crew', onlyWorksiteId: null });
     await access(drawing, { siteAccess: 'crew', onlyWorksiteId: YARD }, 422);
+  });
+
+  it('can be for some sites of the project, also in a newer version', async () => {
+    const third = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id IN (?, ?)').bind(
+        PROJECT,
+        SITE,
+        YARD,
+      ),
+      env.DB.prepare(
+        `INSERT INTO worksites (id, label, project_id, state, timezone, created_at, updated_at)
+         SELECT ?, 'House 3 (synthetic)', ?, 'active', timezone, created_at, updated_at FROM worksites WHERE id = ?`,
+      ).bind(third, PROJECT, SITE),
+    ]);
+    const plan = { kind: 'other', part: null, title: 'Drawing houses' };
+    const drawing = await add(plan);
+    const access = async (id: string, body: object, status = 200): Promise<unknown> =>
+      send('PUT', `/project-documents/${id}/site-access`, body, status);
+    const seen = async (id: string): Promise<boolean[]> =>
+      Promise.all(
+        [SITE, YARD, third].map(async (site) => {
+          const response = await raw('GET', `/worksites/${site}/documents`);
+          const listed = await json<{ documents: { id: string }[] }>(response);
+          return listed.documents.some((one) => one.id === id);
+        }),
+      );
+    const crew = { siteAccess: 'crew' };
+    expect(
+      await access(drawing, { ...crew, onlyWorksiteId: YARD, alsoWorksiteIds: [third, YARD] }),
+    ).toEqual({ ...crew, onlyWorksiteId: YARD, alsoWorksiteIds: [third] });
+    expect(await seen(drawing)).toEqual([false, true, true]);
+    // Who may open it changes, its sites stay, and a newer version takes them over.
+    await access(drawing, { siteAccess: 'supervisors' });
+    expect(await seen(drawing)).toEqual([false, true, true]);
+    const newer = await add({ ...plan, replacesId: drawing });
+    expect(await seen(newer)).toEqual([false, true, true]);
+
+    await access(newer, { ...crew, onlyWorksiteId: null, alsoWorksiteIds: [third] }, 422);
+    await access(newer, { ...crew, alsoWorksiteIds: [crypto.randomUUID()] }, 422);
+    await access(newer, { ...crew, alsoWorksiteIds: 'all' }, 422);
+    // The first site leaves the project: the others keep the document, nobody else gets it.
+    await env.DB.prepare('UPDATE worksites SET project_id = NULL WHERE id = ?').bind(YARD).run();
+    expect(await seen(newer)).toEqual([false, false, true]);
+    // Another first site alone, as an older page sends it, drops the further ones.
+    await access(newer, { ...crew, onlyWorksiteId: SITE });
+    expect(await seen(newer)).toEqual([true, false, false]);
   });
 
   it('are for administrators, and for a customer only while shared', async () => {

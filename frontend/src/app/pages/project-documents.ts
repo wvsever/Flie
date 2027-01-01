@@ -48,6 +48,11 @@ import {
     select {
       max-width: 100%;
     }
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
   `,
   template: `
     <ul class="rows">
@@ -97,6 +102,22 @@ import {
                     }
                   </select>
                 </label>
+              }
+              @if (furtherSites(one); as further) {
+                <fieldset>
+                  <legend class="row-meta">{{ i18n.t('documents.alsoFor') }}</legend>
+                  @for (site of further; track site.id) {
+                    <label class="check">
+                      <input
+                        type="checkbox"
+                        [checked]="(one.alsoWorksiteIds ?? []).includes(site.id)"
+                        [disabled]="run.busy()"
+                        (change)="alsoFor(one, site.id, $any($event.target))"
+                      />
+                      <span>{{ site.label }}</span>
+                    </label>
+                  }
+                </fieldset>
               }
             }
             @if (parts() === null && one.replaced !== true && one.siteAccess === 'crew') {
@@ -261,9 +282,43 @@ export class ProjectDocumentList {
   /** The active sites whose crew may open it. */
   protected crewSites(one: ProjectDocument): Worksite[] {
     const only = one.onlyWorksiteId ?? null;
+    const further = one.alsoWorksiteIds ?? [];
     return this.sites().filter(
-      ({ id, state }) => state === 'active' && (only === null || id === only),
+      ({ id, state }) =>
+        state === 'active' && (only === null || id === only || further.includes(id)),
     );
+  }
+
+  /** The sites to add to the first one; null while there is no choice beside "every site". */
+  protected furtherSites(one: ProjectDocument): Worksite[] | null {
+    const only = one.onlyWorksiteId ?? null;
+    if (only === null) return null;
+    const ticked = one.alsoWorksiteIds ?? [];
+    const sites = this.sites().filter(
+      ({ id, state }) => id !== only && (state === 'active' || ticked.includes(id)),
+    );
+    return sites.length > 1 || ticked.length > 0 ? sites : null;
+  }
+
+  /** Adds a site or takes it away at once; who may open the document stays. */
+  protected async alsoFor(
+    one: ProjectDocument,
+    site: string,
+    box: HTMLInputElement,
+  ): Promise<void> {
+    // A site that left the project goes from the list with the next change.
+    const others = (one.alsoWorksiteIds ?? []).filter(
+      (id) => id !== site && this.sites().some((own) => own.id === id),
+    );
+    const saved = await this.run.do(
+      () =>
+        this.api.send('PUT', `/project-documents/${one.id}/site-access`, {
+          siteAccess: one.siteAccess ?? null,
+          alsoWorksiteIds: box.checked ? [...others, site] : others,
+        }),
+      'documents.siteSaved',
+    );
+    if (!saved) box.checked = !box.checked;
   }
 
   /** Every site or one of them; null with a single site, where there is nothing to choose. */
@@ -281,7 +336,10 @@ export class ProjectDocumentList {
     ];
   }
 
-  /** Keeps a document to one site, or gives it to every site again; who may open it stays. */
+  /**
+   * Keeps a document to one site, to which others can be added, or gives it to every site again; who
+   * may open it stays.
+   */
   protected async forSite(one: ProjectDocument, value: string): Promise<void> {
     await this.run.do(
       () =>

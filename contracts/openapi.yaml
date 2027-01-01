@@ -25419,7 +25419,8 @@ paths:
       summary: Say who on the project's sites may open a document (administrators, BC40, ADR 0188).
       description: >-
         Null closes it to the sites again. The same answer again changes nothing. Without
-        onlyWorksiteId the site it is for stays as it was.
+        onlyWorksiteId the site it is for stays as it was; without alsoWorksiteIds the further sites stay too, unless
+        the first site changes.
       requestBody:
         required: true
         content:
@@ -25432,7 +25433,12 @@ paths:
                 onlyWorksiteId:
                   type: [string, 'null']
                   format: uuid
-                  description: The one site of the project it is for; null for every site.
+                  description: The site of the project it is for; null for every site.
+                alsoWorksiteIds:
+                  type: array
+                  maxItems: 20
+                  description: Further sites of the project it is for; only together with a first one.
+                  items: { type: string, format: uuid }
       responses:
         '200': { description: Saved. }
         '401': { $ref: '#/components/responses/Problem' }
@@ -34371,6 +34377,7 @@ components:
         - addedAt
         - siteAccess
         - onlyWorksiteId
+        - alsoWorksiteIds
         - replacesId
         - replaced
       properties:
@@ -34385,7 +34392,11 @@ components:
         onlyWorksiteId:
           type: [string, 'null']
           format: uuid
-          description: The one site of the project it is for; null for every site.
+          description: The site of the project it is for; null for every site.
+        alsoWorksiteIds:
+          type: array
+          description: The further sites it is for, beside that one.
+          items: { type: string, format: uuid }
         replacesId: { type: [string, 'null'], format: uuid }
         replaced: { type: boolean, description: Whether a newer stored document replaces it. }
     HandoverLine:
