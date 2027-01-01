@@ -235,6 +235,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'quotations/follow-up',
     loadComponent: () => import('./quotation-follow-up').then((m) => m.QuotationFollowUp),
   },
+  // Heat pumps and air conditioners the company offers (BC98, ADR 0219); before the one by id.
+  { path: 'quotations/heat-pumps', loadComponent: () => import('./heat-pump-models') },
   {
     path: 'quotations/:id',
     loadComponent: () => import('./quotation').then((m) => m.QuotationPage),

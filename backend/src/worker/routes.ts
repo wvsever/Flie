@@ -357,6 +357,10 @@ export type RouteId =
   | 'projectReference.remove'
   | 'projectReferences.finished'
   | 'project.referenceAnswer.save'
+  | 'heatPumpModels.list'
+  | 'heatPumpModels.add'
+  | 'heatPumpModel.update'
+  | 'heatPumpModel.remove'
   | 'dustKinds.list'
   | 'dustKinds.add'
   | 'dustKind.update'
@@ -1595,6 +1599,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/work-rules-copies/:id',
     methods: { PUT: 'workRulesCopy.update', DELETE: 'workRulesCopy.remove' },
+  },
+  {
+    path: '/heat-pump-models',
+    methods: { GET: 'heatPumpModels.list', POST: 'heatPumpModels.add' },
+  },
+  {
+    path: '/heat-pump-models/:id',
+    methods: { PUT: 'heatPumpModel.update', DELETE: 'heatPumpModel.remove' },
   },
   { path: '/dust-kinds', methods: { GET: 'dustKinds.list', POST: 'dustKinds.add' } },
   { path: '/dust-kinds/:id', methods: { PUT: 'dustKind.update', DELETE: 'dustKind.remove' } },

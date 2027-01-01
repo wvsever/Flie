@@ -2571,6 +2571,7 @@ const referenceDeps = (c: Context): projectReferences.ProjectReferenceDeps => ({
   clock: c.sites.clock,
   references: new D1ProjectReferenceStore(c.env.DB),
 });
+const heatPumpModelsRoutes = registerRoutes(REGISTERS.heatPumpModels);
 const dustKindsRoutes = registerRoutes(REGISTERS.dustKinds);
 const workRulesCopiesRoutes = registerRoutes(REGISTERS.workRulesCopies);
 const workRulesChangesRoutes = registerRoutes(REGISTERS.workRulesChanges);
@@ -2671,6 +2672,10 @@ const OFFICE_HANDLERS = {
   'project.referenceAnswer.save': siteMutation((c, b) =>
     projectReferences.answerReference(referenceDeps(c), c.actor, id(c), b),
   ),
+  'heatPumpModels.list': heatPumpModelsRoutes.list,
+  'heatPumpModels.add': heatPumpModelsRoutes.add,
+  'heatPumpModel.update': heatPumpModelsRoutes.update,
+  'heatPumpModel.remove': heatPumpModelsRoutes.remove,
   'dustKinds.list': dustKindsRoutes.list,
   'dustKinds.add': dustKindsRoutes.add,
   'dustKind.update': dustKindsRoutes.update,

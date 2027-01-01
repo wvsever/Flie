@@ -5776,6 +5776,17 @@ export const pagesFr: PageMessages = {
   'asbestos.notice.law': 'Code du bien-être au travail, art. VI.3-10, § 2.',
   'asbestos.source':
     'Code du bien-être au travail, art. VI.3-10, tel qu’en vigueur depuis le 22 décembre 2025. On ne sait pas s’il s’applique de la même façon à un indépendant sans personnel. Les régions ont leurs propres règles, qui ne figurent pas ici. Non validé par un spécialiste. Flie n’envoie rien et n’arrête aucun travail.',
+  'heatModels.title': 'Pompes à chaleur et climatiseurs que vous proposez',
+  'heatModels.hint':
+    'Recopiez une seule fois l’étiquette de chaque modèle. Flie indique à partir de quel jour il ne peut plus être mis sur le marché en Europe, et vous pouvez choisir le modèle sur un devis. Flie ne dit jamais qu’un appareil est autorisé.',
+  'heatModels.add': 'Ajouter un modèle',
+  'heatModels.changing': 'Modifier ce modèle',
+  'heatModels.list': 'Vos modèles',
+  'heatModels.none': 'Aucun modèle pour l’instant.',
+  'heatModels.name': 'Nom ou numéro de modèle',
+  'heatModels.kind': 'Type',
+  'heatModels.refrigerant': 'Fluide frigorigène, comme R-32',
+  'heatModels.pick': 'Modèle de votre liste',
   'quoteHeating.title': 'Chaudière, pompe à chaleur ou climatiseur : quelles règles ont une date ?',
   'quoteHeating.intro':
     'Affiché parce qu’une ligne de ce devis en mentionne un. Vos réponses ne sont pas conservées, et vous pouvez toujours envoyer le devis.',

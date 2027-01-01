@@ -12354,6 +12354,104 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /heat-pump-models:
+    get:
+      operationId: listHeatPumpModels
+      summary: The heat pumps and air conditioners the company offers, from the label (administrators, BC98, ADR 0219).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/HeatPumpModel' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addHeatPumpModel
+      summary: Add a model.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 500 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/HeatPumpModelFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/HeatPumpModel' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/HeatPumpModel' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /heat-pump-models/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateHeatPumpModel
+      summary: Change a model against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/HeatPumpModelFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/HeatPumpModel' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeHeatPumpModel
+      summary: Remove a model.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /dust-kinds:
     get:
       operationId: listDustKinds
@@ -30441,6 +30539,42 @@ components:
     WorkRulesCopy:
       allOf:
         - $ref: '#/components/schemas/WorkRulesCopyFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    HeatPumpModelFields:
+      type: object
+      description: A heat pump or air conditioner, typed once from its label. Null is not known.
+      required: [name, kind]
+      properties:
+        name:
+          {
+            type: string,
+            minLength: 1,
+            maxLength: 100,
+            description: 'One line per name, whatever its capitals; a second is 409 already-recorded.',
+          }
+        kind: { type: string, enum: [air-water, air-air, other-pump] }
+        powerW:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 9999000,
+            description: Rated power in watt.,
+          }
+        refrigerant: { type: [string, 'null'], maxLength: 20 }
+        gwp:
+          {
+            type: [integer, 'null'],
+            minimum: 0,
+            maximum: 30000,
+            description: Of the refrigerant; 0 when it is not a fluorinated gas.,
+          }
+    HeatPumpModel:
+      allOf:
+        - $ref: '#/components/schemas/HeatPumpModelFields'
         - type: object
           required: [id, version]
           properties:

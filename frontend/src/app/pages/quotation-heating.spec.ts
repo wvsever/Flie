@@ -1,15 +1,18 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import { QuotationHeating } from './quotation-heating';
 import {
   heatingLines,
   mentionsHeating,
+  modelLines,
   readKilowatt,
   splitEnds,
   type HeatingFacts,
+  type HeatPumpModel,
 } from './quotation-heating-rules';
 
 // BC98, ADR 0219. Synthetic models.
@@ -62,6 +65,25 @@ describe('European dates for split systems', () => {
       null,
       null,
     ]);
+  });
+});
+
+describe('a model of the list', () => {
+  const model: HeatPumpModel = {
+    ...{ id: 'm', version: 1, name: 'A', kind: 'air-water', powerW: 12_000 },
+    ...{ refrigerant: 'R-32', gwp: 675 },
+  };
+  const first = (over: Partial<HeatPumpModel>): string[] =>
+    modelLines({ ...model, ...over }, '2026-12-31').map(
+      ({ note, date }) => `${note} ${date ?? ''}`,
+    );
+  it('has its European date, rounding the power up', () => {
+    expect(first({})).toEqual(['europe.from 2027-01-01']);
+    expect(first({ powerW: 12_040 })).toEqual(['europe.from 2033-01-01']);
+    expect(first({ kind: 'air-air', powerW: 5_000 })).toEqual(['europe.from 2029-01-01']);
+    expect(first({ gwp: 0 })).toEqual(['europe.none ']);
+    expect(first({ gwp: null })).toEqual(['europe.labelMissing ']);
+    expect(first({ kind: 'other-pump' })).toEqual(['europe.other ']);
   });
 });
 
@@ -118,7 +140,7 @@ describe('QuotationHeating', () => {
 
   it('takes the region of the sites and shows the rule', async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(QuotationHeating);
@@ -136,6 +158,11 @@ describe('QuotationHeating', () => {
     http.expectOne('/api/v1/worksites').flush({
       worksites: [site, { ...site, projectId: 'p2', region: 'flanders' }],
     });
+    const split = { id: 'm1', version: 1, name: 'Split 8 (demo)', kind: 'air-water' };
+    http.expectOne('/api/v1/heat-pump-models').flush({
+      enabled: true,
+      records: [{ ...split, powerW: 8040, refrigerant: 'R-32', gwp: 675 }],
+    });
     await settle(fixture);
     const pick = async (field: string, value: string): Promise<void> => {
       const box = must(root.querySelector<HTMLSelectElement>(`#field-${field}`));
@@ -151,5 +178,15 @@ describe('QuotationHeating', () => {
     expect(must(root.querySelector('[data-heating]')).textContent).toContain(
       'placed after 1 June 2025',
     );
+
+    await pick('heatingModel', 'm1');
+    const typed = (name: string): string =>
+      must(root.querySelector<HTMLInputElement | HTMLSelectElement>(`#field-${name}`)).value;
+    expect([typed('heatingDevice'), typed('heatingPower'), typed('heatingGwp')]).toEqual([
+      'air-water',
+      '8.04',
+      '675',
+    ]);
+    expect(must(root.querySelector('[data-heating]')).textContent).toContain('1 Jan 2027');
   });
 });
