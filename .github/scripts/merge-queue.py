@@ -1404,6 +1404,12 @@ def clear_obsolete(pulls, enabled, scan_closed=True):
         clear_state(pr, enabled, names)
 
 
+def completes_silently(run):
+    """GitHub starts no workflow_run event for a run that the workflow token approved or dispatched, so its
+    completion wakes no queue (PR #2036, 31 Dec 2026: green at 22:54, merged at 23:33)."""
+    return (run.get("triggering_actor") or {}).get("login") == "github-actions[bot]"
+
+
 def dispatch_ci(ref):
     api("POST", "/actions/workflows/ci.yml/dispatches", {"ref": ref})
 
@@ -1872,7 +1878,9 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         if reservation["expired"]:
             mark(pr, "queue:waiting", f"CI run {run['html_url']} reservation expired "
                  f"({reservation['reason']}, {reservation['ageSeconds']}s); no longer holding the queue", enabled)
-            return "skip"
+            # Later PRs proceed either way. Without other work, the worker stays for CI that will not wake it.
+            silent = reservation["reason"] == "CI_RUNNER_WAIT_EXHAUSTED" and completes_silently(run)
+            return "retry" if silent else "skip"
         # Never reserve main on a bot's claimed identity. An import whose complete
         # proof already holds waits for its CI like any other PR; otherwise each
         # merge ahead of it would restart its CI. The proof is repeated at the merge.
