@@ -11727,6 +11727,10 @@ export const pagesFr: PageMessages = {
     'Déjà dans un fichier précédent : {numbers}. Si la banque a ce fichier, vous payez deux fois. Créer quand même un nouveau fichier ?',
   'bankruptcy.title': 'Faillite d’un client ou d’un sous-traitant',
   'bankruptcy.hint': 'Ce qui reste dû et le dernier jour pour déclarer votre créance.',
+  'bankruptcy.paid.out':
+    'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}, et cet argent est parti ce jour-là ou après. S’il est allé à l’entreprise même et non au curateur, le paiement n’est pas opposable à la masse (art. XX.110). Prévenez le curateur ou demandez à votre avocat.',
+  'bankruptcy.paid.in':
+    'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}, et cet argent est arrivé ce jour-là ou après. Si l’entreprise même a payé et non le curateur, le paiement n’est pas opposable à la masse (art. XX.110). Demandez au curateur. La créance dans votre dossier ne change pas d’elle-même.',
   'bankruptcy.warningPay':
     'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}. Depuis ce jour, le curateur gère ses affaires, et un paiement à l’entreprise elle-même n’est pas opposable à la masse (art. XX.110). Demandez au curateur sur quel compte payer. L’entreprise vous doit aussi de l’argent ? Interrogez d’abord votre avocat sur la compensation.',
   'bankruptcy.warningCollect':

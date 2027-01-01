@@ -155,8 +155,37 @@ describe('BankFilePage', () => {
     codaMovement({ sequence: 2, cents: 2_500, payer: 'Somebody Else' }),
   ]);
 
-  const open = (list: object, suppliers: ToPay = toPay({ documents: [] })) =>
-    render(BankFilePage, ['/customer-payments', list], ['/supplier-invoices-to-pay', suppliers]);
+  const open = (
+    list: object,
+    suppliers: ToPay = toPay({ documents: [] }),
+    parties: readonly object[] = [],
+  ) =>
+    render(
+      BankFilePage,
+      ['/customer-payments', list],
+      ['/supplier-invoices-to-pay', suppliers],
+      ['/bankruptcy-files/parties', { parties }],
+    );
+
+  it('warns of money that came in once a customer was bankrupt', async () => {
+    const party = (judgmentOn: string) => [
+      { partyName: 'Customer Example', companyNumber: null, judgmentOn },
+    ];
+    const page = await open(listed(invoice()), undefined, party('2026-12-01'));
+    await chooseFiles(page, '#bank-file', statement);
+    const text = page.text('[data-bankruptcy-warning]');
+    expect(text).toContain('a judgment of 1 Dec 2026, and this money came in');
+    expect(text).toContain('does not change by itself');
+    // It blocks nothing, and stands only with the payment of that customer.
+    expect(page.button('Record the payment').disabled).toBe(false);
+    expect(page.root.querySelectorAll('[data-bankruptcy-warning]')).toHaveLength(1);
+    TestBed.resetTestingModule();
+
+    const before = await open(listed(invoice()), undefined, party('2026-12-02'));
+    await chooseFiles(before, '#bank-file', statement);
+    expect(before.root.querySelector('#field-amount-0')).not.toBeNull();
+    expect(before.root.querySelector('[data-bankruptcy-warning]')).toBeNull();
+  });
 
   it('asks which column is what in a CSV file, and shows the payments after that', async () => {
     const page = await open(listed(invoice()));
@@ -327,12 +356,14 @@ describe('SupplierBankFile', () => {
     customers: object = NONE,
     file = paid,
     receipts: object = NO_RECEIPTS,
+    parties: readonly object[] = [],
   ) => {
     const page = await render(
       SupplierBankFile,
       [PATH, list],
       ['/customer-payments', customers],
       [RECEIPTS, receipts],
+      ['/bankruptcy-files/parties', { parties }],
     );
     await chooseFiles(page, '#bank-file', file);
     return page;
@@ -377,6 +408,24 @@ describe('SupplierBankFile', () => {
     await page.answer(RECEIPTS, NO_RECEIPTS);
     expect(page.text('[data-recorded]')).toContain('€1,210.00 recorded on SYNTH-UBL-1');
     expect(page.text()).toContain('Fully recorded: 1.');
+  });
+
+  it('warns of money that went to a bankrupt supplier, and never for a worker’s receipts', async () => {
+    const roofing = {
+      partyName: 'Roofing (other name)',
+      companyNumber: '0876543270',
+      judgmentOn: '2026-11-30',
+    };
+    const page = await open(toPay(), undefined, undefined, undefined, [roofing]);
+    const text = page.text('[data-bankruptcy-warning]');
+    expect(text).toContain('a judgment of 30 Nov 2026, and this money went out');
+    expect(text).toContain('Tell the trustee');
+    TestBed.resetTestingModule();
+
+    const robin = { ...roofing, partyName: 'Robin Example', companyNumber: null };
+    const receipts = await open(toPay(), undefined, toRobin(3_250), both, [robin]);
+    expect(receipts.text('[data-note]')).toContain('Robin Example');
+    expect(receipts.root.querySelector('[data-bankruptcy-warning]')).toBeNull();
   });
 
   it('links the payment that was recorded in Flie already, and says so', async () => {

@@ -10,8 +10,9 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { BankFileList, type BankPart } from './bank-file-list';
+import { BankFileList, type BankParty, type BankPart } from './bank-file-list';
 import type { BankInvoice } from './bank-file-rules';
+import { readBankruptParties, type BankruptParties } from './bankruptcy-warning';
 import { customerBankInvoice, entryRefusal, type CustomerPayments } from './customer-payment-rules';
 import { settlementRefusal, supplierBankInvoices } from './supplier-bank-file-rules';
 import type { ToPay } from './supplier-to-pay-rules';
@@ -52,6 +53,8 @@ import type { ToPay } from './supplier-to-pay-rules';
             [truncated]="listed.truncated ? i18n.t('customerPayments.truncated') : ''"
             [store]="store"
             [noteFor]="noteFor"
+            [partyOf]="partyOf"
+            [bankrupt]="bankrupt()"
           />
         }
       }
@@ -68,8 +71,13 @@ export class BankFilePage implements OnInit {
   /** Null until the server answered. */
   protected readonly listed = signal<CustomerPayments | null>(null);
   protected readonly failed = signal(false);
+  protected readonly bankrupt = signal<BankruptParties | null>(null);
+  private readonly suppliers = signal<ToPay | null>(null);
   /** Credit notes of suppliers, who can pay the money back instead of setting it off. */
-  private readonly refunds = signal<readonly BankInvoice[]>([]);
+  private readonly refunds = computed<readonly BankInvoice[]>(() => {
+    const all = this.suppliers();
+    return all === null ? [] : supplierBankInvoices(all, 'credit-note');
+  });
   protected readonly invoices = computed(() => [
     ...(this.listed()?.invoices ?? []).map(customerBankInvoice),
     ...this.refunds().map((note) => ({
@@ -79,23 +87,33 @@ export class BankFilePage implements OnInit {
   ]);
 
   ngOnInit(): void {
-    void this.load().catch(() => {
-      this.failed.set(true);
-    });
+    void this.load()
+      .then(async () => {
+        if (this.listed()?.enabled === true) this.bankrupt.set(await readBankruptParties(this.api));
+      })
+      .catch(() => {
+        this.failed.set(true);
+      });
   }
 
   private async load(): Promise<void> {
     const listed = await this.api.get<CustomerPayments>('/customer-payments');
-    if (listed.enabled)
-      this.refunds.set(
-        supplierBankInvoices(await this.api.get<ToPay>('/supplier-invoices-to-pay'), 'credit-note'),
-      );
+    if (listed.enabled) this.suppliers.set(await this.api.get<ToPay>('/supplier-invoices-to-pay'));
     this.listed.set(listed);
   }
 
   private isRefund({ invoiceId }: Pick<BankPart, 'invoiceId'>): boolean {
     return this.refunds().some(({ id }) => id === invoiceId);
   }
+  protected readonly partyOf = (invoiceId: string): BankParty | null => {
+    const invoice = this.listed()?.invoices.find(({ id }) => id === invoiceId);
+    if (invoice !== undefined)
+      return { companyNumber: invoice.billToVatNumber, name: invoice.billToName };
+    const note = this.suppliers()?.documents.find(({ id }) => id === invoiceId);
+    return note === undefined
+      ? null
+      : { companyNumber: note.companyNumber, name: note.supplierName };
+  };
   protected readonly noteFor = (part: Omit<BankPart, 'id'>): string =>
     this.isRefund(part) ? this.i18n.t('bankFile.refund') : '';
 

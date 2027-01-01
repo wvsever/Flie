@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
@@ -20,6 +21,8 @@ import {
   type Direction,
   type Match,
 } from './bank-file-rules';
+import { afterJudgment } from './bankruptcy-rules';
+import type { BankruptParties } from './bankruptcy-warning';
 
 interface ReadPayment {
   readonly payment: BankPayment;
@@ -38,6 +41,11 @@ export interface BankPart {
   readonly amountCents: number;
 }
 
+export interface BankParty {
+  readonly companyNumber: string | null;
+  readonly name: string;
+}
+
 /**
  * A bank's statement file beside the open invoices (BC66 and BC70, ADR 0178). The file is read on
  * the device and is gone when the page closes. Flie proposes an invoice; the page that holds this
@@ -45,7 +53,7 @@ export interface BankPart {
  */
 @Component({
   selector: 'flie-bank-file-list',
-  imports: [BankCsvColumns, FormField],
+  imports: [BankCsvColumns, FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -81,6 +89,9 @@ export interface BankPart {
       >
         {{ message.text }}
       </p>
+    }
+    @if (bankrupt() === 'failed') {
+      <p class="notice small" role="note">{{ i18n.t('bankruptcy.warningFailedAll') }}</p>
     }
     @if (table(); as table) {
       <flie-bank-csv-columns [table]="table" [direction]="direction()" (confirmed)="take($event)" />
@@ -134,6 +145,14 @@ export interface BankPart {
                       @if (row.note !== '') {
                         <p class="small" data-note>{{ row.note }}</p>
                       }
+                      @if (row.bankrupt !== '') {
+                        <p class="notice" data-bankruptcy-warning>
+                          {{ row.bankrupt }}
+                          <a routerLink="/invoices/bankruptcies">{{
+                            i18n.t('bankruptcy.title')
+                          }}</a>
+                        </p>
+                      }
                       <button
                         type="submit"
                         class="btn btn-primary"
@@ -165,6 +184,10 @@ export class BankFileList {
     input.required<(part: BankPart) => Promise<{ key: MessageKey; error: boolean }>>();
   /** What else the office should know before it records this. */
   readonly noteFor = input<(part: Omit<BankPart, 'id'>) => string>(() => '');
+  /** Whom an invoice is from or to, to look for an open bankruptcy file (BC77); null for a worker. */
+  readonly partyOf = input<(invoiceId: string) => BankParty | null>(() => null);
+  /** The open files the page read; null while it reads. */
+  readonly bankrupt = input<BankruptParties | null>(null);
   protected readonly i18n = inject(I18n);
 
   protected readonly read = signal<readonly ReadPayment[] | null>(null);
@@ -218,12 +241,26 @@ export class BankFileList {
           invoice === undefined || amountCents === null
             ? ''
             : this.noteFor()({ invoiceId: invoice.id, day: payment.day, amountCents }),
+        bankrupt: invoice === undefined ? '' : this.warning(invoice.id, payment.day),
       };
     });
   });
   protected readonly done = computed(
     () => this.rows().filter(({ leftCents }) => leftCents <= 0).length,
   );
+
+  /** That the money moved while the trustee already managed the company's affairs (ADR 0136). */
+  private warning(invoiceId: string, day: string): string {
+    const files = this.bankrupt();
+    const party = this.partyOf()(invoiceId);
+    if (party === null || files === null || files === 'failed') return '';
+    const found = afterJudgment(party, day, files);
+    return found === null
+      ? ''
+      : this.i18n.t(`bankruptcy.paid.${this.direction()}`, {
+          day: this.i18n.formatLocalDate(found.judgmentOn),
+        });
+  }
 
   protected own(name: 'payments' | 'none'): MessageKey {
     return `bankFile.${this.direction()}.${name}`;

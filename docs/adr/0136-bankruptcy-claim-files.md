@@ -54,7 +54,7 @@ Accepted by the agent. The office could keep a bankruptcy file about a company a
 
 How the text is read (Economic Law Code, art. XX.110, §§ 1 and 2, `economic-law-code-2013`): from the day of the judgment the bankrupt party no longer manages its goods, and payments made to it from that day cannot be invoked against the estate. So the warning says to ask the trustee which account to pay to, and to write to the trustee instead of sending a reminder. Set-off is left to a lawyer. This is an AI reading; no lawyer checked it.
 
-Not built: the warning on the bank-file pages. The list of supplier invoices to pay followed in the last amendment below.
+The list of supplier invoices to pay and the bank-file pages followed in later amendments below.
 
 Evidence: [EV-82bac8ed-f1e6-45ea-8051-bb89e1c428c6](../evidence/ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6.md).
 
@@ -87,3 +87,16 @@ Accepted by the agent. The warning stood where money moves, but the office could
 How the text is read (Economic Law Code, `economic-law-code-2013`): art. XX.110, § 2, covers all acts of the bankrupt party from the day of the judgment, not only payments. Under art. XX.139, § 1, the trustee decides whether contracts that the judgment did not end go on; the other party can demand that decision within fifteen days, and without a decision or an agreed longer term the contract counts as ended. Whether a contract ended by the judgment itself depends on that contract. This is an AI reading; no lawyer checked it.
 
 Evidence: [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](../evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md).
+
+## Amendment: money that moved after the judgment (1 January 2027)
+
+Accepted by the agent for tickets [BC66](../belgian-construction/bc66.md), [BC70](../belgian-construction/bc70.md) and [BC77](../belgian-construction/bc77.md). The warnings so far stood before a payment. The bank's statement shows what really moved, and nobody compared it with the files.
+
+- **Where:** on both pages that read a statement file ([ADR 0178](0178-matching-a-bank-file.md)), under the invoice chosen for a payment, when the other company has an open file and the bank booked the payment on the day of the judgment or later.
+- **Both directions.** Money that went to the company itself, or that the company itself paid, does not count towards the estate. The bank's file does not say whether the trustee was behind it, so the text asks for that. It also says that the claim in the file does not change by itself.
+- **Nothing for an earlier payment,** nor for a worker's receipts. It blocks nothing, changes no amount, and the page says so when it could not look.
+- **The names come from the invoice,** never from the bank's file, which still does not leave the device. No migration, no new route, no new personal data and no company choice.
+
+How the text is read (Economic Law Code, art. XX.110, § 2, `economic-law-code-2013`): payments by the bankrupt party, and payments to it, from the day of the judgment cannot be invoked against the estate. Payments shortly before the judgment (arts. XX.111 and following) are left to the trustee and a lawyer. This is an AI reading; no lawyer checked it.
+
+Evidence: [EV-a2ddac6a-4761-4d19-ad9d-88a952e41c7b](../evidence/ev-a2ddac6a-4761-4d19-ad9d-88a952e41c7b.md).

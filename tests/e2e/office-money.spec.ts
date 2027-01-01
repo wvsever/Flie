@@ -3,6 +3,7 @@ import { codaFile, codaMovement } from '../../frontend/src/app/testing/synthetic
 import { syntheticUbl } from '../../frontend/src/app/testing/synthetic-ubl';
 import { expect, test } from './fixtures';
 import {
+  asAdmin,
   belgianDay,
   collectProblems,
   expectNoAxeViolations,
@@ -185,7 +186,27 @@ test.describe('a credit note', () => {
     await expectNoAxeViolations(page);
 
     // The other one is found among the money that came in, by the bank's file (BC66).
-    await setCompanyChoices(baseURL, { customerPayments: true });
+    await setCompanyChoices(baseURL, { customerPayments: true, bankruptcyFiles: true });
+    await asAdmin(baseURL, async (api, headers) => {
+      const kept = await api.post('/api/v1/bankruptcy-files', {
+        headers,
+        data: {
+          id: crypto.randomUUID(),
+          partyKind: 'subcontractor',
+          partyName: 'Roofing Example (synthetic)',
+          companyNumber: '0876543270',
+          judgmentOn: '2026-11-30',
+          claimBy: null,
+          court: null,
+          trustee: null,
+          enteredOn: null,
+          reference: null,
+          closedOn: null,
+          lines: [],
+        },
+      });
+      expect(kept.ok()).toBe(true);
+    });
     await page.goto('/withholding-checks/supplier-invoices/bank-file');
     await page
       .getByRole('link', { name: 'Payments by customers, and money a supplier paid back' })
@@ -207,6 +228,10 @@ test.describe('a credit note', () => {
     });
     const payment = page.locator('[data-payment]');
     await expect(payment.locator('[data-note]')).toContainText('a supplier’s credit note');
+    // The office keeps a file about the supplier's bankruptcy, from before this payment (BC77).
+    await expect(payment.locator('[data-bankruptcy-warning]')).toContainText(
+      'a judgment of 30 Nov 2026, and this money came in',
+    );
     await expectNoAxeViolations(page);
     await payment.getByRole('button', { name: /^Record the payment/ }).click();
     await expect(payment.locator('[data-recorded]')).toContainText(
