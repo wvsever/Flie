@@ -21,6 +21,8 @@ import {
   mealRows,
   monthsOf,
   quarterToCorrect,
+  vouchersDue,
+  vouchersGiven,
   type HoursMethod,
   type MealLists,
   type MealNoteKind,
@@ -91,6 +93,9 @@ const NOTES: Readonly<Record<MealNoteKind, MessageKey>> = {
                       i18n.t('mealDays.byHours', { count: vouchers(row, method) })
                     }}</span>
                   }
+                  @if (compared(row); as line) {
+                    <span class="small" data-given>{{ line }}</span>
+                  }
                   @if (row.waiting > 0) {
                     <span class="small" data-waiting>{{
                       i18n.t('mealDays.waiting', { days: row.waiting })
@@ -120,6 +125,32 @@ const NOTES: Readonly<Record<MealNoteKind, MessageKey>> = {
         } @else if (error() === null) {
           <p class="muted">{{ i18n.t('common.loading') }}</p>
         }
+      </section>
+      <section class="card" aria-labelledby="meal-given-heading">
+        <h2 id="meal-given-heading">{{ i18n.t('mealDays.givenTitle') }}</h2>
+        <p class="small" id="meal-given-hint">{{ i18n.t('mealDays.givenHint') }}</p>
+        <div class="field">
+          <label class="field-label" for="meal-given">{{ i18n.t('mealDays.givenList') }}</label>
+          <textarea
+            id="meal-given"
+            rows="5"
+            aria-describedby="meal-given-hint"
+            [value]="givenText()"
+            (input)="givenText.set($any($event.target).value)"
+          ></textarea>
+        </div>
+        <div role="status">
+          @if (given(); as list) {
+            <p class="small" data-different>
+              {{ i18n.t('mealDays.different', { count: different() }) }}
+            </p>
+            @if (list.unread.length > 0) {
+              <p class="notice small" data-unread>
+                {{ i18n.t('mealDays.unread', { lines: list.unread.join(' · ') }) }}
+              </p>
+            }
+          }
+        </div>
       </section>
       <section class="card" aria-labelledby="meal-hours-heading">
         <h2 id="meal-hours-heading">{{ i18n.t('mealDays.hoursTitle') }}</h2>
@@ -206,11 +237,27 @@ export class MealDays implements OnInit {
     return possible ? { dailyHours, maximumDays } : null;
   });
 
+  /** The pasted list of vouchers given; it belongs to one quarter and is never stored or sent. */
+  protected readonly givenText = signal('');
+  protected readonly given = computed(() => {
+    const text = this.givenText();
+    const rows = this.result()?.rows;
+    return rows === undefined || text.trim() === '' ? null : vouchersGiven(text, rows);
+  });
+  protected readonly different = computed(() => {
+    const counts = this.given()?.counts;
+    const method = this.hoursMethod();
+    return (this.result()?.rows ?? []).filter(
+      (row) => (counts?.get(row.workerId) ?? 0) !== vouchersDue(row, method),
+    ).length;
+  });
+
   ngOnInit(): void {
     void this.show(this.quarter());
   }
 
   protected move(steps: number): void {
+    this.givenText.set('');
     void this.show(shiftQuarter(this.quarter(), steps));
   }
 
@@ -226,6 +273,18 @@ export class MealDays implements OnInit {
       .join(' · ');
   }
 
+  /** Null until a list is pasted. */
+  protected compared(row: MealRow): string | null {
+    const list = this.given();
+    if (list === null) return null;
+    const count = list.counts.get(row.workerId);
+    if (count === undefined) return this.i18n.t('mealDays.notGiven');
+    const more = count - vouchersDue(row, this.hoursMethod());
+    const key: MessageKey =
+      more === 0 ? 'mealDays.givenSame' : more > 0 ? 'mealDays.givenMore' : 'mealDays.givenFewer';
+    return this.i18n.t(key, { count, difference: Math.abs(more) });
+  }
+
   protected vouchers(row: MealRow, method: HoursMethod): number {
     return byHours(row.minutes, method);
   }
@@ -236,7 +295,7 @@ export class MealDays implements OnInit {
     downloadText(
       `flie-meal-days-${quarter}.csv`,
       'text/csv',
-      mealCsv(quarter, rows, this.hoursMethod()),
+      mealCsv(quarter, rows, this.hoursMethod(), this.given()),
     );
   }
 

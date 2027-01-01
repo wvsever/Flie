@@ -10895,6 +10895,18 @@ export const pagesFr: PageMessages = {
   'mealDays.unknown':
     'Non compté, car aucune occupation n’est enregistrée pour certains jours : {names}.',
   'mealDays.download': 'Télécharger la liste (CSV)',
+  'mealDays.givenTitle': 'Comparer avec les chèques accordés',
+  'mealDays.givenHint':
+    'Collez la liste de votre secrétariat social ou de l’émetteur des chèques : un travailleur par ligne, le nom puis le nombre. Les lignes d’un même travailleur sont additionnées : vous pouvez donc coller trois listes mensuelles ensemble. La liste reste sur cet appareil et disparaît quand vous quittez la page ou choisissez un autre trimestre.',
+  'mealDays.givenList': 'Chèques accordés par travailleur',
+  'mealDays.different':
+    'Travailleurs dont le nombre diffère ou qui ne figurent pas dans la liste : {count}',
+  'mealDays.unread':
+    'Non attribué, car la ligne ne contient pas un nom et un nombre, ou parce qu’aucun travailleur ci-dessus n’est seul à porter ce nom : {lines}',
+  'mealDays.givenSame': 'Chèques accordés : {count}. C’est exact.',
+  'mealDays.givenMore': 'Chèques accordés : {count}. Il y en a {difference} de trop.',
+  'mealDays.givenFewer': 'Chèques accordés : {count}. Il en manque {difference}.',
+  'mealDays.notGiven': 'Ne figure pas dans la liste des chèques accordés.',
   'mealDays.hoursTitle': 'Compter plutôt selon les heures',
   'mealDays.hoursHint':
     'Uniquement pour une entreprise qui applique plusieurs régimes de travail à la fois et qui a fixé cette méthode dans une CCT ou, là où c’est permis, dans son règlement de travail. Les deux chiffres y figurent. Flie ne les conserve pas.',

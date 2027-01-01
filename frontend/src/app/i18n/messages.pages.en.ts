@@ -10596,6 +10596,17 @@ export const pagesEn = {
   'mealDays.empty': 'No recorded days in this quarter.',
   'mealDays.unknown': 'Not counted, because no employment is recorded for some days: {names}.',
   'mealDays.download': 'Download the list (CSV)',
+  'mealDays.givenTitle': 'Compare with the vouchers given',
+  'mealDays.givenHint':
+    'Paste the list from your payroll office or voucher issuer: one worker per line, the name and then the number. Lines for the same worker are added up, so you can paste three monthly lists together. The list stays on this device and goes away when you leave the page or choose another quarter.',
+  'mealDays.givenList': 'Vouchers given per worker',
+  'mealDays.different': 'Workers whose number differs or is not in the list: {count}',
+  'mealDays.unread':
+    'Not placed, because the line has no name and number, or no single worker above has that name: {lines}',
+  'mealDays.givenSame': 'Vouchers given: {count}. That matches.',
+  'mealDays.givenMore': 'Vouchers given: {count}. That is {difference} too many.',
+  'mealDays.givenFewer': 'Vouchers given: {count}. That is {difference} too few.',
+  'mealDays.notGiven': 'Not in the list of vouchers given.',
   'mealDays.hoursTitle': 'Counting by hours instead',
   'mealDays.hoursHint':
     'Only for a company with several working-time schedules at the same time that laid this method down in a collective agreement or, where that is allowed, in its work rules. Both figures come from there. Flie does not keep them.',

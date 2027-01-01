@@ -10784,6 +10784,18 @@ export const pagesNl: PageMessages = {
   'mealDays.unknown':
     'Niet geteld, omdat voor sommige dagen geen tewerkstelling geregistreerd is: {names}.',
   'mealDays.download': 'Lijst downloaden (CSV)',
+  'mealDays.givenTitle': 'Vergelijken met de gegeven cheques',
+  'mealDays.givenHint':
+    'Plak de lijst van je sociaal secretariaat of de uitgever van de cheques: één werknemer per regel, de naam en dan het aantal. Regels voor dezelfde werknemer worden opgeteld, dus je kunt drie maandlijsten samen plakken. De lijst blijft op dit toestel en verdwijnt als je de pagina verlaat of een ander kwartaal kiest.',
+  'mealDays.givenList': 'Gegeven cheques per werknemer',
+  'mealDays.different':
+    'Werknemers van wie het aantal verschilt of niet in de lijst staat: {count}',
+  'mealDays.unread':
+    'Niet geplaatst, omdat de regel geen naam en aantal heeft of omdat hierboven niet precies één werknemer zo heet: {lines}',
+  'mealDays.givenSame': 'Gegeven cheques: {count}. Dat klopt.',
+  'mealDays.givenMore': 'Gegeven cheques: {count}. Dat zijn er {difference} te veel.',
+  'mealDays.givenFewer': 'Gegeven cheques: {count}. Dat zijn er {difference} te weinig.',
+  'mealDays.notGiven': 'Staat niet in de lijst van gegeven cheques.',
   'mealDays.hoursTitle': 'In de plaats volgens uren tellen',
   'mealDays.hoursHint':
     'Alleen voor een onderneming met verschillende arbeidsregelingen tegelijk die deze methode vastlegde in een cao of, waar dat mag, in haar arbeidsreglement. Beide cijfers staan daarin. Flie bewaart ze niet.',

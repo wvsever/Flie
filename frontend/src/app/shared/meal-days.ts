@@ -145,13 +145,64 @@ export function byHours(minutes: number, method: HoursMethod): number {
   return Math.min(Math.ceil(minutes / perDay), method.maximumDays);
 }
 
+/** The vouchers given per worker, from a pasted list; `unread` are lines or names Flie can't place. */
+export interface VouchersGiven {
+  readonly counts: ReadonlyMap<string, number>;
+  readonly unread: readonly string[];
+}
+
+/** A name without accents, signs or order: "Peeters, An" is "An Peeters". */
+const nameKey = (name: string): string =>
+  name
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .split(/[^\p{L}]+/u)
+    .filter((word) => word !== '')
+    .sort()
+    .join(' ');
+
+/** A name without digits, a space, tab, comma, colon or semicolon, and a whole number at the end. */
+const GIVEN_LINE = /^(\D+?)[\s;,:"]+(\d{1,3})(?:[.,]0+)?"?$/;
+
+/**
+ * Reads one worker per line, a name and then a number. Lines for the same worker add up, so three
+ * monthly lists can be pasted together. A name two workers share is not placed with either.
+ */
+export function vouchersGiven(text: string, rows: readonly MealRow[]): VouchersGiven {
+  const counts = new Map<string, number>();
+  const unread: string[] = [];
+  for (const line of text.split('\n').map((one) => one.trim())) {
+    if (line === '') continue;
+    const read = GIVEN_LINE.exec(line);
+    const key = nameKey(read?.[1] ?? '');
+    const [row, second] = rows.filter((one) => key !== '' && nameKey(one.name) === key);
+    if (row === undefined || second !== undefined) unread.push(line);
+    else counts.set(row.workerId, (counts.get(row.workerId) ?? 0) + Number(read?.[2]));
+  }
+  return { counts, unread };
+}
+
+/** Vouchers that go with the quarter, by days or, with that method's figures, by hours. */
+export const vouchersDue = (row: MealRow, method: HoursMethod | null): number =>
+  method === null ? row.days : byHours(row.minutes, method);
+
 const CSV_HEADER = ['workerId', 'worker', 'quarter'] as const;
+
+/** Empty, not 0, for a worker the pasted list does not name. */
+const givenColumns = (
+  row: MealRow,
+  method: HoursMethod | null,
+  count: number | undefined,
+): (number | string)[] =>
+  count === undefined ? ['', ''] : [count, count - vouchersDue(row, method)];
 
 /** One line per worker, with stable English column names, for the payroll office. */
 export function mealCsv(
   quarter: string,
   rows: readonly MealRow[],
   method: HoursMethod | null,
+  given: VouchersGiven | null = null,
 ): string {
   const header = [
     ...CSV_HEADER,
@@ -159,6 +210,7 @@ export function mealCsv(
     'days in quarter',
     'approved hours',
     ...(method === null ? [] : ['vouchers by hours']),
+    ...(given === null ? [] : ['vouchers given', 'difference']),
     'days waiting for approval',
     'check',
   ];
@@ -170,6 +222,7 @@ export function mealCsv(
     row.days,
     (row.minutes / 60).toFixed(2),
     ...(method === null ? [] : [byHours(row.minutes, method)]),
+    ...(given === null ? [] : givenColumns(row, method, given.counts.get(row.workerId))),
     row.waiting,
     row.notes.map((note) => `${note.kind}: ${String(note.days)}`).join('; '),
   ]);
