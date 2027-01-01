@@ -389,6 +389,12 @@ const letters = (text: string): string =>
     .replace(/[^\p{Letter}\p{Number}]/gu, '')
     .toLowerCase();
 
+/** Whether the bank names this party, apart from accents, spaces and capitals. */
+export function namesParty(payer: string, name: string): boolean {
+  const read = letters(payer);
+  return read.length > 3 && read === letters(name);
+}
+
 /** Whether the text names this number: "2026-12" is not in "2026-123" and "12" alone is too short. */
 export function namesNumber(text: string, number: string): boolean {
   const parts = number.toLowerCase().match(/[a-z]+|\d+/g) ?? [];
@@ -405,14 +411,13 @@ export function matchesFor(
   invoices: readonly BankInvoice[],
   known: Pick<RecordedParts, 'leftCents' | 'parts'> = { leftCents: payment.cents, parts: [] },
 ): Match[] {
-  const payer = letters(payment.payer);
   const left = known.leftCents;
   return invoices
     .flatMap((invoice): Match[] => {
       const open = invoice.openCents;
       if (open <= 0) return [];
       const amount = invoice.amounts.includes(left);
-      const name = payer.length > 3 && payer === letters(invoice.name);
+      const name = namesParty(payment.payer, invoice.name);
       const numbered = namesNumber(payment.text, invoice.number);
       // One debit for a whole payment file: each of its invoices once.
       const file = known.parts.some(({ invoiceId }) => invoiceId === invoice.id)

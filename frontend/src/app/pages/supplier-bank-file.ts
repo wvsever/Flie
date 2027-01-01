@@ -12,12 +12,14 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { BankFileList, type BankParty, type BankPart } from './bank-file-list';
-import type { BankInvoice } from './bank-file-rules';
+import type { BankInvoice, BankPayment } from './bank-file-rules';
 import { readBankruptParties, type BankruptParties } from './bankruptcy-warning';
 import {
   receiptBankInvoice,
+  receiptChoiceOf,
   receiptChoices,
   repaidBankInvoice,
+  someReceipts,
   type ReceiptChoice,
   type RepayableReceipts,
 } from './receipt-bank-rules';
@@ -62,6 +64,7 @@ import type { ToPay } from './supplier-to-pay-rules';
         <flie-bank-file-list
           direction="out"
           [invoices]="invoices()"
+          [alsoFor]="alsoFor"
           [truncated]="truncated()"
           [store]="store"
           [noteFor]="noteFor"
@@ -90,7 +93,6 @@ export class SupplierBankFile implements OnInit {
   );
   /** Workers' receipts still to pay back, and what was paid back lately. */
   private readonly receipts = signal<RepayableReceipts>({ complete: true, receipts: [] });
-  private readonly choices = computed(() => receiptChoices(this.receipts().receipts));
   /** Repayments recorded on this page: the server knows their day, not the bank's payment. */
   private readonly justRepaid = signal<readonly BankInvoice[]>([]);
   protected readonly truncated = computed(() =>
@@ -109,7 +111,9 @@ export class SupplierBankFile implements OnInit {
         ...invoice,
         label: this.i18n.t('bankPaid.ownInvoice', { number: invoice.number }),
       })),
-      ...this.choices().map((choice) => receiptBankInvoice(choice, this.receiptLabel(choice))),
+      ...receiptChoices(this.receipts().receipts).map((choice) =>
+        receiptBankInvoice(choice, this.receiptLabel(choice)),
+      ),
       ...this.justRepaid(),
       ...(this.receipts().repaid ?? []).map(({ name, repaidOn, amountCents }, index) =>
         repaidBankInvoice(this.i18n.t('bankPaid.receiptsOf', { name }), {
@@ -142,13 +146,25 @@ export class SupplierBankFile implements OnInit {
     this.listed.set(listed);
   }
 
+  /** Some of a worker's receipts that add up to this payment; named by their days. */
+  protected readonly alsoFor = (payment: BankPayment, leftCents: number): BankInvoice[] =>
+    someReceipts(this.receipts().receipts, payment, leftCents).map((choice) =>
+      receiptBankInvoice(
+        choice,
+        this.i18n.t('bankPaid.receiptsSome', {
+          count: choice.days.length,
+          days: choice.days.map((day) => this.i18n.formatLocalDate(day)).join(', '),
+        }),
+      ),
+    );
+
   private receiptLabel({ receiptIds, spentOn }: ReceiptChoice): string {
     return receiptIds.length === 1
       ? this.i18n.t('bankPaid.receipt', { day: this.i18n.formatLocalDate(spentOn) })
       : this.i18n.t('bankPaid.receipts', { count: receiptIds.length });
   }
   private choiceOf({ invoiceId }: Pick<BankPart, 'invoiceId'>): ReceiptChoice | null {
-    return this.choices().find(({ id }) => id === invoiceId) ?? null;
+    return receiptChoiceOf(this.receipts().receipts, invoiceId);
   }
   private isRefund({ invoiceId }: Pick<BankPart, 'invoiceId'>): boolean {
     return this.refunds().some(({ id }) => id === invoiceId);

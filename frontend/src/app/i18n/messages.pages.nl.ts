@@ -11550,6 +11550,7 @@ export const pagesNl: PageMessages = {
     'Open het afschriftbestand van je bank en zie voor welke leveranciersfactuur elke betaling was. Ook onkostenbonnen die je aan een werknemer terugbetaalde, vind je zo.',
   'bankPaid.receipt': 'bonnetje van {day}',
   'bankPaid.receipts': '{count} bonnetjes',
+  'bankPaid.receiptsSome': '{count} bonnetjes: {days}',
   'bankPaid.receiptsOf': 'bonnetjes van {name}',
   'bankPaid.receiptsNote': 'Je noteert dat het bedrijf dit op die dag aan {name} terugbetaalde.',
   'bankPaid.receiptsWhole':

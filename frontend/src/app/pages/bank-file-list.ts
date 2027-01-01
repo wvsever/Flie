@@ -177,6 +177,10 @@ export interface BankParty {
 export class BankFileList {
   readonly direction = input.required<Direction>();
   readonly invoices = input.required<readonly BankInvoice[]>();
+  /** What else this payment alone can be for, such as some of a worker's receipts (BC14). */
+  readonly alsoFor = input<(payment: BankPayment, leftCents: number) => readonly BankInvoice[]>(
+    () => [],
+  );
   /** Said when the list of invoices is not complete; empty when it is. */
   readonly truncated = input('');
   /** Stores a part and brings the invoices up to date. Gives what to say. */
@@ -206,10 +210,11 @@ export class BankFileList {
     const invoices = this.invoices();
     return (this.read() ?? []).map(({ payment, ids }, index) => {
       const known = recordedParts(payment, ids, invoices);
-      const matches = known.leftCents > 0 ? matchesFor(payment, invoices, known) : [];
+      const also = known.leftCents > 0 ? this.alsoFor()(payment, known.leftCents) : [];
+      const matches = known.leftCents > 0 ? matchesFor(payment, [...also, ...invoices], known) : [];
       const choice = this.choices()[payment.key];
       const invoiceId = choice?.invoiceId ?? proposalOf(matches);
-      const invoice = this.openInvoices().find(({ id }) => id === invoiceId);
+      const invoice = [...also, ...this.openInvoices()].find(({ id }) => id === invoiceId);
       const match = matches.find((one) => one.invoice.id === invoice?.id);
       const amount =
         choice?.amount ??
