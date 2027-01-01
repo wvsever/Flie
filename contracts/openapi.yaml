@@ -28873,6 +28873,11 @@ components:
     SitePowerCardFields:
       type: object
       properties:
+        supply:
+          type: string
+          enum: [electricity, water]
+          default: electricity
+          description: A water card holds no kind, claim, check or report (422 not-allowed).
         kind: { type: [string, 'null'], enum: [temporary, other, study, dwelling, null] }
         reference: { type: [string, 'null'], maxLength: 80 }
         askedOn: { type: [string, 'null'], format: date }

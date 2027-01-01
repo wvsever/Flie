@@ -231,7 +231,7 @@ describe('CompanyChoicesPage', () => {
       'Pumping groundwater',
       'Letters to the neighbours',
       'Signs that keep parking places free',
-      'Site power',
+      'Site power and water',
       'Checklist for guiding traffic',
       'Photos of a signed fire permission',
       'Asbestos you remove yourself',

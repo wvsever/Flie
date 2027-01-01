@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import type { MessageKey } from '../i18n/messages';
 import { FormField } from '../shared/form-field';
 import { SiteLogHead } from './site-log-head';
@@ -12,9 +12,11 @@ import {
   nextPowerCheck,
   POWER_KINDS,
   powerDelay,
+  SUPPLIES,
 } from './site-power-rules';
 
 const CARD = {
+  supply: 'electricity',
   kind: '',
   reference: '',
   askedOn: '',
@@ -36,9 +38,16 @@ const DAYS = [
   'endAskedOn',
   'endedOn',
 ] as const satisfies readonly (keyof Draft)[];
+/** What a water card does not hold: no rule about such a connection was read. */
+const ELECTRICITY_ONLY: ReadonlySet<string> = new Set([
+  'kind',
+  'checkedOn',
+  'claimedOn',
+  'report',
+] satisfies (keyof Draft)[]);
 
 /**
- * The temporary electricity connection of a site (BC112, ADR 0247): the office's card with its days,
+ * The temporary electricity and water connections of a site (BC112, ADR 0247): the office's cards with their days,
  * in Flanders how late the operator was, until when a claim can be made and its letter, and the next yearly
  * check. Supervisors read it. Flie asks no operator, sends no claim and holds no work.
  */
@@ -108,22 +117,32 @@ const DAYS = [
               </h2>
               <form class="form" (submit)="save($event)">
                 <flie-form-field
-                  name="kind"
+                  name="supply"
                   kind="select"
-                  [label]="i18n.t('power.kind')"
-                  [options]="options(kinds, 'power.kind', 'records.unknown')"
-                  [value]="draft().kind"
-                  (valueChange)="set('kind', $event)"
+                  [label]="i18n.t('power.supply')"
+                  [options]="supplies()"
+                  [value]="draft().supply"
+                  (valueChange)="set('supply', $event)"
                 />
+                @if (!water()) {
+                  <flie-form-field
+                    name="kind"
+                    kind="select"
+                    [label]="i18n.t('power.kind')"
+                    [options]="options(kinds, 'power.kind', 'records.unknown')"
+                    [value]="draft().kind"
+                    (valueChange)="set('kind', $event)"
+                  />
+                }
                 <flie-form-field
                   name="reference"
                   [label]="i18n.t('power.reference')"
-                  [hint]="i18n.t('power.referenceHint')"
+                  [hint]="water() ? '' : i18n.t('power.referenceHint')"
                   [max]="80"
                   [value]="draft().reference"
                   (valueChange)="set('reference', $event)"
                 />
-                @for (field of days; track field) {
+                @for (field of days(); track field) {
                   <flie-form-field
                     [name]="field"
                     kind="date"
@@ -134,13 +153,15 @@ const DAYS = [
                     (valueChange)="set(field, $event)"
                   />
                 }
-                <flie-form-field
-                  name="report"
-                  [label]="i18n.t('power.report')"
-                  [max]="120"
-                  [value]="draft().report"
-                  (valueChange)="set('report', $event)"
-                />
+                @if (!water()) {
+                  <flie-form-field
+                    name="report"
+                    [label]="i18n.t('power.report')"
+                    [max]="120"
+                    [value]="draft().report"
+                    (valueChange)="set('report', $event)"
+                  />
+                }
                 <p>
                   <button type="submit" class="btn btn-primary" [disabled]="run.busy()">
                     {{ i18n.t('common.save') }}
@@ -169,8 +190,14 @@ export default class SitePower extends SiteLogPage<PowerPage> {
   protected readonly part = 'power';
   protected readonly paths = [];
   protected readonly kinds = POWER_KINDS;
-  protected readonly days = DAYS;
   protected readonly draft = signal<Draft>(CARD);
+  protected readonly water = computed(() => this.draft().supply === 'water');
+  protected readonly days = computed(() =>
+    DAYS.filter((field) => !this.water() || !ELECTRICITY_ONLY.has(field)),
+  );
+  protected readonly supplies = computed(() =>
+    SUPPLIES.map((value) => ({ value, label: this.i18n.t(`power.supply.${value}`) })),
+  );
   protected readonly editing = signal<PowerCard | null>(null);
 
   protected dayKey(field: (typeof DAYS)[number]): MessageKey {
@@ -181,7 +208,8 @@ export default class SitePower extends SiteLogPage<PowerPage> {
   }
 
   protected name(card: PowerCard, index: number): string {
-    return card.reference ?? this.i18n.t('power.numbered', { number: index + 1 });
+    const name = card.reference ?? this.i18n.t('power.numbered', { number: index + 1 });
+    return card.supply === 'water' ? `${this.i18n.t('power.supply.water')}: ${name}` : name;
   }
   protected facts(card: PowerCard): string {
     return [
@@ -195,9 +223,10 @@ export default class SitePower extends SiteLogPage<PowerPage> {
     ].join(' · ');
   }
   protected claimable(card: PowerCard): boolean {
-    return mayClaim(card, this.data()?.region ?? null, this.today());
+    return card.supply !== 'water' && mayClaim(card, this.data()?.region ?? null, this.today());
   }
   protected notes(card: PowerCard): string[] {
+    if (card.supply === 'water') return [];
     const paidBy = claimPaidBy(card, this.data()?.region ?? null);
     if (paidBy !== null)
       return card.endedOn !== null
@@ -227,6 +256,8 @@ export default class SitePower extends SiteLogPage<PowerPage> {
   }
   protected checkText(card: PowerCard): string {
     if (card.endedOn !== null) return this.i18n.t('power.ended', { day: this.day(card.endedOn) });
+    if (card.supply === 'water')
+      return this.i18n.t(card.connectedOn === null ? 'power.waterAsked' : 'power.waterRuns');
     if (card.checkedOn === null) return this.i18n.t('power.noCheck');
     const next = nextPowerCheck(card.checkedOn);
     return [
@@ -244,6 +275,7 @@ export default class SitePower extends SiteLogPage<PowerPage> {
   protected edit(card: PowerCard): void {
     this.editing.set(card);
     this.draft.set({
+      supply: card.supply,
       kind: card.kind ?? '',
       reference: card.reference ?? '',
       askedOn: card.askedOn ?? '',
@@ -265,7 +297,10 @@ export default class SitePower extends SiteLogPage<PowerPage> {
     event.preventDefault();
     const editing = this.editing();
     const body = Object.fromEntries(
-      Object.entries(this.draft()).map(([field, value]) => [field, value.trim() || null]),
+      Object.entries(this.draft()).map(([field, value]) => [
+        field,
+        this.water() && ELECTRICITY_ONLY.has(field) ? null : value.trim() || null,
+      ]),
     );
     const done = await this.run.do(
       () =>

@@ -1708,7 +1708,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Conservation des lettres aux voisins et panneaux de stationnement',
     en: 'How long letters to the neighbours and parking signs are kept',
   },
-  'choice.sitePower': { nl: 'Werfstroom', fr: 'Électricité du chantier', en: 'Site power' },
+  'choice.sitePower': {
+    nl: 'Werfstroom en werfwater',
+    fr: 'Électricité et eau du chantier',
+    en: 'Site power and water',
+  },
   'choice.driverCards': {
     nl: 'Bestuurderskaarten voor de tachograaf',
     fr: 'Cartes de conducteur du tachygraphe',

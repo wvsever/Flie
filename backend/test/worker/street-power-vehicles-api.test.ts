@@ -360,6 +360,25 @@ describe('site power (BC112)', () => {
     expect((await send('DELETE', `/power-cards/${id}`, admin)).status).toBe(200);
   });
 
+  it('keeps a water card apart from the check, the claim and the reminders', async () => {
+    await choose({ sitePower: true });
+    await plan(DAY);
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    const water = { ...card, supply: 'water', kind: null };
+    await add(`${path}-cards`, water);
+    expect(await get(path, sam)).toMatchObject({ cards: [water] });
+    expect(await get(`/ready-check?date=${DAY}`)).toMatchObject({ power: [] });
+    expect(await get('/street-reminders')).toMatchObject({ power: [] });
+    // Closing the site names it, because it was never ended.
+    expect(await get(`/worksites/${HARBOUR}/open-ends`)).toMatchObject({
+      open: expect.arrayContaining([{ kind: 'site-power', count: 1 }]) as unknown,
+    });
+    await add(`${path}-cards`, card);
+    expect(await get('/street-reminders')).toMatchObject({ power: [{ kind: 'temporary' }] });
+  });
+
   it('tells the ready check about a connection without a check this year', async () => {
     await choose({ sitePower: true });
     await plan(DAY);

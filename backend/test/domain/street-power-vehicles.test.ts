@@ -81,6 +81,23 @@ describe('site power', () => {
     expect(readSitePower({ checkedOn: '2027-03-03' }, TODAY)).toMatchObject({ field: 'checkedOn' });
     expect(readSitePower({ kind: 'gas' }, TODAY)).toMatchObject({ field: 'kind' });
   });
+
+  it('takes a water card without what only electricity has', () => {
+    expect(readSitePower({}, TODAY)).toMatchObject({ fields: { supply: 'electricity' } });
+    const water = { supply: 'water', connectedOn: '2027-02-09', reference: 'W-1' };
+    expect(readSitePower(water, TODAY)).toMatchObject({ ok: true, fields: water });
+    for (const [field, value] of [
+      ['kind', 'temporary'],
+      ['checkedOn', '2027-02-09'],
+      ['claimedOn', '2027-02-09'],
+      ['report', 'Binder'],
+    ] as const)
+      expect(readSitePower({ ...water, [field]: value }, TODAY)).toMatchObject({
+        field,
+        reason: 'not-allowed',
+      });
+    expect(readSitePower({ supply: 'gas' }, TODAY)).toMatchObject({ field: 'supply' });
+  });
 });
 
 describe('tachographs', () => {

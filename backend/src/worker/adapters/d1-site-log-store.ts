@@ -503,7 +503,7 @@ export const d1ReadyPower = (db: D1Database): ReadyPowerReader => ({
     const rows = await db
       .prepare(
         `SELECT worksite_id AS worksiteId, checked_on AS checkedOn FROM site_power_cards
-         WHERE ended_on IS NULL AND worksite_id IN (SELECT value FROM json_each(?1))
+         WHERE supply = 'electricity' AND ended_on IS NULL AND worksite_id IN (SELECT value FROM json_each(?1))
            AND (checked_on IS NULL OR date(checked_on, '+1 year') < ?2)
          ORDER BY worksite_id, created_at, id`,
       )
@@ -525,7 +525,7 @@ export const openPowerStatement = (db: D1Database, today: LocalDate): D1Prepared
            c.promised_on AS promisedOn, c.connected_on AS connectedOn, c.claimed_on AS claimedOn,
            c.checked_on AS checkedOn, c.ended_on AS endedOn
          FROM site_power_cards c JOIN worksites w ON w.id = c.worksite_id
-         WHERE w.state = 'active' AND w.country = 'BE'
+         WHERE w.state = 'active' AND w.country = 'BE' AND c.supply = 'electricity'
            AND ((w.region = 'flanders' AND c.claimed_on IS NULL AND c.connected_on > c.promised_on
                  AND c.connected_on >= date(?1, '-30 days'))
              OR (c.ended_on IS NULL AND c.checked_on <= date(?1, '-1 year', '+31 days')))
@@ -539,13 +539,14 @@ export const d1OpenPower = (db: D1Database): OpenPowerReader => ({
   },
 });
 
-/** A site's temporary electricity connections (BC112). */
+/** A site's temporary electricity and water connections (BC112). */
 export const d1SitePowerStore = (db: D1Database): LogStore<SitePowerCard> =>
   new D1SiteLog<SitePowerCard>(db, {
     table: 'site_power_cards',
     type: 'site-power',
     order: 'created_at',
     columns: {
+      supply: 'supply',
       kind: 'kind',
       reference: 'reference',
       askedOn: 'asked_on',
