@@ -31614,6 +31614,22 @@ components:
           maxItems: 400
           description: The bad-weather days the customer accepted.
           items: { type: string, format: date }
+        delayCents:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 100000000
+          description: What a day of delay costs under the contract. Never on a site page.
+        delayUnit:
+          {
+            type: [string, 'null'],
+            enum: [working, calendar, null],
+            description: Required with delayCents.,
+          }
+        delayMaxCents:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 100000000000
+          description: The highest total the contract sets; only with delayCents.
     ProjectTerm:
       allOf:
         - $ref: '#/components/schemas/ProjectTermFields'

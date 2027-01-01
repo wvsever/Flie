@@ -9,6 +9,7 @@ import { settle } from '../testing/settle';
 import { ProjectTermPage } from './project-term';
 import type { TermRequest } from './project-term-requests';
 import {
+  delayCost,
   extraTimeText,
   privateTermLines,
   termLetterText,
@@ -41,6 +42,9 @@ const TERM: ProjectTerm = {
   extraDays: 0,
   completedOn: null,
   acceptedDays: [],
+  delayCents: null,
+  delayUnit: null,
+  delayMaxCents: null,
 };
 const stop = (day: string, resumedAt: string | null): TermWeather => ({
   day,
@@ -100,6 +104,19 @@ describe('the days of a private contract’s term', () => {
     expect(done[0]).toContain('The works were completed on 28 Apr 2027');
     expect(done[2]).toBe('Completed late: 2 working days, or 2 calendar days.');
     expect(lines(facts({ completedOn: '2027-04-20' }), '2027-06-01')).toHaveLength(2);
+  });
+
+  it('works out what the delay costs, up to the maximum in the contract', () => {
+    const cost = (over: Partial<ProjectTerm>, today = '2027-05-03') =>
+      delayCost(facts({ delayCents: 5000, delayUnit: 'working', ...over }), today);
+    // Five working days or seven calendar days late.
+    expect(cost({})).toEqual({ days: 5, cents: 25_000, capped: false });
+    expect(cost({ delayUnit: 'calendar' })).toEqual({ days: 7, cents: 35_000, capped: false });
+    expect(cost({ delayMaxCents: 20_000 })).toEqual({ days: 5, cents: 20_000, capped: true });
+    expect(cost({ delayMaxCents: 25_000 })?.capped).toBe(false);
+    expect(cost({ completedOn: '2027-04-28' })?.cents).toBe(10_000);
+    expect(cost({}, '2027-04-26')).toBeNull();
+    expect(cost({ delayCents: null, delayUnit: null })).toBeNull();
   });
 
   it('writes a letter that asks for the open days, or confirms the accepted ones', () => {
@@ -221,6 +238,41 @@ describe('the days of a private contract’s term', () => {
     http.expectOne(PATH).flush(given);
     await settle(fixture);
     expect(page.querySelector<HTMLInputElement>('#field-extra-days')?.value).toBe('3');
+  });
+
+  it('shows and stores the cost of a delay, and refuses what is no amount', async () => {
+    const late = { completedOn: '2027-04-28', delayCents: 6250, delayUnit: 'calendar' } as const;
+    const fixture = await open(facts(late));
+    const page = root(fixture);
+    expect(page.querySelector('[data-delay-cost]')?.textContent).toBe(
+      'At €62.50 per calendar day, this delay comes to €125.00.',
+    );
+    for (const [euro, max] of [
+      ['fifty', ''],
+      ['0', ''],
+      ['', '900'],
+      ['50', 'much'],
+    ] as const) {
+      type(page, 'delay-euro', euro);
+      type(page, 'delay-max', max);
+      submit(page, 'term-facts');
+      await settle(fixture);
+      expect(page.querySelector('[role=alert]')?.textContent).toContain('amounts in euros');
+    }
+    type(page, 'delay-euro', '50');
+    type(page, 'delay-max', '75');
+    submit(page, 'term-facts');
+    await settle(fixture);
+    const sent = http.expectOne({ method: 'PUT', url: PATH });
+    const stored = { delayCents: 5000, delayUnit: 'calendar', delayMaxCents: 7500 } as const;
+    expect(sent.request.body).toMatchObject(stored);
+    sent.flush({ term: TERM });
+    await settle(fixture);
+    http.expectOne(PATH).flush(facts({ ...late, ...stored }));
+    await settle(fixture);
+    expect(page.querySelector('[data-delay-cost]')?.textContent).toBe(
+      'At €50.00 per day, this delay reaches the maximum in your contract: €75.00.',
+    );
   });
 
   it('shows one letter at a time, and the typed reason only in the letter', async () => {

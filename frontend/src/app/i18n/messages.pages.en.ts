@@ -13670,6 +13670,19 @@ export const pagesEn = {
   'projectTerm.extraDays': 'Extra days the customer agreed to',
   'projectTerm.completedOn': 'Day the works were completed',
   'projectTerm.completedHint': 'Flie then stops counting and no longer reminds you.',
+  'projectTerm.delayEuro': 'What a day of delay costs under the contract, in euros',
+  'projectTerm.delayHint': 'Leave empty if your contract sets no amount.',
+  'projectTerm.delayUnit': 'That amount counts per',
+  'projectTerm.delayMax': 'The most a delay can cost, in euros',
+  'projectTerm.delayMaxHint': 'Leave empty if your contract sets no maximum.',
+  'projectTerm.badAmount':
+    'Fill in the amounts in euros, for example 50 or 62.50. A maximum needs an amount per day.',
+  'projectTerm.cost.working': 'At {rate} per working day, this delay comes to {total}.',
+  'projectTerm.cost.calendar': 'At {rate} per calendar day, this delay comes to {total}.',
+  'projectTerm.cost.capped':
+    'At {rate} per day, this delay reaches the maximum in your contract: {total}.',
+  'projectTerm.cost.hint':
+    'An estimate from what you filled in. Your contract decides, for example whether the customer must first give notice, and which delays are not your fault.',
   'projectTerm.weatherCalendar':
     'Flie takes no bad weather off a term in calendar days. If your contract does, add the days as extra days.',
   'projectTerm.weatherHint':

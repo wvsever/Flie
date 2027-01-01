@@ -18,6 +18,9 @@ interface Row {
   extra_days: number;
   completed_on: string | null;
   accepted_days: string;
+  delay_cents: number | null;
+  delay_unit: ProjectTerm['delayUnit'];
+  delay_max_cents: number | null;
 }
 
 /**
@@ -70,6 +73,9 @@ export class D1ProjectTermStore implements ProjectTermStore {
               extraDays: row.extra_days,
               completedOn: row.completed_on,
               acceptedDays: JSON.parse(row.accepted_days) as string[],
+              delayCents: row.delay_cents,
+              delayUnit: row.delay_unit,
+              delayMaxCents: row.delay_max_cents,
               version: row.version,
             },
       weather: toWeather(weather?.results ?? []),
@@ -101,14 +107,17 @@ export class D1ProjectTermStore implements ProjectTermStore {
       this.db
         .prepare(
           `INSERT INTO project_terms (project_id, term_count, term_unit, saturdays, start_on,
-             extra_days, completed_on, accepted_days, version, updated_at)
-           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10
+             extra_days, completed_on, accepted_days, version, updated_at,
+             delay_cents, delay_unit, delay_max_cents)
+           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
            WHERE ?9 = 1 OR EXISTS (SELECT 1 FROM project_terms WHERE project_id = ?1)
            ON CONFLICT (project_id) DO UPDATE SET term_count = excluded.term_count,
              term_unit = excluded.term_unit, saturdays = excluded.saturdays,
              start_on = excluded.start_on, extra_days = excluded.extra_days,
              completed_on = excluded.completed_on, accepted_days = excluded.accepted_days,
-             version = excluded.version, updated_at = excluded.updated_at
+             version = excluded.version, updated_at = excluded.updated_at,
+             delay_cents = excluded.delay_cents, delay_unit = excluded.delay_unit,
+             delay_max_cents = excluded.delay_max_cents
            WHERE project_terms.version = excluded.version - 1`,
         )
         .bind(
@@ -122,6 +131,9 @@ export class D1ProjectTermStore implements ProjectTermStore {
           JSON.stringify(value.acceptedDays),
           version,
           at,
+          value.delayCents,
+          value.delayUnit,
+          value.delayMaxCents,
         ),
       this.audit('project.term-saved', projectId, { version }, actorId, at),
     ]);

@@ -14,7 +14,7 @@ import {
 } from './public-term-rules';
 import { dayList } from './public-term-text';
 
-export interface ProjectTerm {
+export interface ProjectTerm extends DelayCost {
   readonly projectId: string;
   readonly version: number;
   readonly termCount: number;
@@ -25,9 +25,15 @@ export interface ProjectTerm {
   readonly completedOn: string | null;
   readonly acceptedDays: readonly string[];
 }
+/** What a day of delay costs under the contract; an answer from before it has none of them. */
+export interface DelayCost {
+  readonly delayCents?: number | null;
+  readonly delayUnit?: 'working' | 'calendar' | null;
+  readonly delayMaxCents?: number | null;
+}
 /** What the count needs; a site page gets no more than this. */
 export interface CountedTerm {
-  readonly term: Omit<ProjectTerm, 'projectId' | 'version'> | null;
+  readonly term: Omit<ProjectTerm, 'projectId' | 'version' | keyof DelayCost> | null;
   readonly weather: readonly TermWeather[];
   readonly daysOff: readonly DaysOff[];
 }
@@ -37,6 +43,37 @@ export interface ProjectTermFacts extends CountedTerm {
   readonly term: ProjectTerm | null;
   /** Extra work the customer approved, the newest first. */
   readonly extras: readonly { readonly title: string; readonly approvedOn: string }[];
+}
+
+/** The days of delay so far, or until the works were completed; null while there is none. */
+function delayDays(
+  facts: CountedTerm,
+  today: string,
+): { working: number; calendar: number } | null {
+  if (facts.term === null) return null;
+  const term = { ...facts.term, stoppages: [] };
+  const count = countTerm({ ...facts, term }, today);
+  const until = term.completedOn ?? today;
+  if (count === null || until <= count.endsOn) return null;
+  const working = { ...facts, term: { ...term, termUnit: 'working' as const } };
+  return {
+    working: countedDays(shiftDays(count.endsOn, 1), until, working),
+    calendar: daysBetween(count.endsOn, until),
+  };
+}
+
+/** The delay times the amount per day in the contract, at most its maximum; null without either. */
+export function delayCost(
+  facts: ProjectTermFacts,
+  today: string,
+): { readonly days: number; readonly cents: number; readonly capped: boolean } | null {
+  const { delayCents, delayUnit, delayMaxCents } = facts.term ?? {};
+  const delay = delayDays(facts, today);
+  if (delay === null || !delayCents || !delayUnit) return null;
+  const days = delay[delayUnit];
+  const cents = days * delayCents;
+  const capped = typeof delayMaxCents === 'number' && cents > delayMaxCents;
+  return { days, cents: capped ? delayMaxCents : cents, capped };
 }
 
 /** Where the count stands, its end, and the days of delay; empty while nothing is recorded. */
@@ -61,16 +98,11 @@ export function privateTermLines(facts: CountedTerm, today: string, i18n: I18n):
     lines.push(
       i18n.t('projectTerm.endsLater', { day: day(endsIfAccepted), days: dayList(open, i18n) }),
     );
-  const until = completedOn ?? today;
-  if (until > endsOn) {
-    const working = { ...counted, term: { ...term, termUnit: 'working' as const } };
+  const delay = delayDays(facts, today);
+  if (delay !== null)
     lines.push(
-      i18n.t(completedOn === null ? 'publicTerm.delay' : 'publicTerm.delayDone', {
-        working: countedDays(shiftDays(endsOn, 1), until, working),
-        calendar: daysBetween(endsOn, until),
-      }),
+      i18n.t(completedOn === null ? 'publicTerm.delay' : 'publicTerm.delayDone', { ...delay }),
     );
-  }
   return lines;
 }
 

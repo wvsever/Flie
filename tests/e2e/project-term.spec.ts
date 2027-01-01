@@ -120,6 +120,13 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
   await page.getByLabel('Day the works were completed').fill('2026-04-20');
   await page.locator('section[aria-labelledby="term-facts"] button[type=submit]').click();
   await expect(status).toContainText('The works were completed on 20 Apr 2026');
+
+  // Completed two days after the end, at an amount per day from the contract.
+  await page.getByLabel('Day the works were completed').fill('2026-04-30');
+  await page.getByLabel('What a day of delay costs under the contract').fill('50');
+  await page.locator('section[aria-labelledby="term-facts"] button[type=submit]').click();
+  await expect(status).toContainText('At €50.00 per calendar day, this delay comes to €100.00.');
+  await expectNoAxeViolations(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.waitForLoadState('networkidle');

@@ -22,6 +22,9 @@ const facts = (over: Fields = {}): Fields => ({
   extraDays: 0,
   completedOn: null,
   acceptedDays: [],
+  delayCents: null,
+  delayUnit: null,
+  delayMaxCents: null,
   ...over,
 });
 
@@ -170,6 +173,9 @@ describe('the term of a private contract', () => {
     [{ startOn: null }, 'startOn', 'required'],
     [{ saturdays: null }, 'saturdays', 'required'],
     [{ extraDays: -1 }, 'extraDays', 'range'],
+    [{ delayCents: 0, delayUnit: 'calendar' }, 'delayCents', 'range'],
+    [{ delayCents: 5000 }, 'delayUnit', 'required'],
+    [{ delayMaxCents: 90_000 }, 'delayCents', 'required'],
     [{ completedOn: addDays(start, -1) }, 'completedOn', 'order'],
     [{ completedOn: addDays(today, 1) }, 'completedOn', 'not-after-today'],
     [{ acceptedDays: [addDays(today, 1)] }, 'acceptedDays', 'not-after-today'],
@@ -181,12 +187,15 @@ describe('the term of a private contract', () => {
     await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
       .bind(PROJECT, SITE)
       .run();
-    await put(facts());
+    await put(facts({ delayCents: 5000, delayUnit: 'calendar', delayMaxCents: 90_000 }));
+    expect(await read()).toMatchObject({
+      term: { delayCents: 5000, delayUnit: 'calendar', delayMaxCents: 90_000 },
+    });
     const path = `/api/v1/worksites/${SITE}/public-contract`;
     const cookie = await signIn(DEMO.supervisor);
     const site = () => call(path, { cookie });
-    const { version, ...days } = facts();
-    expect(version).toBe(0);
+    const { version, delayCents, delayUnit, delayMaxCents, ...days } = facts();
+    expect([version, delayCents, delayUnit, delayMaxCents]).toEqual([0, null, null, null]);
     expect(await json(await site())).toEqual({
       contract: null,
       claims: [],
