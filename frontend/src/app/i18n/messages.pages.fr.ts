@@ -11667,6 +11667,7 @@ export const pagesFr: PageMessages = {
     'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture fournisseur correspond chaque paiement. Les tickets remboursés à un travailleur s’y retrouvent aussi.',
   'bankPaid.receipt': 'ticket du {day}',
   'bankPaid.receipts': '{count} tickets',
+  'bankPaid.receiptsSome': '{count} tickets : {days}',
   'bankPaid.receiptsOf': 'tickets de {name}',
   'bankPaid.receiptsNote': 'Vous notez que l’entreprise a remboursé ceci à {name} ce jour-là.',
   'bankPaid.receiptsWhole':

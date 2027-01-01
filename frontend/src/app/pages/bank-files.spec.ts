@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import type { ExpenseReceipt } from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
@@ -8,6 +9,7 @@ import { BankFilePage } from './bank-file';
 import { CustomerPaymentsPage } from './customer-payments';
 import type { CollectedInvoice } from './customer-payment-rules';
 import { PaymentFilePage } from './payment-file';
+import { SOME_RECEIPTS_MAX, someReceipts } from './receipt-bank-rules';
 import { SupplierBankFile } from './supplier-bank-file';
 import { supplierBankInvoices } from './supplier-bank-file-rules';
 import type { PayableDocument, ToPay } from './supplier-to-pay-rules';
@@ -551,6 +553,67 @@ describe('SupplierBankFile', () => {
     expect(again.text('[data-payment]')).toContain(
       'Somebody may have typed this payment already: see receipts of Robin Example.',
     );
+  });
+
+  const three = {
+    ...NO_RECEIPTS,
+    receipts: [...both.receipts, receipt('r3', '2026-11-25', 4_000)],
+  };
+  const choices = (page: Awaited<ReturnType<typeof open>>): string[] =>
+    [...page.root.querySelectorAll<HTMLOptionElement>('#field-invoice-0 option')].map(
+      ({ value }) => value,
+    );
+
+  it('finds some of a worker’s receipts that add up to the payment', async () => {
+    const page = await open(toPay(), NONE, toRobin(5_250), three);
+    expect(page.text('#field-invoice-0 option:checked')).toContain(
+      '2 receipts: 3 Nov 2026, 25 Nov 2026 · Robin Example · €52.50 open',
+    );
+    expect(page.text('[data-note]')).toContain('paid this back to Robin Example on that day');
+    page.click('Record the payment');
+    const request = page.http.expectOne({ method: 'POST', url: `${API}${RECEIPTS}` });
+    expect(request.request.body).toEqual({ receiptIds: ['r1', 'r3'], repaidOn: '2026-12-01' });
+    request.flush({});
+    await settle(page.fixture);
+    await page.answer(PATH, toPay());
+    await page.answer('/customer-payments', NONE);
+    await page.answer(RECEIPTS, NO_RECEIPTS);
+    expect(page.text('[role=status]')).toContain('Recorded as paid back.');
+  });
+
+  it('fills nothing in when more than one set of receipts fits', async () => {
+    const more = [...three.receipts, receipt('r4', '2026-11-26', 4_000)];
+    const two = await open(toPay(), NONE, toRobin(5_250), { ...three, receipts: more });
+    expect(choices(two)).toEqual(expect.arrayContaining(['receipts:r1,r3', 'receipts:r1,r4']));
+    expect(two.root.querySelector<HTMLSelectElement>('#field-invoice-0')?.value).toBe('');
+  });
+
+  it('looks for some receipts only of the person paid, and from before the payment', () => {
+    const given = (...receipts: readonly ReturnType<typeof receipt>[]) =>
+      receipts as unknown as readonly ExpenseReceipt[];
+    const payment = { payer: 'ROBIN EXAMPLE', day: '2026-11-24' };
+    const found = (
+      receipts: readonly ExpenseReceipt[],
+      cents: number,
+      over: Partial<typeof payment> = {},
+    ): string[] => someReceipts(receipts, { ...payment, ...over }, cents).map(({ id }) => id);
+    const all = given(...three.receipts);
+    // Everything that was spent before the payment; the last receipt came after it.
+    expect(found(all, 3_250)).toEqual(['receipts:r1,r2']);
+    expect(found(all, 5_250)).toEqual([]);
+    expect(found(all, 3_250, { payer: 'Sam Example' })).toEqual([]);
+    // All of them, or one, is a choice of its own already.
+    expect(found(all, 7_250, { day: '2026-12-01' })).toEqual([]);
+    expect(found(all, 1_250)).toEqual([]);
+    const same = (count: number) =>
+      given(
+        ...Array.from({ length: count }, (_, index) =>
+          receipt(`same${String(index)}`, '2026-11-02', 1_000),
+        ),
+      );
+    expect(found(same(3), 2_000)).toHaveLength(3);
+    expect(found(same(4), 2_000)).toEqual([]);
+    expect(found(same(SOME_RECEIPTS_MAX + 1), SOME_RECEIPTS_MAX * 1_000)).toEqual([]);
   });
 
   it('records no other amount than the receipts add up to, nor a day before one', async () => {

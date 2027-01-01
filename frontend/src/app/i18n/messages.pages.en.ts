@@ -11345,6 +11345,7 @@ export const pagesEn = {
     'Open the statement file of your bank and see which supplier invoice each payment was for. It also finds receipts you paid back to a worker.',
   'bankPaid.receipt': 'receipt of {day}',
   'bankPaid.receipts': '{count} receipts',
+  'bankPaid.receiptsSome': '{count} receipts: {days}',
   'bankPaid.receiptsOf': 'receipts of {name}',
   'bankPaid.receiptsNote': 'You record that the company paid this back to {name} on that day.',
   'bankPaid.receiptsWhole':

@@ -91,6 +91,16 @@ Accepted by the agent for ticket [BC14](../belgian-construction/bc14.md). A repa
 - **The day only.** The confirmed repayment is stored as the ordinary day of repayment, without a link to the bank's payment. While the page is open it shows the payment as recorded. When the file is read again later, the page says that somebody may have recorded it already, from what each person got back per day in the last 100 days (`repaid` in `GET /expense-receipts/repayment`).
 - **Administrators only,** who saw these names and amounts already. No migration, no new personal data and no company choice. The bank's file still never leaves the device.
 
-Not built: a transfer for some of a person's receipts, one transfer for wages and receipts together, and two repayments to one person on one day, which are not recognised when the file is read again.
+The transfer for some of a person's receipts followed in the last amendment below. Not built: one transfer for wages and receipts together, and two repayments to one person on one day, which are not recognised when the file is read again.
 
 Evidence: [EV-755feef2-d6c1-4249-aa24-976aeaef2fc1](../evidence/ev-755feef2-d6c1-4249-aa24-976aeaef2fc1.md).
+
+## Amendment: a transfer for some of a worker's receipts (1 January 2027)
+
+Accepted by the agent for ticket [BC14](../belgian-construction/bc14.md). A repayment often leaves out a receipt that came in later. The page then knew only all receipts or one, and the office had to add up and tick them elsewhere.
+
+- **Flie looks for receipts that add up** to what is left of the payment: two or more of the person the bank names, and none from after the payment. They are named by their days.
+- **Filled in only when one set fits,** and no other invoice or receipt does by name and amount. Two or three sets are offered without a choice made. With more sets, or with more than sixteen open receipts of that person, a fit says nothing and none is offered.
+- **Stored as before:** the day of repayment of exactly these receipts, once an administrator confirms. No migration, no new route, no new personal data and no company choice.
+
+Evidence: [EV-4a4b57ff-836e-47f7-9394-ec15509a082f](../evidence/ev-4a4b57ff-836e-47f7-9394-ec15509a082f.md).
