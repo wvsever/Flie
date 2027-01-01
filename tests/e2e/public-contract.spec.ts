@@ -27,6 +27,9 @@ test('the office marks a public contract, records a claim and sees its periods',
   await expect(row).toContainText('on claims, payment and interest do not apply');
   await expect(row).toContainText('The thirty days to post the guarantee ended on 4 Mar 2026.');
 
+  // The recognition section loads after the contract shows, above the button: a click while it pushes
+  // the button down misses it.
+  await expect(row.getByRole('link', { name: 'Your recognitions' })).toBeVisible();
   await row.getByRole('button', { name: 'Add a claim' }).click();
   // The form puts the focus on its first field; typing before that lands in the wrong one.
   await expect(row.getByLabel('Number or name of the claim')).toBeFocused();

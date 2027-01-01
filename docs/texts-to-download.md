@@ -874,3 +874,13 @@ Read online by an AI on 30 December 2026; not in `legal-sources/`.
 - RVA leaflet E27, temporary unemployment after a technical breakdown: [Dutch](https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---technische-stoornis) and [French](https://www.onem.be/employeurs/chomage-temporaire/chomage-temporaire---accident-technique).
 - The French version of RVA leaflet E25 (strike or lock-out). Its address was not looked up.
 - Federal Public Service Employment, [guaranteed daily wage](https://werk.belgie.be/nl/themas/arbeidsovereenkomsten/schorsing-van-de-arbeidsovereenkomst/oorzaken-van-schorsing-hoofde-9).
+
+## Texts missing for rejected #279 records, 1 January 2027
+
+Listed for download in `legal-acquisition-2027-01-01.json`.
+
+- [ ] Royal decree of 4 February 2020 on the Tariff bureau "Bouw" and the Compensation fund, NUMAC 2020030121 ([Gazette of 13 February 2020](https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2020030121&pub_date=20-02-13)). It implements arts. 10 and 11 of the Act of 9 May 2019 and sets the conditions for recognising the fund; whether a fund was recognised is a separate question. `lk-8f886b24`.
+- [ ] Royal decree of 10 June 2001 on the uniform concept of average daily wage, NUMAC 2001022466 ([Justel](https://www.ejustice.just.fgov.be/eli/besluit/2001/06/10/2001022466/justel)). Art. 111 of the royal decree of 25 November 1991 refers to it. Not the decree of the same day on working-time data (NUMAC 2001022461), which is archived. `lk-efb707ef`, `lk-b866936d`, `lk-937c97f3`.
+- [ ] Royal decree of 17 July 2013 amending the royal decree of 27 December 2007, NUMAC 2013022394 ([Gazette of 1 August 2013](https://www.ejustice.just.fgov.be/cgi/article_body.pl?caller=summary&language=nl&numac=2013022394&pub_date=13-08-01)). Its art. 6 amends art. 26 from 1 September 2013. `lk-c75d68a8`, `lk-b62565af`.
+
+The royal decree of 22 January 2010 (NUMAC 2010200247), already listed under LR7C-02, gets a second address there, because the first one answered 404.

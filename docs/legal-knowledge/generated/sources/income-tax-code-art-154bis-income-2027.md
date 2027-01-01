@@ -4,7 +4,7 @@
 
 - Source ID: income-tax-code-art-154bis-income-2027
 - Authority: LEGISLATION
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED
 - SHA-256: b12e1cbfed96414d21972011915172feb6001ca66810998f0400f9b6ee477f7f
 - Recorded effective from: 2027-01-01

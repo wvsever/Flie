@@ -4,7 +4,7 @@
 
 - Source ID: flemish-vlarema-art-4-3-2-2027-01-01
 - Authority: LEGISLATION
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED
 - SHA-256: 55b1e3c5e225763a13203c287293ec4dddad38c8b889f323ace800d8e246b4ff
 - Recorded effective from: 2027-01-01

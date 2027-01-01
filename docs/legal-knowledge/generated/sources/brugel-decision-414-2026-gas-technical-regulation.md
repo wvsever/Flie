@@ -4,7 +4,7 @@
 
 - Source ID: brugel-decision-414-2026-gas-technical-regulation
 - Authority: INSTRUCTION
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED_WITH_GAPS
 - SHA-256: c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c
 - Recorded effective from: 2027-01-01

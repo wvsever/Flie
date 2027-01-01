@@ -4,7 +4,7 @@
 
 - Source ID: checkinatwork-amendment-royal-decree-2026-09-16
 - Authority: LEGISLATION
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED
 - SHA-256: e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b
 - Recorded effective from: 2027-01-01
