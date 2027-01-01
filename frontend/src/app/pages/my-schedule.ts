@@ -44,6 +44,8 @@ export const DAYS_OFF_COMPACT = 42;
  */
 @Component({
   selector: 'flie-my-schedule',
+  // Today keeps the cards below it hidden until the plan is there: it would push them down.
+  host: { '[class.waiting]': 'schedule() === null' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   styles: [

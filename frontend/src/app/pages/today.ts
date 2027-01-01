@@ -111,6 +111,11 @@ import { MyWorkOrders } from './work-orders';
       min-width: 0;
     }
 
+    /* The plan pushes the cards below it down when it comes: a tap at that moment would miss. */
+    flie-my-schedule.waiting ~ * {
+      visibility: hidden;
+    }
+
     .today-footer {
       margin: 0;
       text-align: center;
