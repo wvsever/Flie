@@ -349,3 +349,4 @@
 | [EV-48ef47e3-638b-45c4-bc15-191906d26e3c](evidence/ev-48ef47e3-638b-45c4-bc15-191906d26e3c.md#ev-48ef47e3-638b-45c4-bc15-191906d26e3c) | Several items on the price shock sheet (BC118) |
 | [EV-cf5dfef4-9d36-4e76-885f-fda02b8e33bc](evidence/ev-cf5dfef4-9d36-4e76-885f-fda02b8e33bc.md#ev-cf5dfef4-9d36-4e76-885f-fda02b8e33bc) | Tachographs in the weekly office e-mail (BC119) |
 | [EV-20ed7da2-0c84-4aef-a60f-46edb498185d](evidence/ev-20ed7da2-0c84-4aef-a60f-46edb498185d.md#ev-20ed7da2-0c84-4aef-a60f-46edb498185d) | A fuel card's file as vehicle costs (BC45) |
+| [EV-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7](evidence/ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7.md#ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7) | Site power in the weekly office e-mail (BC112) |

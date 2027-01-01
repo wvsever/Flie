@@ -428,7 +428,6 @@ describe('the company choice and the years', () => {
   });
 
   it('deletes a site’s rounds, photos and notices once its latest day is past the years', async () => {
-    // The company's year, which starts before the UTC one.
     const year = Number(localDateIn(new Date(), 'Europe/Brussels').slice(0, 4));
     await switchTo({ neighbourPhotoYears: 2, neighbourPhotos: true });
     const old = await round(admin, { takenOn: `${String(year - 3)}-12-31` });

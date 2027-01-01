@@ -198,6 +198,7 @@ describe('ClosureDaysPage', () => {
   });
 });
 
+// Reached on 1 January, so the extra day can be taken on every day of the year.
 const from = `${year - 25}-01-01`;
 const service = (over: object = {}) => ({
   enabled: true,

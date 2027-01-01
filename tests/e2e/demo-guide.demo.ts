@@ -1,6 +1,6 @@
 import { devices, expect, test, type Page } from '@playwright/test';
 import { addDays, isoWeekday, isWorkday } from '../../scripts/demo-calendar.ts';
-import { FIRST_SCREEN_TIMEOUT_MS } from './support';
+import { belgianDay, FIRST_SCREEN_TIMEOUT_MS } from './support';
 
 /** Brussels date `offset` days from today. */
 const brusselsDate = (offset: number): string =>
@@ -312,9 +312,13 @@ test('Kevin Vermeulen sees next week’s plan, people and an exportable week', a
   await page.getByRole('link', { name: /^Vrije dagen/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vrije dagen');
   // The rest day is on the Friday after next week, which may already fall in the next year.
-  const today = brusselsDate(0);
-  const year = addDays(today, 19 - isoWeekday(today)).slice(0, 4);
-  if (year !== today.slice(0, 4)) await page.getByRole('button', { name: `${year} →` }).click();
+  const now = new Date(`${belgianDay()}T12:00:00`);
+  const restDay = new Date(
+    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7) + 18),
+  );
+  const year = restDay.getUTCFullYear();
+  if (year !== now.getFullYear())
+    await page.getByRole('button', { name: `${String(year)} →` }).click();
   await expect(page.getByText('Collectieve rustdag (demo)')).toBeVisible();
   await expect(
     page.getByText('Bron: Verzonnen voor de demo, geen echte sectorkalender').first(),
@@ -497,10 +501,10 @@ test('Kevin Vermeulen reads the yearly hours of royal decree no. 213 (BC22)', as
   await page.goto('/timesheets');
   await page.getByRole('link', { name: /^Uren per jaar \(bouw\)/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uren per jaar (bouw)');
-  // Gent: last Saturday worked and a 13-hour Thursday last week. Early in January that Saturday
-  // still counts in the year before.
-  const today = brusselsDate(0);
-  await page.getByLabel('Jaar').selectOption(addDays(today, -1 - isoWeekday(today)).slice(0, 4));
+  // Gent: last Saturday worked and a 13-hour Thursday last week.
+  // In the first days of a year that week lies in the year before.
+  const saturday = brusselsDate(-1 - isoWeekday(belgianDay()));
+  await page.getByRole('combobox', { name: 'Jaar' }).selectOption(saturday.slice(0, 4));
   const ruben = page.locator('li[data-worker]').filter({ hasText: 'Ruben François' });
   await expect(ruben).toContainText('Zaterdaguren');
   await expect(ruben).toContainText('van 96');

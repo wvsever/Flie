@@ -71,7 +71,7 @@ describe('InvoiceExportPage', () => {
       if (input === null) throw new Error(`no ${id}`);
       input.value = value;
       input.dispatchEvent(new Event('input'));
-      // The second day's earliest date follows the first one, as in a browser.
+      // The first day is the least the second field takes.
       fixture.detectChanges();
     }
   }

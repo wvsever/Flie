@@ -197,6 +197,8 @@ describe('CalendarPage', () => {
     target: number,
     entries: object[] = [],
   ) {
+    // The page may open on the target year: then an answer given just before is still to be shown.
+    await settle(fixture as never);
     for (;;) {
       const shown = Number(/Days off in (\d{4})/.exec(root.textContent)?.[1]);
       if (shown === target) return;
@@ -450,7 +452,6 @@ describe('CalendarPage', () => {
     http.expectOne('/api/v1/joint-committees').flush({
       committees: [{ id: 'j1', staffGroup: 'manual', committee: '124', startsOn: '2001-01-01' }],
     });
-    await settle(fixture);
     await goTo(http, fixture, root, 2027);
     const section = root.querySelector<HTMLElement>('.replacement-days');
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(

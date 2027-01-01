@@ -29,6 +29,7 @@ import {
   type SignContact,
   type SignRound,
 } from '../../domain/site-logs';
+import type { LocalDate } from '../../domain/dates';
 import type { OpenPower, ReadyPower, SitePowerCard } from '../../domain/site-power';
 import type { NeighbourLetter, ParkingSigns } from '../../domain/street-records';
 import { D1Records, isDuplicate, type RecordTable, type Row } from './d1-records';
@@ -514,13 +515,13 @@ export const d1ReadyPower = (db: D1Database): ReadyPowerReader => ({
 
 /**
  * Cards on active Belgian sites with a late connection to claim for (Flanders, thirty days) or a
- * yearly check within thirty days or past (BC112). A day too wide at most: the browser counts.
+ * yearly check within thirty days or past (BC112). A day too wide at most: the browser counts, and
+ * `site-power-dates.ts` for the weekly e-mail.
  */
-export const d1OpenPower = (db: D1Database): OpenPowerReader => ({
-  async open(today) {
-    const rows = await db
-      .prepare(
-        `SELECT c.id, c.worksite_id AS worksiteId, w.label AS siteLabel, w.region, c.kind,
+export const openPowerStatement = (db: D1Database, today: LocalDate): D1PreparedStatement =>
+  db
+    .prepare(
+      `SELECT c.id, c.worksite_id AS worksiteId, w.label AS siteLabel, w.region, c.kind,
            c.promised_on AS promisedOn, c.connected_on AS connectedOn, c.claimed_on AS claimedOn,
            c.checked_on AS checkedOn, c.ended_on AS endedOn
          FROM site_power_cards c JOIN worksites w ON w.id = c.worksite_id
@@ -529,10 +530,12 @@ export const d1OpenPower = (db: D1Database): OpenPowerReader => ({
                  AND c.connected_on >= date(?1, '-30 days'))
              OR (c.ended_on IS NULL AND c.checked_on <= date(?1, '-1 year', '+31 days')))
          ORDER BY coalesce(c.checked_on, c.connected_on), c.id LIMIT 200`,
-      )
-      .bind(today)
-      .all<OpenPower>();
-    return rows.results;
+    )
+    .bind(today);
+
+export const d1OpenPower = (db: D1Database): OpenPowerReader => ({
+  async open(today) {
+    return (await openPowerStatement(db, today).all<OpenPower>()).results;
   },
 });
 

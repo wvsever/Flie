@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { SiteRegion } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
-import { powerLines, type PowerCard } from './site-power-rules';
+import type { PowerCard } from './site-power-models';
+import { powerLines } from './site-power-rules';
 import {
   letterAsked,
   signsAsked,

@@ -136,3 +136,7 @@ Accepted by the agent. Two more counts, by the rules of the Overview: public wor
 ## Amendment, 31 December 2026: tachographs
 
 Accepted by the agent. Two more counts: tachographs to download or have inspected and, while `driverCards` is on, drivers' cards to download or renew ([ADR 0248](0248-tachographs.md), BC119). Never a vehicle or a driver. Evidence: [EV-cf5dfef4-9d36-4e76-885f-fda02b8e33bc](../evidence/ev-cf5dfef4-9d36-4e76-885f-fda02b8e33bc.md).
+
+## Amendment, 31 December 2026: site power
+
+Accepted by the agent. One more count, while `sitePower` is on: site power that came late and can still be claimed for, or whose yearly check is near or past ([ADR 0247](0247-site-power.md), BC112). Never a site. Evidence: [EV-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7](../evidence/ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7.md).

@@ -14,10 +14,9 @@ describe('YearlyHoursPage (BC22)', () => {
   let fixture: ComponentFixture<YearlyHoursPage>;
   let http: HttpTestingController;
 
-  // A fixed day well into a year: in the first days of January the last full week, and even this
-  // week's Thursday, can still belong to the year before.
+  // Midway in a year: in its first days no whole week lies in it yet.
   beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-09-16T10:00:00Z') });
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-06-17T09:00:00Z') });
   });
 
   afterEach(() => {
