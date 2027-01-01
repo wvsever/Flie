@@ -18,6 +18,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'workers/leaving/:id',
     loadComponent: () => import('./worker-leaving').then((m) => m.WorkerLeaving),
   },
+  // Everybody from another company, and whose nine points were answered (BC85, ADR 0212).
+  {
+    path: 'workers/nine-points',
+    loadComponent: () => import('./nine-points-list').then((m) => m.NinePointsList),
+  },
   // The nine points for a self-employed person in the crew (BC85, ADR 0160).
   {
     path: 'workers/nine-points/:id',

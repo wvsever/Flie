@@ -3246,6 +3246,16 @@ export const pagesEn = {
   'workers.erased': 'Erased',
   'workers.eraseDone': 'Erased. The record is now {label}.',
   'ninePoints.title': 'Self-employed in your crew: the nine points',
+  'ninePoints.list': 'From another company: the nine points',
+  'ninePoints.list.hint':
+    'Everybody who works with your crew from another company, without agency workers. Flie does not know who is self-employed: the nine points are for those people only, not for somebody else’s employee. Look again when the way you work together changes.',
+  'ninePoints.list.off':
+    'Your company does not keep the answers, so this list cannot say whose nine points you answered. An administrator can change that under Company choices.',
+  'ninePoints.list.unread':
+    'The saved answers could not be read, so this list does not say who has them.',
+  'ninePoints.list.none': 'Nobody from another company works with your crew now.',
+  'ninePoints.list.unanswered': 'No saved answers.',
+  'ninePoints.list.answered': 'Answers of {date}.',
   'ninePoints.link': 'Self-employed? The nine points',
   'ninePoints.linkFor': 'Self-employed? The nine points for {name}',
   'ninePoints.notFound':

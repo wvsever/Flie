@@ -3345,6 +3345,17 @@ export const pagesFr: PageMessages = {
   'workers.erased': 'Effacé',
   'workers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
   'ninePoints.title': 'Indépendant dans votre équipe : les neuf critères',
+  'ninePoints.list': 'D’une autre entreprise : les neuf critères',
+  'ninePoints.list.hint':
+    'Toutes les personnes d’une autre entreprise qui travaillent avec votre équipe, sans les intérimaires. Flie ne sait pas qui est indépendant : les neuf critères ne concernent que ces personnes, pas le travailleur salarié d’un autre. Refaites l’exercice quand votre collaboration change.',
+  'ninePoints.list.off':
+    'Votre entreprise ne conserve pas les réponses : cette liste ne peut donc pas dire pour qui vous avez déjà répondu. Un administrateur peut changer cela sous Choix de l’entreprise.',
+  'ninePoints.list.unread':
+    'Les réponses enregistrées n’ont pas pu être lues : cette liste ne dit donc pas pour qui il y en a.',
+  'ninePoints.list.none':
+    'Personne d’une autre entreprise ne travaille actuellement avec votre équipe.',
+  'ninePoints.list.unanswered': 'Aucune réponse enregistrée.',
+  'ninePoints.list.answered': 'Réponses du {date}.',
   'ninePoints.link': 'Indépendant ? Les neuf critères',
   'ninePoints.linkFor': 'Indépendant ? Les neuf critères pour {name}',
   'ninePoints.notFound':

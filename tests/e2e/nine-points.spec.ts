@@ -79,7 +79,14 @@ test('an administrator saves the nine points, finds them again and removes them'
   if (process.env['E2E_SCREENS'] === '1')
     await keep.screenshot({ path: testInfo.outputPath('nine-points-saved.png') });
 
-  await page.reload();
+  // The list of everybody from another company says since when.
+  await page.goto('/workers');
+  await page.getByRole('link', { name: 'From another company: the nine points' }).click();
+  const row = page.locator('[data-outsider]').filter({ hasText: `Business of ${name}` });
+  await expect(row).toContainText('Answers of');
+  await expectNoAxeViolations(page);
+  await row.getByRole('link', { name }).click();
+
   const sheet = page.locator('.print-sheet');
   await expect(sheet).toContainText('yes 1, no 0, not known 8.');
   await expect(page.getByLabel(/^d\) /)).toHaveValue('yes');
