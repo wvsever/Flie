@@ -7552,7 +7552,7 @@ export const pagesNl: PageMessages = {
   'accidents.status.passed': 'Geen aangifte genoteerd; de laatste dag was {date}',
   'accidents.facts': 'Feiten voor het formulier van de verzekeraar',
   'accidents.factsHint':
-    'Alleen voorbereiding, met de nummers van het Fedris-formulier dat sinds 1 juli 2022 geldt.',
+    'Alleen voorbereiding, met de nummers van het Fedris-formulier dat sinds 1 juli 2022 geldt. Sinds 1 januari 2027 kun je niet meer aangeven via het portaal van de sociale zekerheid: doe de aangifte bij je verzekeraar, op papier of via zijn eigen toepassing.',
   'accidents.field.8': 'Naam van de getroffene',
   'accidents.field.16': 'Datum van indiensttreding',
   'accidents.field.21': 'Dag en uur van het ongeval',
@@ -7988,9 +7988,9 @@ export const pagesNl: PageMessages = {
   'allowances.kit.clothing':
     'De werkgever stelt kledij tegen regen en koude ter beschikking van arbeiders die eraan zijn blootgesteld.',
   'allowances.kit.lodging':
-    'Een arbeider die niet elke dag naar huis kan, krijgt kost en huisvesting, of per werkdag € 16,9503 voor huisvesting en € 35,4838 voor kost. Dat zijn de bedragen van oktober tot december 2026; ze worden bij het begin van elk kwartaal aangepast. Kijk voor 2027 op minimumlonen.be.',
+    'Een arbeider die niet elke dag naar huis kan, krijgt kost en huisvesting, of per werkdag € 17,140 voor huisvesting en € 35,880 voor kost. Dat zijn de bedragen vanaf 1 januari 2027; ze worden bij het begin van elk kwartaal aangepast. Van oktober tot december 2026 waren ze € 16,9503 en € 35,4838.',
   'allowances.kit.note':
-    'Cao van 12 juni 2014, algemeen verbindend door het koninklijk besluit van 10 april 2015. De bedragen voor kost en huisvesting komen uit de loondatabank van de FOD Werkgelegenheid, zoals gewijzigd op 8 oktober 2026. De gereedschapslijsten van de sector zijn niet gelezen. Gelezen op 23 december 2026.',
+    'Cao van 12 juni 2014, algemeen verbindend door het koninklijk besluit van 10 april 2015. De bedragen van 2026 voor kost en huisvesting komen uit de loondatabank van de FOD Werkgelegenheid (minimumlonen.be). Die van 2027 komen van de sectorsite cp124.be en uit een folder van een vakbond, omdat de databank ze op 1 januari 2027 nog niet toonde: kijk ze daar na. De gereedschapslijsten van de sector zijn niet gelezen.',
   'payRecords.hoursLink': 'Uren met een toeslag',
   'payRecords.toolsLink': 'Eigen gereedschap',
   'payRecords.hoursTitle': 'Uren met een sectortoeslag',

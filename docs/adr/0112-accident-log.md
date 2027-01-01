@@ -62,3 +62,7 @@ Accepted by the agent, for the link with an absence left open above. No migratio
 - **Read at that moment**, only for administrators and only on request, and not copied into the log.
 
 Evidence: [EV-20832e07-f166-475b-86cb-f073b866e508](../evidence/ev-20832e07-f166-475b-86cb-f073b866e508.md).
+
+## Amendment, 1 January 2027: no declaration through the portal any more
+
+Fedris announces that the application ASR Arbeidsongevallen disappears from the social security portal on 1 January 2027 ([Fedris](https://www.fedris.be/nl/news/asr-arbeidsongevallen-verdwijnt-van-het-portaal-sociale-zekerheid)). Employers declare to their insurer, on paper or through its application. The facts for the insurer's form now say so. The announcement does not say how accidents from before that day are declared; Flie does not guess. The module that helps to judge whether an accident is serious stays on the portal. Flie itself still declares nothing.

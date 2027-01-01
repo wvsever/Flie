@@ -7621,7 +7621,7 @@ export const pagesFr: PageMessages = {
   'accidents.status.passed': 'Aucune déclaration notée ; le dernier jour était le {date}',
   'accidents.facts': 'Faits pour le formulaire de l’assureur',
   'accidents.factsHint':
-    'Préparation seulement, avec les numéros du formulaire Fedris utilisé depuis le 1er juillet 2022.',
+    'Préparation seulement, avec les numéros du formulaire Fedris utilisé depuis le 1er juillet 2022. Depuis le 1er janvier 2027, la déclaration ne passe plus par le portail de la sécurité sociale : faites-la auprès de votre assureur, sur papier ou par sa propre application.',
   'accidents.field.8': 'Nom de la victime',
   'accidents.field.16': 'Date d’entrée en service',
   'accidents.field.21': 'Jour et heure de l’accident',
@@ -8064,9 +8064,9 @@ export const pagesFr: PageMessages = {
   'allowances.kit.clothing':
     'L’employeur fournit des vêtements contre la pluie et le froid aux ouvriers qui y sont exposés.',
   'allowances.kit.lodging':
-    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture. Ce sont les montants d’octobre à décembre 2026, adaptés au début de chaque trimestre. Pour 2027, consultez minimumlonen.be.',
+    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 17,140 € pour le logement et 35,880 € pour la nourriture. Ce sont les montants à partir du 1er janvier 2027, adaptés au début de chaque trimestre. D’octobre à décembre 2026, ils étaient de 16,9503 € et 35,4838 €.',
   'allowances.kit.note':
-    'Convention du 12 juin 2014, rendue obligatoire par l’arrêté royal du 10 avril 2015. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur n’ont pas été lues. Lu le 23 décembre 2026.',
+    'Convention du 12 juin 2014, rendue obligatoire par l’arrêté royal du 10 avril 2015. Les montants de 2026 pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi (minimumlonen.be). Ceux de 2027 viennent du site du secteur cp124.be et d’un dépliant syndical, car la base ne les montrait pas encore le 1er janvier 2027 : vérifiez-les là. Les listes d’outils du secteur n’ont pas été lues.',
   'payRecords.hoursLink': 'Heures avec supplément',
   'payRecords.toolsLink': 'Outils personnels',
   'payRecords.hoursTitle': 'Heures avec un supplément sectoriel',
