@@ -40,7 +40,11 @@ const ranges = (json: string): TimeRange[] => {
   return [...new Map(each.map((one) => [`${one.startsAt}-${one.endsAt}`, one])).values()];
 };
 
-type RunningRow = TermRow & { project_id: string; days_off: string };
+type RunningRow = TermRow & {
+  project_id: string;
+  contract: RunningTerm['contract'];
+  days_off: string;
+};
 type WaitingRow = Pick<
   TermRow,
   'label' | 'value_cents' | 'version' | 'start_letter_on' | 'start_on' | 'large_works'
@@ -54,16 +58,24 @@ type WaitingRow = Pick<
 };
 
 // The days off are those `facts` reads: for the whole company or a region of the project.
-const RUNNING = `SELECT t.*, p.label, c.project_id,
+const RUNNING = `SELECT t.*, p.label,
            (SELECT json_group_array(DISTINCT json_object('from', e.starts_on, 'to', e.ends_on))
             FROM calendar_entries e
             WHERE e.worksite_id IS NULL AND e.ends_on >= t.start_on AND (e.region IS NULL
-              OR e.region IN (SELECT region FROM worksites WHERE project_id = c.project_id)))
+              OR e.region IN (SELECT region FROM worksites WHERE project_id = t.project_id)))
              AS days_off
-         FROM public_terms t JOIN public_contracts c ON c.project_id = t.project_id
-           JOIN projects p ON p.id = c.project_id
-         WHERE p.state = 'active' AND c.completed_on IS NULL AND c.provisional_on IS NULL
-           AND t.start_on IS NOT NULL AND t.term_count IS NOT NULL
+         FROM (SELECT 'public' AS contract, u.project_id, u.term_count, u.term_unit, u.saturdays,
+             u.start_on, u.extra_days, u.accepted_days, u.stoppages
+           FROM public_terms u JOIN public_contracts c ON c.project_id = u.project_id
+           WHERE c.completed_on IS NULL AND c.provisional_on IS NULL
+             AND u.start_on IS NOT NULL AND u.term_count IS NOT NULL
+           UNION ALL
+           SELECT 'private', r.project_id, r.term_count, r.term_unit, r.saturdays,
+             r.start_on, r.extra_days, r.accepted_days, '[]'
+           FROM project_terms r WHERE r.completed_on IS NULL
+             AND NOT EXISTS (SELECT 1 FROM public_contracts c WHERE c.project_id = r.project_id)) t
+           JOIN projects p ON p.id = t.project_id
+         WHERE p.state = 'active'
          ORDER BY p.label, p.id LIMIT 200`;
 const WAITING = `SELECT * FROM (SELECT p.id AS project_id, p.label,
              p.contract_value_excl_vat_cents AS value_cents, c.processing_days, c.verification_days,
@@ -85,6 +97,47 @@ const WAITING = `SELECT * FROM (SELECT p.id AS project_id, p.label,
            OR (concluded_on IS NOT NULL AND start_on IS NULL)
          ORDER BY label, project_id LIMIT 200`;
 
+/**
+ * The weather stops recorded on a project's sites and the company's days off, both from the start
+ * day of its term in `table` on; nothing while there is none.
+ */
+export const surroundings = (
+  db: D1Database,
+  table: 'public_terms' | 'project_terms',
+  projectId: string,
+): [D1PreparedStatement, D1PreparedStatement] => [
+  db
+    .prepare(
+      `SELECT w.stop_date AS day, s.label AS site_label, w.kind, w.stopped_at, w.resumed_at,
+         (SELECT json_group_array(DISTINCT m.planned) FROM weather_stop_workers m
+          WHERE m.stop_id = w.id) AS planned
+       FROM ${table} t JOIN worksites s ON s.project_id = t.project_id
+       JOIN weather_stops w ON w.worksite_id = s.id
+       WHERE t.project_id = ? AND w.withdrawn = 0 AND w.stop_date >= t.start_on
+       ORDER BY w.stop_date, s.label, w.id LIMIT 1000`,
+    )
+    .bind(projectId),
+  // One site's own day off is no day off of the sector, so it does not stop the count.
+  db
+    .prepare(
+      `SELECT DISTINCT e.starts_on AS "from", e.ends_on AS "to" FROM calendar_entries e
+       WHERE e.worksite_id IS NULL AND (e.region IS NULL OR e.region IN
+         (SELECT region FROM worksites WHERE project_id = ?1))
+         AND e.ends_on >= (SELECT start_on FROM ${table} WHERE project_id = ?1)
+       ORDER BY e.starts_on, e.ends_on LIMIT 1000`,
+    )
+    .bind(projectId),
+];
+export const toWeather = (rows: readonly unknown[]): TermWeather[] =>
+  (rows as WeatherRow[]).map((one) => ({
+    day: one.day,
+    siteLabel: one.site_label,
+    kind: one.kind,
+    stoppedAt: one.stopped_at,
+    resumedAt: one.resumed_at,
+    planned: ranges(one.planned),
+  }));
+
 /** The running terms and the waiting contracts, also read by the weekly office e-mail. */
 export const publicTermStatements = (
   db: D1Database,
@@ -93,6 +146,7 @@ export const toRunning = (rows: readonly unknown[]): RunningTerm[] =>
   (rows as RunningRow[]).map((row) => ({
     projectId: row.project_id,
     projectLabel: row.label,
+    contract: row.contract,
     term: {
       termCount: row.term_count,
       termUnit: row.term_unit,
@@ -143,27 +197,7 @@ export class D1PublicTermStore implements PublicTermStore {
            LEFT JOIN public_terms t ON t.project_id = c.project_id WHERE c.project_id = ?`,
         )
         .bind(projectId),
-      this.db
-        .prepare(
-          `SELECT w.stop_date AS day, s.label AS site_label, w.kind, w.stopped_at, w.resumed_at,
-             (SELECT json_group_array(DISTINCT m.planned) FROM weather_stop_workers m
-              WHERE m.stop_id = w.id) AS planned
-           FROM public_terms t JOIN worksites s ON s.project_id = t.project_id
-           JOIN weather_stops w ON w.worksite_id = s.id
-           WHERE t.project_id = ? AND w.withdrawn = 0 AND w.stop_date >= t.start_on
-           ORDER BY w.stop_date, s.label, w.id LIMIT 1000`,
-        )
-        .bind(projectId),
-      // One site's own day off is no day off of the sector, so it does not stop the count.
-      this.db
-        .prepare(
-          `SELECT DISTINCT e.starts_on AS "from", e.ends_on AS "to" FROM calendar_entries e
-           WHERE e.worksite_id IS NULL AND (e.region IS NULL OR e.region IN
-             (SELECT region FROM worksites WHERE project_id = ?1))
-             AND e.ends_on >= (SELECT start_on FROM public_terms WHERE project_id = ?1)
-           ORDER BY e.starts_on, e.ends_on LIMIT 1000`,
-        )
-        .bind(projectId),
+      ...surroundings(this.db, 'public_terms', projectId),
     ]);
     const row = terms?.results[0] as TermRow | undefined;
     if (row === undefined) return null;
@@ -188,14 +222,7 @@ export class D1PublicTermStore implements PublicTermStore {
               stoppages: JSON.parse(row.stoppages) as Stoppage[],
               version: row.version,
             },
-      weather: ((weather?.results ?? []) as WeatherRow[]).map((one) => ({
-        day: one.day,
-        siteLabel: one.site_label,
-        kind: one.kind,
-        stoppedAt: one.stopped_at,
-        resumedAt: one.resumed_at,
-        planned: ranges(one.planned),
-      })),
+      weather: toWeather(weather?.results ?? []),
       daysOff: (daysOff?.results ?? []) as PublicTermFacts['daysOff'],
     };
   }

@@ -1,0 +1,205 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { I18n } from '../i18n/i18n.service';
+import { localToday, shiftDays } from '../shared/today';
+import { must } from '../testing/must';
+import { settle } from '../testing/settle';
+import { ProjectTermPage } from './project-term';
+import { privateTermLines, type ProjectTerm, type ProjectTermFacts } from './project-term-rules';
+import { PublicTermReminder } from './public-term-reminder';
+import type { TermWeather } from './public-term-rules';
+
+const PATH = '/api/v1/projects/p1/term';
+// Monday 1 March 2027, 40 working days: the example of BC97, without its decree.
+const TERM: ProjectTerm = {
+  projectId: 'p1',
+  version: 2,
+  termCount: 40,
+  termUnit: 'working',
+  saturdays: false,
+  startOn: '2027-03-01',
+  extraDays: 0,
+  completedOn: null,
+  acceptedDays: [],
+};
+const stop = (day: string, resumedAt: string | null): TermWeather => ({
+  day,
+  siteLabel: 'Quay',
+  kind: 'stopped',
+  stoppedAt: '08:00',
+  resumedAt,
+  planned: [{ startsAt: '08:00', endsAt: '16:00' }],
+});
+const facts = (over: Partial<ProjectTerm> = {}, more: Partial<ProjectTermFacts> = {}) => ({
+  projectLabel: 'House (demo)',
+  publicContract: false,
+  term: { ...TERM, ...over },
+  weather: [],
+  daysOff: [],
+  ...more,
+});
+
+describe('the days of a private contract’s term', () => {
+  let http: HttpTestingController;
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
+    http = TestBed.inject(HttpTestingController);
+  });
+  afterEach(() => {
+    http.verify();
+  });
+  const lines = (given: ProjectTermFacts, today: string): string[] =>
+    privateTermLines(given, today, TestBed.inject(I18n));
+
+  it('counts, names the end, and says what the bad weather would change', () => {
+    expect(lines({ ...facts(), term: null }, '2027-03-09')).toEqual([]);
+    expect(lines(facts(), '2027-02-20')[0]).toContain('The term starts on');
+    const weather = [stop('2027-03-09', '13:00'), stop('2027-03-11', '11:00')];
+    const found = lines(facts({}, { weather }), '2027-03-12');
+    expect(found).toHaveLength(3);
+    expect(found[0]).toBe('Day 10 of 40 working days.');
+    expect(found[1]).toContain('26 Apr 2027');
+    // Five hours count as a proposal, three hours do not.
+    expect(found[2]).toContain('27 Apr 2027');
+    expect(found[2]).toContain('if the customer also accepts the bad weather of 9 Mar 2027.');
+    const accepted = lines(facts({ acceptedDays: ['2027-03-09'] }, { weather }), '2027-03-12');
+    expect(accepted).toHaveLength(2);
+    expect(accepted[1]).toContain('27 Apr 2027');
+  });
+
+  it('counts the delay up to today, or to the day the works were completed', () => {
+    expect(lines(facts(), '2027-04-26')).toHaveLength(2);
+    // Saturday 1 May is a holiday and no working day.
+    expect(lines(facts(), '2027-05-03')[2]).toBe(
+      'Late so far: 5 working days, or 7 calendar days.',
+    );
+    const done = lines(facts({ completedOn: '2027-04-28' }), '2027-06-01');
+    expect(done[0]).toContain('The works were completed on 28 Apr 2027');
+    expect(done[2]).toBe('Completed late: 2 working days, or 2 calendar days.');
+    expect(lines(facts({ completedOn: '2027-04-20' }), '2027-06-01')).toHaveLength(2);
+  });
+
+  const open = async (given: ProjectTermFacts): Promise<ComponentFixture<ProjectTermPage>> => {
+    const fixture = TestBed.createComponent(ProjectTermPage);
+    fixture.componentRef.setInput('id', 'p1');
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne(PATH).flush(given);
+    await settle(fixture);
+    return fixture;
+  };
+  const root = (fixture: ComponentFixture<unknown>): HTMLElement =>
+    fixture.nativeElement as HTMLElement;
+  const type = (page: HTMLElement, field: string, value: string): void => {
+    const input = must(page.querySelector<HTMLInputElement>(`#field-${field}`));
+    input.value = value;
+    input.dispatchEvent(new Event(input.tagName === 'SELECT' ? 'change' : 'input'));
+  };
+  const submit = (page: HTMLElement, section: string): void => {
+    must(page.querySelector(`[aria-labelledby="${section}"] form`)).dispatchEvent(
+      new Event('submit'),
+    );
+  };
+
+  it('records the term, and refuses a length that is no number', async () => {
+    const fixture = await open({ ...facts(), term: null });
+    const page = root(fixture);
+    expect(page.textContent).toContain('Fill in the start day and the length of the term.');
+    expect(page.querySelector('#term-weather')).toBeNull();
+    type(page, 'count', 'forty');
+    submit(page, 'term-facts');
+    await settle(fixture);
+    expect(page.querySelector('[role=alert]')?.textContent).toContain('whole days');
+    type(page, 'count', '40');
+    submit(page, 'term-facts');
+    await settle(fixture);
+    expect(page.querySelector('[role=alert]')?.textContent).toContain('kind of days');
+    type(page, 'unit', 'working');
+    type(page, 'start-on', '2027-03-01');
+    submit(page, 'term-facts');
+    await settle(fixture);
+    const sent = http.expectOne({ method: 'PUT', url: PATH });
+    const { projectId, ...stored } = TERM;
+    expect(projectId).toBe('p1');
+    expect(sent.request.body).toEqual({ ...stored, version: 0 });
+    sent.flush({ term: TERM });
+    await settle(fixture);
+    http.expectOne(PATH).flush(facts());
+    await settle(fixture);
+    expect(page.querySelector('[data-term]')).not.toBeNull();
+    expect(page.querySelector('#term-weather')).not.toBeNull();
+  });
+
+  it('accepts a weather day without losing what is typed', async () => {
+    const today = localToday('Europe/Brussels');
+    // The latest weekday at least a week ago that is no holiday: one of three days always is.
+    const stops = [-7, -8, -9, -10].map((days) => stop(shiftDays(today, days), null));
+    const given = facts({ startOn: shiftDays(today, -20) }, { weather: stops });
+    const fixture = await open(given);
+    const page = root(fixture);
+    type(page, 'extra-days', '3');
+    const box = must(page.querySelector<HTMLInputElement>('[data-weather] input'));
+    expect(page.querySelector('[data-weather]')?.textContent).toContain('Quay');
+    box.checked = true;
+    box.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const sent = http.expectOne({ method: 'PUT', url: PATH });
+    const body = sent.request.body as ProjectTerm;
+    expect(body).toMatchObject({ version: 2, extraDays: 0, termCount: 40 });
+    expect(body.acceptedDays).toHaveLength(1);
+    sent.flush({ term: TERM });
+    await settle(fixture);
+    http.expectOne(PATH).flush(given);
+    await settle(fixture);
+    expect(page.querySelector<HTMLInputElement>('#field-extra-days')?.value).toBe('3');
+  });
+
+  it('points to the other page for a public works contract', async () => {
+    const page = root(await open(facts({}, { publicContract: true })));
+    expect(page.querySelector('form')).toBeNull();
+    expect(page.querySelector('[role=note] a')?.getAttribute('href')).toBe(
+      '/projects/p1/public-term',
+    );
+  });
+
+  it('is named on the Overview with its own page', async () => {
+    const today = localToday('Europe/Brussels');
+    const fixture = TestBed.createComponent(PublicTermReminder);
+    fixture.detectChanges();
+    const term = (startOn: string) => ({
+      ...{ termCount: 10, termUnit: 'calendar', saturdays: false, startOn, extraDays: 0 },
+      ...{ acceptedDays: [], stoppages: [] },
+    });
+    http.expectOne('/api/v1/public-terms').flush({
+      waiting: [],
+      terms: [
+        {
+          projectId: 'p1',
+          projectLabel: 'House',
+          contract: 'private',
+          term: term(shiftDays(today, -2)),
+          daysOff: [],
+        },
+        {
+          projectId: 'p2',
+          projectLabel: 'Shop',
+          contract: 'private',
+          term: term(shiftDays(today, -40)),
+          daysOff: [],
+        },
+      ],
+    });
+    await settle(fixture);
+    const items = [...root(fixture).querySelectorAll('[data-term-reminder] li')];
+    expect(items.map((item) => item.querySelector('a')?.getAttribute('href'))).toEqual([
+      '/projects/p2/term',
+      '/projects/p1/term',
+    ]);
+    expect(items[0]?.textContent).toContain('note the day on that page');
+    expect(items[1]?.textContent).toContain('The term ends on');
+  });
+});

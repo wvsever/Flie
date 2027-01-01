@@ -22,7 +22,7 @@ A public contract gives a number of working or calendar days. Somebody counted t
 
 ## Consequences
 
-Not built: parts of a contract with their own term, and private contracts (the Overview and the weekly e-mail: amendments below). Planned hours include breaks, so a stop near four hours needs a look. Only the sector's holidays and rest days belong in the company calendar for this count; the page says so. The holiday period in a calendar term of up to eighty days is named, not counted. Saturdays count all or none, the earlier end. Flie uses the project's one value as the original contract amount. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
+Not built: parts of a contract with their own term (the Overview, the weekly e-mail and private contracts: amendments below). Planned hours include breaks, so a stop near four hours needs a look. Only the sector's holidays and rest days belong in the company calendar for this count; the page says so. The holiday period in a calendar term of up to eighty days is named, not counted. Saturdays count all or none, the earlier end. Flie uses the project's one value as the original contract amount. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3](../evidence/ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3.md).
 
@@ -47,3 +47,17 @@ Status: accepted by the agent on 31 December 2026, within [BC97](../belgian-cons
 - **The e-mail gives a number,** never a project or a day. As on the Overview, recorded bad weather the authority has not accepted does not move the day.
 
 Evidence: [EV-3974effe-8681-449e-8db3-bd669701e102](../evidence/ev-3974effe-8681-449e-8db3-bd669701e102.md).
+
+## Amendment: the term of a private contract (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md). Migration 0362. No personal data.
+
+- **What.** A contract with a private customer often gives a number of working days too, and the office counts them by hand just the same. **Days of the contract term**, a link with each active project on Sites, takes the length, the start day, the extra days and the day the works were completed, and shows the day of the term, its end and the delay so far.
+- **The same count, without the decree.** The browser uses the rules of the public page for the days. It gives no fine, no last day to ask for more time and no letter: only the contract decides those, and the page says so first.
+- **Bad weather** works as above: the office ticks what the customer accepted. Flie suggests stops of four hours or more, because that is the measure it has; the page says that the contract can differ. In a term of calendar days the office adds such days as extra days.
+- **A table of its own** (`project_terms`). `public_terms` belongs to a public works contract and goes with it. A project marked as public later keeps its private term, which can then only be removed; its page points to the public one.
+- **The Overview and the weekly e-mail** count these terms as well. A line goes once the day of completion is filled in, or the project is archived.
+
+Not built: what a delay costs under the contract, a letter to the customer, the card of a site's supervisor, and parts with their own term. No legal text was read for this: nothing here states a rule of law.
+
+Evidence: [EV-2664db64-cbf3-4616-9b08-0ea8038c6161](../evidence/ev-2664db64-cbf3-4616-9b08-0ea8038c6161.md).

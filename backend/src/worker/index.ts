@@ -333,6 +333,7 @@ import * as maintenanceContracts from '../application/maintenance-contracts';
 import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
 import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
+import * as projectTerms from '../application/project-terms';
 import * as publicTerms from '../application/public-terms';
 import { D1PublicTermStore } from './adapters/d1-public-term-store';
 import * as projectReferences from '../application/project-references';
@@ -343,6 +344,7 @@ import * as energyDeclarations from '../application/energy-declarations';
 import * as roofPremiums from '../application/roof-premiums';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1EnergyDeclarationStore } from './adapters/d1-energy-declaration-store';
+import { D1ProjectTermStore } from './adapters/d1-project-term-store';
 import { D1RoofPremiumStore } from './adapters/d1-roof-premium-store';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as serviceJobs from '../application/service-jobs';
@@ -5334,7 +5336,23 @@ const publicTermDeps = (c: Context): publicTerms.PublicTermDeps => ({
   terms: new D1PublicTermStore(c.env.DB),
 });
 
+const projectTermDeps = (c: Context): projectTerms.ProjectTermDeps => ({
+  ...c.sites,
+  terms: new D1ProjectTermStore(c.env.DB),
+});
+
 const PUBLIC_CONTRACT_HANDLERS = {
+  'project.term.get': siteRead(
+    (c) => projectTerms.getProjectTerm(projectTermDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.term.save': siteMutation((c, b) =>
+    projectTerms.saveProjectTerm(projectTermDeps(c), c.actor, id(c), b),
+  ),
+  'project.term.remove': siteRead(
+    (c) => projectTerms.removeProjectTerm(projectTermDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'project.publicTerm.get': siteRead(
     (c) => publicTerms.getPublicTerm(publicTermDeps(c), c.actor, id(c)),
     (value) => value,

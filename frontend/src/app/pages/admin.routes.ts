@@ -45,6 +45,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/public-advance',
     loadComponent: () => import('./public-advance').then((m) => m.PublicAdvancePage),
   },
+  // The days of the term in a contract with a private customer (BC97).
+  {
+    path: 'projects/:id/term',
+    loadComponent: () => import('./project-term').then((m) => m.ProjectTermPage),
+  },
   // The term of a public contract, and when the authority is late (BC97 and BC117).
   {
     path: 'projects/:id/public-term',

@@ -15,8 +15,8 @@ import { authorityLines, type WaitingContract } from './public-rights-rules';
 import { endingTerms, type RunningTerm } from './public-term-rules';
 
 /**
- * The Overview's lines about public works contracts, for administrators: which term ends within 30
- * days or has ended while no completion is noted (BC97, ADR 0222), and where the authority pays
+ * The Overview's lines about contract terms, for administrators: which term ends within 30 days or
+ * has ended while no completion is noted (BC97, ADR 0222), and where the authority pays
  * late, stopped the works or ordered no start (BC117, ADR 0221). Shown
  * only when there is something to say; a failure leaves them out.
  */
@@ -31,7 +31,7 @@ import { endingTerms, type RunningTerm } from './public-term-rules';
         <ul>
           @for (line of lines(); track line.projectId) {
             <li>
-              <a [routerLink]="['/projects', line.projectId, 'public-term']">{{
+              <a [routerLink]="['/projects', line.projectId, line.page]">{{
                 line.projectLabel
               }}</a>:
               {{ line.text }}
@@ -76,7 +76,13 @@ export class PublicTermReminder implements OnInit {
     return endingTerms(this.running(), today).map((term) => ({
       ...term,
       text: this.i18n.t(
-        term.endsOn < today ? 'publicTerm.reminder.ended' : 'publicTerm.reminder.ends',
+        term.page === 'term'
+          ? term.endsOn < today
+            ? 'projectTerm.reminder.ended'
+            : 'publicTerm.ends'
+          : term.endsOn < today
+            ? 'publicTerm.reminder.ended'
+            : 'publicTerm.reminder.ends',
         { day: this.i18n.formatLocalDate(term.endsOn) },
       ),
     }));

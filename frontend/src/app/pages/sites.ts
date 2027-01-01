@@ -258,6 +258,9 @@ import { SitePermitReminder } from './site-permit-reminder';
                       <a class="small" [routerLink]="['/projects', project.id, 'costs']">{{
                         i18n.t('costs.title')
                       }}</a>
+                      <a class="small" [routerLink]="['/projects', project.id, 'term']">{{
+                        i18n.t('projectTerm.title')
+                      }}</a>
                       <a class="small" [routerLink]="['/projects', project.id, 'stop']">{{
                         i18n.t('stop.title')
                       }}</a>

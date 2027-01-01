@@ -162,12 +162,14 @@ describe('the term of a public contract', () => {
     expect(added.ok).toBe(true);
     const expected = {
       projectId: PROJECT,
+      contract: 'public',
       term: { termCount, termUnit, saturdays, startOn, extraDays, acceptedDays, stoppages },
       daysOff: [{ from: day, to: day }],
     };
     expect(await running()).toMatchObject([expected]);
     expect((await read())['daysOff']).toEqual(expected.daysOff);
     expect(Object.keys((await running())[0] ?? {}).sort()).toEqual([
+      'contract',
       'daysOff',
       'projectId',
       'projectLabel',

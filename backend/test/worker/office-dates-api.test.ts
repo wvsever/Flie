@@ -725,7 +725,7 @@ describe('the weekly office e-mail', () => {
     expect(await mail(undefined)).toBe('nothing-due');
     await set('public_terms SET term_count = 80');
     let text = await mail(undefined);
-    expect(text).toContain('Public works contracts whose term ends soon, or has ended: 1');
+    expect(text).toContain('Contracts whose term ends soon, or has ended: 1');
     expect(text).toContain('1 office dates to look at');
     // A stop to report within two weeks and a claim paid late are two lines about the authority.
     await set(
