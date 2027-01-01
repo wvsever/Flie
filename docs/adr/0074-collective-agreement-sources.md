@@ -76,3 +76,7 @@ Status: accepted by the agent on 27 December 2026 on the same terms. No migratio
 - **Counts only:** the subject and number stay on the page. The agreements Flie ships are not counted: their next version comes with a new version of Flie.
 
 Evidence: [EV-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14](../evidence/ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14.md).
+
+## Amendment, 1 January 2027: board and lodging in 2027
+
+The page shows €17.140 for lodging and €35.880 for meals per working day from 1 January 2027, and keeps the amounts of October to December 2026 beside them. The new ones come from [the sector's site](https://cp124.be/nl/lonen) and a union's leaflet for the first quarter. The federal wage database still showed the amounts of October when it was read, and the page says so. The leaflet's index, 1.0112042, gives both amounts from the old ones. They change again at the start of the next quarter, with a release.

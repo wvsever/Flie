@@ -67,6 +67,12 @@ describe('SectorAllowances (BC35, ADR 0074)', () => {
     expect(percent('cement')).toBe('+12,5%');
   });
 
+  it('shows the board and lodging amounts of 2027 and where they come from', async () => {
+    await render();
+    expect(root.textContent).toContain('€17.140 for lodging and €35.880 for meals');
+    expect(root.textContent).toContain('cp124.be');
+  });
+
   it('is an administrator page', () => {
     expect(ADMIN_ROUTES.some((route) => route.path === 'settings/agreements/allowances')).toBe(
       true,

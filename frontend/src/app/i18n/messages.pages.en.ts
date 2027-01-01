@@ -7407,7 +7407,7 @@ export const pagesEn = {
   'accidents.status.passed': 'No declaration recorded; the last day was {date}',
   'accidents.facts': 'Facts for the insurer’s form',
   'accidents.factsHint':
-    'Preparation only, with the numbers of the Fedris form in use since 1 July 2022.',
+    'Preparation only, with the numbers of the Fedris form in use since 1 July 2022. Since 1 January 2027 you can no longer declare through the social security portal: declare to your insurer, on paper or through its own application.',
   'accidents.field.8': 'Name of the worker',
   'accidents.field.16': 'Start of employment',
   'accidents.field.21': 'Day and time of the accident',
@@ -7833,9 +7833,9 @@ export const pagesEn = {
   'allowances.kit.clothing':
     'The employer provides clothing against rain and cold to workers exposed to it.',
   'allowances.kit.lodging':
-    'A worker who cannot go home every day gets board and lodging, or per working day €16.9503 for lodging and €35.4838 for meals. These are the amounts of October to December 2026; they are adjusted at the start of every quarter. For 2027, look at minimumlonen.be.',
+    'A worker who cannot go home every day gets board and lodging, or per working day €17.140 for lodging and €35.880 for meals. These are the amounts from 1 January 2027; they are adjusted at the start of every quarter. From October to December 2026 they were €16.9503 and €35.4838.',
   'allowances.kit.note':
-    'Agreement of 12 June 2014, made generally binding by the royal decree of 10 April 2015. The amounts for board and lodging come from the federal labour service’s wage database, as changed on 8 October 2026. The sector’s tool lists were not read. Read on 23 December 2026.',
+    'Agreement of 12 June 2014, made generally binding by the royal decree of 10 April 2015. The amounts for board and lodging of 2026 come from the federal labour service’s wage database (minimumlonen.be). Those of 2027 come from the sector’s site cp124.be and a union’s leaflet, because the database did not show them yet on 1 January 2027: check them there. The sector’s tool lists were not read.',
   'payRecords.hoursLink': 'Hours with a supplement',
   'payRecords.toolsLink': 'Own tools',
   'payRecords.hoursTitle': 'Hours with a sector supplement',

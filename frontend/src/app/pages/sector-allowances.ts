@@ -27,7 +27,7 @@ const GROUPS: readonly {
   { group: 'heavy', title: 'allowances.heavy', articles: '3, B' },
 ];
 
-/** Agreement 123026 (12 June 2014), and the amounts of 1 October 2026 in the FOD WASO database. */
+/** Agreement 123026 (12 June 2014), with the amounts from 1 January 2027 (cp124.be). */
 const FACTS: readonly FactGroup[] = [
   {
     title: 'allowances.meals',

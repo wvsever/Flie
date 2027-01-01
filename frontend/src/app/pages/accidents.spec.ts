@@ -108,6 +108,9 @@ describe('Accidents', () => {
     expect(facts).toContainEqual(['45', 'Helmet, Safety shoes']);
     expect(facts).toContainEqual(['46', 'not recorded']);
     expect(root.querySelector('details')?.textContent).toContain('the injury, the care');
+    expect(root.querySelector('details')?.textContent).toContain(
+      'declare to your insurer, on paper',
+    );
   });
 
   it('fills in the site’s place, names another employer, and resends the same id', async () => {
