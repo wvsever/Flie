@@ -358,6 +358,10 @@ export type RouteId =
   | 'fireDrill.update'
   | 'fireDrill.remove'
   | 'headcount.get'
+  | 'termRequests.list'
+  | 'termRequests.add'
+  | 'termRequest.update'
+  | 'termRequest.remove'
   | 'projectReferences.list'
   | 'projectReferences.add'
   | 'projectReference.update'
@@ -1563,6 +1567,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/fire-drills', methods: { GET: 'fireDrills.list', POST: 'fireDrills.add' } },
   { path: '/fire-drills/:id', methods: { PUT: 'fireDrill.update', DELETE: 'fireDrill.remove' } },
   { path: '/headcount', methods: { GET: 'headcount.get' } },
+  { path: '/term-requests', methods: { GET: 'termRequests.list', POST: 'termRequests.add' } },
+  {
+    path: '/term-requests/:id',
+    methods: { PUT: 'termRequest.update', DELETE: 'termRequest.remove' },
+  },
   {
     path: '/project-references',
     methods: { GET: 'projectReferences.list', POST: 'projectReferences.add' },

@@ -2568,6 +2568,7 @@ const payDaysRoutes = registerRoutes(REGISTERS.payDays);
 const headcountTicksRoutes = registerRoutes(REGISTERS.headcountTicks);
 const firePartsRoutes = registerRoutes(REGISTERS.fireParts);
 const fireDrillsRoutes = registerRoutes(REGISTERS.fireDrills);
+const termRequestsRoutes = registerRoutes(REGISTERS.termRequests);
 const projectReferencesRoutes = registerRoutes(REGISTERS.projectReferences);
 const referenceDeps = (c: Context): projectReferences.ProjectReferenceDeps => ({
   clock: c.sites.clock,
@@ -2664,6 +2665,10 @@ const OFFICE_HANDLERS = {
   'fireDrills.add': fireDrillsRoutes.add,
   'fireDrill.update': fireDrillsRoutes.update,
   'fireDrill.remove': fireDrillsRoutes.remove,
+  'termRequests.list': termRequestsRoutes.list,
+  'termRequests.add': termRequestsRoutes.add,
+  'termRequest.update': termRequestsRoutes.update,
+  'termRequest.remove': termRequestsRoutes.remove,
   'projectReferences.list': projectReferencesRoutes.list,
   'projectReferences.add': projectReferencesRoutes.add,
   'projectReference.update': projectReferencesRoutes.update,

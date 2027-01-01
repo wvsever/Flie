@@ -251,6 +251,7 @@ export const AUDIT_RECORD_TYPES = [
   'headcount-tick',
   'fire-part',
   'fire-drill',
+  'term-request',
   'project-reference',
   'dust-kind',
   'vehicle-card',

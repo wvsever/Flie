@@ -175,6 +175,7 @@ export async function resetDatabase(): Promise<void> {
       'public_advances',
       'public_terms',
       'project_terms',
+      'project_term_requests',
       'payment_holds',
       'inspection_visit_photos',
       'inspection_visits',

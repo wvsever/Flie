@@ -92,7 +92,7 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **No rule of law in it.** The page says that the contract decides when and how soon more time may be asked. It proposes no reason and asks for no money.
 - **One letter open at a time:** both write about the same contract and use the same list of letters sent.
 
-Not built: a list of the requests and their answers. Approved extra work as the reason followed in the amendment below.
+Not built here: approved extra work as the reason, and a list of the requests and their answers. Both followed in the amendments below.
 
 Evidence: [EV-be180753-4f36-4d1f-b498-a2ab083c680a](../evidence/ev-be180753-4f36-4d1f-b498-a2ab083c680a.md).
 
@@ -103,6 +103,19 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **What.** The letter that asks for extra days lists the extra work of the project that the customer approved ([ADR 0163](0163-extra-work-approved-by-the-customer.md)), up to the twenty newest. One press puts a sentence with its title and the day of approval under what the office typed; the office can still change it.
 - **The newest accepted version counts.** An extra whose newest accepted version has no approval is not listed.
 - **No number of days is proposed.** The approval says nothing about time, so the office types it. No price is shown, and the page of a site never gets this list.
-- **It does not say whether days were asked before** for an extra, because Flie keeps no list of the requests.
+- **It does not say whether days were asked before** for an extra, because the list of requests (last amendment below) is not linked to an extra.
 
 Evidence: [EV-737b66a4-cb37-4169-bb4d-8619608f3dee](../evidence/ev-737b66a4-cb37-4169-bb4d-8619608f3dee.md).
+
+## Amendment: the extra days asked for, and the answers (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md). Migration 0365.
+
+- **What.** The office asked for extra days and then had to remember what it asked and whether the customer answered. The page of a private term now lists the requests: the day, the number of days, the reason, and the answer with its day. Zero days means refused; those without an answer stand first.
+- **Taken over from the letter.** One press fills the form with what the letter asks. Nothing is stored until the office saves it, because Flie does not know whether the letter was sent.
+- **The term does not follow the list.** The office fills in the agreed days itself, as before. When the list holds more agreed days than the term counts, the page says so. Fewer is no fault: days can have been agreed before the list existed.
+- **Administrators only,** as one of the office's plain registers ([ADR 0137](0137-office-registers.md)). The form asks for no names, so nothing is encrypted; the audit names the project, never the reason. A request goes with its project.
+
+Not built: a reminder of a request without an answer, such a list for public works, and a link to the extra work it is about.
+
+Evidence: [EV-e4306164-b747-4826-9e68-6cc460bb8806](../evidence/ev-e4306164-b747-4826-9e68-6cc460bb8806.md).
