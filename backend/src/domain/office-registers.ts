@@ -625,6 +625,29 @@ export const REGISTERS = {
         ['certificateAskedOn', 'certificateReceivedOn'],
       ]),
   },
+  /** Extra days asked of a customer about the term of a contract (BC97, ADR 0222). */
+  termRequests: {
+    table: 'project_term_requests',
+    resource: 'term-request',
+    fields: {
+      projectId: { column: 'project_id', type: 'id', required: true },
+      askedOn: { column: 'asked_on', type: 'day', required: true, past: true },
+      days: { column: 'days', type: 'number', min: 1, max: 3650, required: true },
+      reason: { column: 'reason', type: 'text', max: 1000, lines: true },
+      // 0 when the customer refused; empty while there is no answer.
+      agreedDays: { column: 'agreed_days', type: 'number', min: 0, max: 3650 },
+      answeredOn: { column: 'answered_on', type: 'day', past: true },
+    },
+    audit: ['projectId'],
+    order: 'asked_on DESC, created_at DESC, id',
+    max: 2000,
+    check: (fields) => {
+      const { agreedDays, answeredOn } = fields;
+      if ((agreedDays === null) !== (answeredOn === null))
+        return [agreedDays === null ? 'agreedDays' : 'answeredOn', 'required'];
+      return ordered(fields, [['askedOn', 'answeredOn']]);
+    },
+  },
   /** The bill of the external prevention service, one line per year (BC107, ADR 0234). */
   preventionServiceYears: {
     table: 'prevention_service_years',

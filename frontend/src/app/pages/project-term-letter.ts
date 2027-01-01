@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { FormField } from '../shared/form-field';
@@ -17,7 +25,7 @@ type Letter = 'weather' | 'extra';
  * The letters to a private customer about the term (BC97, ADR 0222 and 0190), to print, or to e-mail
  * while the company choice is on. One is about the bad-weather days: it asks to accept the days still
  * open or, when none is open, confirms the accepted ones. The other asks for extra days for a reason
- * that the office types and Flie does not keep. Neither changes the term: the office does that once
+ * that the office types and that is kept only when the office notes it in the list of requests. Neither changes the term: the office does that once
  * the customer agreed. One letter is open at a time, because both write about the same record.
  */
 @Component({
@@ -92,6 +100,13 @@ type Letter = 'weather' | 'extra';
             [paragraphs]="letter.text"
             [writtenOn]="today()"
           />
+          @if (open() === 'extra') {
+            <p>
+              <button type="button" class="btn btn-secondary" (click)="note()">
+                {{ i18n.t('projectTerm.extra.note') }}
+              </button>
+            </p>
+          }
         }
       </section>
     }
@@ -103,6 +118,8 @@ export class ProjectTermLetter {
   readonly projectId = input.required<string>();
   readonly facts = input.required<ProjectTermFacts>();
   readonly today = input.required<string>();
+  /** What the letter for another reason asks, to note in the list of requests. */
+  readonly noted = output<{ readonly reason: string; readonly days: number }>();
 
   protected readonly maxDays = MAX_EXTRA_DAYS;
   protected readonly open = signal<Letter | null>(null);
@@ -137,6 +154,10 @@ export class ProjectTermLetter {
     const typed = this.reason().trim();
     if (!typed.includes(sentence))
       this.reason.set(typed === '' ? sentence : `${typed}\n${sentence}`);
+  }
+
+  protected note(): void {
+    this.noted.emit({ reason: this.reason().trim(), days: Number(this.days()) });
   }
 
   protected toggled(letter: Letter, event: Event): void {

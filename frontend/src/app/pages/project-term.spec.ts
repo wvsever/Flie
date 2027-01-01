@@ -7,6 +7,7 @@ import { localToday, shiftDays } from '../shared/today';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import { ProjectTermPage } from './project-term';
+import type { TermRequest } from './project-term-requests';
 import {
   extraTimeText,
   privateTermLines,
@@ -18,6 +19,17 @@ import { PublicTermReminder } from './public-term-reminder';
 import type { TermWeather } from './public-term-rules';
 
 const PATH = '/api/v1/projects/p1/term';
+const REQUESTS = '/api/v1/term-requests';
+const ASKED: TermRequest = {
+  id: 'r1',
+  version: 1,
+  projectId: 'p1',
+  askedOn: '2027-03-05',
+  days: 4,
+  reason: 'Late choice of tiles',
+  agreedDays: null,
+  answeredOn: null,
+};
 // Monday 1 March 2027, 40 working days: the example of BC97, without its decree.
 const TERM: ProjectTerm = {
   projectId: 'p1',
@@ -129,12 +141,18 @@ describe('the days of a private contract’s term', () => {
     expect(write({ ...facts(), term: null }, 'Late choice', '2')).toBeNull();
   });
 
-  const open = async (given: ProjectTermFacts): Promise<ComponentFixture<ProjectTermPage>> => {
+  const open = async (
+    given: ProjectTermFacts,
+    asked: readonly TermRequest[] = [],
+  ): Promise<ComponentFixture<ProjectTermPage>> => {
     const fixture = TestBed.createComponent(ProjectTermPage);
     fixture.componentRef.setInput('id', 'p1');
     fixture.detectChanges();
     await settle(fixture);
     http.expectOne(PATH).flush(given);
+    await settle(fixture);
+    // The list of requests stands only on the page of a private term that is filled in.
+    for (const list of http.match(REQUESTS)) list.flush({ enabled: true, records: asked });
     await settle(fixture);
     return fixture;
   };
@@ -176,6 +194,7 @@ describe('the days of a private contract’s term', () => {
     await settle(fixture);
     http.expectOne(PATH).flush(facts());
     await settle(fixture);
+    http.expectOne(REQUESTS).flush({ enabled: true, records: [] });
     expect(page.querySelector('[data-term]')).not.toBeNull();
     expect(page.querySelector('#term-weather')).not.toBeNull();
   });
@@ -251,6 +270,81 @@ describe('the days of a private contract’s term', () => {
       'A late choice of tiles.\nYou approved the extra work “Dormer” on 8 Mar 2027.',
     );
     expect(page.querySelector('flie-office-paper')?.textContent).toContain('“Dormer”');
+  });
+
+  it('lists the requests of this project, and says when more was agreed than counted', async () => {
+    const fixture = await open(facts({ extraDays: 1 }), [
+      { ...ASKED, id: 'r2', agreedDays: 3, answeredOn: '2027-03-08' },
+      { ...ASKED, id: 'r3', agreedDays: 0, answeredOn: '2027-03-09' },
+      ASKED,
+      { ...ASKED, id: 'r4', projectId: 'p2', agreedDays: 50, answeredOn: '2027-03-09' },
+    ]);
+    const page = root(fixture);
+    const rows = [...page.querySelectorAll('[data-request]')].map(({ textContent }) => textContent);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toContain('No answer noted yet.');
+    expect(rows[1]).toContain('Days agreed to on 8 Mar 2027: 3');
+    expect(rows[2]).toContain('Refused on 9 Mar 2027.');
+    expect(page.querySelector('[data-more-agreed]')?.textContent).toContain(
+      'agreed to 3 extra days in this list, and the term above counts 1.',
+    );
+  });
+
+  it('takes a request over from the letter, and keeps both answer fields together', async () => {
+    const fixture = await open(facts());
+    const page = root(fixture);
+    const field = (name: string): HTMLInputElement =>
+      must(page.querySelector<HTMLInputElement>(`#term-request-${name}`));
+    const store = (): void => {
+      must(page.querySelector('flie-register-form form')).dispatchEvent(new Event('submit'));
+    };
+    const part = must(page.querySelector<HTMLDetailsElement>('section details'));
+    part.open = true;
+    part.dispatchEvent(new Event('toggle'));
+    await settle(fixture);
+    type(page, 'extra-reason', 'An extra dormer');
+    type(page, 'extra-asked', '4');
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/letter-mails?kind=contract-term&subjectId=p1')
+      .flush({ enabled: false, suggested: null, mails: [] });
+    const note = [...page.querySelectorAll('button')].find(({ textContent }) =>
+      textContent.includes('Note this in the list'),
+    );
+    must(note).click();
+    await settle(fixture);
+    const today = localToday('Europe/Brussels');
+    expect([field('askedOn').value, field('days').value, field('reason').value]).toEqual([
+      today,
+      '4',
+      'An extra dormer',
+    ]);
+    field('agreedDays').value = '2';
+    field('agreedDays').dispatchEvent(new Event('input'));
+    await settle(fixture);
+    store();
+    await settle(fixture);
+    expect(page.querySelector('[role=alert]')?.textContent).toContain('or neither');
+    field('answeredOn').value = today;
+    field('answeredOn').dispatchEvent(new Event('input'));
+    await settle(fixture);
+    store();
+    await settle(fixture);
+    const sent = http.expectOne({ method: 'POST', url: REQUESTS });
+    expect(sent.request.body).toMatchObject({
+      projectId: 'p1',
+      askedOn: today,
+      days: 4,
+      reason: 'An extra dormer',
+      agreedDays: 2,
+      answeredOn: today,
+    });
+    sent.flush({ record: ASKED, replayed: false });
+    await settle(fixture);
+    http.expectOne(REQUESTS).flush({ enabled: true, records: [ASKED] });
+    await settle(fixture);
+    expect(page.querySelectorAll('[data-request]')).toHaveLength(1);
+    expect(field('days').value).toBe('');
   });
 
   it('points to the other page for a public works contract', async () => {

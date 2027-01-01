@@ -12661,6 +12661,104 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /term-requests:
+    get:
+      operationId: listTermRequests
+      summary: Extra days asked of customers about a contract's term, latest first (administrators, BC97, ADR 0222).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/TermRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addTermRequest
+      summary: Note a request for extra days.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 2000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/TermRequestFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/TermRequest' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/TermRequest' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /term-requests/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateTermRequest
+      summary: Change a request against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/TermRequestFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/TermRequest' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeTermRequest
+      summary: Remove a request.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /project-references:
     get:
       operationId: listProjectReferences
@@ -30901,6 +30999,32 @@ components:
     DustKind:
       allOf:
         - $ref: '#/components/schemas/DustKindFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    TermRequestFields:
+      type: object
+      description: >-
+        A request for extra days. agreedDays and answeredOn are both given or both null: null while there is no answer,
+        0 days when the customer refused. The term of the project does not change.
+      required: [projectId, askedOn, days]
+      properties:
+        projectId: { type: string, format: uuid }
+        askedOn: { type: string, format: date, description: Not after today. }
+        days: { type: integer, minimum: 1, maximum: 3650 }
+        reason: { type: [string, 'null'], maxLength: 1000 }
+        agreedDays: { type: [integer, 'null'], minimum: 0, maximum: 3650 }
+        answeredOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: Not before askedOn and not after today.,
+          }
+    TermRequest:
+      allOf:
+        - $ref: '#/components/schemas/TermRequestFields'
         - type: object
           required: [id, version]
           properties:

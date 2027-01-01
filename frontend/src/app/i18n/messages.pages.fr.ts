@@ -14078,7 +14078,7 @@ export const pagesFr: PageMessages = {
   'projectTerm.doc.answer': 'Merci de nous faire savoir par écrit si vous êtes d’accord.',
   'projectTerm.extra': 'Demander des jours supplémentaires pour une autre raison',
   'projectTerm.extra.hint':
-    'Par exemple des travaux supplémentaires commandés par le client, ou un choix qu’il a fait tard. Votre contrat indique quand et dans quel délai vous pouvez demander plus de temps. Flie ne conserve pas ce que vous tapez ici. N’ajoutez les jours ci-dessus, sous « Jours supplémentaires accordés par le client », que lorsque le client est d’accord.',
+    'Par exemple des travaux supplémentaires commandés par le client, ou un choix qu’il a fait tard. Votre contrat indique quand et dans quel délai vous pouvez demander plus de temps. Flie ne conserve ce que vous tapez ici que si vous le notez dans la liste ci-dessous. N’ajoutez les jours ci-dessus, sous « Jours supplémentaires accordés par le client », que lorsque le client est d’accord.',
   'projectTerm.extra.approved': 'Travaux supplémentaires approuvés par le client dans Flie :',
   'projectTerm.extra.because':
     'Vous avez approuvé les travaux supplémentaires « {title} » le {day}.',
@@ -14092,6 +14092,29 @@ export const pagesFr: PageMessages = {
   'projectTerm.extra.calendar': 'Jours de calendrier supplémentaires demandés : {days}.',
   'projectTerm.extra.change':
     'Selon notre décompte, le délai se termine alors le {day} au lieu du {from}.',
+  'projectTerm.extra.note': 'Noter ceci dans la liste des demandes',
+  'termRequests.title': 'Jours supplémentaires que vous avez demandés',
+  'termRequests.hint':
+    'Ce que vous avez demandé au client et ce qu’il a répondu. Le délai ne change pas tout seul : indiquez ci-dessus les jours accordés par le client.',
+  'termRequests.none': 'Rien de noté pour le moment.',
+  'termRequests.add': 'Noter une demande',
+  'termRequests.change': 'Modifier la demande',
+  'termRequests.askedOn': 'Jour de votre demande',
+  'termRequests.days': 'Nombre de jours demandés',
+  'termRequests.reason': 'Pourquoi',
+  'termRequests.reasonHint': 'Ne nommez personne.',
+  'termRequests.agreedDays': 'Nombre de jours accordés par le client',
+  'termRequests.agreedHint':
+    '0 si le client a refusé. Laissez vide tant qu’il n’y a pas de réponse.',
+  'termRequests.answeredOn': 'Jour de la réponse',
+  'termRequests.line': 'Jours supplémentaires demandés le {day} : {days}',
+  'termRequests.open': 'Pas encore de réponse notée.',
+  'termRequests.agreed': 'Jours accordés le {day} : {days}',
+  'termRequests.refused': 'Refusé le {day}.',
+  'termRequests.both':
+    'Indiquez à la fois le nombre de jours accordés et le jour de la réponse, ou aucun des deux.',
+  'termRequests.more':
+    'Le client a accordé {agreed} jours supplémentaires dans cette liste, et le délai ci-dessus en compte {term}. Modifiez « Jours supplémentaires accordés par le client » ci-dessus s’ils doivent compter.',
   'projectTerm.reminder.ended':
     'le délai s’est terminé le {day}. Si les travaux sont achevés, notez le jour sur cette page.',
   'publicTerm.reminder': 'Délais d’exécution qui se terminent bientôt ou sont dépassés :',

@@ -13932,7 +13932,7 @@ export const pagesNl: PageMessages = {
   'projectTerm.doc.answer': 'Wilt u ons schriftelijk laten weten of u akkoord gaat?',
   'projectTerm.extra': 'Extra dagen vragen om een andere reden',
   'projectTerm.extra.hint':
-    'Bijvoorbeeld meerwerk dat de klant bestelde, of een keuze die de klant laat maakte. Je contract zegt wanneer en hoe snel je extra tijd mag vragen. Flie bewaart niet wat je hier typt. Tel de dagen hierboven pas bij “Extra dagen die de klant toestond” als de klant akkoord is.',
+    'Bijvoorbeeld meerwerk dat de klant bestelde, of een keuze die de klant laat maakte. Je contract zegt wanneer en hoe snel je extra tijd mag vragen. Flie bewaart wat je hier typt alleen als je het in de lijst hieronder noteert. Tel de dagen hierboven pas bij “Extra dagen die de klant toestond” als de klant akkoord is.',
   'projectTerm.extra.approved': 'Meerwerk dat de klant in Flie goedkeurde:',
   'projectTerm.extra.because': 'U keurde het meerwerk “{title}” goed op {day}.',
   'projectTerm.extra.take': 'Zet in de reden',
@@ -13945,6 +13945,28 @@ export const pagesNl: PageMessages = {
   'projectTerm.extra.calendar': 'Aantal extra kalenderdagen dat wij vragen: {days}.',
   'projectTerm.extra.change':
     'Volgens onze telling eindigt de termijn dan op {day} in plaats van op {from}.',
+  'projectTerm.extra.note': 'Noteer dit in de lijst met vragen',
+  'termRequests.title': 'Extra dagen die je vroeg',
+  'termRequests.hint':
+    'Wat je de klant vroeg en wat die antwoordde. De termijn verandert niet vanzelf: vul de dagen die de klant toestond hierboven in.',
+  'termRequests.none': 'Nog niets genoteerd.',
+  'termRequests.add': 'Een vraag noteren',
+  'termRequests.change': 'De vraag wijzigen',
+  'termRequests.askedOn': 'Dag waarop je het vroeg',
+  'termRequests.days': 'Aantal dagen dat je vroeg',
+  'termRequests.reason': 'Waarom',
+  'termRequests.reasonHint': 'Noem geen personen.',
+  'termRequests.agreedDays': 'Aantal dagen dat de klant toestond',
+  'termRequests.agreedHint': '0 als de klant weigerde. Laat leeg zolang er geen antwoord is.',
+  'termRequests.answeredOn': 'Dag van het antwoord',
+  'termRequests.line': 'Extra dagen gevraagd op {day}: {days}',
+  'termRequests.open': 'Nog geen antwoord genoteerd.',
+  'termRequests.agreed': 'Dagen toegestaan op {day}: {days}',
+  'termRequests.refused': 'Geweigerd op {day}.',
+  'termRequests.both':
+    'Vul zowel het aantal toegestane dagen als de dag van het antwoord in, of geen van beide.',
+  'termRequests.more':
+    'De klant stond in deze lijst {agreed} extra dagen toe, en de termijn hierboven telt er {term}. Pas “Extra dagen die de klant toestond” hierboven aan als ze moeten meetellen.',
   'projectTerm.reminder.ended':
     'de termijn eindigde op {day}. Zijn de werken voltooid, noteer de dag dan op die pagina.',
   'publicTerm.reminder': 'Uitvoeringstermijnen die binnenkort eindigen of voorbij zijn:',

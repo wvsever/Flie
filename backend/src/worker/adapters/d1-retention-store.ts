@@ -110,6 +110,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'headcount-tick': 'SELECT 1 FROM headcount_ticks r WHERE r.id = a.resource_id',
   'fire-part': 'SELECT 1 FROM fire_parts r WHERE r.id = a.resource_id',
   'fire-drill': 'SELECT 1 FROM fire_drills r WHERE r.id = a.resource_id',
+  'term-request': 'SELECT 1 FROM project_term_requests r WHERE r.id = a.resource_id',
   'project-reference': 'SELECT 1 FROM project_references r WHERE r.id = a.resource_id',
   'prevention-service-year': 'SELECT 1 FROM prevention_service_years r WHERE r.id = a.resource_id',
   'prevention-notice': 'SELECT 1 FROM prevention_notices r WHERE r.id = a.resource_id',

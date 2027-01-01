@@ -13696,7 +13696,7 @@ export const pagesEn = {
   'projectTerm.doc.answer': 'Please let us know in writing whether you agree.',
   'projectTerm.extra': 'Ask for extra days for another reason',
   'projectTerm.extra.hint':
-    'For example extra work the customer ordered, or a choice they made late. Your contract says when you may ask for more time and how soon. Flie does not keep what you type here. Once the customer agrees, add the days above under “Extra days the customer agreed to”.',
+    'For example extra work the customer ordered, or a choice they made late. Your contract says when you may ask for more time and how soon. Flie keeps what you type here only if you note it in the list below. Once the customer agrees, add the days above under “Extra days the customer agreed to”.',
   'projectTerm.extra.approved': 'Extra work the customer approved in Flie:',
   'projectTerm.extra.because': 'You approved the extra work “{title}” on {day}.',
   'projectTerm.extra.take': 'Put in the reason',
@@ -13707,6 +13707,28 @@ export const pagesEn = {
   'projectTerm.extra.working': 'Extra working days we ask for: {days}.',
   'projectTerm.extra.calendar': 'Extra calendar days we ask for: {days}.',
   'projectTerm.extra.change': 'By our count, the term then ends on {day} instead of {from}.',
+  'projectTerm.extra.note': 'Note this in the list of requests',
+  'termRequests.title': 'Extra days you asked for',
+  'termRequests.hint':
+    'What you asked the customer and what they answered. The term does not change by itself: fill in the days the customer agreed to above.',
+  'termRequests.none': 'Nothing noted yet.',
+  'termRequests.add': 'Note a request',
+  'termRequests.change': 'Change the request',
+  'termRequests.askedOn': 'Day you asked',
+  'termRequests.days': 'Days you asked for',
+  'termRequests.reason': 'Why',
+  'termRequests.reasonHint': 'Name no people.',
+  'termRequests.agreedDays': 'Days the customer agreed to',
+  'termRequests.agreedHint': '0 if the customer refused. Leave empty while there is no answer.',
+  'termRequests.answeredOn': 'Day of the answer',
+  'termRequests.line': 'Extra days asked on {day}: {days}',
+  'termRequests.open': 'No answer noted yet.',
+  'termRequests.agreed': 'Days agreed to on {day}: {days}',
+  'termRequests.refused': 'Refused on {day}.',
+  'termRequests.both':
+    'Fill in both the days the customer agreed to and the day of the answer, or neither.',
+  'termRequests.more':
+    'The customer agreed to {agreed} extra days in this list, and the term above counts {term}. Change “Extra days the customer agreed to” above if they should count.',
   'projectTerm.reminder.ended':
     'the term ended on {day}. If the works are completed, note the day on that page.',
   'publicTerm.reminder': 'Terms of contracts that end soon or have ended:',
