@@ -4,6 +4,7 @@
  * out only the year of art. XX.165, third paragraph. Own goods on site are reclaimed in court, not
  * with the claim, and earlier (art. XX.194): the page says so, without a day. Pure functions.
  */
+import { monthsAfter } from '../shared/privacy-log';
 import { shiftDays } from '../shared/today';
 import { isClosed, type AfterSalesFile } from './after-sales-rules';
 import { outstanding, type HeldAmount } from './held-rules';
@@ -146,6 +147,43 @@ export function heldBy(
       (held.invoiceId === null || !open.has(held.invoiceId)),
   );
 }
+
+/** What the company itself holds of this party: money kept back, or a guarantee of its bank (BC68). */
+export function securityOf(partyName: string, amounts: readonly HeldAmount[]): HeldAmount[] {
+  const name = plain(partyName);
+  return amounts.filter(
+    (held) =>
+      held.side === 'theirs' && outstanding(held) > 0 && name !== '' && plain(held.party) === name,
+  );
+}
+
+/**
+ * The last day to name a personal guarantee that is not in the claim: three months after the
+ * judgment, unless the bankruptcy is closed sooner (art. XX.156, second paragraph).
+ */
+export const nameGuaranteeBy = (judgmentOn: string): string => monthsAfter(judgmentOn, 3);
+
+export interface PaidSince {
+  readonly description: string;
+  readonly claimedCents: number;
+  readonly leftCents: number;
+}
+/**
+ * The lines that claim more than what is open now: an invoice paid or credited since, or money held
+ * back that was released. `left` gives what is open for a line, or null when Flie does not know.
+ */
+export const paidSince = (
+  lines: readonly ClaimLine[],
+  left: (line: ClaimLine) => number | null,
+): PaidSince[] =>
+  lines.flatMap((line) => {
+    const open = left(line);
+    const leftCents = Math.max(0, open ?? 0);
+    const { description, amountCents } = line;
+    return open === null || amountCents === null || amountCents <= leftCents
+      ? []
+      : [{ description, claimedCents: amountCents, leftCents }];
+  });
 
 export type OpenRemark = Pick<
   AfterSalesFile,

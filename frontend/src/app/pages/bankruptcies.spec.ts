@@ -37,6 +37,7 @@ const HELD = {
   amountCents: 100_000,
   reference: null,
   heldOn: null,
+  endsOn: null,
   invoiceId: null,
   invoiceNumber: null,
   releases: [{ amountCents: 40_000, releasedOn: '2025-08-01' }],
@@ -54,6 +55,8 @@ async function render(
   seller: string | null,
   remarks: object | null = null,
   amounts: object[] = [],
+  file: object = {},
+  payments: object = { enabled: false, invoices: [] },
 ) {
   TestBed.configureTestingModule({
     providers: [
@@ -64,13 +67,13 @@ async function render(
           get: (path: string) =>
             Promise.resolve(
               path === '/bankruptcy-files'
-                ? { enabled: true, years: 7, files: [FILE] }
+                ? { enabled: true, years: 7, files: [{ ...FILE, ...file }] }
                 : path === '/held-amounts'
                   ? { amounts }
                   : path === '/after-sales' && remarks !== null
                     ? remarks
                     : path === '/customer-payments'
-                      ? { enabled: false, invoices: [] }
+                      ? payments
                       : { invoices: [INVOICE], settings: { sellerVatNumber: seller } },
             ),
         },
@@ -136,6 +139,71 @@ describe('Bankruptcies', () => {
     ]);
     expect(values('line-amount-').slice(1)).toEqual(['600.00', '600.00']);
     expect(press('Add money this party holds back')).toBe(false);
+  });
+
+  it('shows what the company holds of this party, also on the paper (BC68)', async () => {
+    const theirs = { ...HELD, side: 'theirs' };
+    const { root } = await render(null, null, [
+      theirs,
+      { ...theirs, id: 'h2', form: 'bank-guarantee', reference: 'G-1', endsOn: '2026-03-31' },
+      { ...theirs, id: 'h3', party: 'Another (synthetic)' },
+      { ...theirs, id: 'h4', releases: [{ amountCents: 100_000, releasedOn: '2025-08-01' }] },
+    ]);
+    const note = root.querySelector('[data-security]')?.textContent ?? '';
+    expect(note).toContain('Money held back €600.00, Shop (demo); Bank guarantee €600.00');
+    expect(note).toContain('G-1, Ends on 31 Mar 2026');
+    // Three months after the judgment of 1 October 2025.
+    expect(note).toContain('by 1 Jan 2026 at the latest (art. XX.156)');
+    const paper = root.querySelector('[data-file] article')?.textContent ?? '';
+    expect(paper.split('Held of the bankrupt party: ')).toHaveLength(3);
+  });
+
+  it('names no last day when only money is held, and nothing in a closed file', async () => {
+    const theirs = { ...HELD, side: 'theirs' };
+    const { root } = await render(null, null, [theirs]);
+    expect(root.querySelector('[data-security]')?.textContent).not.toContain('XX.156');
+    TestBed.resetTestingModule();
+    const closed = await render(null, null, [theirs], { closedOn: '2025-12-01' });
+    expect(closed.root.querySelector('[data-security]')).toBeNull();
+  });
+
+  it('says which claimed amounts were paid or released since', async () => {
+    const line = (description: string, amountCents: number | null, invoiceId: string | null) => ({
+      kind: 'other',
+      invoiceId,
+      description,
+      amountCents,
+    });
+    const lines = [
+      line('Invoice SYNTH-1', 100_000, 'i1'),
+      line('Invoice SYNTH-2', 50_000, 'i2'),
+      line('Invoice of another year', 9_000, 'gone'),
+      line('Shop (demo): money held back', 100_000, null),
+      line('Work', null, null),
+    ];
+    const invoice = { ...INVOICE, creditedCents: 0, sellerVatNumber: null };
+    const paid = {
+      enabled: true,
+      invoices: [
+        { ...invoice, grossCents: 100_000, entries: [{ kind: 'payment', amountCents: 75_000 }] },
+        { ...invoice, id: 'i2', number: 'SYNTH-2', grossCents: 50_000, entries: [] },
+      ],
+    };
+    const shown = async (file: object, payments?: object): Promise<string[]> => {
+      TestBed.resetTestingModule();
+      const { root } = await render(null, null, [HELD], file, payments);
+      return [...root.querySelectorAll('[data-paid-since]')].map((one) => one.textContent);
+    };
+    const notes = await shown({ lines }, paid);
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toContain('“Invoice SYNTH-1”: the claim says €1,000.00, and €250.00 is open');
+    expect(notes[1]).toContain('the claim says €1,000.00, and €600.00 is open');
+    expect(notes[1]).toContain('before you enter the claim');
+    // Without recorded payments Flie knows nothing about an invoice.
+    const entered = await shown({ lines, enteredOn: '2025-10-20' });
+    expect(entered).toHaveLength(1);
+    expect(entered[0]).toContain('Tell the trustee');
+    expect(await shown({ lines, closedOn: '2025-12-01' }, paid)).toEqual([]);
   });
 
   it('names open complaints, and adds a subcontractor’s to the claim (BC64, ADR 0172)', async () => {

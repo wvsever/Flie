@@ -70,7 +70,7 @@ Accepted by the agent. Money a customer or main contractor holds back ([ADR 0131
 
 How the text is read (Economic Law Code, art. XX.116, first paragraph, `economic-law-code-2013`): the judgment makes debts that are not due yet fall due against the bankrupt party. Whether a condition for the release was met stays a question for a lawyer. This is an AI reading; no lawyer checked it.
 
-Not built: following a line when the amount is released later, and a guarantee that the bankrupt party's bank gave.
+Not built here: following a line when the amount is released later, and a guarantee that the bankrupt party's bank gave. Both followed in the last amendment below.
 
 Evidence: [EV-9e03eec0-a872-44d4-8e58-5255fa59a5da](../evidence/ev-9e03eec0-a872-44d4-8e58-5255fa59a5da.md).
 
@@ -100,3 +100,17 @@ Accepted by the agent for tickets [BC66](../belgian-construction/bc66.md), [BC70
 How the text is read (Economic Law Code, art. XX.110, § 2, `economic-law-code-2013`): payments by the bankrupt party, and payments to it, from the day of the judgment cannot be invoked against the estate. Payments shortly before the judgment (arts. XX.111 and following) are left to the trustee and a lawyer. This is an AI reading; no lawyer checked it.
 
 Evidence: [EV-a2ddac6a-4761-4d19-ad9d-88a952e41c7b](../evidence/ev-a2ddac6a-4761-4d19-ad9d-88a952e41c7b.md).
+
+## Amendment: what the company holds itself, and amounts paid since (1 January 2027)
+
+Accepted by the agent for [BC77](../belgian-construction/bc77.md) and [BC68](../belgian-construction/bc68.md).
+
+- **Security of the bankrupt party.** The company often holds money of a subcontractor, or a guarantee of its bank ([ADR 0131](0131-held-amounts.md)). The open file now names what is still held under that name, with the reference and the last day, and so does the list for the claim. It asks to check with the trustee before anything is released.
+- **A guarantee of a bank or insurer** gets the last day to name it: three months after the judgment.
+- **Amounts paid since.** When an invoice in the claim has less open now, or money held back was released, the file shows both amounts. Before the claim is entered it says to change the file; afterwards, to tell the trustee. Flie changes no line by itself.
+- **Limits.** An invoice is followed only while the company records customers' payments. Money held back is recognised by the text Flie wrote for the line, so not after that text was changed, nor in another language than the one it was added in. A line to which the office added interest is named as well.
+- Administrators only. No migration, no new route, no new personal data and no company choice.
+
+How the text is read (Economic Law Code, arts. XX.155, § 1, and XX.156, second paragraph, `economic-law-code-2013`): the claim states its securities, and a creditor with a personal guarantee names it in the claim or within three months of the judgment, unless the bankruptcy is closed sooner. That a bank's or insurer's guarantee counts as one is our reading. Only a consumer who gave a guarantee is freed when it is not named. Whether money held may be kept (set-off) stays with a lawyer. This is an AI reading; no lawyer checked it.
+
+Evidence: [EV-47bf2a68-5306-4a4d-ad04-203e1a50bfce](../evidence/ev-47bf2a68-5306-4a4d-ad04-203e1a50bfce.md).
