@@ -118,6 +118,51 @@ describe('the term of a private contract', () => {
     ]);
   });
 
+  it('names the extra work the customer approved, in its newest accepted version', async () => {
+    const at = `${today}T08:00:00.000Z`;
+    const user = await env.DB.prepare('SELECT id FROM users LIMIT 1').first<{ id: string }>();
+    const quote = async (id: string, extra: boolean, answers: (string | null)[]): Promise<void> => {
+      await env.DB.prepare(
+        'INSERT INTO quotations (id, project_id, created_by, created_at) VALUES (?, ?, ?, ?)',
+      )
+        .bind(id, PROJECT, user?.id, at)
+        .run();
+      if (extra)
+        await env.DB.prepare(
+          'INSERT INTO quotation_extras (quotation_id, created_at, updated_at) VALUES (?, ?, ?)',
+        )
+          .bind(id, at, at)
+          .run();
+      for (const [index, answer] of answers.entries()) {
+        const revision = `${id}-${String(index + 1)}`;
+        await env.DB.prepare(
+          `INSERT INTO quotation_revisions (id, quotation_id, number, title, state, net_cents,
+             tax_cents, gross_cents, created_by, created_at, updated_at, sent_at, decided_at)
+           VALUES (?, ?, ?, ?, 'accepted', 0, 0, 0, ?, ?, ?, ?, ?)`,
+        )
+          .bind(revision, id, index + 1, `Work ${revision}`, user?.id, at, at, at, at)
+          .run();
+        if (answer !== null)
+          await env.DB.prepare(
+            `INSERT INTO quotation_answers (revision_id, answer, way, answered_on, recorded_by, created_at)
+             VALUES (?, 'approved', 'paper', ?, ?, ?)`,
+          )
+            .bind(revision, answer, user?.id, at)
+            .run();
+      }
+    };
+    await quote('older', true, [addDays(today, -9), addDays(today, -4)]);
+    await quote('newest', true, [addDays(today, -2)]);
+    await quote('changed', true, [addDays(today, -3), null]);
+    await quote('plain', false, [null]);
+    expect(await read()).toMatchObject({
+      extras: [
+        { title: 'Work newest-1', approvedOn: addDays(today, -2) },
+        { title: 'Work older-2', approvedOn: addDays(today, -4) },
+      ],
+    });
+  });
+
   it.each([
     [{ termCount: null }, 'termCount', 'required'],
     [{ termCount: 0 }, 'termCount', 'range'],

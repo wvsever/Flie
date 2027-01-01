@@ -1,5 +1,37 @@
+import type { APIRequestContext } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { asAdmin, expectNoAxeViolations, signInAs } from './support';
+import { asAdmin, belgianDay, expectNoAxeViolations, signInAs } from './support';
+
+/** Extra work of the project that the customer approved on paper today. */
+async function approvedExtra(
+  api: APIRequestContext,
+  headers: Record<string, string>,
+  projectId: string,
+): Promise<void> {
+  const send = async (method: string, path: string, data: object): Promise<void> => {
+    const answer = await api.fetch(`/api/v1/${path}`, { method, headers, data });
+    expect(answer.ok(), `${method} ${path}`).toBe(true);
+  };
+  const [id, revisionId, taxCodeId, lineId] = Array.from({ length: 4 }, () => crypto.randomUUID());
+  const label = `Term ${String(taxCodeId).slice(0, 8)}`;
+  await send('POST', 'tax-codes', { id: taxCodeId, label, rateBasisPoints: 2100 });
+  await send('POST', 'quotations', { id, revisionId, projectId, title: 'Roof window' });
+  const line = {
+    id: lineId,
+    kind: 'other',
+    description: 'Roof window',
+    quantityThousandths: 1000,
+    unit: 'piece',
+    unitPriceCents: 90_000,
+    unitCostCents: null,
+    taxCodeId,
+  };
+  const revision = `quotation-revisions/${String(revisionId)}`;
+  await send('PUT', revision, { version: 1, lines: [line] });
+  await send('PUT', `${revision}/state`, { version: 2, state: 'in-review' });
+  await send('PUT', `quotations/${String(id)}/extra`, { version: 0, customerId: null });
+  await send('PUT', `${revision}/approval`, { version: 3, answeredOn: belgianDay() });
+}
 
 // BC97, ADR 0222 amendment of 1 January 2027: the days of a private contract's term.
 test('the office counts the days of a private contract', async ({ page, baseURL }) => {
@@ -11,6 +43,7 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
       return ((await made.json()) as { id: string }).id;
     };
     const projectId = await post('projects', { label });
+    await approvedExtra(api, headers, projectId);
     return post('worksites', { label: `Yard of ${label}`, address: '', projectId });
   });
   await signInAs(page, /Alex Admin/);
@@ -48,7 +81,10 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
   // Extra days for another reason: what the office types stands only in the letter.
   await page.getByText('Ask for extra days for another reason').click();
   await expect(letter).toHaveCount(0);
-  await page.getByLabel('Why you need the extra days').fill('The customer ordered a dormer.');
+  const reason = page.getByLabel('Why you need the extra days');
+  await reason.fill('The customer ordered a dormer.');
+  await page.getByRole('button', { name: 'Put in the reason' }).click();
+  await expect(reason).toHaveValue(/ordered a dormer\.\nYou approved the extra work “Roof window”/);
   await page.getByLabel('Extra days to ask for').fill('2');
   await expect(letter).toContainText('The customer ordered a dormer.');
   await expect(letter).toContainText('the term then ends on 30 Apr 2026 instead of 28 Apr 2026');

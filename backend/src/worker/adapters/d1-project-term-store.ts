@@ -1,4 +1,5 @@
 import type {
+  ApprovedExtra,
   ProjectTerm,
   ProjectTermFacts,
   ProjectTermStore,
@@ -30,7 +31,7 @@ export class D1ProjectTermStore implements ProjectTermStore {
   ) {}
 
   async facts(projectId: string): Promise<ProjectTermFacts | null> {
-    const [terms, weather, daysOff] = await this.db.batch([
+    const [terms, weather, daysOff, extras] = await this.db.batch([
       this.db
         .prepare(
           `SELECT p.label, EXISTS (SELECT 1 FROM public_contracts c WHERE c.project_id = p.id)
@@ -39,6 +40,18 @@ export class D1ProjectTermStore implements ProjectTermStore {
         )
         .bind(projectId),
       ...surroundings(this.db, 'project_terms', projectId),
+      // The newest accepted version of each extra, with the customer's approval of that version.
+      this.db
+        .prepare(
+          `SELECT r.title, a.answered_on AS approvedOn
+           FROM quotations q JOIN quotation_extras e ON e.quotation_id = q.id
+             JOIN quotation_revisions r ON r.quotation_id = q.id AND r.state = 'accepted'
+             JOIN quotation_answers a ON a.revision_id = r.id AND a.answer = 'approved'
+           WHERE q.project_id = ? AND r.number = (SELECT max(n.number) FROM quotation_revisions n
+             WHERE n.quotation_id = q.id AND n.state = 'accepted')
+           ORDER BY a.answered_on DESC, r.title LIMIT 20`,
+        )
+        .bind(projectId),
     ]);
     const row = terms?.results[0] as Row | undefined;
     if (row === undefined) return null;
@@ -61,6 +74,7 @@ export class D1ProjectTermStore implements ProjectTermStore {
             },
       weather: toWeather(weather?.results ?? []),
       daysOff: (daysOff?.results ?? []) as ProjectTermFacts['daysOff'],
+      extras: (extras?.results ?? []) as unknown as ApprovedExtra[],
     };
   }
 

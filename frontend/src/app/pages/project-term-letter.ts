@@ -42,6 +42,24 @@ type Letter = 'weather' | 'extra';
           <summary>{{ i18n.t('projectTerm.extra') }}</summary>
           @if (open() === 'extra') {
             <p class="muted small">{{ i18n.t('projectTerm.extra.hint') }}</p>
+            @if (facts().extras.length > 0) {
+              <p id="approved-extras" class="small">{{ i18n.t('projectTerm.extra.approved') }}</p>
+              <ul aria-labelledby="approved-extras">
+                @for (reason of approved(); track $index) {
+                  <li>
+                    <p [id]="'approved-' + $index">{{ reason }}</p>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [attr.aria-describedby]="'approved-' + $index"
+                      (click)="take(reason)"
+                    >
+                      {{ i18n.t('projectTerm.extra.take') }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
             <flie-form-field
               name="extra-reason"
               kind="area"
@@ -103,6 +121,23 @@ export class ProjectTermLetter {
     const asked = { reason: this.reason(), days: this.days() };
     return extraTimeText(this.facts(), this.today(), asked, this.company.name(), this.i18n);
   });
+
+  /** One sentence for the letter per extra work the customer approved. */
+  protected readonly approved = computed(() =>
+    this.facts().extras.map(({ title, approvedOn }) =>
+      this.i18n.t('projectTerm.extra.because', {
+        title,
+        day: this.i18n.formatLocalDate(approvedOn),
+      }),
+    ),
+  );
+
+  /** Puts the sentence under what the office typed, once. */
+  protected take(sentence: string): void {
+    const typed = this.reason().trim();
+    if (!typed.includes(sentence))
+      this.reason.set(typed === '' ? sentence : `${typed}\n${sentence}`);
+  }
 
   protected toggled(letter: Letter, event: Event): void {
     if ((event.target as HTMLDetailsElement).open) this.open.set(letter);

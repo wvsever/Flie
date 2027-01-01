@@ -44,6 +44,7 @@ const facts = (over: Partial<ProjectTerm> = {}, more: Partial<ProjectTermFacts> 
   term: { ...TERM, ...over },
   weather: [],
   daysOff: [],
+  extras: [],
   ...more,
 });
 
@@ -226,6 +227,30 @@ describe('the days of a private contract’s term', () => {
     await settle(fixture);
     http.expectOne(mails).flush({ enabled: false, suggested: null, mails: [] });
     expect(page.querySelector('flie-office-paper')?.textContent).toContain('An extra dormer');
+  });
+
+  it('puts approved extra work in the reason, once and under what was typed', async () => {
+    const extras = [{ title: 'Dormer', approvedOn: '2027-03-08' }];
+    const fixture = await open(facts({}, { extras }));
+    const page = root(fixture);
+    const part = must(page.querySelector<HTMLDetailsElement>('section details'));
+    part.open = true;
+    part.dispatchEvent(new Event('toggle'));
+    await settle(fixture);
+    type(page, 'extra-reason', 'A late choice of tiles.');
+    const take = must(part.querySelector('button'));
+    take.click();
+    take.click();
+    type(page, 'extra-asked', '4');
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/letter-mails?kind=contract-term&subjectId=p1')
+      .flush({ enabled: false, suggested: null, mails: [] });
+    const typed = must(page.querySelector<HTMLTextAreaElement>('#field-extra-reason')).value;
+    expect(typed).toBe(
+      'A late choice of tiles.\nYou approved the extra work “Dormer” on 8 Mar 2027.',
+    );
+    expect(page.querySelector('flie-office-paper')?.textContent).toContain('“Dormer”');
   });
 
   it('points to the other page for a public works contract', async () => {

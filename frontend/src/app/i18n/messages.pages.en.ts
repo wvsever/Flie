@@ -13697,6 +13697,9 @@ export const pagesEn = {
   'projectTerm.extra': 'Ask for extra days for another reason',
   'projectTerm.extra.hint':
     'For example extra work the customer ordered, or a choice they made late. Your contract says when you may ask for more time and how soon. Flie does not keep what you type here. Once the customer agrees, add the days above under “Extra days the customer agreed to”.',
+  'projectTerm.extra.approved': 'Extra work the customer approved in Flie:',
+  'projectTerm.extra.because': 'You approved the extra work “{title}” on {day}.',
+  'projectTerm.extra.take': 'Put in the reason',
   'projectTerm.extra.reason': 'Why you need the extra days',
   'projectTerm.extra.days': 'Extra days to ask for',
   'projectTerm.extra.subject': 'Contract term of {project}: request for extra days',

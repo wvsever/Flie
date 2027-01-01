@@ -31403,7 +31403,7 @@ components:
             version: { type: integer, minimum: 1 }
     ProjectTermFacts:
       type: object
-      required: [projectLabel, publicContract, term, weather, daysOff]
+      required: [projectLabel, publicContract, term, weather, daysOff, extras]
       properties:
         projectLabel: { type: string }
         publicContract: { type: boolean }
@@ -31415,6 +31415,16 @@ components:
           type: array
           items: { $ref: '#/components/schemas/TermWeather' }
         daysOff: { $ref: '#/components/schemas/TermDaysOff' }
+        extras:
+          type: array
+          maxItems: 20
+          description: Extra work of the project that the customer approved, the newest approval first.
+          items:
+            type: object
+            required: [title, approvedOn]
+            properties:
+              title: { type: string }
+              approvedOn: { type: string, format: date }
     PublicTermFields:
       type: object
       description: >-

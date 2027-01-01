@@ -14,6 +14,11 @@ export interface ProjectTerm extends ProjectTermFields {
   readonly projectId: string;
   readonly version: number;
 }
+/** Extra work the customer approved (ADR 0163), as a reason to ask for more time. */
+export interface ApprovedExtra {
+  readonly title: string;
+  readonly approvedOn: string;
+}
 export interface ProjectTermFacts extends Pick<
   PublicTermFacts,
   'projectLabel' | 'weather' | 'daysOff'
@@ -21,6 +26,8 @@ export interface ProjectTermFacts extends Pick<
   /** Marked as a public works contract: its term has a page of its own, with the decree's rules. */
   readonly publicContract: boolean;
   readonly term: ProjectTerm | null;
+  /** The last twenty; for administrators only, so a site page never gets them. */
+  readonly extras: readonly ApprovedExtra[];
 }
 /** What a site page gets of it: days only, without the version (BC97). */
 export interface SiteProjectTerm extends Pick<ProjectTermFacts, 'weather' | 'daysOff'> {
