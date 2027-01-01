@@ -13663,6 +13663,8 @@ export const pagesEn = {
   'projectTerm.endsLater':
     'It ends on {day} if the customer also accepts the bad weather of {days}.',
   'projectTerm.confirmRemove': 'Remove the term and the accepted days of this project?',
+  'projectTerm.siteHint':
+    'The office keeps this term and asks the customer to accept the bad-weather days recorded on the site.',
   'projectTerm.letter': 'Letter to the customer',
   'projectTerm.letter.ask': 'Ask the customer to accept the bad-weather days',
   'projectTerm.letter.confirm': 'Confirm the accepted days to the customer',

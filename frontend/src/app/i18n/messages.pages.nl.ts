@@ -13898,6 +13898,8 @@ export const pagesNl: PageMessages = {
   'projectTerm.endsLater':
     'Hij eindigt op {day} als de klant ook het slechte weer van {days} aanvaardt.',
   'projectTerm.confirmRemove': 'De termijn en de aanvaarde dagen van dit project verwijderen?',
+  'projectTerm.siteHint':
+    'Het kantoor houdt deze termijn bij en vraagt de klant om de dagen slecht weer te aanvaarden die op de werf genoteerd zijn.',
   'projectTerm.letter': 'Brief aan de klant',
   'projectTerm.letter.ask': 'De klant vragen om de dagen slecht weer te aanvaarden',
   'projectTerm.letter.confirm': 'De aanvaarde dagen bevestigen aan de klant',

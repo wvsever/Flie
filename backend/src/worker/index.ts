@@ -4958,6 +4958,7 @@ function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
   return {
     contracts: new D1PublicContractStore(c.env.DB),
     terms: new D1PublicTermStore(c.env.DB),
+    privateTerms: new D1ProjectTermStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     recognitions: new D1RecognitionStore(c.env.DB),
     choices: c.sites.choices,

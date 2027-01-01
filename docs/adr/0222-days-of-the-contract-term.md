@@ -58,7 +58,7 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **A table of its own** (`project_terms`). `public_terms` belongs to a public works contract and goes with it. A project marked as public later keeps its private term, which can then only be removed; its page points to the public one.
 - **The Overview and the weekly e-mail** count these terms as well. A line goes once the day of completion is filled in, or the project is archived.
 
-Not built: what a delay costs under the contract, the card of a site's supervisor, and parts with their own term. No legal text was read for this: nothing here states a rule of law.
+Not built: what a delay costs under the contract, and parts with their own term. No legal text was read for this: nothing here states a rule of law.
 
 Evidence: [EV-2664db64-cbf3-4616-9b08-0ea8038c6161](../evidence/ev-2664db64-cbf3-4616-9b08-0ea8038c6161.md).
 
@@ -73,3 +73,12 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 Not built: a letter in another language than the screen's, and one for extra time for another reason.
 
 Evidence: [EV-1e6ac550-78e4-47a3-9bf7-febccc65cddc](../evidence/ev-1e6ac550-78e4-47a3-9bf7-febccc65cddc.md).
+
+## Amendment: the private term on the page of a site (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md). No migration and no personal data.
+
+- **What.** The supervisors of a site, and administrators, see on its page where a private contract's term stands, when it ends and the days of delay, as they already do for public works.
+- **Days only.** The site's existing read of its contract gives the term, the recorded weather and the days off, never the version or an amount. Typing the term, ticking days and the letter stay with the office. Workers see nothing of it.
+
+Evidence: [EV-de867a93-224c-4a19-92dd-055cc122c030](../evidence/ev-de867a93-224c-4a19-92dd-055cc122c030.md).

@@ -14043,6 +14043,8 @@ export const pagesFr: PageMessages = {
   'projectTerm.endsLater':
     'Il se termine le {day} si le client accepte aussi les intempéries du {days}.',
   'projectTerm.confirmRemove': 'Supprimer le délai et les jours acceptés de ce projet ?',
+  'projectTerm.siteHint':
+    'Le bureau suit ce délai et demande au client d’accepter les jours d’intempéries notés sur le chantier.',
   'projectTerm.letter': 'Lettre au client',
   'projectTerm.letter.ask': 'Demander au client d’accepter les jours d’intempéries',
   'projectTerm.letter.confirm': 'Confirmer au client les jours acceptés',

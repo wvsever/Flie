@@ -13,6 +13,7 @@ import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
+import { privateTermLines, type CountedTerm } from './project-term-rules';
 import type { PublicContract } from './public-contract-rules';
 import { countTerm, type TermDays, type TermFacts } from './public-term-rules';
 import { countLines, lateLines, stopLines } from './public-term-text';
@@ -45,6 +46,8 @@ export interface SitePublicContract {
   readonly claims: readonly ClaimDays[];
   /** The contract's term in days (BC97 and BC117); null while the office typed none. */
   readonly term: TermFacts<TermDays> | null;
+  /** The term of a contract with a private customer (BC97); null beside a public works contract. */
+  readonly privateTerm: CountedTerm | null;
   readonly subcontractors: readonly SiteSubcontractor[];
   /** Whether the company lets the site record what may cost time or money (BC43). */
   readonly recordsEvents: boolean;
@@ -53,8 +56,9 @@ export interface SitePublicContract {
 /**
  * The days of a public works contract on the page of a site of that project (BC25, ADR 0082), for
  * its supervisors and administrators, and its subcontractors with their level and whether a
- * recognition is recorded (BC31, ADR 0083). Nothing shows for another contract, or when the days cannot
- * be read: the office has them under the project.
+ * recognition is recorded (BC31, ADR 0083). For a contract with a private customer only the days of
+ * its term show, when the office typed one (ADR 0222). Nothing shows when they cannot be read: the
+ * office has them under the project.
  */
 @Component({
   selector: 'flie-site-public-contract',
@@ -125,6 +129,16 @@ export interface SitePublicContract {
           <p class="muted small">{{ i18n.t('publicChain.siteHint') }}</p>
         }
       </section>
+    } @else if (privateTerm().length > 0) {
+      <section class="card" aria-labelledby="site-private-term">
+        <h2 id="site-private-term">{{ i18n.t('projectTerm.title') }}</h2>
+        <ul data-term>
+          @for (line of privateTerm(); track line) {
+            <li>{{ line }}</li>
+          }
+        </ul>
+        <p class="muted small">{{ i18n.t('projectTerm.siteHint') }}</p>
+      </section>
     }
   `,
 })
@@ -180,6 +194,10 @@ export class SitePublicContractCard {
         ? []
         : lateLines(claims, contract, countTerm(term, today), today, this.i18n);
     return [...countLines(term, today, this.i18n), ...stopLines(term, today, this.i18n), ...late];
+  });
+  protected readonly privateTerm = computed(() => {
+    const facts = this.found()?.privateTerm;
+    return facts ? privateTermLines(facts, localToday(this.company.timeZone()), this.i18n) : [];
   });
   protected readonly subcontractors = computed(() => {
     const found = this.found();

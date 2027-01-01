@@ -132,6 +132,32 @@ describe('the term of a private contract', () => {
     expect(await refusal(await put(facts(over)))).toEqual([422, field, reason]);
   });
 
+  it('gives the days to a supervisor of the site, and to no other', async () => {
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    await put(facts());
+    const path = `/api/v1/worksites/${SITE}/public-contract`;
+    const cookie = await signIn(DEMO.supervisor);
+    const site = () => call(path, { cookie });
+    const { version, ...days } = facts();
+    expect(version).toBe(0);
+    expect(await json(await site())).toEqual({
+      contract: null,
+      claims: [],
+      term: null,
+      privateTerm: { term: days, weather: [], daysOff: [] },
+      subcontractors: [],
+      recordsEvents: false,
+    });
+    expect((await call(path, { cookie: await signIn(DEMO.employee) })).status).toBe(403);
+    // A public works contract shows its own term instead.
+    expect((await mark()).status).toBe(200);
+    expect(await json(await site())).toMatchObject({ term: null, privateTerm: null });
+    await env.DB.prepare('DELETE FROM assignments WHERE worksite_id = ?').bind(SITE).run();
+    expect((await site()).status).toBe(404);
+  });
+
   it('is for administrators, and goes with its project', async () => {
     await put(facts());
     for (const persona of [DEMO.supervisor, DEMO.employee]) {

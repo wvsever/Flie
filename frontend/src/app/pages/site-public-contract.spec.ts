@@ -33,6 +33,7 @@ const FOUND: SitePublicContract = {
   ],
   recordsEvents: true,
   term: null,
+  privateTerm: null,
   subcontractors: [
     { name: 'Roofing (synthetic)', level: 1, recognition: 'recorded' },
     { name: 'Painting (synthetic)', level: 3, recognition: 'not-recorded' },
@@ -125,6 +126,33 @@ describe('SitePublicContractCard (BC25)', () => {
     expect(text()).toContain('does not apply to this contract by itself');
     expect(text()).toContain('Late by (days): 1.');
     expect(text()).not.toContain('interest and €40 are due');
+  });
+
+  it('shows only the days of the term for a private customer', async () => {
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    const term = {
+      termCount: 20,
+      termUnit: 'calendar',
+      saturdays: false,
+      startOn: '2026-01-05',
+      extraDays: 0,
+      completedOn: '2026-01-26',
+      acceptedDays: [],
+    } as const;
+    http.expectOne(PATH).flush({
+      contract: null,
+      claims: [],
+      term: null,
+      privateTerm: { term, weather: [], daysOff: [] },
+      subcontractors: [],
+      recordsEvents: false,
+    });
+    await settle(fixture);
+    expect(text()).toContain('Days of the contract term');
+    expect(text()).toContain('The works were completed on 26 Jan 2026.');
+    expect(text()).toContain('24 Jan 2026');
+    expect(text()).not.toContain('decree');
   });
 
   it('shows nothing for another contract, and asks nothing without a project', async () => {

@@ -39,6 +39,7 @@ import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { RecognitionStore } from './recognitions';
+import { siteProjectTerm, type ProjectTermStore, type SiteProjectTerm } from './project-terms';
 import { siteTerm, type PublicTermStore, type SitePublicTerm } from './public-terms';
 import type { SiteStore } from './site-ports';
 
@@ -74,6 +75,7 @@ export interface PublicContractStore {
 export interface PublicContractDeps {
   readonly contracts: PublicContractStore;
   readonly terms: Pick<PublicTermStore, 'facts'>;
+  readonly privateTerms: Pick<ProjectTermStore, 'facts'>;
   readonly chain: Pick<ChainStore, 'list'>;
   readonly recognitions: Pick<RecognitionStore, 'ofChain'>;
   readonly choices: CompanyChoicesDeps['choices'];
@@ -156,6 +158,8 @@ export interface SitePublicContract {
   readonly claims: readonly Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>[];
   /** The contract's term and stops (BC97 and BC117); null while the office typed none. */
   readonly term: SitePublicTerm | null;
+  /** The term of a contract with a private customer (BC97); null beside a public works contract. */
+  readonly privateTerm: SiteProjectTerm | null;
   readonly subcontractors: readonly SiteSubcontractor[];
   /** Whether the company lets the site record events (BC43). */
   readonly recordsEvents: boolean;
@@ -209,7 +213,17 @@ export async function getSitePublicContract(
   const { site, today } = scope.value;
   const contract = site.projectId === null ? null : await deps.contracts.contract(site.projectId);
   if (contract === null)
-    return ok({ contract: null, claims: [], term: null, subcontractors: [], recordsEvents: false });
+    return ok({
+      contract: null,
+      claims: [],
+      term: null,
+      privateTerm:
+        site.projectId === null
+          ? null
+          : siteProjectTerm(await deps.privateTerms.facts(site.projectId)),
+      subcontractors: [],
+      recordsEvents: false,
+    });
   const {
     authority,
     category,
@@ -246,6 +260,7 @@ export async function getSitePublicContract(
       }),
     ),
     term: siteTerm(await deps.terms.facts(contract.projectId)),
+    privateTerm: null,
     subcontractors: await siteSubcontractors(deps, contract.projectId, today),
     recordsEvents: (await currentChoices(deps.choices)).publicSiteEvents,
   });

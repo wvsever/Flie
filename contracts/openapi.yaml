@@ -1661,7 +1661,7 @@ paths:
       summary: A site's public works contract, its days and subcontractors, no amounts (BC25, BC31).
       description: >-
         Administrators and the site's supervisors today; another site is 404. The contract is null
-        when the site has no project or its project is not marked. A subcontractor is a name, its
+        when the site has no project or its project is not marked; privateTerm then gives the term of a contract with a private customer, when the office typed one. A subcontractor is a name, its
         level in the chain and whether its dossier holds a recognition today.
       responses:
         '200':
@@ -1670,7 +1670,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [contract, claims, term, subcontractors, recordsEvents]
+                required: [contract, claims, term, privateTerm, subcontractors, recordsEvents]
                 properties:
                   contract:
                     type: [object, 'null']
@@ -1753,6 +1753,18 @@ paths:
                               stoppages:
                                 type: array
                                 items: { $ref: '#/components/schemas/PublicStoppage' }
+                          weather:
+                            type: array
+                            items: { $ref: '#/components/schemas/TermWeather' }
+                          daysOff: { $ref: '#/components/schemas/TermDaysOff' }
+                      - type: 'null'
+                  privateTerm:
+                    description: The term of a contract with a private customer, in days (BC97); null beside a public works contract.
+                    oneOf:
+                      - type: object
+                        required: [term, weather, daysOff]
+                        properties:
+                          term: { $ref: '#/components/schemas/ProjectTermFields' }
                           weather:
                             type: array
                             items: { $ref: '#/components/schemas/TermWeather' }

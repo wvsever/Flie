@@ -306,6 +306,7 @@ describe('public contracts', () => {
       contract: null,
       claims: [],
       term: null,
+      privateTerm: null,
       subcontractors: [],
       recordsEvents: false,
     });
@@ -326,6 +327,7 @@ describe('public contracts', () => {
           decree: 'yes',
         },
         term: null,
+        privateTerm: null,
         subcontractors: [],
         recordsEvents: false,
         claims: [

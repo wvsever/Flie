@@ -25,16 +25,20 @@ export interface ProjectTerm {
   readonly completedOn: string | null;
   readonly acceptedDays: readonly string[];
 }
-export interface ProjectTermFacts {
-  readonly projectLabel: string;
-  readonly publicContract: boolean;
-  readonly term: ProjectTerm | null;
+/** What the count needs; a site page gets no more than this. */
+export interface CountedTerm {
+  readonly term: Omit<ProjectTerm, 'projectId' | 'version'> | null;
   readonly weather: readonly TermWeather[];
   readonly daysOff: readonly DaysOff[];
 }
+export interface ProjectTermFacts extends CountedTerm {
+  readonly projectLabel: string;
+  readonly publicContract: boolean;
+  readonly term: ProjectTerm | null;
+}
 
 /** Where the count stands, its end, and the days of delay; empty while nothing is recorded. */
-export function privateTermLines(facts: ProjectTermFacts, today: string, i18n: I18n): string[] {
+export function privateTermLines(facts: CountedTerm, today: string, i18n: I18n): string[] {
   if (facts.term === null) return [];
   const term = { ...facts.term, stoppages: [] };
   const { startOn, termUnit, completedOn } = term;
