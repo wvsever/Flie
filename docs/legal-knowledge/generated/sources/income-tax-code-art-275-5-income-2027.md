@@ -4,7 +4,7 @@
 
 - Source ID: income-tax-code-art-275-5-income-2027
 - Authority: LEGISLATION
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED
 - SHA-256: ae8b0fa909ae54773ed894170ba56cdf3fcf03d2b8112c594a27290c6e6f0455
 - Recorded effective from: 2027-01-01
