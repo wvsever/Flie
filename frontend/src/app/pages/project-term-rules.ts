@@ -67,3 +67,43 @@ export function privateTermLines(facts: ProjectTermFacts, today: string, i18n: I
   }
   return lines;
 }
+
+export interface TermLetterText {
+  /** Asks to accept days; otherwise it confirms the accepted ones. */
+  readonly asks: boolean;
+  readonly subject: string;
+  readonly text: string[];
+}
+
+/** The letter about the bad weather of a term in working days; null when there is no such day. */
+export function termLetterText(
+  facts: ProjectTermFacts,
+  today: string,
+  company: string,
+  i18n: I18n,
+): TermLetterText | null {
+  if (facts.term === null || facts.term.termUnit !== 'working') return null;
+  const term = { ...facts.term, stoppages: [] };
+  const count = countTerm({ ...facts, term }, today);
+  if (count === null) return null;
+  const asks = count.open.length > 0;
+  const days = asks ? count.open : term.acceptedDays;
+  if (days.length === 0) return null;
+  const day = (date: string): string => i18n.formatLocalDate(date);
+  const from = day(count.endsOn);
+  const until = count.endsIfAccepted;
+  return {
+    asks,
+    subject: i18n.t('projectTerm.doc.subject', { project: facts.projectLabel }),
+    text: [
+      i18n.t('projectTerm.doc.dear'),
+      i18n.t(asks ? 'projectTerm.doc.ask' : 'projectTerm.doc.confirm'),
+      days.map((one) => `- ${day(one)}`).join('\n'),
+      asks
+        ? i18n.t('projectTerm.doc.change', { from, day: until === null ? from : day(until) })
+        : i18n.t('projectTerm.doc.ends', { day: from }),
+      ...(asks ? [i18n.t('projectTerm.doc.answer')] : []),
+      company,
+    ],
+  };
+}

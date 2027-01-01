@@ -33,6 +33,13 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
   ).toBe(true);
   await expectNoAxeViolations(page);
 
+  // The letter that confirms it, to print; e-mail is off until the company switches it on.
+  await page.getByText('Confirm the accepted days to the customer').click();
+  const letter = page.getByRole('article', { name: 'Letter to the customer' });
+  await expect(letter).toContainText('10 Mar 2026');
+  await expect(letter).toContainText('the term now ends on 28 Apr 2026');
+  await expectNoAxeViolations(page);
+
   // The Overview names it until the works are noted as completed.
   await page.goto('/');
   const line = page.locator('[data-term-reminder] li').filter({ hasText: label });

@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// ADR 0190: letters an administrator e-mails from Flie (BC13, BC19, BC54, BC64, BC66, BC69, BC76, BC116, BC124, BC57). Synthetic records
+// ADR 0190: letters an administrator e-mails from Flie (BC13, BC19, BC54, BC64, BC66, BC69, BC76, BC116, BC124, BC57, BC97). Synthetic records
 // and addresses; the mock provider sends nothing.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -30,7 +30,8 @@ type Kind =
   | 'quotation'
   | 'carrier-reservation'
   | 'invoice-contest'
-  | 'service-due';
+  | 'service-due'
+  | 'contract-term';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -705,6 +706,43 @@ describe('letters by e-mail', () => {
     expect((await send(letter('contract-renewal', await contract(today)))).status).toBe(201);
     await run('DELETE FROM maintenance_contracts WHERE id = ?', id);
     expect(await count(`letter_mails WHERE contract_id = '${id}'`)).toBe(0);
+  });
+
+  it('asks a private customer to accept bad-weather days, while the project has a term', async () => {
+    const at = `${today}T09:00:00.000Z`;
+    const id = crypto.randomUUID();
+    await run(
+      `INSERT INTO projects (id, label, state, version, created_at, updated_at)
+       VALUES (?1, 'House (synthetic)', 'active', 1, ?2, ?2)`,
+      id,
+      at,
+    );
+    expect((await send(letter('contract-term', SITE))).status).toBe(404);
+    expect(await reason(send(letter('contract-term', id)))).toEqual([409, 'no-term']);
+    await run(
+      `INSERT INTO project_terms (project_id, term_count, term_unit, saturdays, start_on,
+         extra_days, accepted_days, updated_at) VALUES (?1, 40, 'working', 0, ?2, 0, '[]', ?3)`,
+      id,
+      today,
+      at,
+    );
+    expect((await read('contract-term', id)).suggested).toBeNull();
+    expect((await send(letter('contract-term', id))).status).toBe(201);
+    expect(await read('contract-term', id)).toMatchObject({
+      suggested: 'ann@example.invalid',
+      mails: [{ kind: 'contract-term', subjectId: id, state: 'sent' }],
+    });
+    await run(
+      `INSERT INTO public_contracts (project_id, authority, guarantee_basis_points,
+         warranty_months, processing_days, updated_at)
+       VALUES (?, 'Town of Example (synthetic)', 500, 12, 30, ?)`,
+      id,
+      at,
+    );
+    expect(await reason(send(letter('contract-term', id)))).toEqual([409, 'no-term']);
+    await run('DELETE FROM public_contracts WHERE project_id = ?', id);
+    await run('DELETE FROM projects WHERE id = ?', id);
+    expect(await count(`letter_mails WHERE project_id = '${id}'`)).toBe(0);
   });
 
   it('tells a customer that service is due, while the appliance is looked after', async () => {

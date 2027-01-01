@@ -29,7 +29,8 @@ export type LetterKind =
   | 'quotation'
   | 'carrier-reservation'
   | 'invoice-contest'
-  | 'service-due';
+  | 'service-due'
+  | 'contract-term';
 
 interface SentLetter {
   readonly id: string;
@@ -60,6 +61,7 @@ const REFUSALS = [
   'no-carrier',
   'not-contested',
   'appliance-ended',
+  'no-term',
   'not-waiting',
   'not-renewing',
   'no-claim',

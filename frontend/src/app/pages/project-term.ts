@@ -15,6 +15,7 @@ import type { MessageKey } from '../i18n/messages';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
+import { ProjectTermLetter } from './project-term-letter';
 import { privateTermLines, type ProjectTerm, type ProjectTermFacts } from './project-term-rules';
 import { weatherDays, type WeatherDay } from './public-term-rules';
 
@@ -38,7 +39,7 @@ const wholeDays = (text: string): number | null =>
  */
 @Component({
   selector: 'flie-project-term',
-  imports: [FormField, RouterLink, RunMessage],
+  imports: [FormField, ProjectTermLetter, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -192,6 +193,7 @@ const wholeDays = (text: string): number | null =>
                 </form>
               }
             </section>
+            <flie-project-term-letter [projectId]="id()" [facts]="facts" [today]="today()" />
           }
         }
       }

@@ -27,6 +27,7 @@ const COLUMN = {
   'carrier-reservation': 'delivery_id',
   'invoice-contest': 'supplier_invoice_id',
   'service-due': 'appliance_id',
+  'contract-term': 'project_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
@@ -68,6 +69,11 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
   // Not once the company stopped looking after it.
   'service-due': `SELECT a.ended_on IS NOT NULL OR s.state <> 'active' AS closed, ${NO_INVOICE}
     FROM maintained_appliances a JOIN worksites s ON s.id = a.worksite_id WHERE a.id = ?`,
+  // A public works contract has letters of its own, which the office sends itself.
+  'contract-term': `SELECT p.state <> 'active'
+      OR NOT EXISTS (SELECT 1 FROM project_terms t WHERE t.project_id = p.id)
+      OR EXISTS (SELECT 1 FROM public_contracts c WHERE c.project_id = p.id) AS closed, ${NO_INVOICE}
+    FROM projects p WHERE p.id = ?`,
   'after-sales': `SELECT 0 AS closed, ${NO_INVOICE} FROM after_sales_files f WHERE f.id = ?`,
   'payment-reminder': `SELECT 0 AS closed,
       EXISTS (SELECT 1 FROM invoice_collections c
@@ -119,7 +125,7 @@ const LAST_USED: Partial<Readonly<Record<LetterKind, string>>> = {
 
 const QUOTATION_PROJECT = `SELECT q.project_id FROM quotations q
     JOIN quotation_revisions r ON r.quotation_id = q.id WHERE r.id = ?1`;
-/** The project of an invoice, a quotation version or a site's notice; only those have one customer. */
+/** The project of an invoice, a quotation version, a site's notice or a contract's term; only those have one customer. */
 const PROJECT: Partial<Readonly<Record<LetterKind, string>>> = {
   'payment-reminder': 'SELECT project_id FROM invoices WHERE id = ?1',
   'late-claim': 'SELECT project_id FROM invoices WHERE id = ?1',
@@ -127,6 +133,7 @@ const PROJECT: Partial<Readonly<Record<LetterKind, string>>> = {
   quotation: QUOTATION_PROJECT,
   'access-notice': `SELECT s.project_id FROM site_access_notices n
     JOIN worksites s ON s.id = n.worksite_id WHERE n.id = ?1`,
+  'contract-term': 'SELECT id AS project_id FROM projects WHERE id = ?1',
 };
 
 interface Row {
@@ -143,6 +150,7 @@ interface Row {
   delivery_id: string | null;
   supplier_invoice_id: string | null;
   appliance_id: string | null;
+  project_id: string | null;
   recipient: string;
   copy_to: string | null;
   subject: string;
@@ -246,7 +254,7 @@ export class D1LetterMailStore implements LetterMailStore {
               LEFT JOIN site_access_notices n ON n.id = m.notice_id
               LEFT JOIN worksites s ON s.id = n.worksite_id
             WHERE m.state = 'sent'
-              AND COALESCE(i.project_id, q.project_id, s.project_id) = (SELECT project_id FROM project)
+              AND COALESCE(i.project_id, q.project_id, s.project_id, m.project_id) = (SELECT project_id FROM project)
             ORDER BY m.created_at DESC LIMIT 1),
            (SELECT CASE WHEN count(DISTINCT c.id) = 1 THEN min(c.email) END
             FROM customer_project_access a JOIN customers c ON c.id = a.customer_id

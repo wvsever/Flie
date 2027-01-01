@@ -7,7 +7,12 @@ import { localToday, shiftDays } from '../shared/today';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import { ProjectTermPage } from './project-term';
-import { privateTermLines, type ProjectTerm, type ProjectTermFacts } from './project-term-rules';
+import {
+  privateTermLines,
+  termLetterText,
+  type ProjectTerm,
+  type ProjectTermFacts,
+} from './project-term-rules';
 import { PublicTermReminder } from './public-term-reminder';
 import type { TermWeather } from './public-term-rules';
 
@@ -81,6 +86,25 @@ describe('the days of a private contract’s term', () => {
     expect(done[0]).toContain('The works were completed on 28 Apr 2027');
     expect(done[2]).toBe('Completed late: 2 working days, or 2 calendar days.');
     expect(lines(facts({ completedOn: '2027-04-20' }), '2027-06-01')).toHaveLength(2);
+  });
+
+  it('writes a letter that asks for the open days, or confirms the accepted ones', () => {
+    const write = (given: ProjectTermFacts) =>
+      termLetterText(given, '2027-03-12', 'Example Build', TestBed.inject(I18n));
+    const weather = [stop('2027-03-09', '13:00'), stop('2027-03-10', null)];
+    const asks = must(write(facts({ acceptedDays: ['2027-03-10'] }, { weather })));
+    expect(asks.asks).toBe(true);
+    expect(asks.subject).toBe('Contract term of House (demo): bad-weather days');
+    expect(asks.text[2]).toBe('- 9 Mar 2027');
+    expect(asks.text[3]).toContain('ends on 28 Apr 2027 instead of 27 Apr 2027');
+    expect(asks.text.at(-1)).toBe('Example Build');
+    const done = must(write(facts({ acceptedDays: ['2027-03-09', '2027-03-10'] }, { weather })));
+    expect(done.asks).toBe(false);
+    expect(done.text[2]).toBe('- 9 Mar 2027\n- 10 Mar 2027');
+    expect(done.text[3]).toContain('28 Apr 2027');
+    expect(write(facts())).toBeNull();
+    expect(write(facts({ termUnit: 'calendar' }, { weather }))).toBeNull();
+    expect(write({ ...facts(), term: null })).toBeNull();
   });
 
   const open = async (given: ProjectTermFacts): Promise<ComponentFixture<ProjectTermPage>> => {

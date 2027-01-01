@@ -58,6 +58,18 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **A table of its own** (`project_terms`). `public_terms` belongs to a public works contract and goes with it. A project marked as public later keeps its private term, which can then only be removed; its page points to the public one.
 - **The Overview and the weekly e-mail** count these terms as well. A line goes once the day of completion is filled in, or the project is archived.
 
-Not built: what a delay costs under the contract, a letter to the customer, the card of a site's supervisor, and parts with their own term. No legal text was read for this: nothing here states a rule of law.
+Not built: what a delay costs under the contract, the card of a site's supervisor, and parts with their own term. No legal text was read for this: nothing here states a rule of law.
 
 Evidence: [EV-2664db64-cbf3-4616-9b08-0ea8038c6161](../evidence/ev-2664db64-cbf3-4616-9b08-0ea8038c6161.md).
+
+## Amendment: the letter about bad weather to a private customer (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md). Migration 0363, for the e-mail.
+
+- **What.** A bad-weather day only helps once the customer agreed, and the office had to write for it. The page of a private term now has a letter. While recorded days are open it asks to accept them and names both ends of the term; once none is open it confirms the accepted days and the end.
+- **To print, or to e-mail** under the rules of [ADR 0190](0190-letters-by-email.md). Sending ticks no day: the office does that once the customer agreed.
+- **No rule of law in it.** The letter names the days, never a number of hours or an article. The page tells the office to check the contract, for example how soon such a day must be reported.
+
+Not built: a letter in another language than the screen's, and one for extra time for another reason.
+
+Evidence: [EV-1e6ac550-78e4-47a3-9bf7-febccc65cddc](../evidence/ev-1e6ac550-78e4-47a3-9bf7-febccc65cddc.md).
