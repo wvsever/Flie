@@ -4,9 +4,14 @@ import { asAdmin, expectNoAxeViolations, signInAs } from './support';
 // BC97, ADR 0222 amendment of 1 January 2027: the days of a private contract's term.
 test('the office counts the days of a private contract', async ({ page, baseURL }) => {
   const label = `House ${test.info().project.name} ${String(Date.now())} (demo)`;
-  await asAdmin(baseURL, async (api, headers) => {
-    const made = await api.post('/api/v1/projects', { headers, data: { label } });
-    expect(made.ok()).toBe(true);
+  const site = await asAdmin(baseURL, async (api, headers) => {
+    const post = async (path: string, data: object): Promise<string> => {
+      const made = await api.post(`/api/v1/${path}`, { headers, data });
+      expect(made.ok()).toBe(true);
+      return ((await made.json()) as { id: string }).id;
+    };
+    const projectId = await post('projects', { label });
+    return post('worksites', { label: `Yard of ${label}`, address: '', projectId });
   });
   await signInAs(page, /Alex Admin/);
   await page.goto('/sites');
@@ -31,6 +36,19 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
     ),
   ).toBe(true);
+  await expectNoAxeViolations(page);
+
+  // The letter that confirms it, to print; e-mail is off until the company switches it on.
+  await page.getByText('Confirm the accepted days to the customer').click();
+  const letter = page.getByRole('article', { name: 'Letter to the customer' });
+  await expect(letter).toContainText('10 Mar 2026');
+  await expect(letter).toContainText('the term now ends on 28 Apr 2026');
+  await expectNoAxeViolations(page);
+
+  // The page of the site says where the term stands, as its supervisors see it.
+  await page.goto(`/sites/${site}`);
+  const card = page.getByRole('region', { name: 'Days of the contract term' });
+  await expect(card).toContainText('28 Apr 2026');
   await expectNoAxeViolations(page);
 
   // The Overview names it until the works are noted as completed.

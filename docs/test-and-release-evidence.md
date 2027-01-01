@@ -357,3 +357,5 @@
 | [EV-8c5b3128-c165-410b-b9fc-1c13a16c78c9](evidence/ev-8c5b3128-c165-410b-b9fc-1c13a16c78c9.md#ev-8c5b3128-c165-410b-b9fc-1c13a16c78c9) | A fuel card stays with its vehicle (BC45) |
 | [EV-8a787140-78c6-440d-83bd-913e30572e07](evidence/ev-8a787140-78c6-440d-83bd-913e30572e07.md#ev-8a787140-78c6-440d-83bd-913e30572e07) | A fuel card's file beside its invoice (BC45) |
 | [EV-2664db64-cbf3-4616-9b08-0ea8038c6161](evidence/ev-2664db64-cbf3-4616-9b08-0ea8038c6161.md#ev-2664db64-cbf3-4616-9b08-0ea8038c6161) | The term of a private contract (BC97) |
+| [EV-1e6ac550-78e4-47a3-9bf7-febccc65cddc](evidence/ev-1e6ac550-78e4-47a3-9bf7-febccc65cddc.md#ev-1e6ac550-78e4-47a3-9bf7-febccc65cddc) | The letter about bad weather in a private term (BC97) |
+| [EV-de867a93-224c-4a19-92dd-055cc122c030](evidence/ev-de867a93-224c-4a19-92dd-055cc122c030.md#ev-de867a93-224c-4a19-92dd-055cc122c030) | A private contract's term on the page of a site (BC97) |

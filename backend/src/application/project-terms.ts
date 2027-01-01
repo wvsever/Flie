@@ -22,6 +22,22 @@ export interface ProjectTermFacts extends Pick<
   readonly publicContract: boolean;
   readonly term: ProjectTerm | null;
 }
+/** What a site page gets of it: days only, without the version (BC97). */
+export interface SiteProjectTerm extends Pick<ProjectTermFacts, 'weather' | 'daysOff'> {
+  readonly term: ProjectTermFields;
+}
+/** Null while the office typed no term, and for a public works contract. */
+export function siteProjectTerm(facts: ProjectTermFacts | null): SiteProjectTerm | null {
+  if (facts === null || facts.publicContract || facts.term === null) return null;
+  const { termCount, termUnit, saturdays, startOn, extraDays, completedOn, acceptedDays } =
+    facts.term;
+  return {
+    term: { termCount, termUnit, saturdays, startOn, extraDays, completedOn, acceptedDays },
+    weather: facts.weather,
+    daysOff: facts.daysOff,
+  };
+}
+
 export interface ProjectTermStore {
   /** Null when there is no such project. */
   facts(projectId: string): Promise<ProjectTermFacts | null>;

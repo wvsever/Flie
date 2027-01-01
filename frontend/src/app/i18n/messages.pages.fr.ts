@@ -14043,6 +14043,23 @@ export const pagesFr: PageMessages = {
   'projectTerm.endsLater':
     'Il se termine le {day} si le client accepte aussi les intempéries du {days}.',
   'projectTerm.confirmRemove': 'Supprimer le délai et les jours acceptés de ce projet ?',
+  'projectTerm.siteHint':
+    'Le bureau suit ce délai et demande au client d’accepter les jours d’intempéries notés sur le chantier.',
+  'projectTerm.letter': 'Lettre au client',
+  'projectTerm.letter.ask': 'Demander au client d’accepter les jours d’intempéries',
+  'projectTerm.letter.confirm': 'Confirmer au client les jours acceptés',
+  'projectTerm.letter.hint':
+    'Comparez la lettre avec votre contrat, par exemple le délai pour signaler un tel jour. Ne cochez un jour ci-dessus que lorsque le client est d’accord.',
+  'projectTerm.doc.subject': 'Délai d’exécution de {project} : jours d’intempéries',
+  'projectTerm.doc.dear': 'Cher client, chère cliente,',
+  'projectTerm.doc.ask':
+    'Les jours suivants, les intempéries ont arrêté notre travail en tout ou en partie :',
+  'projectTerm.doc.confirm':
+    'Nous avons convenu que les jours d’intempéries suivants ne comptent pas dans le délai d’exécution :',
+  'projectTerm.doc.change':
+    'Nous vous demandons d’accepter que ces jours ne comptent pas comme jours ouvrables du délai d’exécution. Selon notre décompte, le délai se termine alors le {day} au lieu du {from}.',
+  'projectTerm.doc.ends': 'Selon notre décompte, le délai se termine maintenant le {day}.',
+  'projectTerm.doc.answer': 'Merci de nous faire savoir par écrit si vous êtes d’accord.',
   'projectTerm.reminder.ended':
     'le délai s’est terminé le {day}. Si les travaux sont achevés, notez le jour sur cette page.',
   'publicTerm.reminder': 'Délais d’exécution qui se terminent bientôt ou sont dépassés :',
@@ -15677,6 +15694,7 @@ export const pagesFr: PageMessages = {
     'Pour envoyer cette lettre d’ici, un administrateur active d’abord « Lettres par e-mail » dans les choix de l’entreprise.',
   'letterMail.error.no-carrier':
     'Le bureau n’a pas noté de transporteur pour cette livraison : aucun e-mail ne part.',
+  'letterMail.error.no-term': 'Ce projet est archivé, n’a pas de délai ou est un marché public.',
   'letterMail.error.appliance-ended':
     'Cet appareil est hors service, ou son chantier est archivé. Aucun e-mail ne part donc.',
   'serviceDue.title': 'Lettre au client',

@@ -155,3 +155,13 @@ Accepted by the agent for [BC57](../belgian-construction/bc57.md). Migration `03
 - The letter goes with its appliance, and is in the customer's export and erasure by address.
 
 Evidence: [EV-45632a80-1fd6-47ff-9dbf-48b3c71f9605](../evidence/ev-45632a80-1fd6-47ff-9dbf-48b3c71f9605.md).
+
+## Amendment: bad weather in a private contract's term (1 January 2027)
+
+Accepted by the agent for [BC97](../belgian-construction/bc97.md). Migration `0363_contract_term_letters.sql`. One more letter, `contract-term`, about a project ([ADR 0222](0222-days-of-the-contract-term.md)).
+
+- **Only while the project is active**, has a recorded term and is no public works contract; otherwise the server refuses with `no-term`.
+- **The address proposed** is the last one used for the same project, or else its only customer with access.
+- The letter goes with its project, and is in the customer's export and erasure by address.
+
+Evidence: [EV-1e6ac550-78e4-47a3-9bf7-febccc65cddc](../evidence/ev-1e6ac550-78e4-47a3-9bf7-febccc65cddc.md).

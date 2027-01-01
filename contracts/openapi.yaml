@@ -1661,7 +1661,7 @@ paths:
       summary: A site's public works contract, its days and subcontractors, no amounts (BC25, BC31).
       description: >-
         Administrators and the site's supervisors today; another site is 404. The contract is null
-        when the site has no project or its project is not marked. A subcontractor is a name, its
+        when the site has no project or its project is not marked; privateTerm then gives the term of a contract with a private customer, when the office typed one. A subcontractor is a name, its
         level in the chain and whether its dossier holds a recognition today.
       responses:
         '200':
@@ -1670,7 +1670,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [contract, claims, term, subcontractors, recordsEvents]
+                required: [contract, claims, term, privateTerm, subcontractors, recordsEvents]
                 properties:
                   contract:
                     type: [object, 'null']
@@ -1753,6 +1753,18 @@ paths:
                               stoppages:
                                 type: array
                                 items: { $ref: '#/components/schemas/PublicStoppage' }
+                          weather:
+                            type: array
+                            items: { $ref: '#/components/schemas/TermWeather' }
+                          daysOff: { $ref: '#/components/schemas/TermDaysOff' }
+                      - type: 'null'
+                  privateTerm:
+                    description: The term of a contract with a private customer, in days (BC97); null beside a public works contract.
+                    oneOf:
+                      - type: object
+                        required: [term, weather, daysOff]
+                        properties:
+                          term: { $ref: '#/components/schemas/ProjectTermFields' }
                           weather:
                             type: array
                             items: { $ref: '#/components/schemas/TermWeather' }
@@ -20363,7 +20375,8 @@ paths:
         itself, which goes only while it waits for the customer's answer, like the quotation-question. A
         carrier-reservation is about the damage report on a delivery (subjectId is the delivery) and proposes the last
         address used for the same carrier name; an invoice-contest is about a supplier's invoice and proposes the last one
-        for the same company number. A service-due is about an appliance in service and proposes the last one for that appliance.
+        for the same company number. A service-due is about an appliance in service and proposes the last one for that appliance. A
+        contract-term is about a project and proposes an address as an invoice does.
       parameters:
         - name: kind
           in: query
@@ -20372,7 +20385,7 @@ paths:
         - name: subjectId
           in: query
           required: true
-          description: The site, after-sales file, invoice, quotation version, maintenance contract, access notice, purchase order, delivery, supplier's invoice, maintained appliance or, for company-snags, company, by kind.
+          description: The site, after-sales file, invoice, quotation version, maintenance contract, access notice, purchase order, delivery, supplier's invoice, maintained appliance, project or, for company-snags, company, by kind.
           schema: { type: string, format: uuid }
         - name: companyId
           in: query
@@ -20408,7 +20421,7 @@ paths:
         there, or for company-snags on no active site. 409 no-carrier unless the office noted that a carrier brought the
         goods; a sent carrier-reservation is the day of the letter when there was none. 409 not-contested without a saved
         contest, or once it is solved or the invoice approved; a sent invoice-contest turns a draft into the answer, with
-        the text that went out. 409 appliance-ended when the appliance is out of service or its site archived.
+        the text that went out. 409 no-term when a project has no private contract term. 409 appliance-ended when the appliance is out of service or its site archived.
         409 switched-off, mail-not-configured, demo-disabled, site-archived,
         not-waiting, disputed, nothing-open, too-many-records, too-many-mails above 50 in 24 hours, other-day when
         writtenOn is not the company's day today, mutation-reused. 422 open-places for a text with dotted places.
@@ -29890,6 +29903,7 @@ components:
           carrier-reservation,
           invoice-contest,
           service-due,
+          contract-term,
         ]
     LetterMail:
       type: object

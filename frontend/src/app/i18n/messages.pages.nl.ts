@@ -13898,6 +13898,23 @@ export const pagesNl: PageMessages = {
   'projectTerm.endsLater':
     'Hij eindigt op {day} als de klant ook het slechte weer van {days} aanvaardt.',
   'projectTerm.confirmRemove': 'De termijn en de aanvaarde dagen van dit project verwijderen?',
+  'projectTerm.siteHint':
+    'Het kantoor houdt deze termijn bij en vraagt de klant om de dagen slecht weer te aanvaarden die op de werf genoteerd zijn.',
+  'projectTerm.letter': 'Brief aan de klant',
+  'projectTerm.letter.ask': 'De klant vragen om de dagen slecht weer te aanvaarden',
+  'projectTerm.letter.confirm': 'De aanvaarde dagen bevestigen aan de klant',
+  'projectTerm.letter.hint':
+    'Kijk de brief na met je contract, bijvoorbeeld hoe snel je zo’n dag moet melden. Vink een dag hierboven pas aan als de klant akkoord is.',
+  'projectTerm.doc.subject': 'Uitvoeringstermijn van {project}: dagen slecht weer',
+  'projectTerm.doc.dear': 'Beste klant,',
+  'projectTerm.doc.ask':
+    'Op de volgende dagen lag ons werk door slecht weer helemaal of gedeeltelijk stil:',
+  'projectTerm.doc.confirm':
+    'Wij spraken met u af dat de volgende dagen slecht weer niet meetellen in de uitvoeringstermijn:',
+  'projectTerm.doc.change':
+    'Wij vragen u te aanvaarden dat deze dagen niet als werkdagen van de uitvoeringstermijn tellen. Volgens onze telling eindigt de termijn dan op {day} in plaats van op {from}.',
+  'projectTerm.doc.ends': 'Volgens onze telling eindigt de termijn nu op {day}.',
+  'projectTerm.doc.answer': 'Wilt u ons schriftelijk laten weten of u akkoord gaat?',
   'projectTerm.reminder.ended':
     'de termijn eindigde op {day}. Zijn de werken voltooid, noteer de dag dan op die pagina.',
   'publicTerm.reminder': 'Uitvoeringstermijnen die binnenkort eindigen of voorbij zijn:',
@@ -15508,6 +15525,8 @@ export const pagesNl: PageMessages = {
     'Om deze brief van hieruit te mailen, zet een beheerder eerst ‘Brieven per e-mail’ aan bij Keuzes van het bedrijf.',
   'letterMail.error.no-carrier':
     'Het kantoor noteerde geen vervoerder voor deze levering, dus er vertrekt geen e-mail.',
+  'letterMail.error.no-term':
+    'Dit project is gearchiveerd, heeft geen termijn of is een overheidsopdracht.',
   'letterMail.error.appliance-ended':
     'Dit toestel is buiten dienst, of de werf is gearchiveerd. Er vertrekt dus geen e-mail.',
   'serviceDue.title': 'Brief aan de klant',

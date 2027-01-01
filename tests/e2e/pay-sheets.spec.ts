@@ -77,7 +77,18 @@ test.describe('statement of hours', () => {
   test('a worker opens their own from Today', async ({ page, baseURL }) => {
     await setCompanyChoices(baseURL, { hoursStatement: true });
     const problems = collectProblems(page);
+    // The plan pushes the cards below it down, so they wait for it: a tap would miss otherwise.
+    let answer = (): void => undefined;
+    const plan = new Promise<void>((resolve) => (answer = resolve));
+    await page.route('**/api/v1/me/schedule', async (route) => {
+      await plan;
+      await route.continue();
+    });
     await signInAs(page, /Robin Worker/);
+    const link = page.locator('a[href="/my-hours"]');
+    await expect(link).toBeAttached();
+    await expect(link).toBeHidden();
+    answer();
     await page.getByRole('link', { name: 'See or print your hours of a pay period' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('My statement of hours');
     await expect(page.getByLabel('Worker', { exact: true })).toHaveCount(0);

@@ -20,6 +20,7 @@ export const LETTER_KINDS = [
   'carrier-reservation',
   'invoice-contest',
   'service-due',
+  'contract-term',
 ] as const;
 export type LetterKind = (typeof LETTER_KINDS)[number];
 

@@ -4,7 +4,8 @@
  * of an invoice and the letter with interest and costs (BC66), a quotation and the question about it (BC69),
  * the reminder that a maintenance contract renews (BC76), an order to a supplier (BC13) and a
  * subcontractor's snags on one site or on all of them (BC19), the reservation to a carrier (BC116),
- * the letter that contests a supplier's invoice (BC124) and the one that says service is due (BC57). Anyone else gets 404. Nothing goes out by itself: a person presses send
+ * the letter that contests a supplier's invoice (BC124) the one that says service is due (BC57)
+ * and the one about the bad-weather days of a private contract's term (BC97). Anyone else gets 404. Nothing goes out by itself: a person presses send
  * for one letter to one address, with one more address in copy at most. It works only while the
  * company choice `letterMails` is on and a provider is configured. A letter is written down before
  * the provider is called; without an answer nobody claims that it was sent.
@@ -31,7 +32,7 @@ export interface LetterMail extends LetterFields {
   readonly id: string;
   readonly kind: LetterKind;
   /** The site, complaint, invoice, quotation version, maintenance contract, notice, order, company,
-   * delivery, supplier's invoice or appliance it is about. */
+   * delivery, supplier's invoice, appliance or project it is about. */
   readonly subjectId: string;
   /** The company the snag list of a site goes to; null for every other kind. */
   readonly companyId: string | null;
@@ -48,7 +49,7 @@ export interface StoredLetterMail extends LetterMail {
 /** What decides whether a letter about a record may go now. */
 export interface LetterFacts {
   /** The site is archived, the order is closed or cancelled, the quotation no longer waits, the company has nothing left to fix, the supplier brought the goods
-   * itself, the invoice has no open contest, the appliance is out of service, the contract will not renew, or the law
+   * itself, the invoice has no open contest, the appliance is out of service, the project has no private term to write about, the contract will not renew, or the law
    * lets the company ask no interest or costs yet. */
   readonly closed: boolean;
   /** For an invoice only. */
@@ -99,6 +100,7 @@ const CLOSED: Readonly<Record<LetterKind, string>> = {
   'carrier-reservation': 'no-carrier',
   'invoice-contest': 'not-contested',
   'service-due': 'appliance-ended',
+  'contract-term': 'no-term',
 };
 
 export interface LetterMailDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -203,6 +205,7 @@ async function mayGo(deps: LetterMailDeps, about: LetterSubject): Promise<Result
     'carrier-reservation': true,
     'invoice-contest': true,
     'service-due': choices.maintenanceRegister,
+    'contract-term': true,
   };
   if (!choices.letterMails || !registers[kind])
     return fail({ kind: 'conflict', reason: 'switched-off' });

@@ -13663,6 +13663,22 @@ export const pagesEn = {
   'projectTerm.endsLater':
     'It ends on {day} if the customer also accepts the bad weather of {days}.',
   'projectTerm.confirmRemove': 'Remove the term and the accepted days of this project?',
+  'projectTerm.siteHint':
+    'The office keeps this term and asks the customer to accept the bad-weather days recorded on the site.',
+  'projectTerm.letter': 'Letter to the customer',
+  'projectTerm.letter.ask': 'Ask the customer to accept the bad-weather days',
+  'projectTerm.letter.confirm': 'Confirm the accepted days to the customer',
+  'projectTerm.letter.hint':
+    'Check the letter against your contract, for example how soon you must report such a day. Tick a day above only once the customer agreed.',
+  'projectTerm.doc.subject': 'Contract term of {project}: bad-weather days',
+  'projectTerm.doc.dear': 'Dear customer,',
+  'projectTerm.doc.ask': 'On the following days, bad weather stopped our work in full or in part:',
+  'projectTerm.doc.confirm':
+    'We agreed that the following bad-weather days do not count in the contract term:',
+  'projectTerm.doc.change':
+    'We ask you to accept that these days do not count as working days of the contract term. By our count, the term then ends on {day} instead of {from}.',
+  'projectTerm.doc.ends': 'By our count, the term now ends on {day}.',
+  'projectTerm.doc.answer': 'Please let us know in writing whether you agree.',
   'projectTerm.reminder.ended':
     'the term ended on {day}. If the works are completed, note the day on that page.',
   'publicTerm.reminder': 'Terms of contracts that end soon or have ended:',
@@ -15235,6 +15251,8 @@ export const pagesEn = {
     'To e-mail this letter from here, an administrator first switches on “Letters by e-mail” under Company choices.',
   'letterMail.error.no-carrier':
     'The office did not note a carrier for this delivery, so no e-mail goes out.',
+  'letterMail.error.no-term':
+    'This project is archived, has no term, or is a public works contract.',
   'letterMail.error.appliance-ended':
     'This appliance is out of service, or its site is archived. So no e-mail goes out.',
   'serviceDue.title': 'Letter to the customer',
