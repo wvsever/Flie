@@ -47,6 +47,9 @@ import { localToday } from '../shared/today';
         <p>
           <a routerLink="/worker-items">{{ i18n.t('workerItems.title') }}</a>
         </p>
+        <p>
+          <a routerLink="/workers/nine-points">{{ i18n.t('ninePoints.list') }}</a>
+        </p>
       </header>
 
       @if (error(); as error) {

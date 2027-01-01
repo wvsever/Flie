@@ -3311,6 +3311,16 @@ export const pagesNl: PageMessages = {
   'workers.erased': 'Gewist',
   'workers.eraseDone': 'Gewist. Het record heet nu {label}.',
   'ninePoints.title': 'Zelfstandige in je ploeg: de negen punten',
+  'ninePoints.list': 'Van een ander bedrijf: de negen punten',
+  'ninePoints.list.hint':
+    'Iedereen die vanuit een ander bedrijf met je ploeg meewerkt, zonder uitzendkrachten. Flie weet niet wie zelfstandig is: de negen punten zijn alleen voor die personen, niet voor een werknemer van iemand anders. Kijk opnieuw als jullie anders gaan samenwerken.',
+  'ninePoints.list.off':
+    'Je bedrijf bewaart de antwoorden niet, dus deze lijst kan niet zeggen voor wie je de negen punten al beantwoordde. Een beheerder kan dat wijzigen onder Keuzes van het bedrijf.',
+  'ninePoints.list.unread':
+    'De bewaarde antwoorden konden niet gelezen worden, dus deze lijst zegt niet voor wie er antwoorden zijn.',
+  'ninePoints.list.none': 'Er werkt nu niemand van een ander bedrijf met je ploeg mee.',
+  'ninePoints.list.unanswered': 'Geen bewaarde antwoorden.',
+  'ninePoints.list.answered': 'Antwoorden van {date}.',
   'ninePoints.link': 'Zelfstandige? De negen punten',
   'ninePoints.linkFor': 'Zelfstandige? De negen punten voor {name}',
   'ninePoints.notFound':

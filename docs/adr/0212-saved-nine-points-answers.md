@@ -31,3 +31,15 @@ Status: the owner agreed on 28 December 2026 that a company may choose this ([D-
 
 - **Keeping every version.** Rejected: it makes a larger file about a person than the office needs, and the paper sheet can be kept instead.
 - **Saving while answering.** Rejected: half-given answers would become a record.
+
+## Amendment: a list of who has a sheet (1 January 2027)
+
+Accepted by the agent for ticket [BC85](../belgian-construction/bc85.md). The sheet was found per person only, so nobody saw whom the office had not asked yet.
+
+- **One page, opened from Workers,** with everybody engaged now or later with another company that is no temporary work agency: their name, that company, the day of the saved answers, and the last day to ask the commission after the start. Who has no answers comes first, then the oldest answers.
+- **Nobody is called self-employed.** Flie does not know it; the page says that the nine points are not for somebody else's employee.
+- **No answer and no count on it.** The page says to look again when the way of working together changes, and names no period, because no text read gives one.
+- **Without the company choice** it still lists the people and the commission's day, and says that it cannot know whose points were answered. The same when the answers cannot be read.
+- **Administrators only.** It reads the register as the sheet does, and that reading is audited. No migration, no new route on the server and no new personal data.
+
+Evidence: [EV-0afeb5bc-812c-4ad6-b25a-e609d4a929eb](../evidence/ev-0afeb5bc-812c-4ad6-b25a-e609d4a929eb.md).

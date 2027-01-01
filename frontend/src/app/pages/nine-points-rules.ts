@@ -1,3 +1,4 @@
+import type { Employer, Worker } from '../api/models';
 import { shiftDays } from '../shared/today';
 
 /**
@@ -117,6 +118,55 @@ export function readings(answers: Answers): Reading[] {
  */
 export function commissionUntil(startsOn: string): string {
   return shiftDays(`${String(Number(startsOn.slice(0, 4)) + 1)}${startsOn.slice(4)}`, -1);
+}
+
+/** Somebody who works with the crew from another company, which can be their own. */
+export interface Outsider {
+  readonly engagementId: string;
+  readonly name: string;
+  readonly employer: string;
+  /** The day of the saved answers; null without them. */
+  readonly answeredOn: string | null;
+  readonly commissionUntil: string;
+}
+
+/**
+ * Everybody engaged today or later with a company that is neither the own one nor an agency: those
+ * without saved answers first, then the oldest answers. Flie does not know who is self-employed.
+ */
+export function outsiders(
+  workers: readonly Worker[],
+  employers: readonly Employer[],
+  saved: readonly Pick<StoredAnswers, 'engagementId' | 'answeredOn' | 'startsOn'>[],
+  today: string,
+): Outsider[] {
+  const other = new Map(
+    employers
+      .filter((one) => !one.ownCompany && !one.temporaryAgency)
+      .map((one) => [one.id, one.displayName]),
+  );
+  return workers
+    .filter((worker) => worker.active && !worker.erased)
+    .flatMap((worker) =>
+      worker.engagements.flatMap((one): Outsider[] => {
+        const employer = other.get(one.employerId);
+        if (employer === undefined || (one.endsOn !== null && one.endsOn < today)) return [];
+        const answers = saved.find(({ engagementId }) => engagementId === one.id);
+        return [
+          {
+            engagementId: one.id,
+            name: worker.displayName,
+            employer,
+            answeredOn: answers?.answeredOn ?? null,
+            commissionUntil: commissionUntil(answers?.startsOn ?? one.startsOn),
+          },
+        ];
+      }),
+    )
+    .sort(
+      (a, b) =>
+        (a.answeredOn ?? '').localeCompare(b.answeredOn ?? '') || a.name.localeCompare(b.name),
+    );
 }
 
 /** The most days one request for the plan covers. */
