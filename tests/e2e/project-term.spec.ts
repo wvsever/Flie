@@ -45,6 +45,15 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
   await expect(letter).toContainText('the term now ends on 28 Apr 2026');
   await expectNoAxeViolations(page);
 
+  // Extra days for another reason: what the office types stands only in the letter.
+  await page.getByText('Ask for extra days for another reason').click();
+  await expect(letter).toHaveCount(0);
+  await page.getByLabel('Why you need the extra days').fill('The customer ordered a dormer.');
+  await page.getByLabel('Extra days to ask for').fill('2');
+  await expect(letter).toContainText('The customer ordered a dormer.');
+  await expect(letter).toContainText('the term then ends on 30 Apr 2026 instead of 28 Apr 2026');
+  await expectNoAxeViolations(page);
+
   // The page of the site says where the term stands, as its supervisors see it.
   await page.goto(`/sites/${site}`);
   const card = page.getByRole('region', { name: 'Days of the contract term' });

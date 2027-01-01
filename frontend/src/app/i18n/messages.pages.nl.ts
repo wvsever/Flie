@@ -13919,6 +13919,18 @@ export const pagesNl: PageMessages = {
     'Wij vragen u te aanvaarden dat deze dagen niet als werkdagen van de uitvoeringstermijn tellen. Volgens onze telling eindigt de termijn dan op {day} in plaats van op {from}.',
   'projectTerm.doc.ends': 'Volgens onze telling eindigt de termijn nu op {day}.',
   'projectTerm.doc.answer': 'Wilt u ons schriftelijk laten weten of u akkoord gaat?',
+  'projectTerm.extra': 'Extra dagen vragen om een andere reden',
+  'projectTerm.extra.hint':
+    'Bijvoorbeeld meerwerk dat de klant bestelde, of een keuze die de klant laat maakte. Je contract zegt wanneer en hoe snel je extra tijd mag vragen. Flie bewaart niet wat je hier typt. Tel de dagen hierboven pas bij “Extra dagen die de klant toestond” als de klant akkoord is.',
+  'projectTerm.extra.reason': 'Waarom je de extra dagen nodig hebt',
+  'projectTerm.extra.days': 'Aantal extra dagen dat je vraagt',
+  'projectTerm.extra.subject': 'Uitvoeringstermijn van {project}: vraag om extra dagen',
+  'projectTerm.extra.ask':
+    'Wij hebben meer tijd nodig om de werken te voltooien, om de volgende reden:',
+  'projectTerm.extra.working': 'Aantal extra werkdagen dat wij vragen: {days}.',
+  'projectTerm.extra.calendar': 'Aantal extra kalenderdagen dat wij vragen: {days}.',
+  'projectTerm.extra.change':
+    'Volgens onze telling eindigt de termijn dan op {day} in plaats van op {from}.',
   'projectTerm.reminder.ended':
     'de termijn eindigde op {day}. Zijn de werken voltooid, noteer de dag dan op die pagina.',
   'publicTerm.reminder': 'Uitvoeringstermijnen die binnenkort eindigen of voorbij zijn:',

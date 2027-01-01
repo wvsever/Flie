@@ -111,3 +111,46 @@ export function termLetterText(
     ],
   };
 }
+
+/** The highest number of extra days that a term can hold, as the server checks it. */
+export const MAX_EXTRA_DAYS = 3650;
+
+/**
+ * The letter that asks for extra days for another reason than the weather; null while the term
+ * cannot be counted, or without a reason and a number of days.
+ */
+export function extraTimeText(
+  facts: ProjectTermFacts,
+  today: string,
+  asked: { readonly reason: string; readonly days: string },
+  company: string,
+  i18n: I18n,
+): { readonly subject: string; readonly text: string[] } | null {
+  if (facts.term === null) return null;
+  const reason = asked.reason.trim();
+  const days = /^\d{1,4}$/.test(asked.days.trim()) ? Number(asked.days) : 0;
+  const extraDays = facts.term.extraDays + days;
+  if (reason === '' || days === 0 || extraDays > MAX_EXTRA_DAYS) return null;
+  const term = { ...facts.term, stoppages: [] };
+  const now = countTerm({ ...facts, term }, today);
+  const then = countTerm({ ...facts, term: { ...term, extraDays } }, today);
+  if (now === null || then === null) return null;
+  return {
+    subject: i18n.t('projectTerm.extra.subject', { project: facts.projectLabel }),
+    text: [
+      i18n.t('projectTerm.doc.dear'),
+      i18n.t('projectTerm.extra.ask'),
+      reason,
+      i18n.t(
+        term.termUnit === 'working' ? 'projectTerm.extra.working' : 'projectTerm.extra.calendar',
+        { days: String(days) },
+      ),
+      i18n.t('projectTerm.extra.change', {
+        from: i18n.formatLocalDate(now.endsOn),
+        day: i18n.formatLocalDate(then.endsOn),
+      }),
+      i18n.t('projectTerm.doc.answer'),
+      company,
+    ],
+  };
+}

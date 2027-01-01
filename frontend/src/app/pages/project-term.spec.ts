@@ -8,6 +8,7 @@ import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import { ProjectTermPage } from './project-term';
 import {
+  extraTimeText,
   privateTermLines,
   termLetterText,
   type ProjectTerm,
@@ -107,6 +108,26 @@ describe('the days of a private contract’s term', () => {
     expect(write({ ...facts(), term: null })).toBeNull();
   });
 
+  it('asks for extra days for another reason, in the days of the term', () => {
+    const write = (given: ProjectTermFacts, reason: string, days: string) =>
+      extraTimeText(given, '2027-03-12', { reason, days }, 'Example Build', TestBed.inject(I18n));
+    const asks = must(write(facts(), ' An extra dormer ', '2'));
+    expect(asks.subject).toBe('Contract term of House (demo): request for extra days');
+    expect(asks.text[2]).toBe('An extra dormer');
+    expect(asks.text[3]).toBe('Extra working days we ask for: 2.');
+    expect(asks.text[4]).toContain('ends on 28 Apr 2027 instead of 26 Apr 2027');
+    // Forty calendar days from 1 March end on 9 April; five were agreed earlier.
+    const calendar = facts({ termUnit: 'calendar', extraDays: 5 });
+    const later = must(write(calendar, 'Late choice of tiles', '3'));
+    expect(later.text[3]).toBe('Extra calendar days we ask for: 3.');
+    expect(later.text[4]).toContain('ends on 17 Apr 2027 instead of 14 Apr 2027');
+    for (const days of ['', '0', '-1', '1.5', '3646']) {
+      expect(write(calendar, 'Late choice', days)).toBeNull();
+    }
+    expect(write(facts(), ' ', '2')).toBeNull();
+    expect(write({ ...facts(), term: null }, 'Late choice', '2')).toBeNull();
+  });
+
   const open = async (given: ProjectTermFacts): Promise<ComponentFixture<ProjectTermPage>> => {
     const fixture = TestBed.createComponent(ProjectTermPage);
     fixture.componentRef.setInput('id', 'p1');
@@ -180,6 +201,31 @@ describe('the days of a private contract’s term', () => {
     http.expectOne(PATH).flush(given);
     await settle(fixture);
     expect(page.querySelector<HTMLInputElement>('#field-extra-days')?.value).toBe('3');
+  });
+
+  it('shows one letter at a time, and the typed reason only in the letter', async () => {
+    const weather = [stop('2027-03-09', null)];
+    const fixture = await open(facts({ acceptedDays: ['2027-03-09'] }, { weather }));
+    const page = root(fixture);
+    const parts = [...page.querySelectorAll<HTMLDetailsElement>('section details')];
+    expect(parts).toHaveLength(2);
+    const show = async (part: HTMLDetailsElement): Promise<void> => {
+      part.open = true;
+      part.dispatchEvent(new Event('toggle'));
+      await settle(fixture);
+    };
+    const mails = '/api/v1/letter-mails?kind=contract-term&subjectId=p1';
+    await show(must(parts[0]));
+    http.expectOne(mails).flush({ enabled: false, suggested: null, mails: [] });
+    expect(page.querySelectorAll('flie-office-paper')).toHaveLength(1);
+    await show(must(parts[1]));
+    expect(parts.map((part) => part.open)).toEqual([false, true]);
+    expect(page.querySelector('flie-office-paper')).toBeNull();
+    type(page, 'extra-reason', 'An extra dormer');
+    type(page, 'extra-asked', '4');
+    await settle(fixture);
+    http.expectOne(mails).flush({ enabled: false, suggested: null, mails: [] });
+    expect(page.querySelector('flie-office-paper')?.textContent).toContain('An extra dormer');
   });
 
   it('points to the other page for a public works contract', async () => {
