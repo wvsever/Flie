@@ -5618,6 +5618,17 @@ export const pagesEn = {
   'asbestos.notice.law': 'Code of well-being at work, art. VI.3-10, § 2.',
   'asbestos.source':
     'Code of well-being at work, art. VI.3-10, as in force since 22 December 2025. Whether it binds a self-employed person without staff in the same way is not known. The regions have their own rules, which are not included here. Not validated by a specialist. Flie sends nothing and stops no work.',
+  'heatModels.title': 'Heat pumps and air conditioners you offer',
+  'heatModels.hint':
+    'Type each model once from its label. Flie shows from which day Europe no longer lets it be put on the market, and you can choose the model on a quotation. Flie never says that a device is allowed.',
+  'heatModels.add': 'Add a model',
+  'heatModels.changing': 'Change this model',
+  'heatModels.list': 'Your models',
+  'heatModels.none': 'No models yet.',
+  'heatModels.name': 'Name or model number',
+  'heatModels.kind': 'Kind',
+  'heatModels.refrigerant': 'Refrigerant, such as R-32',
+  'heatModels.pick': 'Model from your list',
   'quoteHeating.title': 'Boiler, heat pump or air conditioner: which rules have a date?',
   'quoteHeating.intro':
     'Shown because a line of this quotation mentions one. Your answers are not saved, and you can always send the quotation.',

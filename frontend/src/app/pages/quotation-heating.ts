@@ -7,12 +7,14 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { FormField, type FieldOption } from '../shared/form-field';
+import { quantityText } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
   DEVICES,
@@ -23,6 +25,7 @@ import {
   WORKS,
   type HeatingNote,
   type HeatingRegion,
+  type HeatPumpModel,
 } from './quotation-heating-rules';
 
 /**
@@ -32,7 +35,7 @@ import {
  */
 @Component({
   selector: 'flie-quotation-heating',
-  imports: [FormField],
+  imports: [FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (shown()) {
@@ -40,6 +43,16 @@ import {
         <h2 id="quote-heating">{{ i18n.t('quoteHeating.title') }}</h2>
         <p class="muted small">{{ i18n.t('quoteHeating.intro') }}</p>
         <div class="form">
+          @if (models().length > 0) {
+            <flie-form-field
+              name="heatingModel"
+              kind="select"
+              [label]="i18n.t('heatModels.pick')"
+              [options]="modelOptions()"
+              [value]="model()"
+              (valueChange)="choose($event)"
+            />
+          }
           <flie-form-field
             name="heatingDevice"
             kind="select"
@@ -116,6 +129,9 @@ import {
             </li>
           }
         </ul>
+        <p class="small">
+          <a routerLink="/quotations/heat-pumps">{{ i18n.t('heatModels.title') }}</a>
+        </p>
         @if (device() !== '') {
           <p class="small">
             {{ i18n.t(boiler() ? 'quoteHeating.confirmBoiler' : 'quoteHeating.confirmPump') }}
@@ -136,6 +152,8 @@ export class QuotationHeating {
   readonly descriptions = input.required<readonly string[]>();
 
   protected readonly shown = computed(() => mentionsHeating(this.descriptions()));
+  protected readonly models = signal<readonly HeatPumpModel[]>([]);
+  protected readonly model = signal('');
   protected readonly device = signal('');
   protected readonly work = signal('');
   protected readonly permit = signal('');
@@ -155,6 +173,10 @@ export class QuotationHeating {
   protected readonly devices = computed((): FieldOption[] => [
     { value: '', label: this.i18n.t('quoteHeating.choose') },
     ...DEVICES.map((value) => ({ value, label: this.i18n.t(`quoteHeating.device.${value}`) })),
+  ]);
+  protected readonly modelOptions = computed((): FieldOption[] => [
+    { value: '', label: this.i18n.t('quoteHeating.choose') },
+    ...this.models().map(({ id, name }) => ({ value: id, label: name })),
   ]);
   protected readonly regions = computed((): FieldOption[] => [
     this.unknown(),
@@ -186,6 +208,29 @@ export class QuotationHeating {
       const project = this.projectId();
       if (this.shown()) void this.load(project);
     });
+    effect(() => {
+      if (this.shown()) void this.loadModels();
+    });
+  }
+
+  /** Fills in what the label says; the office can still change it here. */
+  protected choose(id: string): void {
+    this.model.set(id);
+    const model = this.models().find((one) => one.id === id);
+    if (model === undefined) return;
+    this.device.set(model.kind);
+    this.power.set(model.powerW === null ? '' : quantityText(model.powerW));
+    this.gwp.set(model.gwp === null ? '' : String(model.gwp));
+  }
+
+  private async loadModels(): Promise<void> {
+    try {
+      const { records } = await this.api.get<{ records: HeatPumpModel[] }>('/heat-pump-models');
+      this.models.set(records);
+    } catch {
+      // Without the list the office types the label, as before.
+      this.models.set([]);
+    }
   }
 
   /** The region of the project's sites, when they agree. */

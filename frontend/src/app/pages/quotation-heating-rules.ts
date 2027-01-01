@@ -9,6 +9,17 @@
  */
 export const DEVICES = ['oil', 'gas', 'air-water', 'air-air', 'other-pump'] as const;
 export type Device = (typeof DEVICES)[number];
+export const PUMPS = ['air-water', 'air-air', 'other-pump'] as const;
+/** A line of `GET /heat-pump-models`; null is not known. */
+export interface HeatPumpModel {
+  readonly id: string;
+  readonly version: number;
+  readonly name: string;
+  readonly kind: (typeof PUMPS)[number];
+  readonly powerW: number | null;
+  readonly refrigerant: string | null;
+  readonly gwp: number | null;
+}
 export const WORKS = ['existing', 'new', 'major'] as const;
 export type Works = (typeof WORKS)[number];
 export const HEATING_REGIONS = ['flanders', 'brussels', 'wallonia'] as const;
@@ -152,6 +163,19 @@ export function heatingLines(facts: HeatingFacts): HeatingLine[] {
   const found = boilerLines(facts, region, works);
   return found.length > 0 ? found : [line('nothingFound')];
 }
+
+/** What the European dates say of a model of the list when it is placed on that day. */
+export const modelLines = ({ kind, powerW, gwp }: HeatPumpModel, placedOn: string): HeatingLine[] =>
+  heatingLines({
+    device: kind,
+    region: null,
+    works: null,
+    permitOn: null,
+    placedOn,
+    // Rounded up, so that 12.04 kW is above 12.
+    powerDeciKw: powerW === null ? null : Math.ceil(powerW / 100),
+    gwp,
+  });
 
 const HEATING_WORDS =
   /(?:stookolie|mazout|gas|condensatie|verwarmings|cv-)-?\s?ketel|\bketel\b|\bboiler\b|chaudi[eè]re|warmtepomp|heat pump|pompes? [aà] chaleur|\bairco|air.?condition|climatis/i;

@@ -351,3 +351,4 @@
 | [EV-20ed7da2-0c84-4aef-a60f-46edb498185d](evidence/ev-20ed7da2-0c84-4aef-a60f-46edb498185d.md#ev-20ed7da2-0c84-4aef-a60f-46edb498185d) | A fuel card's file as vehicle costs (BC45) |
 | [EV-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7](evidence/ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7.md#ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7) | Site power in the weekly office e-mail (BC112) |
 | [EV-5a9da9c0-50ff-465e-927c-9b78318cfddb](evidence/ev-5a9da9c0-50ff-465e-927c-9b78318cfddb.md#ev-5a9da9c0-50ff-465e-927c-9b78318cfddb) | What changed on 1 January 2027 (BC35, BC37) |
+| [EV-6a76e382-704c-4f45-a149-8f3c375e727c](evidence/ev-6a76e382-704c-4f45-a149-8f3c375e727c.md#ev-6a76e382-704c-4f45-a149-8f3c375e727c) | A company list of heat pump models (BC98) |

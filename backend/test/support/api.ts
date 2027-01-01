@@ -38,6 +38,7 @@ export async function resetDatabase(): Promise<void> {
       'work_rules_changes',
       'work_rules_copies',
       'dust_kinds',
+      'heat_pump_models',
       'vehicle_costs',
       'premise_checks',
       'fire_parts',

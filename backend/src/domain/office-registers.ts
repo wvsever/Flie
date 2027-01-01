@@ -696,6 +696,26 @@ export const REGISTERS = {
     },
   },
   /** Which harmful dusts the work makes and what the company does about them (BC94, ADR 0238). */
+  /** What a quotation for a heat pump or air conditioner needs from the label (BC98). */
+  heatPumpModels: {
+    table: 'heat_pump_models',
+    resource: 'heat-pump-model',
+    fields: {
+      name: { column: 'name', type: 'text', max: 100, required: true },
+      kind: {
+        column: 'kind',
+        type: 'choice',
+        values: ['air-water', 'air-air', 'other-pump'],
+        required: true,
+      },
+      powerW: { column: 'power_w', type: 'number', min: 1, max: 9_999_000 },
+      refrigerant: { column: 'refrigerant', type: 'text', max: 20 },
+      gwp: { column: 'gwp', type: 'number', min: 0, max: 30_000 },
+    },
+    audit: ['kind'],
+    order: 'name, id',
+    max: 500,
+  },
   dustKinds: {
     table: 'dust_kinds',
     resource: 'dust-kind',

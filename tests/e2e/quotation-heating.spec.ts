@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
-// BC98, ADR 0219: the dated rules for a heat pump on a quotation, on the screen only.
+// BC98, ADR 0219: the dated rules for a heat pump on a quotation, and the company's own list of models.
 test('a quotation with a heat pump shows the European date', async ({ page }) => {
   const problems = collectProblems(page);
   await signInAs(page, /Alex Admin/);
@@ -14,6 +14,15 @@ test('a quotation with a heat pump shows the European date', async ({ page }) =>
     });
     if (!response.ok) throw new Error(await response.text());
   }, `Heated ${tag} (demo)`);
+  await page.goto('/quotations/heat-pumps');
+  await page.getByLabel('Name or model number').fill(`Split ${tag} (demo)`);
+  await page.getByLabel('Kind').selectOption('air-water');
+  await page.getByLabel('Rated power on the label (kW)').fill('7,5');
+  await page.getByLabel('GWP of the refrigerant, from the label').fill('675');
+  await page.getByRole('button', { name: 'Save' }).click();
+  const model = page.getByRole('listitem').filter({ hasText: `Split ${tag} (demo)` });
+  await expect(model).toContainText('1 Jan 2027');
+  await expectNoAxeViolations(page);
   await page.goto('/quotations');
   const taxes = page.getByRole('region', { name: 'Tax codes' });
   await taxes.getByLabel('Label').fill(`Rate ${tag}`);
@@ -31,7 +40,10 @@ test('a quotation with a heat pump shows the European date', async ({ page }) =>
   await line.fill('Tiles for the hall');
   await expect(card).toBeHidden();
   await line.fill('Air-to-water heat pump');
-  await card.getByLabel('What do you offer to place?').selectOption('air-water');
+  await card.getByLabel('Model from your list').selectOption({ label: `Split ${tag} (demo)` });
+  await expect(card.getByLabel('Rated power on the label (kW)')).toHaveValue('7.5');
+  await expect(card.getByLabel('What do you offer to place?')).toHaveValue('air-water');
+  await card.getByLabel('GWP of the refrigerant, from the label').fill('');
   await expect(card).toContainText('Not known: fill in the power and the GWP');
   await card.getByLabel('Rated power on the label (kW)').fill('8');
   await card.getByLabel('GWP of the refrigerant, from the label').fill('675');

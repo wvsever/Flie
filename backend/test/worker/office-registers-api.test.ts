@@ -181,6 +181,7 @@ describe('office registers', () => {
     '/vehicle-loads',
     '/vehicle-costs',
     '/dust-kinds',
+    '/heat-pump-models',
     '/work-rules-copies',
     '/work-rules-changes',
     '/work-rules-items',
@@ -1260,6 +1261,24 @@ describe('keeping the work rules up to date (BC108, ADR 0236)', () => {
         }),
       ),
     ).toEqual([422, 'reference', 'unknown']);
+  });
+});
+
+describe('heat pump models (BC98, ADR 0219)', () => {
+  it('keeps one line per name, with what is not known left open', async () => {
+    const model = { name: 'Split 8 (demo)', kind: 'air-water', powerW: 8000, gwp: 675 };
+    const line = await add('/heat-pump-models', { ...model, refrigerant: 'R-32' });
+    await add('/heat-pump-models', { name: 'A monobloc (demo)', kind: 'other-pump', gwp: 0 });
+    expect((await list('/heat-pump-models')).records).toMatchObject([
+      { name: 'A monobloc (demo)', powerW: null, refrigerant: null, gwp: 0 },
+      { ...model, id: line.id, refrigerant: 'R-32' },
+    ]);
+    const refused = async (fields: Fields): Promise<number> =>
+      (await api('POST', '/heat-pump-models', { id: crypto.randomUUID(), ...fields })).status;
+    expect(await refused({ ...model, name: 'SPLIT 8 (DEMO)' })).toBe(409);
+    expect(await refused({ ...model, name: 'B', kind: 'oil' })).toBe(422);
+    expect(await refused({ ...model, name: 'B', powerW: 0 })).toBe(422);
+    expect(await refused({ ...model, name: 'B', gwp: -1 })).toBe(422);
   });
 });
 

@@ -17,10 +17,22 @@ Whether a boiler may still be placed depends on the region, the building and the
 
 ## Not built
 
-A company list of models, keeping the answers with the quotation, the line "on the market before" on an appliance, and monobloc dates.
+Keeping the answers with the quotation, the line "on the market before" on an appliance, and monobloc dates.
 
 ## Consequences
 
 Whether the heating or the cooling power counts is not settled in the text, and the card says so. The Brussels copy goes to 28 March 2025. The Brussels rule for new buildings counts "à partir du 1er janvier 2025" for a project with a permit request; the card reads that as requests from that day, and says that it is not clear when the request is older but the boiler is placed after it. From one year after a European date, a supplier also needs proof to pass a device on (art. 11(1)); the card asks for that document in every case. This is an AI reading; no lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-03941930-1788-4581-9638-6d3c9548525d](../evidence/ev-03941930-1788-4581-9638-6d3c9548525d.md).
+
+## Amendment, 1 January 2027: a company list of models
+
+Accepted by the agent within [BC98](../belgian-construction/bc98.md).
+
+- **Heat pumps and air conditioners you offer**, a page linked from **Quotations** and from the card, for administrators. Each model is typed once from its label: name, kind, rated power, refrigerant and GWP. What is not known stays empty.
+- **One of the office's plain registers** ([ADR 0137](0137-office-registers.md); table `heat_pump_models`, migration 0359), one line per name. No personal data and no price, so there is no company choice.
+- **The European date is worked out each time, never stored**, with the same rules as the card, so a corrected rule counts for every model at once. A monobloc says "not known".
+- **On a quotation** the office chooses a model and the card fills in kind, power and GWP. They can still be changed there; the quotation itself keeps none of it.
+- **Rollback:** the previous version ignores the table.
+
+Rejected: reading the model from a line's words, because a name in a description is no proof of the device. Evidence: [EV-6a76e382-704c-4f45-a149-8f3c375e727c](../evidence/ev-6a76e382-704c-4f45-a149-8f3c375e727c.md).

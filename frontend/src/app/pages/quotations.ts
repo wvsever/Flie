@@ -47,6 +47,9 @@ interface ProjectGroup {
         <p>
           <a routerLink="/quotations/follow-up">{{ i18n.t('followUps.title') }}</a>
         </p>
+        <p>
+          <a routerLink="/quotations/heat-pumps">{{ i18n.t('heatModels.title') }}</a>
+        </p>
       </header>
       @if (notice(); as notice) {
         <p

@@ -5719,6 +5719,17 @@ export const pagesNl: PageMessages = {
   'asbestos.notice.law': 'Codex over het welzijn op het werk, art. VI.3-10, § 2.',
   'asbestos.source':
     'Codex over het welzijn op het werk, art. VI.3-10, zoals van kracht sinds 22 december 2025. Of dit op dezelfde manier geldt voor een zelfstandige zonder personeel, is niet bekend. De gewesten hebben eigen regels, die hier niet in staan. Niet gevalideerd door een specialist. Flie verstuurt niets en legt geen werk stil.',
+  'heatModels.title': 'Warmtepompen en airco’s die je aanbiedt',
+  'heatModels.hint':
+    'Typ elk model één keer over van het etiket. Flie toont vanaf welke dag het in Europa niet meer nieuw in de handel mag komen, en je kunt het model kiezen op een offerte. Flie zegt nooit dat een toestel toegelaten is.',
+  'heatModels.add': 'Een model toevoegen',
+  'heatModels.changing': 'Dit model wijzigen',
+  'heatModels.list': 'Je modellen',
+  'heatModels.none': 'Nog geen modellen.',
+  'heatModels.name': 'Naam of modelnummer',
+  'heatModels.kind': 'Soort',
+  'heatModels.refrigerant': 'Koelmiddel, zoals R-32',
+  'heatModels.pick': 'Model uit je lijst',
   'quoteHeating.title': 'Ketel, warmtepomp of airco: welke regels hebben een datum?',
   'quoteHeating.intro':
     'Dit staat hier omdat een regel van deze offerte er een vermeldt. Uw antwoorden worden niet bewaard, en u kunt de offerte altijd versturen.',
