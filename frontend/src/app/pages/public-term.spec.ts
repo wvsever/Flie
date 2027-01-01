@@ -287,7 +287,8 @@ describe('PublicTermPage (BC97 and BC117)', () => {
   });
 
   it('offers the end of the contract when no start day came', async () => {
-    const { root, letters } = await open({ ...FACTS, term: null }, [], { concludedOn: ago(121) });
+    // Well past day 120, which moves to the next working day after a weekend or a holiday.
+    const { root, letters } = await open({ ...FACTS, term: null }, [], { concludedOn: ago(140) });
     expect(words(root.querySelector('[data-rights]'))).toContain('no start day by day 120');
     expect(letters()).toEqual(['end']);
   });

@@ -40,12 +40,16 @@ test('the office counts the days for meal vouchers and downloads the list', asyn
   await page.getByLabel('Normal hours a day of a full-time worker').fill('8');
   await page.getByLabel('Most days a full-time worker can work in the quarter').fill('65');
   await expect(row.locator('[data-by-hours]')).toHaveText('Vouchers by hours: 5');
+  await page.getByLabel('Vouchers given per worker').fill('Example An (demo)\t4');
+  await expect(row.locator('[data-given]')).toHaveText('Vouchers given: 4. That is 1 too few.');
   await expectNoAxeViolations(page);
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download the list (CSV)' }).click();
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/^flie-meal-days-\d{4}-Q[1-4]\.csv$/);
-  expect(await readFile(await file.path(), 'utf8')).toContain('An Example (demo)');
+  const text = await readFile(await file.path(), 'utf8');
+  expect(text).toContain('An Example (demo)');
+  expect(text).toContain('"vouchers given","difference"');
   await page.getByRole('button', { name: 'Previous quarter' }).click();
   await expect(row).toContainText('Days worked: 6');
   expect(problems).toEqual([]);

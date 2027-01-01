@@ -73,4 +73,16 @@ Accepted by the agent under the owner's wish of 24 December 2026 that Flie cover
 - **In the first month of a quarter** Payroll shows a line with the last day to put last quarter's number right, for a company that gives vouchers, and the page opens on that quarter. It stays that whole month, because Flie does not know whether it was done.
 - **A CSV file** for the payroll office, built on the device.
 
-Not built: amounts and the worker's share, the monthly credit on expected days, meals the company pays or provides, and a check against the vouchers really ordered. An AI read the texts; no lawyer checked them. Evidence: [EV-4eddec0a-e462-41c2-98f0-9323e61120ef](../evidence/ev-4eddec0a-e462-41c2-98f0-9323e61120ef.md).
+Not built: amounts and the worker's share, the monthly credit on expected days, and meals the company pays or provides. The check against the vouchers really given followed in the last amendment. An AI read the texts; no lawyer checked them. Evidence: [EV-4eddec0a-e462-41c2-98f0-9323e61120ef](../evidence/ev-4eddec0a-e462-41c2-98f0-9323e61120ef.md).
+
+## Amendment, 2 January 2027: compared with the vouchers given
+
+Accepted by the agent under the owner's wish of 24 December 2026. The number has to be right by the last day of the month after the quarter, and the office compared two lists by hand. No migration, no new record and no company choice.
+
+- **The office pastes the list** of its payroll office or voucher issuer on **Days for meal vouchers**: one worker per line, a name and then a whole number. Lines for the same worker add up, so three monthly lists can go in together.
+- **Per worker** the page says whether the number matches, or how many are too many or too few, against the days worked or, when those figures are typed, against the count by hours. Who is not in the list is named as such, never counted as 0.
+- **Names match** without accents, signs or order. A line without a name and a number, or with a name that no worker or more than one has, is shown and not placed: Flie does not guess.
+- **The list stays on the device.** It is neither sent nor stored, and goes away with the page or another quarter. The CSV file gets two more columns while a list is there.
+- **Days that wait for approval** still stand apart, so a difference can come from a week that nobody approved yet.
+
+Not built: reading an issuer's own file, or matching by a payroll number. Evidence: [EV-19eadc8e-cc5c-4b50-9563-44b06e986afd](../evidence/ev-19eadc8e-cc5c-4b50-9563-44b06e986afd.md).

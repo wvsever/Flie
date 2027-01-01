@@ -4,6 +4,7 @@ import {
   byHours,
   correctionDay,
   mealCsv,
+  vouchersGiven,
   mealRows,
   monthsOf,
   quarterToCorrect,
@@ -129,6 +130,33 @@ describe('days for meal vouchers', () => {
     expect(byHours(456 * 3, { dailyHours: 7.6, maximumDays: 65 })).toBe(3);
     expect(byHours(480 * 70, { dailyHours: 8, maximumDays: 65 })).toBe(65);
     expect(byHours(0, { dailyHours: 8, maximumDays: 65 })).toBe(0);
+  });
+
+  it('reads a pasted list of vouchers, in any order of names, and adds up months', () => {
+    const { rows } = mealRows('2026-Q3', months, lists());
+    const [an, bo] = rows.map((row) => row.workerId);
+    const given = vouchersGiven('(demo) "A", An;2\r\nán a demo\t1,00\n\nBo demo: 0\n', rows);
+    expect([...given.counts]).toEqual([
+      [an, 3],
+      [bo, 0],
+    ]);
+    expect(given.unread).toEqual([]);
+    const [, first, second] = mealCsv('2026-Q3', rows, null, given).split('\r\n');
+    expect(first).toContain('"24.00","3","0","1"');
+    expect(second).toContain('"0","-1","0"');
+  });
+
+  it('places no line without a name and a number, or with a name two workers share', () => {
+    const { rows } = mealRows('2026-Q3', months, lists());
+    const twins = rows.map((row) => ({ ...row, name: 'Bo Same' }));
+    expect(vouchersGiven('Worker\n12\nCy 4\n7 Bo demo 3', rows)).toEqual({
+      counts: new Map(),
+      unread: ['Worker', '12', 'Cy 4', '7 Bo demo 3'],
+    });
+    const shared = vouchersGiven('Same Bo 3', twins);
+    expect(shared.counts.size).toBe(0);
+    expect(shared.unread).toEqual(['Same Bo 3']);
+    expect(mealCsv('2026-Q3', twins, null, shared)).toContain('"24.00","","","1"');
   });
 
   it('writes one line per worker, with the hours column only when that method is used', () => {

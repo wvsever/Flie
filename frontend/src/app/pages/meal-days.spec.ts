@@ -70,7 +70,7 @@ describe('MealDays', () => {
     await settle(fixture);
   };
   const type = async (id: string, value: string): Promise<void> => {
-    const input = must(root.querySelector<HTMLInputElement>(`#${id}`));
+    const input = must(root.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`));
     input.value = value;
     input.dispatchEvent(new Event('input'));
     await settle(fixture);
@@ -98,6 +98,30 @@ describe('MealDays', () => {
     expect(root.querySelector('[data-worker]')).toBeNull();
     await answer(previous, 1);
     expect(root.textContent).toContain('Days worked: 3');
+  });
+
+  it('compares the quarter with a pasted list, and forgets it for another quarter', async () => {
+    await answer(current, 2);
+    await lists();
+    const line = () => root.querySelector('[data-given]')?.textContent;
+    expect(line()).toBeUndefined();
+    await type('meal-given', 'Example An (demo) 6');
+    expect(line()).toBe('Vouchers given: 6. That matches.');
+    expect(root.querySelector('[data-different]')?.textContent).toContain(': 0');
+    await type('meal-given', 'An Example (demo) 7\nBo 2');
+    expect(line()).toBe('Vouchers given: 7. That is 1 too many.');
+    expect(root.querySelector('[data-unread]')?.textContent).toContain('Bo 2');
+    await type('meal-daily', '8');
+    await type('meal-maximum', '5');
+    expect(line()).toBe('Vouchers given: 7. That is 2 too many.');
+    await type('meal-given', 'An Example (demo) 4');
+    expect(line()).toBe('Vouchers given: 4. That is 1 too few.');
+    await type('meal-given', 'Bo 2');
+    expect(line()).toBe('Not in the list of vouchers given.');
+    await press('Previous quarter');
+    await answer(shiftQuarter(current, -1), 1);
+    expect(line()).toBeUndefined();
+    expect(must(root.querySelector<HTMLTextAreaElement>('#meal-given')).value).toBe('');
   });
 
   it('shows why nothing could be read', async () => {
