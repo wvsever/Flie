@@ -16684,11 +16684,17 @@ export const pagesEn = {
   'parking.removedOn': 'Signs taken away on',
   'parking.law':
     'Read by an AI review, not by a lawyer: Ghent’s conditions for public space (2.1 and 2.5), its regulation of 2021 on infrastructure works (art. 34) and its page of 16 December 2026. A photo can show number plates: take one of the signs, and Flie keeps no list of plates. Nothing here blocks the plan.',
-  'power.title': 'Site power',
+  'power.title': 'Site power and water',
   'power.hint':
-    'The temporary electricity connection: when it was asked, promised, connected, checked and ended.',
+    'The temporary electricity or water connection: when it was asked, promised, connected and ended, and for electricity when it was checked.',
   'power.customerSocket':
     'Only tools plugged into the customer’s socket? Then you need no card here. A site board, site cables or a generator must be checked before use, whoever supplies the power.',
+  'power.supply': 'For',
+  'power.supply.electricity': 'Electricity',
+  'power.supply.water': 'Water',
+  'power.waterAsked': 'Not connected yet.',
+  'power.waterRuns':
+    'Connected and not ended yet. Ask the water company to end it when the site no longer needs it.',
   'power.none': 'No connection recorded.',
   'power.numbered': 'Connection {number}',
   'power.add': 'Add a connection',
@@ -16702,7 +16708,7 @@ export const pagesEn = {
   'power.referenceHint': 'A claim must name it.',
   'power.askedOn': 'Asked on',
   'power.promisedOn': 'Agreed day',
-  'power.promisedHint': 'The day you agreed with the network operator.',
+  'power.promisedHint': 'The day you agreed with the network operator or water company.',
   'power.connectedOn': 'Connected on',
   'power.checkedOn': 'Installation checked on',
   'power.claimedOn': 'Compensation claimed on',
@@ -16733,7 +16739,7 @@ export const pagesEn = {
   'power.open.checkPast':
     '{site}: the yearly check of the electrical installation was due by {day}.',
   'power.law':
-    'Read by an AI review, not by a lawyer: the Flemish Energy Decree (arts. 4.1.11/2 and 4.1.11/3) and Energy Decision (art. 3.1.43), and the federal rules on electrical installations, Book 1 (6.4.7.2, 6.4.7.3 and 6.5.2: before use, again when the installation is rebuilt or extended, and every year). Flie sends no claim and holds no work.',
+    'Read by an AI review, not by a lawyer: the Flemish Energy Decree (arts. 4.1.11/2 and 4.1.11/3) and Energy Decision (art. 3.1.43), and the federal rules on electrical installations, Book 1 (6.4.7.2, 6.4.7.3 and 6.5.2: before use, again when the installation is rebuilt or extended, and every year). Flie sends no claim and holds no work. Nothing was read about water connections, so Flie states no rule for them.',
   'power.otherRegion':
     'The compensation shown by Flie is Flemish. Rules of other regions were not read.',
   'power.regionUnknown':
@@ -16824,7 +16830,7 @@ export const pagesEn = {
   'siteTools.abroadHint':
     'Your company’s own equipment that left for this site. Everything on it must come back or be explained: tell the office when something goes missing.',
   'siteTools.abroadBack': 'back on {day}',
-  'archiveCheck.site-power': 'Site power not ended yet: {count}.',
+  'archiveCheck.site-power': 'Temporary electricity or water connections not ended yet: {count}.',
   'ready.code.power-unchecked': '{site}: no check of the site’s electricity recorded.',
   'ready.code.power-check-past':
     '{site}: the last check of the site’s electricity is more than a year old.',
@@ -16845,9 +16851,9 @@ export const pagesEn = {
     'The start, the hours, when the signs went up and away, and photos that can show number plates. Stored encrypted.',
   'choices.parkingSigns.law':
     'Only Ghent’s rule was read: 48 hours before. From 1 January 2027 Ghent places new no-parking signs itself, except for utility and infrastructure works.',
-  'choices.sitePower.title': 'Site power',
+  'choices.sitePower.title': 'Site power and water',
   'choices.sitePower.question':
-    'Do you follow the temporary electricity connection of a site in Flie?',
+    'Do you follow the temporary electricity and water connections of a site in Flie?',
   'choices.sitePower.on': 'Yes, per site.',
   'choices.sitePower.what':
     'The days it was asked, promised, connected, checked and ended, and the number of the quote. No data about people.',

@@ -7,6 +7,7 @@ import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Session } from '../session/session.service';
 import { localToday, shiftDays } from '../shared/today';
+import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import EquipmentAbroad from './equipment-abroad';
 import { SiteLogLinks } from './site-log-links';
@@ -240,6 +241,7 @@ describe('SitePower (BC112)', () => {
   const card = {
     id: 'c1',
     ...BY,
+    supply: 'electricity',
     kind: 'temporary',
     reference: 'Q-1 (demo)',
     askedOn: null,
@@ -295,6 +297,33 @@ describe('SitePower (BC112)', () => {
     await render(SitePower, 'supervisor', { id: 's1' });
     await answer(path, { ...PAGE, cards: [card] });
     expect(root.querySelector('flie-site-power-claim')).toBeNull();
+  });
+
+  it('keeps a water card without a check or a claim, and drops what was typed for them', async () => {
+    await render(SitePower, 'admin', { id: 's1' });
+    const water = { ...card, supply: 'water', kind: null, reference: 'W-1 (demo)' };
+    await answer(path, { ...PAGE, cards: [water, { ...water, id: 'c2', connectedOn: null }] });
+    expect(root.querySelector('[data-note]')).toBeNull();
+    expect(root.querySelector('flie-site-power-claim')).toBeNull();
+    expect(text('[data-power] h2')).toBe('Water: W-1 (demo)');
+    const checks = [...root.querySelectorAll('[data-check]')].map((one) => one.textContent);
+    expect(checks[0]).toContain('Connected and not ended yet.');
+    expect(checks[1]).toBe('Not connected yet.');
+    fill('#field-checkedOn', TODAY);
+    fill('#field-connectedOn', TODAY);
+    const supply = must(root.querySelector<HTMLSelectElement>('#field-supply'));
+    supply.value = 'water';
+    supply.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(root.querySelector('#field-checkedOn')).toBeNull();
+    expect(root.querySelector('#field-kind')).toBeNull();
+    await submit('form');
+    expect(await sent('POST', '/worksites/s1/power-cards')).toMatchObject({
+      supply: 'water',
+      connectedOn: TODAY,
+      checkedOn: null,
+    });
+    await answer(path, { ...PAGE, cards: [water] });
   });
 
   it('shows no amount in Wallonia, and no form to a supervisor', async () => {

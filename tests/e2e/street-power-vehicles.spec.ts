@@ -87,7 +87,7 @@ test('a letter to the neighbours is made and delivered, and signs are put up', a
 test('a site connection that came late, and its check', async ({ page }) => {
   const problems = collectProblems(page);
   await signInAs(page, /Alex Admin/);
-  await choose(page, ['Site power']);
+  await choose(page, ['Site power and water']);
   await page.evaluate(async (id) => {
     const read = await fetch(`/api/v1/worksites/${id}`);
     const { version } = (await read.json()) as { version: number };
@@ -125,6 +125,18 @@ test('a site connection that came late, and its check', async ({ page }) => {
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(card).toContainText('must pay a complete claim');
   await expect(letter).toHaveCount(0);
+
+  // Water has the same card, without a check or a claim.
+  await form.getByLabel('For', { exact: true }).selectOption({ label: 'Water' });
+  await expect(form.getByLabel('Installation checked on')).toHaveCount(0);
+  await form.getByLabel('Number of the quote or invoice').fill('W-1 (demo)');
+  await form.getByLabel('Connected on').fill(belgianDay(-10));
+  await form.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Water: W-1 (demo)' })).toContainText(
+    'Connected and not ended yet.',
+  );
+  expect(await fits(page)).toBe(true);
+  await expectNoAxeViolations(page);
   expect(problems).toEqual([]);
 });
 

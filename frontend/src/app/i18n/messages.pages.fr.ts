@@ -17185,11 +17185,17 @@ export const pagesFr: PageMessages = {
   'parking.removedOn': 'Panneaux enlevés le',
   'parking.law':
     'Lu par une IA, pas par un juriste : les conditions de Gand pour l’espace public (2.1 et 2.5), son règlement de 2021 sur les travaux d’infrastructure (art. 34) et la page de la ville du 16 décembre 2026. Une photo peut montrer des plaques : photographiez les panneaux, Flie ne tient aucune liste de plaques. Rien ici ne bloque le planning.',
-  'power.title': 'Électricité du chantier',
+  'power.title': 'Électricité et eau du chantier',
   'power.hint':
-    'Le raccordement électrique temporaire : quand il a été demandé, promis, placé, contrôlé et arrêté.',
+    'Le raccordement temporaire à l’électricité ou à l’eau : quand il a été demandé, promis, placé et arrêté, et pour l’électricité quand il a été contrôlé.',
   'power.customerSocket':
     'Seulement des outils sur la prise du client ? Alors aucune fiche n’est nécessaire ici. Un coffret de chantier, des câbles de chantier ou un groupe électrogène doivent être contrôlés avant l’usage, quel que soit le fournisseur du courant.',
+  'power.supply': 'Pour',
+  'power.supply.electricity': 'Électricité',
+  'power.supply.water': 'Eau',
+  'power.waterAsked': 'Pas encore raccordé.',
+  'power.waterRuns':
+    'Raccordé et pas encore arrêté. Demandez l’arrêt à la compagnie des eaux quand le chantier n’en a plus besoin.',
   'power.none': 'Aucun raccordement noté.',
   'power.numbered': 'Raccordement {number}',
   'power.add': 'Ajouter un raccordement',
@@ -17203,7 +17209,7 @@ export const pagesFr: PageMessages = {
   'power.referenceHint': 'Une demande d’indemnité doit le mentionner.',
   'power.askedOn': 'Demandé le',
   'power.promisedOn': 'Jour convenu',
-  'power.promisedHint': 'Le jour convenu avec le gestionnaire de réseau.',
+  'power.promisedHint': 'Le jour convenu avec le gestionnaire de réseau ou la compagnie des eaux.',
   'power.connectedOn': 'Raccordé le',
   'power.checkedOn': 'Installation contrôlée le',
   'power.claimedOn': 'Indemnité demandée le',
@@ -17237,7 +17243,7 @@ export const pagesFr: PageMessages = {
   'power.open.checkPast':
     '{site} : le contrôle annuel de l’installation électrique devait avoir lieu au plus tard le {day}.',
   'power.law':
-    'Lu par une IA, pas par un juriste : le décret flamand sur l’énergie (art. 4.1.11/2 et 4.1.11/3) et son arrêté (art. 3.1.43), et le RGIE, Livre 1 (6.4.7.2, 6.4.7.3 et 6.5.2 : avant l’usage, de nouveau si l’installation est modifiée ou étendue, et chaque année). Flie n’envoie aucune demande et n’arrête aucun travail.',
+    'Lu par une IA, pas par un juriste : le décret flamand sur l’énergie (art. 4.1.11/2 et 4.1.11/3) et son arrêté (art. 3.1.43), et le RGIE, Livre 1 (6.4.7.2, 6.4.7.3 et 6.5.2 : avant l’usage, de nouveau si l’installation est modifiée ou étendue, et chaque année). Flie n’envoie aucune demande et n’arrête aucun travail. Rien n’a été lu sur les raccordements à l’eau : Flie n’indique aucune règle à ce sujet.',
   'power.otherRegion':
     'L’indemnité montrée par Flie est flamande. Les règles des autres régions n’ont pas été lues.',
   'power.regionUnknown':
@@ -17330,7 +17336,8 @@ export const pagesFr: PageMessages = {
   'siteTools.abroadHint':
     'Matériel propre de l’entreprise parti vers ce chantier. Tout doit revenir ou être expliqué : prévenez le bureau s’il manque quelque chose.',
   'siteTools.abroadBack': 'revenu le {day}',
-  'archiveCheck.site-power': 'Électricité du chantier pas encore arrêtée : {count}.',
+  'archiveCheck.site-power':
+    'Raccordements temporaires à l’électricité ou à l’eau pas encore arrêtés : {count}.',
   'ready.code.power-unchecked': '{site} : aucun contrôle de l’électricité du chantier noté.',
   'ready.code.power-check-past':
     '{site} : le dernier contrôle de l’électricité du chantier date de plus d’un an.',
@@ -17352,9 +17359,9 @@ export const pagesFr: PageMessages = {
     'Le début, les heures, quand les panneaux ont été placés et enlevés, et des photos pouvant montrer des plaques. Conservés chiffrés.',
   'choices.parkingSigns.law':
     'Seule la règle de Gand a été lue : 48 heures avant. Dès le 1er janvier 2027, Gand place elle-même les nouveaux panneaux, sauf pour les travaux d’utilité publique et d’infrastructure.',
-  'choices.sitePower.title': 'Électricité du chantier',
+  'choices.sitePower.title': 'Électricité et eau du chantier',
   'choices.sitePower.question':
-    'Suivez-vous le raccordement électrique temporaire d’un chantier dans Flie ?',
+    'Suivez-vous les raccordements temporaires à l’électricité et à l’eau d’un chantier dans Flie ?',
   'choices.sitePower.on': 'Oui, par chantier.',
   'choices.sitePower.what':
     'Les jours de demande, de promesse, de raccordement, de contrôle et d’arrêt, et le numéro de l’offre. Aucune donnée sur des personnes.',

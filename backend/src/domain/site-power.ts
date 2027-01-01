@@ -1,5 +1,5 @@
 /**
- * The temporary electricity connection of a site (BC112, ADR 0247): asked, promised, connected,
+ * The temporary electricity or water connection of a site (BC112, ADR 0247): asked, promised, connected,
  * checked and ended. The reader only keeps a card valid; the delay, the last day to claim and the
  * next yearly check are worked out in the browser, as advice. Pure functions, no I/O.
  */
@@ -13,7 +13,12 @@ import { day, oneOf, pastDay, reading, refuse, text, type Body, type Read } from
  */
 export const POWER_KINDS = ['temporary', 'other', 'study', 'dwelling'] as const;
 
+export const SUPPLIES = ['electricity', 'water'] as const;
+/** What only an electricity card holds: no rule about a water connection was read. */
+const ELECTRICITY_ONLY = ['kind', 'claimedOn', 'checkedOn', 'report'] as const;
+
 export interface SitePowerCard {
+  readonly supply: (typeof SUPPLIES)[number];
   readonly kind: (typeof POWER_KINDS)[number] | null;
   readonly reference: string | null;
   readonly askedOn: LocalDate | null;
@@ -36,7 +41,9 @@ export const readSitePower = (body: Body, today: LocalDate): Read<SitePowerCard>
       refuse('connectedOn', 'order');
     if (endedOn !== null && connectedOn !== null && endedOn < connectedOn)
       refuse('endedOn', 'order');
-    return {
+    const card: SitePowerCard = {
+      // A page from before the choice sends none.
+      supply: oneOf(body, 'supply', SUPPLIES) ?? 'electricity',
       kind: oneOf(body, 'kind', POWER_KINDS),
       reference: text(body, 'reference', 80),
       askedOn,
@@ -48,6 +55,9 @@ export const readSitePower = (body: Body, today: LocalDate): Read<SitePowerCard>
       endAskedOn: pastDay(body, 'endAskedOn', today),
       endedOn,
     };
+    if (card.supply === 'water')
+      for (const field of ELECTRICITY_ONLY) if (card[field] !== null) refuse(field, 'not-allowed');
+    return card;
   });
 
 /** A card with a claim that can still be made or a yearly check that comes near; the browser counts. */

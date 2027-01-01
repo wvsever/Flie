@@ -16985,11 +16985,17 @@ export const pagesNl: PageMessages = {
   'parking.removedOn': 'Borden weggehaald op',
   'parking.law':
     'Gelezen door een AI, niet door een jurist: de Gentse voorwaarden voor inname van openbaar domein (2.1 en 2.5), het reglement van 2021 over infrastructuurwerken (art. 34) en de pagina van de stad van 16 december 2026. Op een foto kunnen nummerplaten staan: neem de borden, Flie houdt geen lijst van platen bij. Niets hier blokkeert de planning.',
-  'power.title': 'Werfstroom',
+  'power.title': 'Werfstroom en werfwater',
   'power.hint':
-    'De tijdelijke elektriciteitsaansluiting: wanneer ze gevraagd, beloofd, geplaatst, gekeurd en stopgezet is.',
+    'De tijdelijke aansluiting op elektriciteit of water: wanneer ze gevraagd, beloofd, geplaatst en stopgezet is, en voor elektriciteit wanneer ze gekeurd is.',
   'power.customerSocket':
     'Alleen toestellen op het stopcontact van de klant? Dan heb je hier geen kaart nodig. Een werfkast, werfkabels of een generator moeten voor gebruik gekeurd worden, wie de stroom ook levert.',
+  'power.supply': 'Voor',
+  'power.supply.electricity': 'Elektriciteit',
+  'power.supply.water': 'Water',
+  'power.waterAsked': 'Nog niet aangesloten.',
+  'power.waterRuns':
+    'Aangesloten en nog niet stopgezet. Vraag het waterbedrijf om ze stop te zetten als de werf ze niet meer nodig heeft.',
   'power.none': 'Geen aansluiting genoteerd.',
   'power.numbered': 'Aansluiting {number}',
   'power.add': 'Aansluiting toevoegen',
@@ -17003,7 +17009,7 @@ export const pagesNl: PageMessages = {
   'power.referenceHint': 'Een vergoeding vraag je met dit nummer.',
   'power.askedOn': 'Aangevraagd op',
   'power.promisedOn': 'Afgesproken dag',
-  'power.promisedHint': 'De dag die je met de netbeheerder afsprak.',
+  'power.promisedHint': 'De dag die je met de netbeheerder of het waterbedrijf afsprak.',
   'power.connectedOn': 'Aangesloten op',
   'power.checkedOn': 'Installatie gekeurd op',
   'power.claimedOn': 'Vergoeding gevraagd op',
@@ -17034,7 +17040,7 @@ export const pagesNl: PageMessages = {
   'power.open.checkPast':
     '{site}: de jaarlijkse keuring van de elektrische installatie moest tegen {day} gebeuren.',
   'power.law':
-    'Gelezen door een AI, niet door een jurist: het Vlaamse Energiedecreet (art. 4.1.11/2 en 4.1.11/3) en Energiebesluit (art. 3.1.43), en het AREI, Boek 1 (6.4.7.2, 6.4.7.3 en 6.5.2: voor gebruik, opnieuw als de installatie verbouwd of uitgebreid wordt, en elk jaar). Flie stuurt geen aanvraag en houdt geen werk tegen.',
+    'Gelezen door een AI, niet door een jurist: het Vlaamse Energiedecreet (art. 4.1.11/2 en 4.1.11/3) en Energiebesluit (art. 3.1.43), en het AREI, Boek 1 (6.4.7.2, 6.4.7.3 en 6.5.2: voor gebruik, opnieuw als de installatie verbouwd of uitgebreid wordt, en elk jaar). Flie stuurt geen aanvraag en houdt geen werk tegen. Over wateraansluitingen is niets gelezen, dus Flie geeft er geen regel voor.',
   'power.otherRegion':
     'De vergoeding die Flie toont is Vlaams. De regels van de andere gewesten zijn niet gelezen.',
   'power.regionUnknown': 'Vul het gewest van de werf in om te zien of de Vlaamse vergoeding geldt.',
@@ -17124,7 +17130,8 @@ export const pagesNl: PageMessages = {
   'siteTools.abroadHint':
     'Eigen materiaal van het bedrijf dat naar deze werf vertrok. Alles moet terugkomen of verklaard worden: meld het aan kantoor als er iets ontbreekt.',
   'siteTools.abroadBack': 'terug op {day}',
-  'archiveCheck.site-power': 'Werfstroom nog niet stopgezet: {count}.',
+  'archiveCheck.site-power':
+    'Tijdelijke aansluitingen op elektriciteit of water nog niet stopgezet: {count}.',
   'ready.code.power-unchecked': '{site}: geen keuring van de werfstroom genoteerd.',
   'ready.code.power-check-past':
     '{site}: de laatste keuring van de werfstroom is meer dan een jaar oud.',
@@ -17145,9 +17152,9 @@ export const pagesNl: PageMessages = {
     'De start, de uren, wanneer de borden kwamen en weggingen, en foto’s waarop nummerplaten kunnen staan. Versleuteld bewaard.',
   'choices.parkingSigns.law':
     'Alleen de regel van Gent is gelezen: 48 uur vooraf. Vanaf 1 januari 2027 plaatst Gent nieuwe parkeerverbodsborden zelf, behalve bij nuts- en infrastructuurwerken.',
-  'choices.sitePower.title': 'Werfstroom',
+  'choices.sitePower.title': 'Werfstroom en werfwater',
   'choices.sitePower.question':
-    'Volg je de tijdelijke elektriciteitsaansluiting van een werf op in Flie?',
+    'Volg je de tijdelijke aansluitingen op elektriciteit en water van een werf op in Flie?',
   'choices.sitePower.on': 'Ja, per werf.',
   'choices.sitePower.what':
     'De dagen van aanvraag, belofte, aansluiting, keuring en stopzetting, en het offertenummer. Geen gegevens over personen.',

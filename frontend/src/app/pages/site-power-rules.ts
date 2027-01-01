@@ -9,9 +9,12 @@ import { addYears } from './safety-rules';
 import { shiftDays } from '../shared/today';
 
 export const POWER_KINDS = ['temporary', 'other', 'study', 'dwelling'] as const;
+export const SUPPLIES = ['electricity', 'water'] as const;
+export type Supply = (typeof SUPPLIES)[number];
 export type PowerKind = (typeof POWER_KINDS)[number];
 /** What a card holds, apart from what every record of a site has (`site-power-models.ts`). */
 export interface PowerFacts {
+  readonly supply: Supply;
   readonly kind: PowerKind | null;
   readonly reference: string | null;
   readonly askedOn: string | null;

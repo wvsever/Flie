@@ -32,7 +32,7 @@ So the agreed day decides when there is one, and the card counts from that day o
 
 A second AI review of 30 December 2026 compared the rules with the official texts; what it found is corrected here. It was no lawyer's review.
 
-Not built: water connections, and the Walloon and Brussels rules (the letter to claim: amendment below).
+Not built: water connections (see the last amendment), and the Walloon and Brussels rules (the letter to claim: amendment below).
 
 Evidence: [EV-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba](../evidence/ev-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba.md).
 
@@ -64,3 +64,15 @@ Evidence: [EV-6898ca11-6c97-4f31-86c6-d0e7e1cd012c](../evidence/ev-6898ca11-6c97
 Accepted by the agent. While `sitePower` and `officeMail` are on, the weekly e-mail counts what the Overview names: late connections in Flanders that can still be claimed for, and yearly checks within thirty days or past. One number, never a site. The rules stand a second time on the server (`site-power-dates.ts`), because the nightly run has no browser; a test compares the two. No migration and no new choice.
 
 Evidence: [EV-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7](../evidence/ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7.md).
+
+## Fourth amendment, 1 January 2027: water
+
+Accepted by the agent. A site's temporary water connection is forgotten as easily as its power, and a meter that stays costs money every month. Migration `0369` adds `supply` (electricity or water) to `site_power_cards`; the cards so far are electricity.
+
+- **The same card and the same company choice**, now called *Site power and water*: the number of the quote, the days asked, agreed, connected, end asked and ended.
+- **No kind, check, report or claim for water.** They follow from electricity rules, and nothing was read about water connections. The server refuses them on a water card, and the ready-to-start check, the Overview and the weekly e-mail leave water out.
+- **While it runs** the card says that it has not ended. Closing the site or its project names it, as for power ([ADR 0216](0216-open-before-archiving.md)).
+- **Rollback.** An older Worker reads a water card as electricity without a check, so it asks one question too many.
+- No personal data and no new route.
+
+Evidence: [EV-5844ce21-c132-4505-8f71-a7c7b1c22ea4](../evidence/ev-5844ce21-c132-4505-8f71-a7c7b1c22ea4.md).
