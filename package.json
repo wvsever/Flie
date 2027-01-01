@@ -19,7 +19,7 @@
     "test:backend": "npm run test -w backend",
     "test:frontend": "npm run test -w frontend",
     "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend && tsc -p scripts/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/scripts.tsbuildinfo && tsc -p tests/e2e/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/e2e.tsbuildinfo",
-    "lint": "eslint .",
+    "lint": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js .",
     "format": "prettier --write .",
     "format:check": "prettier --check --cache --cache-strategy content .",
     "check": "node scripts/check.ts",
