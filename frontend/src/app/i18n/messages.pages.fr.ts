@@ -12932,7 +12932,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les réserves ouvertes dont le jour est passé, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les clients qui ont payé trop, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réceptions définitives à demander, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Et les véhicules à faire entretenir, les tachygraphes à télécharger ou à faire inspecter, et les cartes de conducteur tant que cette liste est activée. L’électricité de chantier raccordée en retard ou dont le contrôle annuel est à faire, tant que vous tenez ces fiches. Aussi les dates de vos propres bâtiments, vos propres jours de paiement et ce qui est à vérifier près de 20 ou 50 personnes. Et les marchés publics dont le délai se termine bientôt ou dont l’administration est en retard. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les réserves ouvertes dont le jour est passé, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les clients qui ont payé trop, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réceptions définitives à demander, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Et les véhicules à faire entretenir, les tachygraphes à télécharger ou à faire inspecter, et les cartes de conducteur tant que cette liste est activée. L’électricité de chantier raccordée en retard ou dont le contrôle annuel est à faire, tant que vous tenez ces fiches. Aussi les dates de vos propres bâtiments, vos propres jours de paiement et ce qui est à vérifier près de 20 ou 50 personnes. Aussi les contrats dont le délai se termine bientôt, et les marchés publics où l’autorité est en retard. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -14027,8 +14027,25 @@ export const pagesFr: PageMessages = {
   'loan.personal-data-unreadable':
     'Ce qui est noté ici ne peut pas être ouvert avec la clé de cette installation. Vous pouvez le supprimer et le noter à nouveau.',
   'publicTerm.title': 'Délai d’exécution et retard de l’autorité',
-  'publicTerm.reminder':
-    'Délais d’exécution de marchés publics qui se terminent bientôt ou sont dépassés :',
+  'projectTerm.title': 'Jours du délai d’exécution',
+  'projectTerm.hint':
+    'Pour un contrat avec un client privé. Flie compte les jours du délai comme vous le feriez à la main. Votre contrat décide quels jours comptent, ce que changent les intempéries et ce que coûte un retard : vérifiez-le. En jours ouvrables, les dimanches, les jours fériés et les jours de congé de votre calendrier ne comptent pas.',
+  'projectTerm.public': 'Ce projet est marqué comme marché public. Son délai a sa propre page :',
+  'projectTerm.facts': 'Selon votre contrat',
+  'projectTerm.extraDays': 'Jours supplémentaires accordés par le client',
+  'projectTerm.completedOn': 'Jour où les travaux ont été achevés',
+  'projectTerm.completedHint': 'Flie arrête alors de compter et ne vous le rappelle plus.',
+  'projectTerm.weatherCalendar':
+    'Flie ne déduit pas les intempéries d’un délai en jours de calendrier. Si votre contrat le fait, ajoutez ces jours aux jours supplémentaires.',
+  'projectTerm.weatherHint':
+    'Cochez un jour dès que le client l’a accepté. Ce sont les arrêts pour intempéries du chantier. Flie propose ceux de quatre heures ou plus, comme pour les marchés publics ; votre contrat peut dire autre chose. Les heures comprennent les pauses.',
+  'projectTerm.completed': 'Les travaux ont été achevés le {day}.',
+  'projectTerm.endsLater':
+    'Il se termine le {day} si le client accepte aussi les intempéries du {days}.',
+  'projectTerm.confirmRemove': 'Supprimer le délai et les jours acceptés de ce projet ?',
+  'projectTerm.reminder.ended':
+    'le délai s’est terminé le {day}. Si les travaux sont achevés, notez le jour sur cette page.',
+  'publicTerm.reminder': 'Délais d’exécution qui se terminent bientôt ou sont dépassés :',
   'publicTerm.reminder.ends':
     'le délai se termine le {day}. Un délai supplémentaire doit être demandé avant la fin de ce jour.',
   'publicTerm.reminder.ended':

@@ -169,7 +169,7 @@ describe('the terms the Overview names', () => {
     const ends = own?.endsOn ?? '';
     expect(endingTerms(running, shiftDays(ends, -31))).toEqual([]);
     expect(endingTerms(running, shiftDays(ends, -30))).toEqual([
-      { projectId: 'first', projectLabel: 'Lock', endsOn: ends },
+      { projectId: 'first', projectLabel: 'Lock', page: 'public-term', endsOn: ends },
     ]);
     expect(endingTerms(running, '2027-12-01').map(({ projectId }) => projectId)).toEqual([
       'first',

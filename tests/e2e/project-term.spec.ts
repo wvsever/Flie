@@ -1,0 +1,48 @@
+import { expect, test } from './fixtures';
+import { asAdmin, expectNoAxeViolations, signInAs } from './support';
+
+// BC97, ADR 0222 amendment of 1 January 2027: the days of a private contract's term.
+test('the office counts the days of a private contract', async ({ page, baseURL }) => {
+  const label = `House ${test.info().project.name} ${String(Date.now())} (demo)`;
+  await asAdmin(baseURL, async (api, headers) => {
+    const made = await api.post('/api/v1/projects', { headers, data: { label } });
+    expect(made.ok()).toBe(true);
+  });
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/sites');
+  const row = page.locator('.row').filter({ hasText: label });
+  await row.getByRole('link', { name: 'Days of the contract term' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Days of the contract term');
+  await page.getByLabel('Length of the term, in days').fill('40');
+  await page.getByRole('combobox', { name: 'Counted in' }).selectOption('working');
+  await page.locator('#field-start-on').fill('2026-03-02');
+  await page.locator('section[aria-labelledby="term-facts"] button[type=submit]').click();
+  // Thirty-nine working days after 2 March 2026, without Easter Monday.
+  const status = page.getByRole('region', { name: 'Where the term stands' });
+  await expect(status).toContainText('27 Apr 2026');
+
+  const weather = page.getByRole('region', { name: 'Bad-weather days' });
+  await weather.getByLabel('Another accepted day').fill('2026-03-10');
+  await weather.getByRole('button', { name: 'Add this day' }).click();
+  await expect(weather.locator('[data-weather]')).toHaveCount(1);
+  await expect(status).toContainText('28 Apr 2026');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+  await expectNoAxeViolations(page);
+
+  // The Overview names it until the works are noted as completed.
+  await page.goto('/');
+  const line = page.locator('[data-term-reminder] li').filter({ hasText: label });
+  await expect(line).toContainText('the term ended on 28 Apr 2026');
+  await line.getByRole('link').click();
+  await page.getByLabel('Day the works were completed').fill('2026-04-20');
+  await page.locator('section[aria-labelledby="term-facts"] button[type=submit]').click();
+  await expect(status).toContainText('The works were completed on 20 Apr 2026');
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await expect(line).toHaveCount(0);
+});

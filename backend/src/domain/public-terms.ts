@@ -47,7 +47,7 @@ function list(body: Body, field: string, max: number): readonly unknown[] {
 }
 
 /** The days in order, each once and none after today. */
-function readAccepted(body: Body, today: LocalDate): LocalDate[] {
+export function readAccepted(body: Body, today: LocalDate): LocalDate[] {
   const days = list(body, 'acceptedDays', ACCEPTED_DAYS_MAX).map((value) =>
     isLocalDate(value) ? value : refuse('acceptedDays', 'date'),
   );

@@ -60,6 +60,9 @@ export type RouteId =
   | 'project.publicAdvance.get'
   | 'project.publicAdvance.save'
   | 'project.publicAdvance.remove'
+  | 'project.term.get'
+  | 'project.term.save'
+  | 'project.term.remove'
   | 'project.publicTerm.get'
   | 'project.publicTerm.save'
   | 'publicTerms.list'
@@ -2027,6 +2030,14 @@ const ROUTES: readonly RouteDefinition[] = [
     },
   },
   { path: '/public-terms', methods: { GET: 'publicTerms.list' } },
+  {
+    path: '/projects/:id/term',
+    methods: {
+      GET: 'project.term.get',
+      PUT: 'project.term.save',
+      DELETE: 'project.term.remove',
+    },
+  },
   {
     path: '/projects/:id/public-term',
     methods: {

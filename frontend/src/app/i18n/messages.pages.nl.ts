@@ -12806,7 +12806,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, open opleverpunten over hun dag, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. En late klantenfacturen, klanten die te veel betaalden, leveranciersfacturen om te betalen, offertes om na te vragen, schuldvorderingen in een faillissement en bonnetjes om terug te betalen. Ook beslagen met een verklaring die nog weg moet, onderhoud bij klanten, data voor de looncategorie van starters, werven die binnenkort meer toiletten vragen, waarborgen die aflopen, definitieve opleveringen om te vragen, herstellingen die te laat zijn, ingehouden bedragen, onderhoudscontracten, geplaatste toestellen om te melden en schriftelijke vragen van werknemers om te beantwoorden, en preventieplannen of een externe preventiedienst die binnenkort aflopen of voorbij zijn. Ook cao’s die je bedrijf toevoegde en die binnenkort aflopen of net voorbij zijn. En voertuigen die onderhoud nodig hebben, tachografen om uit te lezen of te laten inspecteren, en bestuurderskaarten zolang die lijst aan staat. Werfstroom die te laat kwam of een jaarlijkse keuring nodig heeft, zolang je die kaarten bijhoudt. Ook data bij je eigen gebouwen, je eigen betaaldagen en wat na te kijken is dicht bij 20 of 50 mensen. En overheidsopdrachten waarvan de termijn binnenkort eindigt of waar het bestuur te laat is. Nooit hoeveel attesten van zieke werknemers wachten: dat toont het Overzicht. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, open opleverpunten over hun dag, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. En late klantenfacturen, klanten die te veel betaalden, leveranciersfacturen om te betalen, offertes om na te vragen, schuldvorderingen in een faillissement en bonnetjes om terug te betalen. Ook beslagen met een verklaring die nog weg moet, onderhoud bij klanten, data voor de looncategorie van starters, werven die binnenkort meer toiletten vragen, waarborgen die aflopen, definitieve opleveringen om te vragen, herstellingen die te laat zijn, ingehouden bedragen, onderhoudscontracten, geplaatste toestellen om te melden en schriftelijke vragen van werknemers om te beantwoorden, en preventieplannen of een externe preventiedienst die binnenkort aflopen of voorbij zijn. Ook cao’s die je bedrijf toevoegde en die binnenkort aflopen of net voorbij zijn. En voertuigen die onderhoud nodig hebben, tachografen om uit te lezen of te laten inspecteren, en bestuurderskaarten zolang die lijst aan staat. Werfstroom die te laat kwam of een jaarlijkse keuring nodig heeft, zolang je die kaarten bijhoudt. Ook data bij je eigen gebouwen, je eigen betaaldagen en wat na te kijken is dicht bij 20 of 50 mensen. Ook contracten waarvan de termijn binnenkort eindigt, en overheidsopdrachten waar het bestuur te laat is. Nooit hoeveel attesten van zieke werknemers wachten: dat toont het Overzicht. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -13881,8 +13881,26 @@ export const pagesNl: PageMessages = {
   'loan.personal-data-unreadable':
     'Wat hier genoteerd is, kan niet geopend worden met de sleutel van deze installatie. U kunt het verwijderen en opnieuw noteren.',
   'publicTerm.title': 'Uitvoeringstermijn en laattijdig bestuur',
-  'publicTerm.reminder':
-    'Uitvoeringstermijnen van overheidsopdrachten die binnenkort eindigen of voorbij zijn:',
+  'projectTerm.title': 'Dagen van de uitvoeringstermijn',
+  'projectTerm.hint':
+    'Voor een contract met een private klant. Flie telt de dagen van de termijn zoals je dat met de hand zou doen. Je contract bepaalt welke dagen tellen, wat slecht weer doet en wat vertraging kost: kijk het daar na. In werkdagen tellen zondagen, feestdagen en de vrije dagen in je bedrijfskalender niet mee.',
+  'projectTerm.public':
+    'Dit project is gemarkeerd als overheidsopdracht. De termijn heeft daar een eigen pagina:',
+  'projectTerm.facts': 'Uit je contract',
+  'projectTerm.extraDays': 'Extra dagen die de klant toestond',
+  'projectTerm.completedOn': 'Dag waarop de werken voltooid waren',
+  'projectTerm.completedHint': 'Flie stopt dan met tellen en herinnert je er niet meer aan.',
+  'projectTerm.weatherCalendar':
+    'Flie trekt geen slecht weer af van een termijn in kalenderdagen. Doet je contract dat wel, tel die dagen dan bij de extra dagen.',
+  'projectTerm.weatherHint':
+    'Vink een dag aan zodra de klant hem aanvaard heeft. Dit zijn de weerstops van de werf. Flie stelt die van vier uur of meer voor, zoals bij overheidsopdrachten; je contract kan iets anders zeggen. Pauzes zitten in de uren.',
+  'projectTerm.completed': 'De werken waren voltooid op {day}.',
+  'projectTerm.endsLater':
+    'Hij eindigt op {day} als de klant ook het slechte weer van {days} aanvaardt.',
+  'projectTerm.confirmRemove': 'De termijn en de aanvaarde dagen van dit project verwijderen?',
+  'projectTerm.reminder.ended':
+    'de termijn eindigde op {day}. Zijn de werken voltooid, noteer de dag dan op die pagina.',
+  'publicTerm.reminder': 'Uitvoeringstermijnen die binnenkort eindigen of voorbij zijn:',
   'publicTerm.reminder.ends':
     'de termijn eindigt op {day}. Meer tijd moet je vragen voordat die dag voorbij is.',
   'publicTerm.reminder.ended':

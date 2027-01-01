@@ -37,10 +37,11 @@ export interface PublicTermFacts {
   /** The company's calendar: days off for the whole company or a region of the project's sites. */
   readonly daysOff: readonly { readonly from: LocalDate; readonly to: LocalDate }[];
 }
-/** A contract under way with a known term, for the Overview (BC97). */
+/** A contract under way with a known term, for the Overview (BC97); private ones too. */
 export interface RunningTerm {
   readonly projectId: string;
   readonly projectLabel: string;
+  readonly contract: 'public' | 'private';
   readonly term: SitePublicTerm['term'];
   readonly daysOff: PublicTermFacts['daysOff'];
 }

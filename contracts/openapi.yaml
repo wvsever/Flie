@@ -14298,7 +14298,7 @@ paths:
   /public-terms:
     get:
       operationId: listPublicTerms
-      summary: The running terms of public works contracts, for the overview (administrators, BC97, ADR 0222).
+      summary: The running terms of contracts, public and private, for the overview (administrators, BC97, ADR 0222).
       description: >-
         Active projects with a start day and a length, whose works are neither completed nor provisionally accepted. The
         browser counts the last day, without bad-weather days the authority has not accepted. At most 200.
@@ -14377,10 +14377,11 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: [projectId, projectLabel, term, daysOff]
+                      required: [projectId, projectLabel, contract, term, daysOff]
                       properties:
                         projectId: { type: string, format: uuid }
                         projectLabel: { type: string }
+                        contract: { type: string, enum: [public, private] }
                         term:
                           type: object
                           description: As PublicTermFields, without what the count does not need.
@@ -14406,6 +14407,62 @@ paths:
                               items: { $ref: '#/components/schemas/PublicStoppage' }
                         daysOff: { $ref: '#/components/schemas/TermDaysOff' }
         '403': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/term:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getProjectTerm
+      summary: The term of a contract with a private customer (administrators, BC97, ADR 0222 amendment).
+      description: >-
+        What the office typed, with the recorded weather stops on the project's sites and the company's days off since the
+        start day. The browser counts the days used and the end, as advice. `publicContract` is true when the project is
+        marked as a public works contract, whose term has its own record.
+      responses:
+        '200':
+          description: The facts; term is null when nothing is recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectTermFacts' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveProjectTerm
+      summary: Save the facts against the version read (administrators).
+      description: >-
+        Version 0 records them for the first time; 409 stale-version when somebody saved since, and 409 public-contract for
+        a public works contract.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ProjectTermFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [term]
+                properties:
+                  term: { $ref: '#/components/schemas/ProjectTerm' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeProjectTerm
+      summary: Remove the recorded term (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/public-term:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -31306,6 +31363,44 @@ components:
         claimedCents: { type: integer, minimum: 0, description: The claims so far, without VAT. }
         advance: { oneOf: [{ $ref: '#/components/schemas/PublicAdvance' }, { type: 'null' }] }
         size: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
+    ProjectTermFields:
+      type: object
+      description: What a contract with a private customer says and what was agreed with the customer.
+      required: [termCount, termUnit, saturdays, startOn]
+      properties:
+        termCount: { type: integer, minimum: 1, maximum: 3650 }
+        termUnit: { type: string, enum: [working, calendar] }
+        saturdays: { type: boolean, description: The company works on Saturdays on this contract. }
+        startOn: { type: string, format: date }
+        extraDays: { type: integer, minimum: 0, maximum: 3650, default: 0 }
+        completedOn: { type: [string, 'null'], format: date }
+        acceptedDays:
+          type: array
+          maxItems: 400
+          description: The bad-weather days the customer accepted.
+          items: { type: string, format: date }
+    ProjectTerm:
+      allOf:
+        - $ref: '#/components/schemas/ProjectTermFields'
+        - type: object
+          required: [projectId, version]
+          properties:
+            projectId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    ProjectTermFacts:
+      type: object
+      required: [projectLabel, publicContract, term, weather, daysOff]
+      properties:
+        projectLabel: { type: string }
+        publicContract: { type: boolean }
+        term:
+          oneOf:
+            - $ref: '#/components/schemas/ProjectTerm'
+            - type: 'null'
+        weather:
+          type: array
+          items: { $ref: '#/components/schemas/TermWeather' }
+        daysOff: { $ref: '#/components/schemas/TermDaysOff' }
     PublicTermFields:
       type: object
       description: >-

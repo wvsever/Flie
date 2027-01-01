@@ -223,6 +223,8 @@ export const TERM_AHEAD_DAYS = 30;
 export interface RunningTerm {
   readonly projectId: string;
   readonly projectLabel: string;
+  /** Absent in an answer from before private contracts had a term. */
+  readonly contract?: 'public' | 'private';
   readonly term: TermDays;
   readonly daysOff: readonly DaysOff[];
 }
@@ -230,13 +232,23 @@ export interface RunningTerm {
 export function endingTerms(
   running: readonly RunningTerm[],
   today: string,
-): { readonly projectId: string; readonly projectLabel: string; readonly endsOn: string }[] {
+): (Pick<RunningTerm, 'projectId' | 'projectLabel'> & {
+  readonly page: 'public-term' | 'term';
+  readonly endsOn: string;
+})[] {
   return running
-    .flatMap(({ projectId, projectLabel, term, daysOff }) => {
+    .flatMap(({ projectId, projectLabel, contract, term, daysOff }) => {
       const count = countTerm({ term, daysOff, weather: [] }, today);
       return count === null || count.endsOn > shiftDays(today, TERM_AHEAD_DAYS)
         ? []
-        : [{ projectId, projectLabel, endsOn: count.endsOn }];
+        : [
+            {
+              projectId,
+              projectLabel,
+              page: contract === 'private' ? ('term' as const) : ('public-term' as const),
+              endsOn: count.endsOn,
+            },
+          ];
     })
     .sort((a, b) => a.endsOn.localeCompare(b.endsOn));
 }

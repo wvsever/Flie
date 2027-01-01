@@ -12584,7 +12584,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, customers who paid too much, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, final acceptances to ask for, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well, tachographs to download or inspect, and drivers’ cards while that list is on. Site power that came late or needs its yearly check, while you keep those cards. Also dates at your own buildings, your own pay days, and what to look at near 20 or 50 people. Public works whose term ends soon, or where the authority is late, too. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, customers who paid too much, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, final acceptances to ask for, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well, tachographs to download or inspect, and drivers’ cards while that list is on. Site power that came late or needs its yearly check, while you keep those cards. Also dates at your own buildings, your own pay days, and what to look at near 20 or 50 people. Contracts whose term ends soon, and public works where the authority is late, too. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -13646,7 +13646,26 @@ export const pagesEn = {
   'loan.personal-data-unreadable':
     'What is recorded here cannot be opened with this installation’s key. You can remove it and record it again.',
   'publicTerm.title': 'Contract term and late authority',
-  'publicTerm.reminder': 'Terms of public works contracts that end soon or have ended:',
+  'projectTerm.title': 'Days of the contract term',
+  'projectTerm.hint':
+    'For a contract with a private customer. Flie counts the days of the term as you would by hand. Your contract decides which days count, what bad weather does and what a delay costs: check it there. Working days leave out Sundays, public holidays and the days off in your company calendar.',
+  'projectTerm.public':
+    'This project is marked as a public works contract. Its term has a page of its own:',
+  'projectTerm.facts': 'From your contract',
+  'projectTerm.extraDays': 'Extra days the customer agreed to',
+  'projectTerm.completedOn': 'Day the works were completed',
+  'projectTerm.completedHint': 'Flie then stops counting and no longer reminds you.',
+  'projectTerm.weatherCalendar':
+    'Flie takes no bad weather off a term in calendar days. If your contract does, add the days as extra days.',
+  'projectTerm.weatherHint':
+    'Tick a day once the customer has accepted it. These are the weather stops recorded on site. Flie suggests those of four hours or more, as for public works; your contract can say something else. Hours include breaks.',
+  'projectTerm.completed': 'The works were completed on {day}.',
+  'projectTerm.endsLater':
+    'It ends on {day} if the customer also accepts the bad weather of {days}.',
+  'projectTerm.confirmRemove': 'Remove the term and the accepted days of this project?',
+  'projectTerm.reminder.ended':
+    'the term ended on {day}. If the works are completed, note the day on that page.',
+  'publicTerm.reminder': 'Terms of contracts that end soon or have ended:',
   'publicTerm.reminder.ends':
     'the term ends on {day}. More time must be asked for before that day is over.',
   'publicTerm.reminder.ended':
