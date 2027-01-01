@@ -72,7 +72,15 @@ export interface WaitingContract {
     readonly slowNoticeOn: LocalDate | null;
   }[];
 }
+/** Extra days a private customer was asked for two weeks ago or more, without an answer (BC97). */
+export interface UnansweredRequest {
+  readonly id: string;
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly askedOn: LocalDate;
+}
 export interface PublicTermStore {
+  unanswered(today: LocalDate): Promise<readonly UnansweredRequest[]>;
   /** Active projects with an unpaid claim, a stop or no start day. */
   waiting(): Promise<readonly WaitingContract[]>;
   /** Active projects with a start day and a length, whose works are not noted as completed. */
@@ -103,12 +111,21 @@ export async function listRunningTerms(
   deps: PublicTermDeps,
   actor: Actor | null,
 ): Promise<
-  Result<{ readonly terms: readonly RunningTerm[]; readonly waiting: readonly WaitingContract[] }>
+  Result<{
+    readonly terms: readonly RunningTerm[];
+    readonly waiting: readonly WaitingContract[];
+    readonly unanswered: readonly UnansweredRequest[];
+  }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const [terms, waiting] = await Promise.all([deps.terms.running(), deps.terms.waiting()]);
-  return ok({ terms, waiting });
+  const day = await today(deps);
+  const [terms, waiting, unanswered] = await Promise.all([
+    deps.terms.running(),
+    deps.terms.waiting(),
+    deps.terms.unanswered(day),
+  ]);
+  return ok({ terms, waiting, unanswered });
 }
 
 /** Saves the facts against the version read; version 0 records them for the first time. */

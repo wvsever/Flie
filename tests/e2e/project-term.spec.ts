@@ -98,6 +98,8 @@ test('the office counts the days of a private contract', async ({ page, baseURL 
   await requests.getByRole('button', { name: 'Save' }).click();
   await expect(requests.locator('[data-request]')).toContainText('No answer noted yet.');
   await requests.getByRole('button', { name: /^Change Extra days asked/ }).click();
+  // The form shows the request in the next frame; what is typed before that is lost.
+  await expect(requests.getByRole('heading', { name: 'Change the request' })).toBeVisible();
   await requests.getByLabel('Days the customer agreed to').fill('1');
   await requests.getByLabel('Day of the answer').fill(belgianDay());
   await requests.getByRole('button', { name: 'Save' }).click();

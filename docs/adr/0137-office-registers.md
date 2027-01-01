@@ -140,3 +140,7 @@ Accepted by the agent. Two more counts: tachographs to download or have inspecte
 ## Amendment, 31 December 2026: site power
 
 Accepted by the agent. One more count, while `sitePower` is on: site power that came late and can still be claimed for, or whose yearly check is near or past ([ADR 0247](0247-site-power.md), BC112). Never a site. Evidence: [EV-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7](../evidence/ev-3c5c631d-da7c-4c14-a0cd-99a1cb77fdd7.md).
+
+## Amendment, 1 January 2027: extra days without an answer
+
+Accepted by the agent. One more count: requests for extra days that a private customer has not answered for two weeks ([ADR 0222](0222-days-of-the-contract-term.md), BC97). Never a project. Evidence: [EV-0cd83ce1-cddc-4629-a604-fdfe8f414adc](../evidence/ev-0cd83ce1-cddc-4629-a604-fdfe8f414adc.md).

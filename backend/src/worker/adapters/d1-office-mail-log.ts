@@ -61,6 +61,7 @@ import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
 import { SERVICES_DUE } from './services-due';
+import { TERM_REQUESTS_WAITING } from './term-requests-waiting';
 
 interface Row {
   id: string;
@@ -118,7 +119,8 @@ const PAPERS_DUE = `SELECT
   ${INVOICES_UNANSWERED} AS unanswered,
   ${LAYERS_TO_REMOVE} AS layers,
   ${CLOSURES_DUE} AS closures,
-  ${PREVENTION_VISIT_DUE} AS serviceVisit`;
+  ${PREVENTION_VISIT_DUE} AS serviceVisit,
+  (SELECT count(*) FROM ${TERM_REQUESTS_WAITING}) AS termRequests`;
 
 /**
  * The categories of each worker who may be starting out, and the people planned per site: only what

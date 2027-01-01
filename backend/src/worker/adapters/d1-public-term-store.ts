@@ -4,10 +4,12 @@ import type {
   PublicTermStore,
   RunningTerm,
   TermWeather,
+  UnansweredRequest,
   WaitingContract,
 } from '../../application/public-terms';
 import type { TimeRange } from '../../domain/planning';
 import type { Stoppage } from '../../domain/public-terms';
+import { TERM_REQUESTS_WAITING } from './term-requests-waiting';
 
 interface TermRow {
   label: string;
@@ -233,6 +235,17 @@ export class D1PublicTermStore implements PublicTermStore {
 
   async waiting(): Promise<readonly WaitingContract[]> {
     return toWaiting((await this.db.prepare(WAITING).all()).results);
+  }
+
+  async unanswered(today: string): Promise<readonly UnansweredRequest[]> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT r.id, r.project_id AS projectId, p.label AS projectLabel, r.asked_on AS askedOn
+         FROM ${TERM_REQUESTS_WAITING} ORDER BY r.asked_on, r.id LIMIT 200`,
+      )
+      .bind(today)
+      .all<UnansweredRequest>();
+    return results;
   }
 
   /** Written only when the statement before it changed a row. */
