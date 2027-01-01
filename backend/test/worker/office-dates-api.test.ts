@@ -514,7 +514,7 @@ describe('the weekly office e-mail', () => {
       version: 0,
       contractOn: null,
       singleAcceptance: false,
-      provisionalOn: addDays(today, -300),
+      provisionalOn: addDays(today, -366),
       finalOn: null,
       reserved: null,
       reservations: null,
@@ -564,10 +564,11 @@ describe('the weekly office e-mail', () => {
     const text = await mail(undefined);
     for (const line of [
       'Contract guarantees and warranties that end soon: 1',
+      'Final acceptances to ask for, a year after the provisional one: 1',
       'Complaints and repairs with a step overdue: 1',
       'Amounts held back that need attention: 1',
       'Maintenance contracts that renew soon or need a visit planned: 2',
-      '5 office dates to look at',
+      '6 office dates to look at',
     ])
       expect(text).toContain(line);
     expect(text).not.toMatch(/Synthetic|Harbour|777/);
@@ -580,7 +581,7 @@ describe('the weekly office e-mail', () => {
       releasedOn: null,
     });
     await choose({ afterSales: false, maintenanceRegister: false });
-    expect(await mail(undefined)).toContain('1 office dates to look at');
+    expect(await mail(undefined)).toContain('2 office dates to look at');
   });
 
   it('counts installed devices to notify as the Overview does (BC56)', async () => {

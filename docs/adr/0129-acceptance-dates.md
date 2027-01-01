@@ -29,3 +29,14 @@ The record goes with its archived project under ended-record retention. A compan
 ## Amendment: records per phase and on the screen (24 December 2026)
 
 A project now also holds acceptance records, per phase or for the whole works, from paper or signed on the screen ([ADR 0194](0194-acceptance-records.md)). The dates and the advice here did not change.
+
+## Amendment: asking for the final acceptance (1 January 2027)
+
+Accepted by the agent within [BC65](../belgian-construction/bc65.md). No migration and no new data.
+
+- **The Overview and the project's page say that the final acceptance can be asked for** when the provisional one is a year old or more and no final one is recorded, as a day or as a record of the whole works that was not refused. The weekly office e-mail ([ADR 0137](0137-office-registers.md)) counts these projects.
+- **A year is the agent's choice**, because it is usual; the line says that the contract decides. Under the Breyne Act it is also the earliest day.
+- **Why:** money held back, a deposit or a bank guarantee often comes free only with the final acceptance, and nobody asks for it by itself.
+- **Not for** an archived project, one acceptance, or a public works contract, which follows its own days ([ADR 0082](0082-public-works-contracts.md)).
+
+Evidence: [EV-d9aa4a0c-2707-4a88-a76b-cad2f9b5f95b](../evidence/ev-d9aa4a0c-2707-4a88-a76b-cad2f9b5f95b.md).

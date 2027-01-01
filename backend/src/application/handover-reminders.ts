@@ -36,6 +36,8 @@ export interface HandoverReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps,
 export interface HandoverReminders {
   readonly today: LocalDate;
   readonly ending: Awaited<ReturnType<ProjectAcceptanceStore['ending']>>;
+  /** Projects to ask the final acceptance for, oldest first (BC65). */
+  readonly finalAcceptances: Awaited<ReturnType<ProjectAcceptanceStore['awaitingFinal']>>;
   /** Files not closed yet; empty while the company does not keep them here. */
   readonly afterSales: readonly Pick<AfterSalesFile, 'id' | 'state' | 'reportedOn' | 'nextBy'>[];
   /** Amounts that are not wholly released. */
@@ -55,17 +57,20 @@ export async function handoverReminders(
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const [day, choices] = await Promise.all([today(deps), currentChoices(deps.choices)]);
-  const [ending, files, held, contracts, energyDeclarations, roofPremiums] = await Promise.all([
-    deps.acceptances.ending(day, addDays(day, GUARANTEE_DAYS_AHEAD)),
-    choices.afterSales ? deps.afterSales.list() : [],
-    deps.held.list(),
-    choices.maintenanceRegister ? deps.contracts.list() : [],
-    deps.declarations.due(addDays(day, DECLARATION_DAYS_AHEAD)),
-    deps.premiums.due(day),
-  ]);
+  const [ending, finalAcceptances, files, held, contracts, energyDeclarations, roofPremiums] =
+    await Promise.all([
+      deps.acceptances.ending(day, addDays(day, GUARANTEE_DAYS_AHEAD)),
+      deps.acceptances.awaitingFinal(day),
+      choices.afterSales ? deps.afterSales.list() : [],
+      deps.held.list(),
+      choices.maintenanceRegister ? deps.contracts.list() : [],
+      deps.declarations.due(addDays(day, DECLARATION_DAYS_AHEAD)),
+      deps.premiums.due(day),
+    ]);
   return ok({
     today: day,
     ending,
+    finalAcceptances,
     energyDeclarations,
     roofPremiums,
     afterSales: files

@@ -11556,6 +11556,8 @@ export const pagesEn = {
   'acceptance.state.soon': 'Ends soon',
   'acceptance.tenYears': 'Ten-year liability for the stability of the building',
   'acceptance.breyne': 'Final acceptance under the Breyne Act',
+  'acceptance.askFinal':
+    'The provisional acceptance was a year ago or more. Ask the customer for the final acceptance once the contract allows it, and record its day.',
   'acceptance.breyneFrom': 'Not before {date}: a year after the provisional one',
   'acceptance.warranty': 'Warranty: {name}',
   'acceptance.ten.noDay': 'Record an acceptance to see until when.',
@@ -12020,6 +12022,8 @@ export const pagesEn = {
   'handoverReminder.afterSales': 'Open complaints and repairs: {count}',
   'handoverReminder.afterSalesLate': 'Open complaints and repairs: {count}, of which late: {late}',
   'handoverReminder.guarantee': '{project}: the contract’s guarantee ends on {date}',
+  'handoverReminder.final':
+    '{project}: ask for the final acceptance; the provisional one was on {date}',
   'handoverReminder.warranty': '{project}: warranty {name} ends on {date}',
   'handoverReminder.energy': '{project}: file the energy declaration by {date}',
   'handoverReminder.energyLate': '{project}: the energy declaration was due by {date}',
@@ -12557,7 +12561,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, customers who paid too much, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well, tachographs to download or inspect, and drivers’ cards while that list is on. Site power that came late or needs its yearly check, while you keep those cards. Also dates at your own buildings, your own pay days, and what to look at near 20 or 50 people. Public works whose term ends soon, or where the authority is late, too. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, customers who paid too much, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, final acceptances to ask for, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well, tachographs to download or inspect, and drivers’ cards while that list is on. Site power that came late or needs its yearly check, while you keep those cards. Also dates at your own buildings, your own pay days, and what to look at near 20 or 50 people. Public works whose term ends soon, or where the authority is late, too. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',

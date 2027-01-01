@@ -23,6 +23,7 @@ import {
   acceptanceDays,
   breyneFinalFrom,
   endState,
+  finalToAsk,
   liability,
   type AcceptancePage,
   type AcceptanceRecordFields,
@@ -325,6 +326,11 @@ export class ProjectAcceptance implements OnInit {
       acceptance?.guaranteeEndsOn == null
         ? line(this.i18n.t('acceptance.guarantee'), this.i18n.t('records.unknown'))
         : ends(this.i18n.t('acceptance.guarantee'), acceptance.guaranteeEndsOn),
+      ...(page.publicContract === null &&
+      acceptance !== null &&
+      finalToAsk(acceptance, this.today())
+        ? [line(this.i18n.t('acceptance.final'), this.i18n.t('acceptance.askFinal'))]
+        : []),
       ...this.tenYears(page).map((text) => line(this.i18n.t('acceptance.tenYears'), text)),
       ...(breyneFrom === null || days.finalOn !== null
         ? []

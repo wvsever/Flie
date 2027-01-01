@@ -15581,7 +15581,16 @@ paths:
               schema:
                 type: object
                 required:
-                  [today, ending, afterSales, held, contracts, energyDeclarations, roofPremiums]
+                  [
+                    today,
+                    ending,
+                    finalAcceptances,
+                    afterSales,
+                    held,
+                    contracts,
+                    energyDeclarations,
+                    roofPremiums,
+                  ]
                 properties:
                   today: { type: string, format: date }
                   ending:
@@ -15599,6 +15608,16 @@ paths:
                             endsOn: { type: string, format: date }
                       warranties:
                         { type: array, items: { $ref: '#/components/schemas/WarrantyEnd' } }
+                  finalAcceptances:
+                    type: array
+                    description: Active projects whose provisional acceptance is a year old or more, without a final one.
+                    items:
+                      type: object
+                      required: [projectId, projectLabel, provisionalOn]
+                      properties:
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+                        provisionalOn: { type: string, format: date }
                   afterSales:
                     type: array
                     items:

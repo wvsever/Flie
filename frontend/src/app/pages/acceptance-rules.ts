@@ -110,6 +110,26 @@ export function liability(
 export const breyneFinalFrom = (provisionalOn: string | null): string | null =>
   provisionalOn === null ? null : addMonths(provisionalOn, 12);
 
+/**
+ * Whether the final acceptance can be asked for: two acceptances, the provisional one a year ago or
+ * more, and no final one. A year is usual; the contract decides. Not for a public works contract.
+ */
+export function finalToAsk(
+  {
+    singleAcceptance,
+    provisionalOn,
+    finalOn,
+  }: Pick<AcceptanceFields, 'singleAcceptance' | 'provisionalOn' | 'finalOn'>,
+  today: string,
+): boolean {
+  return (
+    singleAcceptance !== true &&
+    finalOn === null &&
+    provisionalOn !== null &&
+    addMonths(provisionalOn, 12) <= today
+  );
+}
+
 export type EndState = 'ended' | 'soon' | 'running';
 /** Whether a guarantee's last day has passed, or falls within sixty days. */
 export function endState(endsOn: string, today: string): EndState {

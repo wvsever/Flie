@@ -25,6 +25,7 @@ import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-applian
 import type { ServiceFacts } from '../../application/long-service';
 import { D1LongServiceStore, ownEngagements } from './d1-long-service-store';
 import { D1PaymentHoldStore } from './d1-payment-hold-store';
+import { AWAITING_FINAL } from './d1-project-acceptance-store';
 import {
   contractKindStore,
   type D1SealedRecordStore,
@@ -131,7 +132,7 @@ const CREW = `SELECT ${PLANNED_SITES} AS plannedSites,
 
 /**
  * Work that was handed over, by the days the Overview uses: contract guarantees and warranties that
- * end within 60 days, and open repairs whose next step was due. Money held back and maintenance
+ * end within 60 days, final acceptances to ask for, and open repairs whose next step was due. Money held back and maintenance
  * contracts come as dates and amounts, because their rules are worked out in code. With them the
  * installed devices nobody told the operator or agency about, and the energy declarations the
  * company has to file within 60 days or should have; asbestos roof premiums come as their facts.
@@ -141,6 +142,7 @@ const HANDED_OVER = `SELECT
    WHERE guarantee_ends_on BETWEEN ?1 AND date(?1, '+${String(GUARANTEE_DAYS_AHEAD)} days'))
   + (SELECT count(*) FROM project_certificates
    WHERE ends_on BETWEEN ?1 AND date(?1, '+${String(GUARANTEE_DAYS_AHEAD)} days')) AS guarantees,
+  (SELECT count(*) FROM ${AWAITING_FINAL}) AS finalAcceptances,
   (SELECT count(*) FROM after_sales_files WHERE closed_on IS NULL
      AND state NOT IN ('done', 'refused') AND next_by < ?1) AS repairs,
   ${INSTALLER_NOTICES_DUE} AS notices,
@@ -294,6 +296,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
     const after = handed?.results[0] as
       | {
           guarantees: number;
+          finalAcceptances: number;
           repairs: number;
           notices: number;
           energyDeclarations: number;
@@ -322,6 +325,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
           0,
         ),
         guarantees: after?.guarantees ?? 0,
+        finalAcceptances: after?.finalAcceptances ?? 0,
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,
         energyDeclarations: after?.energyDeclarations ?? 0,
