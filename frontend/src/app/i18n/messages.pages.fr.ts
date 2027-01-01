@@ -11798,6 +11798,15 @@ export const pagesFr: PageMessages = {
   'bankruptcy.addHeldHint':
     'Y compris ce qui n’est pas encore échu : le jugement le rend exigible à l’égard du failli (art. XX.116). L’argent retenu sur une facture encore ouverte n’y figure pas, car cette facture le comprend déjà.',
   'bankruptcy.heldLine': 'argent retenu',
+  'bankruptcy.security':
+    'Vous détenez une sûreté de cette partie : {list}. Demandez au curateur avant d’en libérer une partie. Un avocat peut dire si vous pouvez la garder pour ce qui vous est dû.',
+  'bankruptcy.securityGuarantee':
+    'Mentionnez la garantie d’une banque ou d’un assureur dans la déclaration de créance, ou au plus tard le {day} (art. XX.156). Faites-y appel auprès de la banque ou de l’assureur, comme le document le prévoit.',
+  'bankruptcy.paidSince':
+    '« {line} » : la déclaration indique {claimed}, et {left} est ouvert dans Flie à présent. Modifiez le dossier avant d’introduire la créance.',
+  'bankruptcy.paidEntered':
+    '« {line} » : la déclaration indique {claimed}, et {left} est ouvert dans Flie à présent. Prévenez le curateur.',
+  'bankruptcy.doc.security': 'Détenu du failli',
   'bankruptcy.heldOpen':
     'Cette partie vous retient encore {amount} qui ne figure pas dans la créance. Modifiez le dossier pour l’ajouter.',
   'bankruptcy.addRemarks':

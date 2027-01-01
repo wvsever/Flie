@@ -22,9 +22,12 @@ import {
   heldBy,
   lateUntil,
   LINE_KINDS,
+  nameGuaranteeBy,
   owedBy,
+  paidSince,
   PARTY_KINDS,
   remarksAbout,
+  securityOf,
   type BankruptcyFile,
   type ClaimLine,
   type ClaimState,
@@ -177,6 +180,18 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                     @if (heldOf(file); as amount) {
                       <span class="small" data-held>
                         {{ i18n.t('bankruptcy.heldOpen', { amount }) }}
+                        <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a>
+                      </span>
+                    }
+                    @for (line of paidOf(file); track $index) {
+                      <span class="small" data-paid-since>{{ line }}</span>
+                    }
+                    @if (securityLines(file); as lines) {
+                      <span class="small" data-security>
+                        {{ i18n.t('bankruptcy.security', { list: lines.join('; ') }) }}
+                        @if (guaranteeDay(file); as day) {
+                          {{ i18n.t('bankruptcy.securityGuarantee', { day }) }}
+                        }
                         <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a>
                       </span>
                     }
@@ -585,6 +600,55 @@ export class Bankruptcies implements OnInit {
     return cents === 0 ? null : formatEuro(cents, this.i18n.locale());
   }
 
+  /** What an open file claims although it was paid, credited or released since. */
+  protected paidOf(file: BankruptcyFile): string[] {
+    if (file.closedOn !== null) return [];
+    const euro = (cents: number): string => formatEuro(cents, this.i18n.locale());
+    const open = ({ invoiceId, description }: ClaimLine): number | null => {
+      if (invoiceId !== null)
+        return this.withPayments()
+          ? (this.invoices().find(({ id }) => id === invoiceId)?.cents ?? null)
+          : null;
+      const held = this.held().find((one) => this.heldLine(one) === description);
+      return held === undefined ? null : outstanding(held);
+    };
+    return paidSince(file.lines, open).map(({ description, claimedCents, leftCents }) =>
+      this.i18n.t(file.enteredOn === null ? 'bankruptcy.paidSince' : 'bankruptcy.paidEntered', {
+        line: description,
+        claimed: euro(claimedCents),
+        left: euro(leftCents),
+      }),
+    );
+  }
+
+  /** What the company holds of this party, one text for each; null when nothing. */
+  protected securityLines(file: BankruptcyFile): string[] | null {
+    if (file.closedOn !== null) return null;
+    const { i18n } = this;
+    const lines = securityOf(file.partyName, this.held()).map((held) =>
+      [
+        `${i18n.t(`held.form.${held.form}`)} ${formatEuro(outstanding(held), i18n.locale())}`,
+        held.projectLabel,
+        held.reference,
+        held.endsOn === null
+          ? null
+          : i18n.t('held.ends', { date: i18n.formatLocalDate(held.endsOn) }),
+      ]
+        .filter((part) => part !== null)
+        .join(', '),
+    );
+    return lines.length === 0 ? null : lines;
+  }
+
+  /** The last day to name a guarantee of a bank or insurer; null when the company holds none. */
+  protected guaranteeDay(file: BankruptcyFile): string | null {
+    return securityOf(file.partyName, this.held()).some(
+      ({ form }) => form === 'bank-guarantee' || form === 'insurance',
+    )
+      ? this.i18n.formatLocalDate(nameGuaranteeBy(file.judgmentOn))
+      : null;
+  }
+
   private remarkLine({ reportedOn, projectLabel, description }: OpenRemark): string {
     const day = this.i18n.formatLocalDate(reportedOn);
     const text = this.i18n.t('bankruptcy.remarkLine', { day, text: description });
@@ -779,6 +843,11 @@ export class Bankruptcies implements OnInit {
         ),
       ),
       this.total(file),
+      lines(
+        ...(this.securityLines(file) ?? []).map(
+          (line) => `${i18n.t('bankruptcy.doc.security')}: ${line}`,
+        ),
+      ),
       i18n.t('bankruptcy.doc.attach'),
       i18n.t('bankruptcy.doc.state'),
     ].filter((paragraph) => paragraph !== '');

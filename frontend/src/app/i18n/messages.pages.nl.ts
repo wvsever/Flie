@@ -11681,6 +11681,15 @@ export const pagesNl: PageMessages = {
   'bankruptcy.addHeldHint':
     'Ook wat nog niet vervallen is: door het vonnis wordt het opeisbaar tegenover de gefailleerde (art. XX.116). Geld dat werd ingehouden op een factuur die nog openstaat, staat er niet bij, want die factuur bevat het al.',
   'bankruptcy.heldLine': 'ingehouden geld',
+  'bankruptcy.security':
+    'Je houdt zekerheid van deze partij: {list}. Vraag het de curator voor je er iets van vrijgeeft. Of je het mag houden voor wat jou verschuldigd is, is een vraag voor een advocaat.',
+  'bankruptcy.securityGuarantee':
+    'Een waarborg van een bank of verzekeraar vermeld je in de schuldvordering, of ten laatste op {day} (art. XX.156). Spreek ze aan bij de bank of verzekeraar, zoals het document zegt.',
+  'bankruptcy.paidSince':
+    '“{line}”: de schuldvordering zegt {claimed}, en in Flie staat nu {left} open. Wijzig het dossier voor je de schuldvordering indient.',
+  'bankruptcy.paidEntered':
+    '“{line}”: de schuldvordering zegt {claimed}, en in Flie staat nu {left} open. Laat het de curator weten.',
+  'bankruptcy.doc.security': 'Gehouden van de gefailleerde',
   'bankruptcy.heldOpen':
     'Deze partij houdt nog {amount} van jou in dat niet in de schuldvordering staat. Wijzig het dossier om het toe te voegen.',
   'bankruptcy.addRemarks': 'Open klachten over het werk van deze onderaannemer toevoegen ({count})',

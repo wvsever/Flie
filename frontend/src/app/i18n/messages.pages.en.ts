@@ -11473,6 +11473,15 @@ export const pagesEn = {
   'bankruptcy.addHeldHint':
     'Also what is not due yet: the judgment makes it fall due against the bankrupt party (art. XX.116). Money held back from an invoice that is still open is not listed, because that invoice already includes it.',
   'bankruptcy.heldLine': 'money held back',
+  'bankruptcy.security':
+    'You hold security of this party: {list}. Ask the trustee before you release any of it. Whether you may keep it for what you are owed is a question for a lawyer.',
+  'bankruptcy.securityGuarantee':
+    'A guarantee of a bank or insurer must be named in the claim, or by {day} at the latest (art. XX.156). Call on it at the bank or insurer, as its paper says.',
+  'bankruptcy.paidSince':
+    '“{line}”: the claim says {claimed}, and {left} is open in Flie now. Change the file before you enter the claim.',
+  'bankruptcy.paidEntered':
+    '“{line}”: the claim says {claimed}, and {left} is open in Flie now. Tell the trustee.',
+  'bankruptcy.doc.security': 'Held of the bankrupt party',
   'bankruptcy.heldOpen':
     'This party still holds back {amount} of yours that is not in the claim. Change the file to add it.',
   'bankruptcy.addRemarks': 'Add open complaints about this subcontractor’s work ({count})',

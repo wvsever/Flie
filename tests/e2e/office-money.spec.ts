@@ -292,14 +292,21 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   // Money this customer holds back (BC68).
   const name = `Shop ${String(Date.now())} (demo)`;
   const held = await page.evaluate(
-    async (fields) =>
-      (
-        await fetch('/api/v1/held-amounts', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ id: crypto.randomUUID(), ...fields }),
-        })
-      ).status,
+    async (fields) => {
+      const add = async (change: object): Promise<number> =>
+        (
+          await fetch('/api/v1/held-amounts', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ id: crypto.randomUUID(), ...fields, ...change }),
+          })
+        ).status;
+      // And a guarantee of its bank that the company holds.
+      return Math.max(
+        await add({}),
+        await add({ side: 'theirs', form: 'bank-guarantee', amountCents: 30_000 }),
+      );
+    },
     {
       projectId: '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01',
       side: 'ours',
@@ -334,6 +341,8 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   await file.getByRole('button', { name: /^List for the claim/ }).click();
   await expect(file.getByRole('article')).toContainText('Floor laid (demo), €1,840.00');
   await expect(file.getByRole('article')).toContainText('money held back, €250.00');
+  await expect(file.getByRole('article')).toContainText('Held of the bankrupt party: Bank');
+  await expect(file.locator('[data-security]')).toContainText('Bank guarantee €300.00');
   await expectNoAxeViolations(page);
 
   // The warning before an invoice of this company is paid (ADR 0136 amendment).
@@ -356,7 +365,8 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
 
   // And before the customer is asked for the money it holds back.
   await page.goto('/held-amounts');
-  await page.getByRole('button', { name }).click();
+  const ours = page.getByRole('listitem').filter({ hasText: name }).filter({ hasText: '€250.00' });
+  await ours.getByRole('button', { name }).click();
   await expect(page.locator('[data-bankruptcy-warning]')).toContainText('Write to the trustee');
   await expectNoAxeViolations(page);
 
