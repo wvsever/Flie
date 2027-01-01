@@ -11,8 +11,9 @@ import { Api, ApiError } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
-import { BankFileList, type BankPart } from './bank-file-list';
+import { BankFileList, type BankParty, type BankPart } from './bank-file-list';
 import type { BankInvoice } from './bank-file-rules';
+import { readBankruptParties, type BankruptParties } from './bankruptcy-warning';
 import {
   receiptBankInvoice,
   receiptChoices,
@@ -64,6 +65,8 @@ import type { ToPay } from './supplier-to-pay-rules';
           [truncated]="truncated()"
           [store]="store"
           [noteFor]="noteFor"
+          [partyOf]="partyOf"
+          [bankrupt]="bankrupt()"
         />
       }
       @if (failed()) {
@@ -79,8 +82,12 @@ export class SupplierBankFile implements OnInit {
   /** Null until the server answered. */
   protected readonly listed = signal<ToPay | null>(null);
   protected readonly failed = signal(false);
+  protected readonly bankrupt = signal<BankruptParties | null>(null);
+  private readonly customers = signal<CustomerPayments['invoices']>([]);
   /** Invoices of customers who paid too much, while the company follows their payments. */
-  private readonly refunds = signal<readonly BankInvoice[]>([]);
+  private readonly refunds = computed<readonly BankInvoice[]>(() =>
+    this.customers().flatMap((invoice) => refundBankInvoice(invoice) ?? []),
+  );
   /** Workers' receipts still to pay back, and what was paid back lately. */
   private readonly receipts = signal<RepayableReceipts>({ complete: true, receipts: [] });
   private readonly choices = computed(() => receiptChoices(this.receipts().receipts));
@@ -115,9 +122,13 @@ export class SupplierBankFile implements OnInit {
   });
 
   ngOnInit(): void {
-    void this.load().catch(() => {
-      this.failed.set(true);
-    });
+    void this.load()
+      .then(async () => {
+        this.bankrupt.set(await readBankruptParties(this.api));
+      })
+      .catch(() => {
+        this.failed.set(true);
+      });
   }
 
   private async load(): Promise<void> {
@@ -126,7 +137,7 @@ export class SupplierBankFile implements OnInit {
       this.api.get<CustomerPayments>('/customer-payments'),
       this.api.get<RepayableReceipts>('/expense-receipts/repayment'),
     ]);
-    this.refunds.set(invoices.flatMap((invoice) => refundBankInvoice(invoice) ?? []));
+    this.customers.set(invoices);
     this.receipts.set(receipts);
     this.listed.set(listed);
   }
@@ -142,6 +153,16 @@ export class SupplierBankFile implements OnInit {
   private isRefund({ invoiceId }: Pick<BankPart, 'invoiceId'>): boolean {
     return this.refunds().some(({ id }) => id === invoiceId);
   }
+
+  protected readonly partyOf = (invoiceId: string): BankParty | null => {
+    const invoice = this.listed()?.documents.find(({ id }) => id === invoiceId);
+    if (invoice !== undefined)
+      return { companyNumber: invoice.companyNumber, name: invoice.supplierName };
+    const customer = this.customers().find(({ id }) => id === invoiceId);
+    return customer === undefined
+      ? null
+      : { companyNumber: customer.billToVatNumber, name: customer.billToName };
+  };
 
   private paymentOf(part: Omit<BankPart, 'id'>): ToPay['payments'][number] | null {
     const all = this.listed();

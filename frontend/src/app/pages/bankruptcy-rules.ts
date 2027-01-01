@@ -101,6 +101,16 @@ export function bankruptcyOf(
   );
 }
 
+/** The open file about this party when money moved on the day of the judgment or later (art. XX.110). */
+export function afterJudgment(
+  party: Parameters<typeof bankruptcyOf>[0],
+  day: string,
+  files: readonly BankruptParty[],
+): BankruptParty | null {
+  const found = bankruptcyOf(party, files);
+  return found !== null && day >= found.judgmentOn ? found : null;
+}
+
 /** The invoices to this party that have no line yet. */
 export function owedBy(
   partyName: string,
