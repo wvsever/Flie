@@ -70,7 +70,7 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **To print, or to e-mail** under the rules of [ADR 0190](0190-letters-by-email.md). Sending ticks no day: the office does that once the customer agreed.
 - **No rule of law in it.** The letter names the days, never a number of hours or an article. The page tells the office to check the contract, for example how soon such a day must be reported.
 
-Not built: a letter in another language than the screen's, and one for extra time for another reason.
+Not built: a letter in another language than the screen's. The letter for extra time for another reason followed in the last amendment below.
 
 Evidence: [EV-1e6ac550-78e4-47a3-9bf7-febccc65cddc](../evidence/ev-1e6ac550-78e4-47a3-9bf7-febccc65cddc.md).
 
@@ -82,3 +82,16 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **Days only.** The site's existing read of its contract gives the term, the recorded weather and the days off, never the version or an amount. Typing the term, ticking days and the letter stay with the office. Workers see nothing of it.
 
 Evidence: [EV-de867a93-224c-4a19-92dd-055cc122c030](../evidence/ev-de867a93-224c-4a19-92dd-055cc122c030.md).
+
+## Amendment: a letter that asks for extra days for another reason (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md). No migration.
+
+- **What.** Extra work or a late choice also costs time, and the page only had a letter about the weather. The office types the reason and the number of days; the letter names both ends of the term, in the kind of days of the contract.
+- **Nothing typed is stored on the term,** and the term does not change. The office adds the days to those the customer agreed to, once the customer did. A letter that goes out by e-mail is kept as any other ([ADR 0190](0190-letters-by-email.md)), under the same kind as the letter about the weather.
+- **No rule of law in it.** The page says that the contract decides when and how soon more time may be asked. It proposes no reason and asks for no money.
+- **One letter open at a time:** both write about the same contract and use the same list of letters sent.
+
+Not built: a list of the requests and their answers, and a link from an approved extra work to this letter.
+
+Evidence: [EV-be180753-4f36-4d1f-b498-a2ab083c680a](../evidence/ev-be180753-4f36-4d1f-b498-a2ab083c680a.md).

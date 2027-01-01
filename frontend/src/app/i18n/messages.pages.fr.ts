@@ -14064,6 +14064,18 @@ export const pagesFr: PageMessages = {
     'Nous vous demandons d’accepter que ces jours ne comptent pas comme jours ouvrables du délai d’exécution. Selon notre décompte, le délai se termine alors le {day} au lieu du {from}.',
   'projectTerm.doc.ends': 'Selon notre décompte, le délai se termine maintenant le {day}.',
   'projectTerm.doc.answer': 'Merci de nous faire savoir par écrit si vous êtes d’accord.',
+  'projectTerm.extra': 'Demander des jours supplémentaires pour une autre raison',
+  'projectTerm.extra.hint':
+    'Par exemple des travaux supplémentaires commandés par le client, ou un choix qu’il a fait tard. Votre contrat indique quand et dans quel délai vous pouvez demander plus de temps. Flie ne conserve pas ce que vous tapez ici. N’ajoutez les jours ci-dessus, sous « Jours supplémentaires accordés par le client », que lorsque le client est d’accord.',
+  'projectTerm.extra.reason': 'Pourquoi vous avez besoin de ces jours',
+  'projectTerm.extra.days': 'Nombre de jours supplémentaires à demander',
+  'projectTerm.extra.subject': 'Délai d’exécution de {project} : demande de jours supplémentaires',
+  'projectTerm.extra.ask':
+    'Nous avons besoin de plus de temps pour achever les travaux, pour la raison suivante :',
+  'projectTerm.extra.working': 'Jours ouvrables supplémentaires demandés : {days}.',
+  'projectTerm.extra.calendar': 'Jours de calendrier supplémentaires demandés : {days}.',
+  'projectTerm.extra.change':
+    'Selon notre décompte, le délai se termine alors le {day} au lieu du {from}.',
   'projectTerm.reminder.ended':
     'le délai s’est terminé le {day}. Si les travaux sont achevés, notez le jour sur cette page.',
   'publicTerm.reminder': 'Délais d’exécution qui se terminent bientôt ou sont dépassés :',

@@ -1,43 +1,80 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { FormField } from '../shared/form-field';
 import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
-import { termLetterText, type ProjectTermFacts } from './project-term-rules';
+import {
+  extraTimeText,
+  MAX_EXTRA_DAYS,
+  termLetterText,
+  type ProjectTermFacts,
+} from './project-term-rules';
+
+type Letter = 'weather' | 'extra';
 
 /**
- * The letter to a private customer about the bad-weather days of the term (BC97, ADR 0222 and 0190):
- * it asks to accept the days still open or, when none is open, confirms the accepted ones. To print,
- * or to e-mail while the company choice is on. The office ticks a day only once the customer agreed.
+ * The letters to a private customer about the term (BC97, ADR 0222 and 0190), to print, or to e-mail
+ * while the company choice is on. One is about the bad-weather days: it asks to accept the days still
+ * open or, when none is open, confirms the accepted ones. The other asks for extra days for a reason
+ * that the office types and Flie does not keep. Neither changes the term: the office does that once
+ * the customer agreed. One letter is open at a time, because both write about the same record.
  */
 @Component({
   selector: 'flie-project-term-letter',
-  imports: [LetterMail, OfficePaper],
+  imports: [FormField, LetterMail, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (letter(); as letter) {
+    @if (facts().term !== null) {
       <section class="card" aria-labelledby="term-letter">
         <h2 id="term-letter">{{ i18n.t('projectTerm.letter') }}</h2>
-        <details (toggle)="open.set($any($event.target).open)">
-          <summary>
-            {{ i18n.t(letter.asks ? 'projectTerm.letter.ask' : 'projectTerm.letter.confirm') }}
-          </summary>
-          @if (open()) {
-            <p class="muted small">{{ i18n.t('projectTerm.letter.hint') }}</p>
-            <flie-office-paper
-              [label]="i18n.t('projectTerm.letter')"
-              [paragraphs]="[heading(), letter.subject].concat(letter.text)"
+        @if (weather(); as letter) {
+          <details [open]="open() === 'weather'" (toggle)="toggled('weather', $event)">
+            <summary>
+              {{ i18n.t(letter.asks ? 'projectTerm.letter.ask' : 'projectTerm.letter.confirm') }}
+            </summary>
+            @if (open() === 'weather') {
+              <p class="muted small">{{ i18n.t('projectTerm.letter.hint') }}</p>
+            }
+          </details>
+        }
+        <details [open]="open() === 'extra'" (toggle)="toggled('extra', $event)">
+          <summary>{{ i18n.t('projectTerm.extra') }}</summary>
+          @if (open() === 'extra') {
+            <p class="muted small">{{ i18n.t('projectTerm.extra.hint') }}</p>
+            <flie-form-field
+              name="extra-reason"
+              kind="area"
+              [max]="1000"
+              [label]="i18n.t('projectTerm.extra.reason')"
+              [value]="reason()"
+              (valueChange)="reason.set($event)"
             />
-            <flie-letter-mail
-              kind="contract-term"
-              whenOff="letterMail.off"
-              [subjectId]="projectId()"
-              [title]="letter.subject"
-              [paragraphs]="letter.text"
-              [writtenOn]="today()"
+            <flie-form-field
+              name="extra-asked"
+              kind="number"
+              [min]="1"
+              [max]="maxDays"
+              [label]="i18n.t('projectTerm.extra.days')"
+              [value]="days()"
+              (valueChange)="days.set($event)"
             />
           }
         </details>
+        @if (letter(); as letter) {
+          <flie-office-paper
+            [label]="i18n.t('projectTerm.letter')"
+            [paragraphs]="[heading(), letter.subject].concat(letter.text)"
+          />
+          <flie-letter-mail
+            kind="contract-term"
+            whenOff="letterMail.off"
+            [subjectId]="projectId()"
+            [title]="letter.subject"
+            [paragraphs]="letter.text"
+            [writtenOn]="today()"
+          />
+        }
       </section>
     }
   `,
@@ -49,11 +86,26 @@ export class ProjectTermLetter {
   readonly facts = input.required<ProjectTermFacts>();
   readonly today = input.required<string>();
 
-  protected readonly open = signal(false);
+  protected readonly maxDays = MAX_EXTRA_DAYS;
+  protected readonly open = signal<Letter | null>(null);
+  protected readonly reason = signal('');
+  protected readonly days = signal('');
   protected readonly heading = computed(
     () => `${this.company.name()}\n${this.i18n.formatLocalDate(this.today())}`,
   );
-  protected readonly letter = computed(() =>
+  protected readonly weather = computed(() =>
     termLetterText(this.facts(), this.today(), this.company.name(), this.i18n),
   );
+  protected readonly letter = computed(() => {
+    const open = this.open();
+    if (open === 'weather') return this.weather();
+    if (open === null) return null;
+    const asked = { reason: this.reason(), days: this.days() };
+    return extraTimeText(this.facts(), this.today(), asked, this.company.name(), this.i18n);
+  });
+
+  protected toggled(letter: Letter, event: Event): void {
+    if ((event.target as HTMLDetailsElement).open) this.open.set(letter);
+    else if (this.open() === letter) this.open.set(null);
+  }
 }

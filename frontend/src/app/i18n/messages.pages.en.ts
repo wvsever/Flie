@@ -13683,6 +13683,16 @@ export const pagesEn = {
     'We ask you to accept that these days do not count as working days of the contract term. By our count, the term then ends on {day} instead of {from}.',
   'projectTerm.doc.ends': 'By our count, the term now ends on {day}.',
   'projectTerm.doc.answer': 'Please let us know in writing whether you agree.',
+  'projectTerm.extra': 'Ask for extra days for another reason',
+  'projectTerm.extra.hint':
+    'For example extra work the customer ordered, or a choice they made late. Your contract says when you may ask for more time and how soon. Flie does not keep what you type here. Once the customer agrees, add the days above under “Extra days the customer agreed to”.',
+  'projectTerm.extra.reason': 'Why you need the extra days',
+  'projectTerm.extra.days': 'Extra days to ask for',
+  'projectTerm.extra.subject': 'Contract term of {project}: request for extra days',
+  'projectTerm.extra.ask': 'We need more time to complete the works, for the following reason:',
+  'projectTerm.extra.working': 'Extra working days we ask for: {days}.',
+  'projectTerm.extra.calendar': 'Extra calendar days we ask for: {days}.',
+  'projectTerm.extra.change': 'By our count, the term then ends on {day} instead of {from}.',
   'projectTerm.reminder.ended':
     'the term ended on {day}. If the works are completed, note the day on that page.',
   'publicTerm.reminder': 'Terms of contracts that end soon or have ended:',
