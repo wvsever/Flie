@@ -4,7 +4,8 @@
  * (BC37, ADR 0111), a vehicle's paper (BC45, ADR 0049), the receipt of a waste removal (BC52,
  * ADR 0115) a supplier's invoice (BC38, ADR 0080) or
  * a paper of a damage file (BC73, ADR 0139)
- * or the signed copy of a quotation (BC69, ADR 0067). An administrator adds, opens and removes a scan or PDF. Sealed like every attached file (ADR 0188). A stored file is never replaced.
+ * or the signed copy of a quotation (BC69, ADR 0067), or a part of a building's fire file (BC120,
+ * ADR 0233). An administrator adds, opens and removes a scan or PDF. Sealed like every attached file (ADR 0188). A stored file is never replaced.
  */
 import {
   DOCUMENT_MAX_BYTES,
@@ -35,7 +36,8 @@ export type RecordKind =
   | 'supplier-invoice'
   | 'damage-file'
   | 'signed-quotation'
-  | 'recycled-load';
+  | 'recycled-load'
+  | 'fire-part';
 export interface RecordOwner {
   readonly kind: RecordKind;
   readonly id: string;

@@ -26,14 +26,16 @@ export type RemovalFiles = RecordFiles<'removalId'>;
 export type SupplierInvoiceFiles = RecordFiles<'invoiceId'>;
 export type DamagePapers = RecordFiles<'damageId'>;
 export type RecycledFiles = RecordFiles<'deliveryId'>;
+export type FirePartFiles = RecordFiles<'partId'>;
 const FILES_PER_RECORD = 5;
 
 /**
  * The paper itself with a company paper (BC67, ADR 0137), a maintenance visit (BC57, ADR 0116),
  * an equipment inspection (BC37, ADR 0111), a vehicle's paper (BC45, ADR 0049), a waste removal
  * (BC52, ADR 0115), a supplier invoice (BC38, ADR 0080), a damage file (BC73, ADR 0139), a sent
- * quotation (BC69, ADR 0067) or recycled material (BC104, ADR 0229): each file to download or remove, and a field to add one. The page
- * that holds it reads the files again after a change.
+ * quotation (BC69, ADR 0067), recycled material (BC104, ADR 0229) or a part of a fire file (BC120,
+ * ADR 0233): each file to download or remove, and a field to add one. The page that holds it reads
+ * the files again after a change.
  */
 @Component({
   selector: 'flie-record-files',

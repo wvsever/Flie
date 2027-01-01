@@ -15791,6 +15791,8 @@ export const pagesEn = {
   'fireFile.reportOf': 'Report of the evacuation exercise of {date}',
   'fireFile.reportNext': 'Next exercise by {date}. Keep this report in the fire file.',
   'fireFile.parts': 'Parts of the file',
+  'fireFile.filesHint':
+    'You can add the paper itself, as a PDF or photo, once you filled in where a part is. Papers are stored encrypted, only administrators can open them, and they go when the part or the place goes.',
   'fireFile.partsHint':
     'Per part: where it is and when it was last updated. A part that does not apply to you leaves the list once you give the reason.',
   'fireFile.part.risk-analysis': 'Risk analysis of fire and the measures',

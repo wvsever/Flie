@@ -65,6 +65,22 @@ test('an own yard: counts beside the limits, a day that comes back, the fire fil
   await parts.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(parts.locator('[data-left]')).toContainText('We never asked for one');
   await expect(parts.locator('[data-part]')).toHaveCount(10);
+  // The plan itself, stored encrypted and only downloaded.
+  await parts.getByRole('button', { name: 'Fill in Evacuation plan' }).click();
+  await parts.getByLabel('Where it is').fill('Red folder (demo)');
+  await parts.getByRole('button', { name: 'Save', exact: true }).click();
+  const plan = parts.locator('[data-part="evacuation-plan"]');
+  await plan.getByText(/^\s*Add the paper itself/).click();
+  await plan.locator('input[type=file]').setInputFiles({
+    name: 'plan.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic evacuation plan'),
+  });
+  const paper = plan.getByRole('link', { name: /^Download PDF/ });
+  await expect(paper).toBeVisible();
+  const download = page.waitForEvent('download');
+  await paper.click();
+  expect((await download).suggestedFilename()).toMatch(/^fire.*\.pdf$/);
   await expectNoAxeViolations(page);
 
   await page.goto('/');

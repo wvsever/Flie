@@ -778,6 +778,14 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
          ORDER BY created_at, id LIMIT ${SWEPT_PER_NIGHT * 5}`,
       )
       .bind(reservedBefore),
+    // The papers of a building's fire file (BC120, ADR 0233); four more tables fit in this one.
+    db
+      .prepare(
+        `SELECT id, object_key AS objectKey FROM fire_part_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR part_id IS NULL
+         ORDER BY created_at, id LIMIT ${SWEPT_PER_NIGHT * 5}`,
+      )
+      .bind(reservedBefore),
   ];
 }
 
@@ -792,7 +800,7 @@ export function readSweptLogs(results: readonly D1Result<Record<string, string>>
     signs: ids(2),
     street: ids(3),
     permitFiles: files(4),
-    attached: [...files(5), ...files(6)],
+    attached: [...files(5), ...files(6), ...files(7)],
   };
 }
 
@@ -857,6 +865,10 @@ export function deleteSweptLogs(db: D1Database, swept: SweptLogs): D1PreparedSta
     ),
     run(
       `DELETE FROM recycled_load_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM fire_part_files WHERE object_key ${listed}`,
       swept.attached.map(({ objectKey }) => objectKey),
     ),
     run(

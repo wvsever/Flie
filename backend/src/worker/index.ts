@@ -5157,6 +5157,19 @@ const recycledFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps>
   enabled: () => Promise.resolve(true),
 });
 
+/** The paper of a part that the company keeps; one that is "not for us" takes no paper. */
+const firePartFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'fire-part'),
+  kind: 'fire-part',
+  nameOf: async (partId) => {
+    const one = await new D1OfficeRegisterStore(c.env.DB).get(REGISTERS.fireParts, partId);
+    const part = one === null || one['notForUs'] !== null ? null : one['part'];
+    return typeof part === 'string' ? `fire ${part}` : null;
+  },
+  enabled: () => Promise.resolve(true),
+});
+
 /** The files of one kind of record; `owner` is what the answer calls the record's id. */
 function recordFileHandlers(
   deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
@@ -5168,7 +5181,8 @@ function recordFileHandlers(
     | 'invoiceId'
     | 'damageId'
     | 'revisionId'
-    | 'deliveryId',
+    | 'deliveryId'
+    | 'partId',
 ): Record<'list' | 'of' | 'get' | 'put' | 'remove', Handler> {
   const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
     id,
@@ -5219,6 +5233,7 @@ const wasteRemovalFiles = recordFileHandlers(wasteFileDeps, 'removalId');
 const supplierInvoiceFiles = recordFileHandlers(supplierInvoiceFileDeps, 'invoiceId');
 const damagePapers = recordFileHandlers(damagePaperDeps, 'damageId');
 const recycledFiles = recordFileHandlers(recycledFileDeps, 'deliveryId');
+const firePartFiles = recordFileHandlers(firePartFileDeps, 'partId');
 const signedQuotations = recordFileHandlers(signedQuotationDeps, 'revisionId');
 
 /** Files attached to a record (BC37, BC40, BC43, BC45, BC52, BC57, BC61, BC62 and BC67; ADRs 0049, 0111, 0115, 0116, 0137, 0188 and 0189). */
@@ -5255,6 +5270,10 @@ const ATTACHED_FILE_HANDLERS = {
   'recycledFile.get': recycledFiles.get,
   'recycledFile.put': recycledFiles.put,
   'recycledFile.remove': recycledFiles.remove,
+  'firePartFiles.list': firePartFiles.list,
+  'firePartFile.get': firePartFiles.get,
+  'firePartFile.put': firePartFiles.put,
+  'firePartFile.remove': firePartFiles.remove,
   'signedQuotations.of': signedQuotations.of,
   'signedQuotation.get': signedQuotations.get,
   'signedQuotation.put': signedQuotations.put,

@@ -16254,6 +16254,8 @@ export const pagesFr: PageMessages = {
   'fireFile.reportNext':
     'Prochain exercice pour le {date}. Gardez ce rapport dans le dossier incendie.',
   'fireFile.parts': 'Parties du dossier',
+  'fireFile.filesHint':
+    'Vous pouvez ajouter le document lui-même, en PDF ou en photo, dès que vous avez indiqué où se trouve une partie. Les documents sont conservés chiffrés, seuls les administrateurs peuvent les ouvrir, et ils disparaissent avec la partie ou le lieu.',
   'fireFile.partsHint':
     'Par partie : où elle se trouve et quand elle a été mise à jour. Une partie qui ne vous concerne pas quitte la liste dès que vous donnez la raison.',
   'fireFile.part.risk-analysis': 'Analyse des risques d’incendie et mesures',

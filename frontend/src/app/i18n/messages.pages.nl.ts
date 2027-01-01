@@ -16074,6 +16074,8 @@ export const pagesNl: PageMessages = {
   'fireFile.reportOf': 'Verslag van de evacuatieoefening van {date}',
   'fireFile.reportNext': 'Volgende oefening tegen {date}. Bewaar dit verslag in het branddossier.',
   'fireFile.parts': 'Delen van het dossier',
+  'fireFile.filesHint':
+    'Je kunt het document zelf toevoegen, als PDF of foto, zodra je invulde waar een deel is. Documenten worden versleuteld bewaard, alleen beheerders kunnen ze openen, en ze verdwijnen samen met het deel of de plaats.',
   'fireFile.partsHint':
     'Per deel: waar het is en wanneer het laatst werd bijgewerkt. Een deel dat voor jou niet geldt, verdwijnt uit de lijst zodra je de reden geeft.',
   'fireFile.part.risk-analysis': 'Risicoanalyse brand en de maatregelen',
