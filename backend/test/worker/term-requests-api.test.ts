@@ -19,6 +19,7 @@ const fields = (over: Fields = {}): Fields => ({
   reason: 'Late choice of tiles (synthetic)',
   agreedDays: null,
   answeredOn: null,
+  extraId: null,
   ...over,
 });
 
@@ -52,6 +53,21 @@ describe('extra days asked of a customer', () => {
       env.DB.prepare('DELETE FROM projects WHERE id = ?').bind(PROJECT),
     ]);
     expect(await records()).toEqual([]);
+  });
+
+  it('keeps the extra work it is about, and only a quotation that exists', async () => {
+    const extraId = crypto.randomUUID();
+    const post = (): Promise<Response> =>
+      send('POST', PATH, { id: crypto.randomUUID(), ...fields({ extraId }) });
+    expect((await post()).status).toBe(422);
+    await env.DB.prepare(
+      `INSERT INTO quotations (id, project_id, created_by, created_at)
+       SELECT ?, ?, id, ? FROM users LIMIT 1`,
+    )
+      .bind(extraId, PROJECT, `${today}T08:00:00.000Z`)
+      .run();
+    expect((await post()).status).toBe(201);
+    expect(await records()).toMatchObject([{ extraId }]);
   });
 
   it('removes a request', async () => {

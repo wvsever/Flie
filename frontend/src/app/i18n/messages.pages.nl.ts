@@ -13983,6 +13983,9 @@ export const pagesNl: PageMessages = {
     'Vul zowel het aantal toegestane dagen als de dag van het antwoord in, of geen van beide.',
   'termRequests.more':
     'De klant stond in deze lijst {agreed} extra dagen toe, en de termijn hierboven telt er {term}. Pas “Extra dagen die de klant toestond” hierboven aan als ze moeten meetellen.',
+  'termRequests.extra': 'Meerwerk waarover het gaat',
+  'termRequests.extraOther': 'Ander meerwerk',
+  'termRequests.about': 'Over het meerwerk “{title}”.',
   'termRequests.authority.hint':
     'Wat je het bestuur vroeg en wat het antwoordde. De termijn verandert niet vanzelf: vul de dagen die het bestuur toestond hierboven in. Deze lijst vervangt geen brief aan het bestuur.',
   'termRequests.authority.agreedDays': 'Aantal dagen dat het bestuur toestond',

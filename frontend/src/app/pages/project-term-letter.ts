@@ -12,6 +12,7 @@ import { I18n } from '../i18n/i18n.service';
 import { FormField } from '../shared/form-field';
 import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
+import type { TermRequest } from './project-term-requests';
 import {
   extraTimeText,
   MAX_EXTRA_DAYS,
@@ -25,8 +26,8 @@ type Letter = 'weather' | 'extra';
  * The letters to a private customer about the term (BC97, ADR 0222 and 0190), to print, or to e-mail
  * while the company choice is on. One is about the bad-weather days: it asks to accept the days still
  * open or, when none is open, confirms the accepted ones. The other asks for extra days for a reason
- * that the office types and that is kept only when the office notes it in the list of requests. Neither changes the term: the office does that once
- * the customer agreed. One letter is open at a time, because both write about the same record.
+ * that the office types and that is kept only when the office notes it in the list of requests.
+ * Neither changes the term: the office does that once the customer agreed. One letter is open at a time, because both write about the same record.
  */
 @Component({
   selector: 'flie-project-term-letter',
@@ -53,14 +54,24 @@ type Letter = 'weather' | 'extra';
             @if (facts().extras.length > 0) {
               <p id="approved-extras" class="small">{{ i18n.t('projectTerm.extra.approved') }}</p>
               <ul aria-labelledby="approved-extras">
-                @for (reason of approved(); track $index) {
+                @for (extra of approved(); track extra.id) {
                   <li>
-                    <p [id]="'approved-' + $index">{{ reason }}</p>
+                    <p [id]="'approved-' + $index">{{ extra.reason }}</p>
+                    @for (one of extra.asked; track one.id) {
+                      <p class="small muted" data-asked-before>
+                        {{
+                          i18n.t('termRequests.line', {
+                            days: one.days,
+                            day: i18n.formatLocalDate(one.askedOn),
+                          })
+                        }}
+                      </p>
+                    }
                     <button
                       type="button"
                       class="btn btn-secondary"
                       [attr.aria-describedby]="'approved-' + $index"
-                      (click)="take(reason)"
+                      (click)="take(extra.reason)"
                     >
                       {{ i18n.t('projectTerm.extra.take') }}
                     </button>
@@ -118,8 +129,14 @@ export class ProjectTermLetter {
   readonly projectId = input.required<string>();
   readonly facts = input.required<ProjectTermFacts>();
   readonly today = input.required<string>();
+  /** The requests noted for this project, to say what was asked before about an extra. */
+  readonly requests = input<readonly TermRequest[]>([]);
   /** What the letter for another reason asks, to note in the list of requests. */
-  readonly noted = output<{ readonly reason: string; readonly days: number }>();
+  readonly noted = output<{
+    readonly reason: string;
+    readonly days: number;
+    readonly extraId: string | null;
+  }>();
 
   protected readonly maxDays = MAX_EXTRA_DAYS;
   protected readonly open = signal<Letter | null>(null);
@@ -141,12 +158,14 @@ export class ProjectTermLetter {
 
   /** One sentence for the letter per extra work the customer approved. */
   protected readonly approved = computed(() =>
-    this.facts().extras.map(({ title, approvedOn }) =>
-      this.i18n.t('projectTerm.extra.because', {
+    this.facts().extras.map(({ id, title, approvedOn }) => ({
+      id,
+      reason: this.i18n.t('projectTerm.extra.because', {
         title,
         day: this.i18n.formatLocalDate(approvedOn),
       }),
-    ),
+      asked: this.requests().filter(({ extraId }) => extraId === id),
+    })),
   );
 
   /** Puts the sentence under what the office typed, once. */
@@ -157,7 +176,11 @@ export class ProjectTermLetter {
   }
 
   protected note(): void {
-    this.noted.emit({ reason: this.reason().trim(), days: Number(this.days()) });
+    const reason = this.reason().trim();
+    // A request is about one extra at most; with two in the reason the office chooses.
+    const [extra, second] = this.approved().filter((one) => reason.includes(one.reason));
+    const extraId = second === undefined ? (extra?.id ?? null) : null;
+    this.noted.emit({ reason, days: Number(this.days()), extraId });
   }
 
   protected toggled(letter: Letter, event: Event): void {

@@ -160,8 +160,8 @@ describe('the term of a private contract', () => {
     await quote('plain', false, [null]);
     expect(await read()).toMatchObject({
       extras: [
-        { title: 'Work newest-1', approvedOn: addDays(today, -2) },
-        { title: 'Work older-2', approvedOn: addDays(today, -4) },
+        { id: 'newest', title: 'Work newest-1', approvedOn: addDays(today, -2) },
+        { id: 'older', title: 'Work older-2', approvedOn: addDays(today, -4) },
       ],
     });
   });

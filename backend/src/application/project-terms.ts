@@ -16,6 +16,8 @@ export interface ProjectTerm extends ProjectTermFields {
 }
 /** Extra work the customer approved (ADR 0163), as a reason to ask for more time. */
 export interface ApprovedExtra {
+  /** Of its quotation. */
+  readonly id: string;
   readonly title: string;
   readonly approvedOn: string;
 }
