@@ -22,7 +22,7 @@ export interface JobRepair {
 export interface JobPage extends LogPage {
   readonly title: string;
   readonly appliance:
-    | (Omit<Appliance, 'worksiteId' | 'endedOn' | 'visits' | 'version'> & {
+    | (Omit<Appliance, 'worksiteId' | 'endedOn' | 'marketProof' | 'visits' | 'version'> & {
         readonly visits: readonly JobVisit[];
         readonly workerNumber: string | null;
         readonly companyNumber: string | null;

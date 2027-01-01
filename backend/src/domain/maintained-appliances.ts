@@ -49,6 +49,8 @@ export interface ApplianceFields {
   readonly sealed: boolean | null;
   readonly residential: boolean | null;
   readonly leakDetection: boolean | null;
+  /** Where the proof is that it was on the market before its European end date (BC98). */
+  readonly marketProof: string | null;
   readonly endedOn: LocalDate | null;
 }
 export interface VisitFields {
@@ -159,6 +161,7 @@ export function readAppliance(body: Body, today: LocalDate): Read<ApplianceField
       sealed: cooling('sealed', answer(body, 'sealed')),
       residential: cooling('residential', answer(body, 'residential')),
       leakDetection: cooling('leakDetection', answer(body, 'leakDetection')),
+      marketProof: cooling('marketProof', text(body, 'marketProof', 120)),
       endedOn,
     };
   });

@@ -74,7 +74,7 @@ export interface ServiceJob {
   readonly today: string;
   readonly title: string;
   readonly appliance:
-    | (Omit<ApplianceFields, 'worksiteId' | 'endedOn'> & {
+    | (Omit<ApplianceFields, 'worksiteId' | 'endedOn' | 'marketProof'> & {
         readonly id: string;
         readonly visits: readonly JobVisit[];
         readonly workerNumber: string | null;

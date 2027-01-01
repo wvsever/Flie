@@ -59,6 +59,7 @@ const EMPTY: Appliance = {
   sealed: null,
   residential: null,
   leakDetection: null,
+  marketProof: null,
   endedOn: null,
   version: 1,
   visits: [],

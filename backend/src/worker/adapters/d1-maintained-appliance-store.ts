@@ -28,6 +28,7 @@ const APPLIANCE = {
   sealed: 'sealed',
   residential: 'residential',
   leakDetection: 'leak_detection',
+  marketProof: 'market_proof',
   endedOn: 'ended_on',
 } as const satisfies Record<keyof ApplianceFields, string>;
 const VISIT = {

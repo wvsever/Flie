@@ -10094,6 +10094,14 @@ export const pagesEn = {
   'maintenance.sealed': 'Labelled as hermetically sealed',
   'maintenance.residential': 'In a residential building',
   'maintenance.leakDetection': 'With a leak detection system',
+  'maintenance.marketProof':
+    'Proof that it was on the market before its European end date (optional)',
+  'maintenance.marketProofHint':
+    'Where the supplier’s document is kept, such as its number and folder. Only for a device placed on or after its end date.',
+  'maintenance.marketProof.kept':
+    'Proof that it was on the market before its European end date: {where}. The operator, usually the customer, keeps it for at least five years.',
+  'maintenance.marketProof.open':
+    'Placed on {date}. Since {from} some split systems of this kind may only be started up with proof that they were on the market before, unless safety rules on that spot leave no other choice. No proof is noted yet: ask the supplier, and note under Change these facts where it is kept.',
   'maintenance.endedOn': 'No longer looked after since (optional)',
   'maintenance.unknown': 'Not known',
   'maintenance.yes': 'Yes',
