@@ -107,8 +107,44 @@ describe('extra days asked of a customer', () => {
       send('PUT', `${PATH}/${id}`, { ...fields({ ...earlier, ...over }), version });
     expect((await change({}, 1)).status).toBe(200);
     expect(await overview()).toEqual([
-      { id, projectId: PROJECT, projectLabel: expect.any(String) as string, ...earlier },
+      {
+        id,
+        projectId: PROJECT,
+        projectLabel: expect.any(String) as string,
+        ...earlier,
+        page: 'term',
+      },
     ]);
+    expect(await mailed()).toBe(1);
+    // A public works contract keeps the list on its own page, once its own term is recorded.
+    const made = await send('PUT', `/api/v1/projects/${PROJECT}/public-contract`, {
+      version: 0,
+      authority: 'Town (synthetic)',
+      buyer: 'authority',
+      category: 'D',
+      estimatedValueCents: 30_000_000,
+      guaranteeBasisPoints: 500,
+      warrantyMonths: 12,
+      processingDays: 30,
+    });
+    expect(made.status, await made.clone().text()).toBe(200);
+    expect([await overview(), await mailed()]).toEqual([[], 0]);
+    const publicTerm = await send('PUT', `/api/v1/projects/${PROJECT}/public-term`, {
+      termCount: 40,
+      termUnit: 'working',
+      saturdays: false,
+      startLetterOn: null,
+      startOn: addDays(today, -30),
+      largeWorks: null,
+      termCriterion: false,
+      extraDays: 0,
+      balancePaidOn: null,
+      acceptedDays: [],
+      stoppages: [],
+      version: 0,
+    });
+    expect(publicTerm.status, await publicTerm.clone().text()).toBe(200);
+    expect(await overview()).toEqual([expect.objectContaining({ id, page: 'public-term' })]);
     expect(await mailed()).toBe(1);
     expect((await change({ agreedDays: 0, answeredOn: today }, 2)).status).toBe(200);
     expect([await overview(), await mailed()]).toEqual([[], 0]);

@@ -14107,7 +14107,7 @@ export const pagesFr: PageMessages = {
     'Selon notre décompte, le délai se termine alors le {day} au lieu du {from}.',
   'projectTerm.extra.note': 'Noter ceci dans la liste des demandes',
   'termRequests.reminder':
-    'Jours supplémentaires demandés à un client, sans réponse depuis deux semaines :',
+    'Jours supplémentaires que vous avez demandés, sans réponse depuis deux semaines :',
   'termRequests.reminder.asked':
     'demandés le {day}. Redemandez, ou notez la réponse sur cette page.',
   'termRequests.title': 'Jours supplémentaires que vous avez demandés',
@@ -14132,6 +14132,15 @@ export const pagesFr: PageMessages = {
     'Indiquez à la fois le nombre de jours accordés et le jour de la réponse, ou aucun des deux.',
   'termRequests.more':
     'Le client a accordé {agreed} jours supplémentaires dans cette liste, et le délai ci-dessus en compte {term}. Modifiez « Jours supplémentaires accordés par le client » ci-dessus s’ils doivent compter.',
+  'termRequests.authority.hint':
+    'Ce que vous avez demandé à l’autorité et ce qu’elle a répondu. Le délai ne change pas tout seul : indiquez ci-dessus les jours accordés par l’autorité. Cette liste ne remplace aucune lettre à l’autorité.',
+  'termRequests.authority.agreedDays': 'Nombre de jours accordés par l’autorité',
+  'termRequests.authority.agreedHint':
+    '0 si l’autorité a refusé. Laissez vide tant qu’il n’y a pas de réponse.',
+  'termRequests.authority.both':
+    'Indiquez à la fois le nombre de jours accordés et le jour de la réponse, ou aucun des deux.',
+  'termRequests.authority.more':
+    'L’autorité a accordé {agreed} jours supplémentaires dans cette liste, et le délai ci-dessus en compte {term}. Modifiez « Jours supplémentaires accordés par l’autorité » ci-dessus s’ils doivent compter.',
   'projectTerm.reminder.ended':
     'le délai s’est terminé le {day}. Si les travaux sont achevés, notez le jour sur cette page.',
   'publicTerm.reminder': 'Délais d’exécution qui se terminent bientôt ou sont dépassés :',

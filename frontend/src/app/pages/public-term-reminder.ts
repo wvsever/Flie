@@ -19,13 +19,15 @@ interface UnansweredRequest {
   readonly projectId: string;
   readonly projectLabel: string;
   readonly askedOn: string;
+  /** The page that holds the list; absent in an answer from before public works had one. */
+  readonly page?: 'term' | 'public-term';
 }
 
 /**
  * The Overview's lines about contract terms, for administrators: which term ends within 30 days or
  * has ended while no completion is noted (BC97, ADR 0222), and where the authority pays
- * late, stopped the works or ordered no start (BC117, ADR 0221), and which private customer did not
- * answer a request for extra days for two weeks. Shown
+ * late, stopped the works or ordered no start (BC117, ADR 0221), and which customer or authority did
+ * not answer a request for extra days for two weeks. Shown
  * only when there is something to say; a failure leaves them out.
  */
 @Component({
@@ -54,7 +56,9 @@ interface UnansweredRequest {
         <ul>
           @for (one of unanswered(); track one.id) {
             <li>
-              <a [routerLink]="['/projects', one.projectId, 'term']">{{ one.projectLabel }}</a>:
+              <a [routerLink]="['/projects', one.projectId, one.page ?? 'term']">{{
+                one.projectLabel
+              }}</a>:
               {{
                 i18n.t('termRequests.reminder.asked', { day: i18n.formatLocalDate(one.askedOn) })
               }}

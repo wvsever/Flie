@@ -432,7 +432,7 @@ const WORDS: Readonly<
       closures: 'Building holidays to check: who has too few holiday days',
       serviceVisit: 'Visit of the external prevention service due soon, or not recorded in time',
       publicTerms: 'Contracts whose term ends soon, or has ended',
-      termRequests: 'Extra days asked of customers, without an answer for two weeks',
+      termRequests: 'Extra days asked for, without an answer for two weeks',
       publicAuthority:
         'Public works where the authority pays late, stopped the works or ordered no start',
       longService: 'Workers who reach 15, 25, 30 or 35 years of service soon',
@@ -516,7 +516,7 @@ const WORDS: Readonly<
       serviceVisit:
         'Bezoek van de externe preventiedienst dat binnenkort moet gebeuren, of niet op tijd genoteerd is',
       publicTerms: 'Contracten waarvan de termijn binnenkort eindigt, of voorbij is',
-      termRequests: 'Extra dagen gevraagd aan klanten, al twee weken zonder antwoord',
+      termRequests: 'Extra dagen gevraagd, al twee weken zonder antwoord',
       publicAuthority:
         'Overheidsopdrachten waar het bestuur te laat betaalt, het werk stillegde of geen start beval',
       longService: 'Werknemers die binnenkort 15, 25, 30 of 35 jaar in dienst zijn',
@@ -601,8 +601,7 @@ const WORDS: Readonly<
       closures: 'Congés du bâtiment à vérifier : qui a trop peu de jours de congé',
       serviceVisit: 'Visite du service externe de prévention à faire bientôt, ou pas notée à temps',
       publicTerms: 'Contrats dont le délai se termine bientôt, ou est dépassé',
-      termRequests:
-        'Jours supplémentaires demandés à des clients, sans réponse depuis deux semaines',
+      termRequests: 'Jours supplémentaires demandés, sans réponse depuis deux semaines',
       publicAuthority:
         'Marchés publics où l’administration paie en retard, a arrêté le chantier ou n’a pas ordonné le début',
       longService: 'Travailleurs qui atteignent bientôt 15, 25, 30 ou 35 ans de service',

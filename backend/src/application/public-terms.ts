@@ -72,12 +72,14 @@ export interface WaitingContract {
     readonly slowNoticeOn: LocalDate | null;
   }[];
 }
-/** Extra days a private customer was asked for two weeks ago or more, without an answer (BC97). */
+/** Extra days a customer or an authority was asked for two weeks ago or more, without an answer (BC97). */
 export interface UnansweredRequest {
   readonly id: string;
   readonly projectId: string;
   readonly projectLabel: string;
   readonly askedOn: LocalDate;
+  /** The page of the project that holds the list. */
+  readonly page: 'term' | 'public-term';
 }
 export interface PublicTermStore {
   unanswered(today: LocalDate): Promise<readonly UnansweredRequest[]>;
