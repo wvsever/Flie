@@ -133,20 +133,23 @@ test('a drawing for one site stays away from the crew of the project’s other s
   baseURL,
 }) => {
   const title = 'Drawing house 2 (demo)';
-  const other = await asAdmin(baseURL, async (api, headers) => {
-    const response = await api.post('/api/v1/worksites', {
-      headers,
-      data: {
-        projectId: PROJECT,
-        label: 'House 2 (demo)',
-        address: 'Invented street 2',
-        latitude: 50.88,
-        longitude: 4.7,
-      },
+  const house = (number: number): Promise<string> =>
+    asAdmin(baseURL, async (api, headers) => {
+      const response = await api.post('/api/v1/worksites', {
+        headers,
+        data: {
+          projectId: PROJECT,
+          label: `House ${String(number)} (demo)`,
+          address: `Invented street ${String(number)}`,
+          latitude: 50.88,
+          longitude: 4.7,
+        },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return ((await response.json()) as { id: string }).id;
     });
-    expect(response.ok(), await response.text()).toBe(true);
-    return ((await response.json()) as { id: string }).id;
-  });
+  const other = await house(2);
+  const third = await house(3);
   await signInAs(page, /Alex Admin/);
   await page.goto(`/projects/${PROJECT}/handover`);
   const documents = page.getByRole('region', {
@@ -169,6 +172,12 @@ test('a drawing for one site stays away from the crew of the project’s other s
     .getByLabel(`Who on the site can open ${title}`)
     .selectOption({ label: 'The site’s supervisors and crew' });
   await expect(documents.getByRole('link', { name: `about ${title}` })).toHaveCount(1);
+  // Two of the three houses: the further one is ticked, and stays so.
+  const further = documents.getByRole('group', { name: 'Also for these sites' });
+  await further.getByRole('checkbox', { name: 'House 3 (demo)' }).click();
+  await expect(documents.getByRole('link', { name: `about ${title}` })).toHaveCount(2);
+  await page.reload();
+  await expect(further.getByRole('checkbox', { name: 'House 3 (demo)' })).toBeChecked();
   await documents.getByLabel(`Which site ${title} is for`).scrollIntoViewIfNeeded();
   await expectNoAxeViolations(page);
 
@@ -179,6 +188,7 @@ test('a drawing for one site stays away from the crew of the project’s other s
   const listOf = (site: string): Promise<string> =>
     page.evaluate(async (url) => (await fetch(url)).text(), `/api/v1/worksites/${site}/documents`);
   expect(await listOf(other)).toContain(title);
+  expect(await listOf(third)).toContain(title);
   expect(await listOf(HARBOUR)).toBe('{"documents":[]}');
   const read = page.waitForResponse((response) =>
     response.url().endsWith(`/worksites/${HARBOUR}/documents`),

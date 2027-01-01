@@ -14994,6 +14994,7 @@ export const pagesEn = {
   'documents.accessSaved': 'Saved. Someone on the site sees it from their next visit to the page.',
   'documents.forSite': 'For which site',
   'documents.forSiteOf': 'Which site {name} is for',
+  'documents.alsoFor': 'Also for these sites',
   'documents.everySite': 'Every site of this project',
   'documents.siteGone': 'A site that is no longer in this project',
   'documents.siteSaved': 'Saved.',

@@ -15266,6 +15266,7 @@ export const pagesNl: PageMessages = {
   'documents.accessSaved': 'Bewaard. Wie op de werf is, ziet het zodra de pagina opnieuw opent.',
   'documents.forSite': 'Voor welke werf',
   'documents.forSiteOf': 'Voor welke werf {name} is',
+  'documents.alsoFor': 'Ook voor deze werven',
   'documents.everySite': 'Alle werven van dit project',
   'documents.siteGone': 'Een werf die niet meer bij dit project hoort',
   'documents.siteSaved': 'Bewaard.',

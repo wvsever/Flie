@@ -101,4 +101,16 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `03
 - **The handover file** and the customer are not affected: they are about the project.
 - **Rollback.** An older Worker ignores the column and shows the document on every site of the project again.
 
-Not built: a document for two of three sites, or for one delivery. Evidence: [EV-6196857a-d125-49dc-9015-2336984180f3](../evidence/ev-6196857a-d125-49dc-9015-2336984180f3.md).
+Not built here: a document for one delivery. One for two of three sites followed in the last amendment below. Evidence: [EV-6196857a-d125-49dc-9015-2336984180f3](../evidence/ev-6196857a-d125-49dc-9015-2336984180f3.md).
+
+## Amendment: a document for some of the sites (1 January 2027)
+
+Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `0368` adds `also_worksite_ids` to `attached_files`.
+
+- **Why.** A drawing can be for two of three houses. The office had to open it to all of them, or add the same file twice and then replace both.
+- **One site first, then the others.** The office picks a site as before; when the project has two or more other active sites, it can tick those the document is for too. Each tick is saved at once.
+- **The rules of one site hold for each of them:** the site's page, Today, the file's address, a phone without a signal, the message to the crew and a newer version. A site that leaves the project matches no more, and the others keep the document.
+- **Another first site clears the ticks,** because they belonged to the earlier choice. At most 20 further sites.
+- **Rollback.** An older Worker ignores the column and shows the document on the first site only: never wider than chosen.
+
+Evidence: [EV-d4e3a3b7-7f58-4a38-b08d-566b070744ff](../evidence/ev-d4e3a3b7-7f58-4a38-b08d-566b070744ff.md).

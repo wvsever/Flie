@@ -1,6 +1,7 @@
 import type {
   AttachedFile,
   AttachedFileStore,
+  DocumentSites,
   FileContent,
   FileOwner,
   SiteFile,
@@ -24,6 +25,7 @@ interface Row {
   state: AttachedFile['state'];
   site_access: SiteAccess | null;
   only_worksite_id: string | null;
+  also_worksite_ids: string | null;
   replaces_id: string | null;
   created_at: string;
 }
@@ -61,9 +63,15 @@ function toFile(row: Row): AttachedFile {
     state: row.state,
     siteAccess: row.site_access,
     onlyWorksiteId: row.only_worksite_id,
+    alsoWorksiteIds:
+      row.also_worksite_ids === null ? [] : (JSON.parse(row.also_worksite_ids) as string[]),
     createdAt: row.created_at,
   };
 }
+
+/** Null for none, so that the same choice compares as the same. */
+const further = (ids: readonly string[] | undefined): string | null =>
+  ids === undefined || ids.length === 0 ? null : JSON.stringify([...ids].sort());
 
 /**
  * Files attached to a record (ADRs 0188 and 0189). Each change is written with an audit event that
@@ -113,7 +121,8 @@ export class D1AttachedFileStore implements AttachedFileStore {
          JOIN attached_files f ON f.project_id = s.project_id
          WHERE s.id IN (${worksiteIds.map(() => '?').join(', ')})
            AND f.site_access IS NOT NULL AND f.state = 'stored'
-           AND (f.only_worksite_id IS NULL OR f.only_worksite_id = s.id)
+           AND (f.only_worksite_id IS NULL OR f.only_worksite_id = s.id
+             OR EXISTS (SELECT 1 FROM json_each(f.also_worksite_ids) j WHERE j.value = s.id))
            AND NOT EXISTS (
              SELECT 1 FROM attached_files n WHERE n.replaces_id = f.id AND n.state = 'stored')
          ORDER BY s.label, s.id, f.title, f.id`,
@@ -131,25 +140,36 @@ export class D1AttachedFileStore implements AttachedFileStore {
     id: string,
     projectId: string,
     access: SiteAccess | null,
-    onlyWorksiteId: string | null,
+    { onlyWorksiteId, alsoWorksiteIds }: DocumentSites,
     actorId: string,
     at: string,
   ): Promise<boolean> {
     const [result] = await this.db.batch([
       this.db
         .prepare(
-          `UPDATE attached_files SET site_access = ?3, only_worksite_id = ?4
+          `UPDATE attached_files SET site_access = ?3, only_worksite_id = ?4, also_worksite_ids = ?5
            WHERE id = ?1 AND project_id = ?2
-             AND (site_access IS NOT ?3 OR only_worksite_id IS NOT ?4)`,
+             AND (site_access IS NOT ?3 OR only_worksite_id IS NOT ?4
+               OR also_worksite_ids IS NOT ?5)`,
         )
-        .bind(id, projectId, access, onlyWorksiteId),
+        .bind(id, projectId, access, onlyWorksiteId, further(alsoWorksiteIds)),
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-           SELECT ?, ?, 'project.document-access', 'project', ?, ?, json_object('fileId', ?, 'siteAccess', ?, 'worksiteId', ?)
+           SELECT ?, ?, 'project.document-access', 'project', ?, ?, json_object('fileId', ?, 'siteAccess', ?,
+             'worksiteId', ?, 'alsoWorksiteIds', json(?))
            WHERE changes() = 1`,
         )
-        .bind(this.newId(), actorId, projectId, at, id, access, onlyWorksiteId),
+        .bind(
+          this.newId(),
+          actorId,
+          projectId,
+          at,
+          id,
+          access,
+          onlyWorksiteId,
+          further(alsoWorksiteIds),
+        ),
     ]);
     return (result?.meta.changes ?? 0) === 1;
   }
@@ -160,8 +180,9 @@ export class D1AttachedFileStore implements AttachedFileStore {
       await this.db
         .prepare(
           `INSERT INTO attached_files (id, ${COLUMN[owner.kind]}, document_kind, title, energy_part,
-             object_key, content_type, size_bytes, sha256, state, created_at, site_access, only_worksite_id, replaces_id)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'reserved', ?, ?, ?, ?)`,
+             object_key, content_type, size_bytes, sha256, state, created_at, site_access, only_worksite_id,
+             also_worksite_ids, replaces_id)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'reserved', ?, ?, ?, ?, ?)`,
         )
         .bind(
           file.id,
@@ -176,6 +197,7 @@ export class D1AttachedFileStore implements AttachedFileStore {
           file.createdAt,
           file.siteAccess ?? null,
           file.onlyWorksiteId ?? null,
+          further(file.alsoWorksiteIds),
           document?.replacesId ?? null,
         )
         .run();
@@ -215,7 +237,7 @@ export class D1AttachedFileStore implements AttachedFileStore {
          SELECT ?1, ?2, ?3, ?4, ?5, ?6, json_patch(
            json_patch(json_object('fileId', ?7), json_object('eventId', ?8)),
            COALESCE((SELECT json_object('replacesId', replaces_id, 'siteAccess', site_access,
-                       'worksiteId', only_worksite_id)
+                       'worksiteId', only_worksite_id, 'alsoWorksiteIds', json(also_worksite_ids))
                      FROM attached_files WHERE id = ?7), '{}'))
          WHERE changes() = 1`,
       )

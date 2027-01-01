@@ -302,6 +302,27 @@ describe('documents opened to a site', () => {
     // Only that site's crew is offered a message.
     await show({ onlyWorksiteId: 's2' }, [harbour, yard]);
     expect([must(select()).value, told()]).toEqual(['s2', 1]);
+    expect((fixture.nativeElement as HTMLElement).querySelector('fieldset')).toBeNull();
+    const dock = { id: 's3', label: 'Dock', state: 'active' };
+    await show({ onlyWorksiteId: 's2', alsoWorksiteIds: ['s3', 'gone'] }, [harbour, yard, dock]);
+    const boxes = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLInputElement>(
+        'fieldset input',
+      ),
+    ];
+    expect([boxes.map(({ checked }) => checked), told()]).toEqual([[false, true], 2]);
+    const tick = async (status: number): Promise<unknown> => {
+      must(boxes[0]).click();
+      await settle(fixture);
+      const request = http.expectOne('/api/v1/project-documents/d1/site-access');
+      request.flush({}, { status, statusText: 'x' });
+      await settle(fixture);
+      return request.request.body;
+    };
+    // A refused tick goes off again.
+    await tick(422);
+    expect(boxes[0]?.checked).toBe(false);
+    expect(await tick(200)).toEqual({ siteAccess: 'crew', alsoWorksiteIds: ['s3', 's1'] });
     await show({ onlyWorksiteId: 's2' }, [harbour]);
     expect([options().at(-1), must(select()).value, told()]).toEqual([
       'A site that is no longer in this project',

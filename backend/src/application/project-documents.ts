@@ -24,6 +24,7 @@ import {
   storeAttached,
   type AttachedFile,
   type AttachedFileDeps,
+  type DocumentSites,
   type OpenedFile,
 } from './attached-files';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
@@ -41,8 +42,10 @@ export interface ProjectDocument extends DocumentFields {
   readonly addedAt: string;
   /** Who on the project's sites may open it; null: nobody there. */
   readonly siteAccess: SiteAccess | null;
-  /** The one site it is for; null: every site of the project. */
+  /** The site it is for; null: every site of the project. */
   readonly onlyWorksiteId: string | null;
+  /** The further sites it is for beside that one. */
+  readonly alsoWorksiteIds: readonly string[];
   /** Whether a newer stored document replaces it: then only the office still sees it. */
   readonly replaced: boolean;
 }
@@ -57,6 +60,11 @@ const replacedIn = (files: readonly AttachedFile[]): ReadonlySet<string> =>
     ),
   );
 
+const sitesOf = (file: AttachedFile | undefined): DocumentSites => ({
+  onlyWorksiteId: file?.onlyWorksiteId ?? null,
+  alsoWorksiteIds: file?.alsoWorksiteIds ?? [],
+});
+
 const view = (file: AttachedFile, replaced: ReadonlySet<string> = new Set()): ProjectDocument[] =>
   file.document === null || file.content === null || file.state !== 'stored'
     ? []
@@ -68,7 +76,7 @@ const view = (file: AttachedFile, replaced: ReadonlySet<string> = new Set()): Pr
           sizeBytes: file.content.sizeBytes,
           addedAt: file.createdAt,
           siteAccess: file.siteAccess ?? null,
-          onlyWorksiteId: file.onlyWorksiteId ?? null,
+          ...sitesOf(file),
           replaced: replaced.has(file.id),
         },
       ];
@@ -139,7 +147,7 @@ export async function announceDocument(
       id,
       document: { kind, title, part, replacesId },
       siteAccess: older?.siteAccess ?? null,
-      onlyWorksiteId: older?.onlyWorksiteId ?? null,
+      ...sitesOf(older),
       objectKey: newAttachedKey(deps.random),
       content: null,
       createdAt: new Date(deps.clock.now()).toISOString(),
@@ -155,7 +163,7 @@ async function documentFor(
   actor: Actor | null,
   id: string,
 ): Promise<
-  Result<{ actorId: string; owner: { kind: 'project'; id: string }; onlyWorksiteId: string | null }>
+  Result<{ actorId: string; owner: { kind: 'project'; id: string }; sites: DocumentSites }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
@@ -164,7 +172,7 @@ async function documentFor(
     ? ok({
         actorId: allowed.value.userId,
         owner: { kind: 'project', id: file.owner.id },
-        onlyWorksiteId: file.onlyWorksiteId ?? null,
+        sites: sitesOf(file),
       })
     : notFound;
 }
@@ -208,31 +216,41 @@ export async function removeDocument(
 }
 
 /**
- * Opens a document to the project's sites or to one of them, or closes it there; the same again is
- * fine. The site is only checked when it changes, so a document can be closed after its site left.
+ * Opens a document to the project's sites or to some of them, or closes it there; the same again is
+ * fine. Only a site that is new here is checked, so a document can be closed after its site left.
+ * Another first site without further ones named drops those of before.
  */
 export async function setDocumentAccess(
   deps: ProjectDocumentDeps,
   actor: Actor | null,
   id: string,
   raw: unknown,
-): Promise<Result<Pick<ProjectDocument, 'siteAccess' | 'onlyWorksiteId'>>> {
+): Promise<Result<Pick<ProjectDocument, 'siteAccess' | 'onlyWorksiteId' | 'alsoWorksiteIds'>>> {
   const found = await documentFor(deps, actor, id);
   if (!found.ok) return found;
   const read = readSiteAccess(asBody(raw));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
   const { siteAccess } = read.fields;
-  const { owner, actorId, onlyWorksiteId: current } = found.value;
-  const { onlyWorksiteId = current } = read.fields;
-  if (
-    onlyWorksiteId !== null &&
-    onlyWorksiteId !== current &&
-    (await deps.store.getWorksite(onlyWorksiteId))?.projectId !== owner.id
-  )
+  const { owner, actorId, sites: current } = found.value;
+  const { onlyWorksiteId = current.onlyWorksiteId } = read.fields;
+  const known = new Set([current.onlyWorksiteId, ...current.alsoWorksiteIds]);
+  const elsewhere = async (site: string): Promise<boolean> =>
+    !known.has(site) && (await deps.store.getWorksite(site))?.projectId !== owner.id;
+  if (onlyWorksiteId !== null && (await elsewhere(onlyWorksiteId)))
     return fail({ kind: 'invalid', field: 'onlyWorksiteId', reason: 'unknown' });
+  const kept = onlyWorksiteId === current.onlyWorksiteId ? current.alsoWorksiteIds : [];
+  const alsoWorksiteIds = (read.fields.alsoWorksiteIds ?? kept).filter(
+    (site) => site !== onlyWorksiteId,
+  );
+  if (onlyWorksiteId === null && alsoWorksiteIds.length > 0)
+    return fail({ kind: 'invalid', field: 'alsoWorksiteIds', reason: 'not-allowed' });
+  for (const site of alsoWorksiteIds)
+    if (await elsewhere(site))
+      return fail({ kind: 'invalid', field: 'alsoWorksiteIds', reason: 'unknown' });
+  const sites = { onlyWorksiteId, alsoWorksiteIds };
   const at = new Date(deps.clock.now()).toISOString();
-  await deps.attached.setSiteAccess(id, owner.id, siteAccess, onlyWorksiteId, actorId, at);
-  return ok({ siteAccess, onlyWorksiteId });
+  await deps.attached.setSiteAccess(id, owner.id, siteAccess, sites, actorId, at);
+  return ok({ siteAccess, ...sites });
 }
 
 /** What a site shows of a document: never the energy part, nor who else may open it. */
