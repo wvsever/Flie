@@ -92,6 +92,17 @@ Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-constr
 - **No rule of law in it.** The page says that the contract decides when and how soon more time may be asked. It proposes no reason and asks for no money.
 - **One letter open at a time:** both write about the same contract and use the same list of letters sent.
 
-Not built: a list of the requests and their answers, and a link from an approved extra work to this letter.
+Not built: a list of the requests and their answers. Approved extra work as the reason followed in the amendment below.
 
 Evidence: [EV-be180753-4f36-4d1f-b498-a2ab083c680a](../evidence/ev-be180753-4f36-4d1f-b498-a2ab083c680a.md).
+
+## Amendment: approved extra work as the reason for extra days (1 January 2027)
+
+Status: accepted by the agent on 1 January 2027, within [BC97](../belgian-construction/bc97.md) and [BC10](../belgian-construction/bc10.md). No migration.
+
+- **What.** The letter that asks for extra days lists the extra work of the project that the customer approved ([ADR 0163](0163-extra-work-approved-by-the-customer.md)), up to the twenty newest. One press puts a sentence with its title and the day of approval under what the office typed; the office can still change it.
+- **The newest accepted version counts.** An extra whose newest accepted version has no approval is not listed.
+- **No number of days is proposed.** The approval says nothing about time, so the office types it. No price is shown, and the page of a site never gets this list.
+- **It does not say whether days were asked before** for an extra, because Flie keeps no list of the requests.
+
+Evidence: [EV-737b66a4-cb37-4169-bb4d-8619608f3dee](../evidence/ev-737b66a4-cb37-4169-bb4d-8619608f3dee.md).

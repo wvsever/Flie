@@ -14079,6 +14079,10 @@ export const pagesFr: PageMessages = {
   'projectTerm.extra': 'Demander des jours supplémentaires pour une autre raison',
   'projectTerm.extra.hint':
     'Par exemple des travaux supplémentaires commandés par le client, ou un choix qu’il a fait tard. Votre contrat indique quand et dans quel délai vous pouvez demander plus de temps. Flie ne conserve pas ce que vous tapez ici. N’ajoutez les jours ci-dessus, sous « Jours supplémentaires accordés par le client », que lorsque le client est d’accord.',
+  'projectTerm.extra.approved': 'Travaux supplémentaires approuvés par le client dans Flie :',
+  'projectTerm.extra.because':
+    'Vous avez approuvé les travaux supplémentaires « {title} » le {day}.',
+  'projectTerm.extra.take': 'Ajouter à la raison',
   'projectTerm.extra.reason': 'Pourquoi vous avez besoin de ces jours',
   'projectTerm.extra.days': 'Nombre de jours supplémentaires à demander',
   'projectTerm.extra.subject': 'Délai d’exécution de {project} : demande de jours supplémentaires',

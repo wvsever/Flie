@@ -35,6 +35,8 @@ export interface ProjectTermFacts extends CountedTerm {
   readonly projectLabel: string;
   readonly publicContract: boolean;
   readonly term: ProjectTerm | null;
+  /** Extra work the customer approved, the newest first. */
+  readonly extras: readonly { readonly title: string; readonly approvedOn: string }[];
 }
 
 /** Where the count stands, its end, and the days of delay; empty while nothing is recorded. */

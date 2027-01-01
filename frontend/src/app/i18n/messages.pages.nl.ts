@@ -13933,6 +13933,9 @@ export const pagesNl: PageMessages = {
   'projectTerm.extra': 'Extra dagen vragen om een andere reden',
   'projectTerm.extra.hint':
     'Bijvoorbeeld meerwerk dat de klant bestelde, of een keuze die de klant laat maakte. Je contract zegt wanneer en hoe snel je extra tijd mag vragen. Flie bewaart niet wat je hier typt. Tel de dagen hierboven pas bij “Extra dagen die de klant toestond” als de klant akkoord is.',
+  'projectTerm.extra.approved': 'Meerwerk dat de klant in Flie goedkeurde:',
+  'projectTerm.extra.because': 'U keurde het meerwerk “{title}” goed op {day}.',
+  'projectTerm.extra.take': 'Zet in de reden',
   'projectTerm.extra.reason': 'Waarom je de extra dagen nodig hebt',
   'projectTerm.extra.days': 'Aantal extra dagen dat je vraagt',
   'projectTerm.extra.subject': 'Uitvoeringstermijn van {project}: vraag om extra dagen',
