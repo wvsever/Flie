@@ -120,6 +120,29 @@ describe('ProjectAcceptance (BC65)', () => {
     });
   });
 
+  it('says when the final acceptance can be asked for, not before a year', async () => {
+    const acceptance = {
+      projectId: 'p1',
+      version: 1,
+      contractOn: null,
+      singleAcceptance: false,
+      reserved: null,
+      reservations: null,
+      finalOn: null,
+      guaranteeEndsOn: null,
+    };
+    const asked = 'Ask the customer for the final acceptance';
+    const early = await open({
+      acceptance: { ...acceptance, provisionalOn: shiftDays(TODAY, -364) },
+    });
+    expect(early.root.textContent).not.toContain(asked);
+    early.fixture.destroy();
+    const due = await open({
+      acceptance: { ...acceptance, provisionalOn: shiftDays(TODAY, -366) },
+    });
+    expect(due.root.textContent).toContain(asked);
+  });
+
   it('shows the days of a public contract and does not ask for them', async () => {
     const { root } = await open({
       publicContract: { provisionalOn: '2026-05-01', finalOn: null },
@@ -341,6 +364,9 @@ describe('HandoverReminder', () => {
         guarantees: [{ projectId: 'p1', projectLabel: 'Quay (demo)', endsOn: TODAY }],
         warranties: [],
       },
+      finalAcceptances: [
+        { projectId: 'p6', projectLabel: 'Mill (demo)', provisionalOn: '2025-05-01' },
+      ],
       afterSales: [{ id: 'f1', state: 'new', reportedOn: TODAY, nextBy: shiftDays(TODAY, -1) }],
       held: [HELD, { ...HELD, id: 'h2', provisionalOn: null }],
       contracts: [
@@ -368,16 +394,17 @@ describe('HandoverReminder', () => {
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
     const lines = [...root.querySelectorAll('li')].map((line) => line.textContent);
-    expect(lines).toHaveLength(9);
-    expect(lines[4]).toContain('Barn (demo): report the new solar panels');
-    expect(lines[5]).toContain('Shed (demo): the last day to ask for the payment');
+    expect(lines).toHaveLength(10);
+    expect(lines[2]).toContain('Mill (demo): ask for the final acceptance');
+    expect(lines[5]).toContain('Barn (demo): report the new solar panels');
+    expect(lines[6]).toContain('Shed (demo): the last day to ask for the payment');
     expect(root.querySelector('a[href="/projects/p4/roof-premium"]')).not.toBeNull();
-    expect(lines[2]).toContain('Homes (demo): the energy declaration was due by');
-    expect(lines[3]).toContain('Flats (demo): file the energy declaration by');
+    expect(lines[3]).toContain('Homes (demo): the energy declaration was due by');
+    expect(lines[4]).toContain('Flats (demo): file the energy declaration by');
     expect(root.querySelector('a[href="/projects/p2/energy-declaration"]')).not.toBeNull();
     expect(lines.some((line) => line.includes('Visit to plan by'))).toBe(true);
     expect(lines[0]).toContain('1, of which late: 1');
-    expect(lines[6]).toContain('attention: 1');
+    expect(lines[7]).toContain('attention: 1');
 
     const empty = TestBed.createComponent(HandoverReminder);
     empty.detectChanges();

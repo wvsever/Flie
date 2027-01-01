@@ -333,6 +333,41 @@ describe('acceptance and guarantee dates', () => {
     });
   });
 
+  it('names a final acceptance to ask for a year after the provisional one, until there is one', async () => {
+    const waiting = async () =>
+      (await get<{ finalAcceptances: Fields[] }>('/handover-reminders')).finalAcceptances;
+    const [year, rest] = [Number(today.slice(0, 4)) - 1, today.slice(4)];
+    // A year before 29 February is 1 March, as SQLite counts it.
+    const yearAgo = rest === '-02-29' ? `${String(year)}-03-01` : `${String(year)}${rest}`;
+    const old = { contractOn: null, guaranteeEndsOn: null };
+    await put(PATH, dates({ ...old, provisionalOn: addDays(yearAgo, 1) }));
+    expect(await waiting()).toEqual([]);
+    await put(PATH, dates({ ...old, version: 1, provisionalOn: yearAgo }));
+    expect(await waiting()).toMatchObject([{ projectId: PROJECT, provisionalOn: yearAgo }]);
+
+    const record = (part: string | null, kind: string, outcome: string) =>
+      env.DB.prepare(
+        `INSERT INTO acceptance_records (id, project_id, part, kind, accepted_on, outcome, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, '2026-01-01T00:00:00Z')`,
+      )
+        .bind(crypto.randomUUID(), PROJECT, part, kind, today, outcome)
+        .run();
+    await record('Block A', 'final', 'without');
+    await record(null, 'final', 'refused');
+    await record(null, 'provisional', 'without');
+    expect(await waiting()).toHaveLength(1);
+    await record(null, 'final', 'with');
+    expect(await waiting()).toEqual([]);
+
+    await env.DB.prepare('DELETE FROM acceptance_records').run();
+    await put(PATH, dates({ ...old, version: 2, provisionalOn: yearAgo, finalOn: today }));
+    expect(await waiting()).toEqual([]);
+    await put(PATH, dates({ ...old, version: 3, provisionalOn: yearAgo }));
+    expect(await waiting()).toHaveLength(1);
+    await env.DB.prepare("UPDATE projects SET state = 'archived' WHERE id = ?").bind(PROJECT).run();
+    expect(await waiting()).toEqual([]);
+  });
+
   it('lists warranties with a last day, and names what ends within sixty days', async () => {
     const warranty = (label: string, endsOn: string | null, over: Fields = {}): Fields => ({
       id: crypto.randomUUID(),

@@ -41,6 +41,14 @@ export interface ProjectAcceptanceStore {
   /** Writes version `value.version`; false when the stored one is not the version before it. */
   save(value: ProjectAcceptance, actorId: string, at: string): Promise<boolean>;
   remove(projectId: string, actorId: string, at: string): Promise<boolean>;
+  /** Active projects whose provisional acceptance is a year old or more, without a final one. */
+  awaitingFinal(day: LocalDate): Promise<
+    readonly {
+      readonly projectId: string;
+      readonly projectLabel: string;
+      readonly provisionalOn: LocalDate;
+    }[]
+  >;
   /** Guarantees and warranties whose last day lies in the range, first day first. */
   ending(
     from: LocalDate,

@@ -98,6 +98,8 @@ export interface OfficeCounts {
   readonly toilets: number;
   /** Contract guarantees and warranties that end within 60 days (BC65). */
   readonly guarantees: number;
+  /** Provisional acceptances of a year ago or more without a final one (BC65). */
+  readonly finalAcceptances: number;
   /** Open complaints and repairs whose next step was due (BC64). */
   readonly repairs: number;
   /** Amounts held back to ask for, to chase or whose guarantee ends (BC68). */
@@ -190,6 +192,7 @@ const KINDS = [
   'starters',
   'toilets',
   'guarantees',
+  'finalAcceptances',
   'repairs',
   'held',
   'agreements',
@@ -261,6 +264,7 @@ export const NOTHING_DUE: OfficeCounts = {
   starters: 0,
   toilets: 0,
   guarantees: 0,
+  finalAcceptances: 0,
   repairs: 0,
   held: 0,
   agreements: 0,
@@ -402,6 +406,7 @@ const WORDS: Readonly<
       starters: 'Wage category dates of workers who may be starting out',
       toilets: 'Sites where the plan soon asks for more toilets or urinals',
       guarantees: 'Contract guarantees and warranties that end soon',
+      finalAcceptances: 'Final acceptances to ask for, a year after the provisional one',
       repairs: 'Complaints and repairs with a step overdue',
       held: 'Amounts held back that need attention',
       agreements: 'Maintenance contracts that renew soon or need a visit planned',
@@ -482,6 +487,7 @@ const WORDS: Readonly<
       starters: 'Data voor de looncategorie van werknemers die misschien starters zijn',
       toilets: 'Werven waar de planning binnenkort meer toiletten of urinoirs vraagt',
       guarantees: 'Contractuele waarborgen en garanties die binnenkort aflopen',
+      finalAcceptances: 'Definitieve opleveringen om te vragen, een jaar na de voorlopige',
       repairs: 'Klachten en herstellingen met een stap die te laat is',
       held: 'Ingehouden bedragen die aandacht vragen',
       agreements: 'Onderhoudscontracten die binnenkort verlengen of een bezoek nodig hebben',
@@ -564,6 +570,7 @@ const WORDS: Readonly<
       starters: 'Dates de catégorie salariale de travailleurs peut-être débutants',
       toilets: 'Chantiers où le planning demande bientôt plus de toilettes ou d’urinoirs',
       guarantees: 'Garanties contractuelles et commerciales qui se terminent bientôt',
+      finalAcceptances: 'Réceptions définitives à demander, un an après la provisoire',
       repairs: 'Plaintes et réparations avec une étape en retard',
       held: 'Retenues à suivre',
       agreements: 'Contrats d’entretien bientôt reconduits ou avec une visite à planifier',

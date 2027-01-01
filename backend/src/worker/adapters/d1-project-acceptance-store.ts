@@ -32,6 +32,18 @@ const toAcceptance = (row: Row): ProjectAcceptance => ({
   version: row.version,
 });
 
+/**
+ * Active projects with a provisional acceptance of a year ago or more on the day ?1 and no final one:
+ * neither a day nor a record of the whole works that was not refused. A public works contract has
+ * its own days, and one acceptance is the final one.
+ */
+export const AWAITING_FINAL = `project_acceptances a JOIN projects p ON p.id = a.project_id
+  WHERE p.state = 'active' AND a.final_on IS NULL AND a.single_acceptance IS NOT 1
+    AND a.provisional_on <= date(?1, '-1 year')
+    AND NOT EXISTS (SELECT 1 FROM public_contracts c WHERE c.project_id = a.project_id)
+    AND NOT EXISTS (SELECT 1 FROM acceptance_records r WHERE r.project_id = a.project_id
+      AND r.part IS NULL AND r.kind <> 'provisional' AND r.outcome <> 'refused')`;
+
 const WARRANTIES = `SELECT c.id, c.project_id AS projectId, p.label AS projectLabel, c.label,
     c.ends_on AS endsOn
   FROM project_certificates c JOIN projects p ON p.id = c.project_id`;
@@ -136,6 +148,17 @@ export class D1ProjectAcceptanceStore implements ProjectAcceptanceStore {
       this.audit('project.acceptance-removed', projectId, {}, actorId, at),
     ]);
     return (result?.meta.changes ?? 0) >= 1;
+  }
+
+  async awaitingFinal(day: string): ReturnType<ProjectAcceptanceStore['awaitingFinal']> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT a.project_id AS projectId, p.label AS projectLabel, a.provisional_on AS provisionalOn
+         FROM ${AWAITING_FINAL} ORDER BY a.provisional_on, p.label, p.id LIMIT 50`,
+      )
+      .bind(day)
+      .all<{ projectId: string; projectLabel: string; provisionalOn: string }>();
+    return results;
   }
 
   async ending(from: string, until: string): ReturnType<ProjectAcceptanceStore['ending']> {

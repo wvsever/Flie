@@ -21,6 +21,11 @@ export interface HandoverReminders {
     readonly guarantees: readonly Pick<Warranty, 'projectId' | 'projectLabel' | 'endsOn'>[];
     readonly warranties: readonly Warranty[];
   };
+  readonly finalAcceptances: readonly {
+    readonly projectId: string;
+    readonly projectLabel: string;
+    readonly provisionalOn: string;
+  }[];
   readonly afterSales: readonly Pick<AfterSalesFile, 'id' | 'state' | 'reportedOn' | 'nextBy'>[];
   readonly held: readonly HeldAmount[];
   readonly contracts: readonly MaintenanceContract[];
@@ -70,6 +75,7 @@ export class HandoverReminder implements OnInit {
     const found = this.found();
     if (found === null) return [];
     const { today, ending, afterSales, held, contracts, energyDeclarations, roofPremiums } = found;
+    const { finalAcceptances } = found;
     const date = (day: string): string => this.i18n.formatLocalDate(day);
     const late = afterSales.filter((file) => isLate(file, today)).length;
     const money = held.filter((amount) => heldTasks(amount, today).length > 0).length;
@@ -101,6 +107,14 @@ export class HandoverReminder implements OnInit {
           project: projectLabel,
           name: label,
           date: date(endsOn),
+        }),
+      })),
+      ...finalAcceptances.map(({ projectId, projectLabel, provisionalOn }) => ({
+        key: `final ${projectId}`,
+        link: `/projects/${projectId}/acceptance`,
+        text: this.i18n.t('handoverReminder.final', {
+          project: projectLabel,
+          date: date(provisionalOn),
         }),
       })),
       ...energyDeclarations.map(({ projectId, projectLabel, lastOn }) => ({
