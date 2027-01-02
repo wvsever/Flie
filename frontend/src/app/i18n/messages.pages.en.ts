@@ -4509,6 +4509,22 @@ export const pagesEn = {
   'crewMessages.siteFailed': '{site}: not sent. {reason}',
   'crewMessages.sitesLeft':
     'The message did not reach every site. Those sites are still ticked: send again to try only them.',
+  'siteMessages.title': 'Crew messages and who read them',
+  'siteMessages.back': 'Back to the site',
+  'siteMessages.onlySafety': 'Only safety notes',
+  'siteMessages.hint':
+    'At most 92 days at a time. Messages are kept as long as the plan, as set under Record retention.',
+  'siteMessages.tooLong': 'Choose at most 92 days.',
+  'siteMessages.none': 'No messages in this period.',
+  'siteMessages.cutOff':
+    'Only the 200 newest messages of this period are shown. Choose a shorter period to see the others.',
+  'siteMessages.about': '{day} · {kind} · {sender}, sent on {time}',
+  'siteMessages.noLogin': 'no login in Flie today',
+  'siteMessages.print': 'Print these messages',
+  'siteMessages.printHint':
+    'The paper holds the names of the people who were sent a message. Give it only to somebody who may see them.',
+  'siteMessages.meaning':
+    'A confirmation is the tap on “I have read this” under the version shown. Flie does not know who was told something in person.',
   'crewMessages.sentNotice': 'Sent to {count} people.',
   'crewMessages.error.no-crew': 'Nobody else is assigned to this site that day.',
   // Ground works and utility plans (BC27, ADR 0066).

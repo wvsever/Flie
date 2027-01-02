@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import type { CrewEmployers, SentCrewMessage } from '../api/models';
+import { provideRouter } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
@@ -55,7 +56,7 @@ describe('SiteCrewMessages', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       imports: [SiteCrewMessages],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     await TestBed.inject(I18n).loadPages();
     http = TestBed.inject(HttpTestingController);

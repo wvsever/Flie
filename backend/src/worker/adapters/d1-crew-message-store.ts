@@ -89,13 +89,17 @@ export class D1CrewMessageStore implements CrewMessageStore {
     return row === null ? null : toMessage(row);
   }
 
-  async listForSite(worksiteId: string, fromDate: LocalDate): Promise<CrewMessage[]> {
+  async listForSite(
+    worksiteId: string,
+    fromDate: LocalDate,
+    toDate: LocalDate = '9999-12-31',
+  ): Promise<CrewMessage[]> {
     const rows = await this.db
       .prepare(
-        `${SELECT} WHERE m.worksite_id = ? AND m.message_date >= ?
+        `${SELECT} WHERE m.worksite_id = ? AND m.message_date BETWEEN ? AND ?
          ORDER BY m.message_date DESC, m.sent_at DESC, m.id LIMIT ?`,
       )
-      .bind(worksiteId, fromDate, MAX_LIST)
+      .bind(worksiteId, fromDate, toDate, MAX_LIST)
       .all<Row>();
     return rows.results.map(toMessage);
   }

@@ -4871,7 +4871,19 @@ paths:
       description: >-
         Administrators see every site's messages; a supervisor those of a site they supervise today, and 404 for any
         other site. Workers get 403. Each message lists every recipient, whether they can read it in Flie, and when
-        Flie received their confirmation, with the language of the version they were shown.
+        Flie received their confirmation, with the language of the version they were shown. With from and to, the
+        messages of those days instead, for administrators only (403 for a supervisor), at most 92 days and the 200
+        newest messages; 422 for a missing or unreadable day (date), a first day after the last (order) or a longer
+        period (too-long).
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: false
+          schema: { type: string, format: date }
       responses:
         '200':
           description: The site's messages.

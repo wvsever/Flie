@@ -164,6 +164,8 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./vehicle-letters').then((m) => m.VehicleLetters),
   },
   // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
+  // Older crew messages and who confirmed them (BC20, ADR 0034), opened from the site page.
+  { path: 'sites/:id/messages', loadComponent: () => import('./site-messages') },
   {
     path: 'sites/:id/inspection',
     loadComponent: () => import('./site-inspection').then((m) => m.SiteInspection),

@@ -8,9 +8,11 @@
  * the server returns every version and stores no language preference.
  */
 import {
+  addDays,
   historyStart,
   isMessageDay,
   MAX_MESSAGES_PER_SITE_DAY,
+  MESSAGE_PERIOD_DAYS,
   readMessageContent,
   sameContent,
   type MessageKind,
@@ -18,7 +20,7 @@ import {
   type MessageVersion,
 } from '../domain/crew-messages';
 import { instructionsClauseRecorded } from '../domain/chain';
-import type { LocalDate } from '../domain/dates';
+import { isLocalDate, type LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
 import type { ChainStore } from './chain';
 import type { CrewMessage, CrewMessageStore, MessageRecipient } from './crew-message-ports';
@@ -126,14 +128,29 @@ async function senderScope(
   return ok({ actor, date });
 }
 
-/** A site's messages from the last 14 days, newest first, with every recipient. */
+/**
+ * A site's messages from the last 14 days, newest first, with every recipient. With a period, those
+ * of its days, for administrators only: proof of what was said and who confirmed, as long as the
+ * messages are kept (ADR 0034 amendment of 2 January 2027).
+ */
 export async function listSiteMessages(
   deps: CrewMessageDeps,
   actor: Actor | null,
   worksiteId: string,
+  from: string | null = null,
+  to: string | null = null,
 ): Promise<Result<SentMessage[]>> {
   const scope = await senderScope(deps, actor, worksiteId);
   if (!scope.ok) return scope;
+  if (from !== null || to !== null) {
+    if (!hasPermission(scope.value.actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
+    if (!isLocalDate(to)) return fail({ kind: 'invalid', field: 'to', reason: 'date' });
+    if (!isLocalDate(from) || from > to)
+      return fail({ kind: 'invalid', field: 'from', reason: 'order' });
+    if (addDays(from, MESSAGE_PERIOD_DAYS - 1) < to)
+      return fail({ kind: 'invalid', field: 'from', reason: 'too-long' });
+    return ok((await deps.crewMessages.listForSite(worksiteId, from, to)).map(sentJson));
+  }
   const messages = await deps.crewMessages.listForSite(worksiteId, historyStart(scope.value.date));
   return ok(messages.map(sentJson));
 }

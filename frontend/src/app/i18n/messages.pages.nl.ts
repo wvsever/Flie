@@ -4599,6 +4599,22 @@ export const pagesNl: PageMessages = {
   'crewMessages.siteFailed': '{site}: niet verstuurd. {reason}',
   'crewMessages.sitesLeft':
     'Het bericht is niet op elke werf aangekomen. Die werven zijn nog aangevinkt: verstuur opnieuw om alleen die te proberen.',
+  'siteMessages.title': 'Berichten voor de ploeg en wie ze las',
+  'siteMessages.back': 'Terug naar de werf',
+  'siteMessages.onlySafety': 'Alleen veiligheidsnota’s',
+  'siteMessages.hint':
+    'Hoogstens 92 dagen tegelijk. Berichten worden even lang bewaard als de planning, zoals ingesteld bij de bewaartermijnen.',
+  'siteMessages.tooLong': 'Kies hoogstens 92 dagen.',
+  'siteMessages.none': 'Geen berichten in deze periode.',
+  'siteMessages.cutOff':
+    'Alleen de 200 nieuwste berichten van deze periode worden getoond. Kies een kortere periode om de andere te zien.',
+  'siteMessages.about': '{day} · {kind} · {sender}, verstuurd op {time}',
+  'siteMessages.noLogin': 'vandaag geen login in Flie',
+  'siteMessages.print': 'Deze berichten afdrukken',
+  'siteMessages.printHint':
+    'Op het papier staan de namen van wie een bericht kreeg. Geef het alleen aan iemand die ze mag zien.',
+  'siteMessages.meaning':
+    'Een bevestiging is een tik op “Ik heb dit gelezen” onder de getoonde versie. Flie weet niet wie iets mondeling te horen kreeg.',
   'crewMessages.sentNotice': 'Verstuurd naar {count} personen.',
   'crewMessages.error.no-crew': 'Er is die dag niemand anders aan deze werf toegewezen.',
   // Ground works and utility plans (BC27, ADR 0066).

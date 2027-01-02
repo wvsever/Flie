@@ -57,3 +57,13 @@ Accepted by the agent under the owner's wish of 24 December 2026 that Flie takes
 - **Somebody planned on two of these sites gets two messages.** Joining them would need a message that belongs to no site, and would mix the lists of who confirmed.
 
 Not built: choosing the sites of one project with one tick. Evidence: [EV-d914cc24-e9ee-4312-9653-cbf142311dec](../evidence/ev-d914cc24-e9ee-4312-9653-cbf142311dec.md).
+
+## Amendment: looking up older messages (2 January 2027)
+
+Accepted by the agent under the same wish. Messages are kept as long as the plan, but the site page lists 14 days, so after an accident or a dispute the office could not show which safety note was given and who confirmed it. No migration, no new personal data and no company choice.
+
+- **`GET /worksites/{id}/crew-messages` takes `from` and `to`**, at most 92 days, and answers as before: each message with its versions, recipients and confirmations. Administrators only. A supervisor keeps the 14 days of the sites they supervise today, and gets 403 for a period.
+- **The page "Crew messages and who read them"**, linked from a site's crew messages, shows a period, all messages or only the safety notes, and prints it. At the server's limit of 200 messages it says that older ones are missing.
+- **What it proves is limited, and the page and the paper say so:** a confirmation is a tap under the version shown. Who was told in person is not known. "No login" is today's state, not that of the day of the message.
+
+Not built: a file to download, and the same for a worker across sites; the data export of a person already holds what they were sent and confirmed. Evidence: [EV-403ca09f-2c83-4107-98a1-3741f7642919](../evidence/ev-403ca09f-2c83-4107-98a1-3741f7642919.md).
