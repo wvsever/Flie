@@ -75,6 +75,20 @@ export function vehicleTotals(costs: readonly VehicleCost[]): VehicleTotal[] {
     .sort((a, b) => b.totalCents - a.totalCents || a.vehicleId.localeCompare(b.vehicleId));
 }
 
+/** The kinds that say how a vehicle was looked after. */
+const SERVICE_KINDS: readonly CostKind[] = ['service', 'tyres', 'inspection'];
+
+/** A vehicle's servicing over all years, oldest first; money back is not work on the vehicle. */
+export const serviceHistory = (costs: readonly VehicleCost[], vehicleId: string): VehicleCost[] =>
+  costs
+    .filter(
+      (cost) =>
+        cost.vehicleId === vehicleId &&
+        cost.entry !== 'credit' &&
+        SERVICE_KINDS.includes(cost.kind),
+    )
+    .sort((a, b) => a.costOn.localeCompare(b.costOn) || a.id.localeCompare(b.id));
+
 const HEADER = [
   'date',
   'vehicle',

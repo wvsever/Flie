@@ -165,4 +165,39 @@ describe('VehicleCosts (BC45)', () => {
     expect(root.textContent).toContain('Add a vehicle first.');
     expect(root.querySelector('form')).toBeNull();
   });
+
+  // ADR 0215 amendment of 2 January 2027.
+  it('gives a vehicle’s servicing over all years, with the amounts on paper only when asked', async () => {
+    const service = { kind: 'service', reading: 41_200 };
+    const { root, type, fixture } = await open(
+      [van('v1'), van('v2'), van('v3', 'archived')],
+      [
+        { ...cost('c1', `${YEAR}-01-01`), ...service },
+        { ...cost('c2', `${LAST}-06-01`), kind: 'tyres' },
+        cost('c3', `${LAST}-06-02`),
+        { ...cost('c4', `${LAST}-07-01`), ...service, entry: 'credit' },
+        cost('c5', `${LAST}-06-02`, 'v2'),
+        { ...cost('c6', `${LAST}-06-02`, 'v3'), kind: 'inspection' },
+      ],
+    );
+    const options = [...root.querySelectorAll('#history-vehicle option')];
+    expect(options.map((one) => one.textContent.trim())).toEqual([
+      'Choose a vehicle',
+      'Van v1 (demo)',
+      'Van v3 (demo)',
+    ]);
+    expect(root.querySelector('.print-area')).toBeNull();
+    type('history-vehicle', 'v1');
+    await settle(fixture);
+    const lines = [...root.querySelectorAll('[data-history]')].map((line) => line.textContent);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain('Tyres');
+    expect(lines[1]).toContain('41,200 km');
+    const paper = () => root.querySelector('.print-area')?.textContent;
+    expect(paper()).toContain('Service history of Van v1 (demo)');
+    expect(paper()).not.toContain('80.50');
+    root.querySelector<HTMLInputElement>('input[name=historyAmounts]')?.click();
+    await settle(fixture);
+    expect(paper()).toContain('80.50');
+  });
 });

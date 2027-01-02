@@ -12781,6 +12781,19 @@ export const pagesNl: PageMessages = {
   'fuelFile.invoice.less':
     'Het bestand is {difference} hoger dan de factuur: {file} tegenover {invoice}. Kijk de periode na, de kolom met het bedrag, en of er een korting is gegeven.',
   'fuelFile.saved': 'Regels bewaard.',
+  'vehicleHistory.title': 'Onderhoudsgeschiedenis van een voertuig',
+  'vehicleHistory.hint':
+    'Onderhoud, herstellingen, banden en keuringen uit de lijnen hierboven, over alle jaren.',
+  'vehicleHistory.choose': 'Kies een voertuig',
+  'vehicleHistory.amounts': 'Bedragen op papier tonen',
+  'vehicleHistory.print': 'Deze geschiedenis afdrukken',
+  'vehicleHistory.paper': 'Onderhoudsgeschiedenis van {vehicle}',
+  'vehicleHistory.day': 'Dag',
+  'vehicleHistory.reading': 'Kilometer- of urenstand',
+  'vehicleHistory.note': 'Leverancier of factuurnummer',
+  'vehicleHistory.amount': 'Bedrag zonder de btw die we terugkrijgen',
+  'vehicleHistory.limit':
+    'Uit de kosten die dit bedrijf noteerde. Werk zonder factuur, of uit een periode die het niet meer bewaart, staat niet op deze lijst.',
   'vehicleCosts.title': 'Wat voertuigen kosten',
   'vehicleCosts.hint':
     'Eén regel per factuur of kassabon, met het totaal per voertuig en per jaar. Noteer niet wie reed.',
