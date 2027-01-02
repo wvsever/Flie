@@ -14,16 +14,17 @@ import {
   type Channel,
   type CollectedInvoice,
 } from './customer-payment-rules';
+import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
 
 /**
  * One letter that reminds a customer of all late invoices (BC66, ADR 0133 amendment), on the page
- * of payments. To print or copy; the office sends it, and then records the reminder on every
- * invoice in it at once.
+ * of payments. To print or copy, after which the office records the reminder on every invoice in it
+ * at once; or to e-mail from Flie, which records it by itself (ADR 0190).
  */
 @Component({
   selector: 'flie-customer-overview',
-  imports: [BankruptcyWarning, OfficePaper],
+  imports: [BankruptcyWarning, LetterMail, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -118,6 +119,18 @@ import { OfficePaper } from './office-paper';
                     [label]="i18n.t('customerPayments.letter')"
                     [paragraphs]="letter()"
                   />
+                  @if (mail(); as mail) {
+                    <flie-letter-mail
+                      kind="payment-reminder"
+                      label="customerOverview.mail"
+                      [subjectId]="mail.subjectId"
+                      [alsoInvoiceIds]="mail.also"
+                      [title]="mail.title"
+                      [paragraphs]="mail.paragraphs"
+                      [writtenOn]="today()"
+                      (sent)="reread()()"
+                    />
+                  }
                   @if (failure(); as text) {
                     <p class="notice notice-error small" role="alert">{{ text }}</p>
                   }
@@ -166,7 +179,20 @@ export class CustomerOverview {
 
   protected readonly letter = computed(() => {
     const customer = this.customers().find(({ key }) => key === this.opened());
-    return customer === undefined ? [] : this.letterFor(customer);
+    return customer === undefined ? [] : this.letterFor(customer, this.channel());
+  });
+  /** The same letter for an e-mail: the term of a first reminder starts the day after it was sent. */
+  protected readonly mail = computed(() => {
+    const customer = this.customers().find(({ key }) => key === this.opened());
+    const [first, ...others] = customer?.invoices ?? [];
+    // The server takes at most thirty invoices in one letter.
+    if (customer === undefined || first === undefined || others.length > 29) return null;
+    return {
+      subjectId: first.id,
+      also: others.map(({ id }) => id),
+      title: this.i18n.t('customerOverview.doc.subject', { count: customer.invoices.length }),
+      paragraphs: this.letterFor(customer, 'electronic'),
+    };
   });
 
   protected euro(cents: number): string {
@@ -222,7 +248,7 @@ export class CustomerOverview {
   }
 
   /** The facts of each invoice, one last day for all of them, and no interest or costs. */
-  private letterFor(customer: LateCustomer): string[] {
+  private letterFor(customer: LateCustomer, channel: Channel): string[] {
     const { i18n } = this;
     const { invoices } = customer;
     const seller = invoices.at(-1);
@@ -230,7 +256,7 @@ export class CustomerOverview {
     const day = (value: string): string => i18n.formatLocalDate(value);
     const lines = (...parts: (string | null)[]): string =>
       parts.filter((part) => part !== null && part !== '').join('\n');
-    const until = this.term(customer);
+    const until = sharedTerm(invoices, this.today(), channel);
     const clause = this.clause().trim();
     const accounts = new Map<string, string[]>();
     for (const { sellerBankAccount: account, number } of invoices)

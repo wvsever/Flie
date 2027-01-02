@@ -20673,6 +20673,14 @@ paths:
                   type: [string, 'null']
                   format: uuid
                   description: Required for a snag-list; left out or null for every other kind.
+                alsoInvoiceIds:
+                  type: [array, 'null']
+                  maxItems: 29
+                  uniqueItems: true
+                  items: { type: string, format: uuid }
+                  description: >-
+                    The other invoices of the same customer a payment-reminder names beside its subjectId. A reminder
+                    about each of them must be possible; once sent, it is recorded on every one.
                 recipient: { type: string, format: email, maxLength: 254 }
                 copyTo:
                   type: [string, 'null']
@@ -30281,6 +30289,7 @@ components:
           kind,
           subjectId,
           companyId,
+          alsoInvoiceIds,
           recipient,
           copyTo,
           subject,
@@ -30300,6 +30309,10 @@ components:
           type: [string, 'null']
           format: uuid
           description: The company a snag-list went to; null for every other kind.
+        alsoInvoiceIds:
+          type: array
+          items: { type: string, format: uuid }
+          description: The other invoices a payment-reminder names; empty for every other kind.
         recipient: { type: string }
         copyTo: { type: [string, 'null'] }
         subject: { type: string }

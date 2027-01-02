@@ -28,6 +28,22 @@ export interface PaymentEntry extends EntryFields {
   readonly invoiceId: string;
   readonly recordedAt: string;
 }
+/** Who an invoice is for, as it stands on the invoice. */
+export interface BilledParty {
+  readonly name: string;
+  readonly address: string;
+  readonly vatNumber: string | null;
+}
+const plain = (text: string): string => text.trim().replace(/\s+/g, ' ').toLowerCase();
+/**
+ * The company number names a customer; without one, only the same name and address do. The page of
+ * payments groups invoices the same way (`customer-overview-rules.ts`).
+ */
+export const customerKey = ({ name, address, vatNumber }: BilledParty): string =>
+  vatNumber === null
+    ? JSON.stringify([plain(name), plain(address)])
+    : plain(vatNumber).replace(/[^a-z0-9]/g, '');
+
 export interface CollectionFields {
   readonly customerKind: CustomerKind;
   readonly disputedSince: LocalDate | null;

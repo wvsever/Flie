@@ -13,6 +13,7 @@
 import type { LocalDate } from '../domain/dates';
 import { ENTRIES_PER_INVOICE } from '../domain/customer-payments';
 import {
+  ALSO_INVOICES_MAX,
   LETTERS_PER_DAY,
   readLetter,
   readLetterKind,
@@ -36,6 +37,8 @@ export interface LetterMail extends LetterFields {
   readonly subjectId: string;
   /** The company the snag list of a site goes to; null for every other kind. */
   readonly companyId: string | null;
+  /** The other late invoices a payment reminder names; empty for every other kind. */
+  readonly alsoInvoiceIds: readonly string[];
   readonly provider: string;
   readonly state: LetterState;
   readonly failure: MailFailure | null;
@@ -56,6 +59,8 @@ export interface LetterFacts {
   readonly disputed: boolean;
   readonly askableCents: number;
   readonly entries: number;
+  /** False when a reminder names invoices of different customers. */
+  readonly sameCustomer: boolean;
 }
 
 /** The record a letter is about; a site's snag list also needs the company that has to fix the snags. */
@@ -63,10 +68,12 @@ export interface LetterSubject {
   readonly kind: LetterKind;
   readonly subjectId: string;
   readonly companyId: string | null;
+  /** For a payment reminder only: the other invoices in it. */
+  readonly alsoInvoiceIds: readonly string[];
 }
 
 export interface LetterMailStore {
-  /** Null when there is no such record. `on` is the company's day. */
+  /** Null when there is no such record, or one of several. `on` is the company's day. */
   facts(about: LetterSubject, on: LocalDate): Promise<LetterFacts | null>;
   /** The address to propose; null when none is certain. `on` is the company's day. */
   suggested(about: LetterSubject, on: LocalDate): Promise<string | null>;
@@ -78,7 +85,7 @@ export interface LetterMailStore {
   add(value: StoredLetterMail, actorId: string): Promise<boolean>;
   /**
    * Writes the provider's answer over an unconfirmed letter. A reminder that was sent is recorded
-   * on its invoice or contract in the same step. False when the letter was no longer unconfirmed.
+   * on its invoices or contract in the same step. False when the letter was no longer unconfirmed.
    */
   answer(value: StoredLetterMail, actorId: string): Promise<boolean>;
   remove(id: string, actorId: string, at: string): Promise<boolean>;
@@ -126,14 +133,26 @@ function readSubject(
   kind: LetterKind,
   subjectId: unknown,
   companyId: unknown,
+  also: unknown = null,
 ): Result<LetterSubject> {
   if (typeof subjectId !== 'string' || !UUID.test(subjectId)) return fail({ kind: 'not-found' });
+  const others: readonly unknown[] | null =
+    also === undefined || also === null ? [] : Array.isArray(also) ? also : null;
+  const ids = others?.filter((id): id is string => typeof id === 'string' && UUID.test(id)) ?? [];
+  if (
+    others === null ||
+    ids.length !== others.length ||
+    ids.length > ALSO_INVOICES_MAX ||
+    new Set([subjectId, ...ids]).size !== ids.length + 1 ||
+    (ids.length > 0 && kind !== 'payment-reminder')
+  )
+    return fail({ kind: 'invalid', field: 'alsoInvoiceIds', reason: 'unknown' });
   if (kind === 'snag-list')
     return typeof companyId === 'string' && UUID.test(companyId)
-      ? ok({ kind, subjectId, companyId })
+      ? ok({ kind, subjectId, companyId, alsoInvoiceIds: [] })
       : fail({ kind: 'not-found' });
   return companyId === undefined || companyId === null
-    ? ok({ kind, subjectId, companyId: null })
+    ? ok({ kind, subjectId, companyId: null, alsoInvoiceIds: ids })
     : fail({ kind: 'invalid', field: 'companyId', reason: 'unknown' });
 }
 
@@ -147,6 +166,7 @@ const shown = (value: LetterMail): LetterMail => ({
   kind: value.kind,
   subjectId: value.subjectId,
   companyId: value.companyId,
+  alsoInvoiceIds: value.alsoInvoiceIds,
   recipient: value.recipient,
   copyTo: value.copyTo,
   subject: value.subject,
@@ -213,6 +233,8 @@ async function mayGo(deps: LetterMailDeps, about: LetterSubject): Promise<Result
   // An invoice can be both; the dispute is what the office must hear first.
   if (kind === 'late-claim' && facts.disputed)
     return fail({ kind: 'conflict', reason: 'disputed' });
+  if (!facts.sameCustomer)
+    return fail({ kind: 'invalid', field: 'alsoInvoiceIds', reason: 'other-customer' });
   if (facts.closed) return fail({ kind: 'conflict', reason: CLOSED[kind] });
   if (kind === 'payment-reminder') {
     if (facts.disputed) return fail({ kind: 'conflict', reason: 'disputed' });
@@ -269,7 +291,7 @@ export async function sendLetterMail(
     return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
   const kind = readLetterKind(body['kind']);
   if (kind === null) return fail({ kind: 'invalid', field: 'kind', reason: 'unknown' });
-  const about = readSubject(kind, body['subjectId'], body['companyId']);
+  const about = readSubject(kind, body['subjectId'], body['companyId'], body['alsoInvoiceIds']);
   if (!about.ok) return about;
   const read = readLetter(body);
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
@@ -281,6 +303,7 @@ export async function sendLetterMail(
     stored.kind === kind &&
     stored.subjectId === about.value.subjectId &&
     stored.companyId === about.value.companyId &&
+    stored.alsoInvoiceIds.join() === about.value.alsoInvoiceIds.join() &&
     stored.recipient === fields.recipient &&
     stored.copyTo === fields.copyTo &&
     stored.subject === fields.subject &&
