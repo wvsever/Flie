@@ -28,6 +28,7 @@ import { localToday, shiftDays } from '../shared/today';
 import { afterPaint } from '../shared/focus';
 import { takeCrewMessageDraft } from '../shared/crew-message-draft';
 import { formatVisitDate } from '../shared/visit-format';
+import { CrewMessageSites, type MessageSites } from './crew-message-sites';
 import { instructionsNote } from './instructions-note';
 
 interface Draft {
@@ -51,10 +52,13 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
  * for them to check (ADR 0034 amendment), and see who confirmed in which language. Hidden from
  * anyone the server refuses. When the day's crew includes another company's workers and the
  * site's chain records no instructions clause, the form shows the art. 31 note once before
- * sending (BC26, ADR 0047 amendment of 7 December 2026); it never blocks the message.
+ * sending (BC26, ADR 0047 amendment of 7 December 2026); it never blocks the message. The same
+ * message can go to the crews of further sites (ADR 0034 amendment of 2 January 2027): each site
+ * gets a message of its own, and one that could not be sent stays ticked for another try.
  */
 @Component({
   selector: 'flie-site-crew-messages',
+  imports: [CrewMessageSites],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     textarea {
@@ -112,6 +116,15 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
         }
         @if (notice(); as notice) {
           <p class="notice" role="status">{{ notice }}</p>
+        }
+        @if (results().length > 0) {
+          <div role="status">
+            <ul class="small" data-results>
+              @for (line of results(); track line) {
+                <li>{{ line }}</li>
+              }
+            </ul>
+          </div>
         }
         @if (loaded() && messages().length === 0) {
           <p class="muted">{{ i18n.t('crewMessages.none') }}</p>
@@ -308,7 +321,13 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
                 </button>
               </div>
             }
-            @if (instructions(); as note) {
+            <flie-crew-message-sites
+              [siteId]="siteId()"
+              [date]="sendDay()"
+              [chosen]="sites()"
+              (chosenChange)="sites.set($event)"
+            />
+            @if (sites().has(siteId()) && instructions(); as note) {
               <p class="notice small" role="note" data-testid="instructions-note">
                 {{
                   i18n.t('crewMessages.instructionsNote', {
@@ -330,7 +349,9 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
               <button
                 type="submit"
                 class="btn btn-primary"
-                [disabled]="busy() || body().trim() === '' || problem() !== null"
+                [disabled]="
+                  busy() || body().trim() === '' || problem() !== null || sites().size === 0
+                "
               >
                 {{ i18n.t('crewMessages.send') }}
               </button>
@@ -381,7 +402,16 @@ export class SiteCrewMessages {
       .map((version) => version.language)
       .filter((language): language is MessageLanguage => isMessageLanguage(language)),
   );
-  private sendId: string = crypto.randomUUID();
+  /** Where the message goes: this site, unless the sender ticks others or unticks it. */
+  protected readonly sites = signal<MessageSites>(new Map());
+  /** What happened per site, when the message went to others than this one. */
+  protected readonly results = signal<readonly string[]>([]);
+  /** One id per site, kept until that site has the message, so a second try never sends twice. */
+  private readonly sendIds = new Map<string, string>();
+  protected readonly sendDay = computed(() => {
+    const today = localToday(this.company.timeZone());
+    return this.tomorrow() ? shiftDays(today, 1) : today;
+  });
   /** The crew the chosen day's message would reach, with employers; null until read or refused. */
   private readonly crew = signal<CrewEmployers | null>(null);
   /** The art. 31 note, worked out in the browser (ADR 0047 amendment of 7 December 2026). */
@@ -408,7 +438,10 @@ export class SiteCrewMessages {
     }
     effect(() => {
       const siteId = this.siteId();
-      untracked(() => void this.load(siteId));
+      untracked(() => {
+        this.onlyHere();
+        void this.load(siteId);
+      });
     });
     effect(() => {
       const siteId = this.siteId();
@@ -427,6 +460,10 @@ export class SiteCrewMessages {
           this.suggestable.set(found.filter((to): to is MessageLanguage => to !== null));
       });
     });
+  }
+
+  private onlyHere(): void {
+    this.sites.set(new Map([[this.siteId(), this.i18n.t('crewMessages.thisSite')]]));
   }
 
   private appLanguage(): MessageLanguage {
@@ -560,42 +597,95 @@ export class SiteCrewMessages {
 
   protected async send(event: Event): Promise<void> {
     event.preventDefault();
-    if (this.problem() !== null) return;
+    const targets = [...this.sites()];
+    if (this.problem() !== null || targets.length === 0) return;
     this.busy.set(true);
     this.error.set(null);
     this.notice.set(null);
-    const today = localToday(this.company.timeZone());
+    this.results.set([]);
     try {
-      const sent = await this.api.send<SentCrewMessage>(
-        'POST',
-        `/worksites/${this.siteId()}/crew-messages`,
-        {
-          id: this.sendId,
-          date: this.tomorrow() ? shiftDays(today, 1) : today,
-          kind: this.kind(),
-          originalLanguage: this.original(),
-          body: this.body(),
-          requiresConfirmation: this.requiresConfirmation(),
-          translations: this.translations().map(({ language, body, suggested }) => ({
-            language,
-            body,
-            suggested,
-          })),
-        },
-      );
-      this.sendId = crypto.randomUUID();
-      this.body.set('');
-      this.translations.set([]);
-      this.notice.set(this.i18n.t('crewMessages.sentNotice', { count: sent.recipients.length }));
-      await this.load();
-    } catch (error: unknown) {
-      const own =
-        error instanceof ApiError && error.reason !== null ? OWN_REASONS[error.reason] : undefined;
-      this.error.set(
-        this.i18n.t(own ?? (error instanceof ApiError ? error.messageKey() : 'error.generic')),
-      );
+      const [first] = targets;
+      if (targets.length === 1 && first?.[0] === this.siteId()) await this.sendHere();
+      else await this.sendToSites(targets);
     } finally {
       this.busy.set(false);
     }
+  }
+
+  private async post(siteId: string): Promise<SentCrewMessage> {
+    const id = this.sendIds.get(siteId) ?? crypto.randomUUID();
+    this.sendIds.set(siteId, id);
+    const sent = await this.api.send<SentCrewMessage>(
+      'POST',
+      `/worksites/${siteId}/crew-messages`,
+      {
+        id,
+        date: this.sendDay(),
+        kind: this.kind(),
+        originalLanguage: this.original(),
+        body: this.body(),
+        requiresConfirmation: this.requiresConfirmation(),
+        translations: this.translations().map(({ language, body, suggested }) => ({
+          language,
+          body,
+          suggested,
+        })),
+      },
+    );
+    this.sendIds.delete(siteId);
+    return sent;
+  }
+
+  private refusal(error: unknown): string {
+    const own =
+      error instanceof ApiError && error.reason !== null ? OWN_REASONS[error.reason] : undefined;
+    return this.i18n.t(own ?? (error instanceof ApiError ? error.messageKey() : 'error.generic'));
+  }
+
+  private clear(): void {
+    this.body.set('');
+    this.translations.set([]);
+    this.onlyHere();
+  }
+
+  private async sendHere(): Promise<void> {
+    try {
+      const sent = await this.post(this.siteId());
+      this.clear();
+      this.notice.set(this.i18n.t('crewMessages.sentNotice', { count: sent.recipients.length }));
+      await this.load();
+    } catch (error: unknown) {
+      this.error.set(this.refusal(error));
+    }
+  }
+
+  /**
+   * One site after the other. A site that got the message loses its tick; so does one where nobody
+   * is planned, once another got it. The text stays as long as a site is still ticked.
+   */
+  private async sendToSites(targets: readonly (readonly [string, string])[]): Promise<void> {
+    const lines: string[] = [];
+    const left = new Map<string, string>();
+    const empty = new Map<string, string>();
+    for (const [id, site] of targets) {
+      try {
+        const sent = await this.post(id);
+        lines.push(this.i18n.t('crewMessages.siteSent', { site, count: sent.recipients.length }));
+      } catch (error: unknown) {
+        const noCrew = error instanceof ApiError && error.reason === 'no-crew';
+        (noCrew ? empty : left).set(id, site);
+        lines.push(
+          noCrew
+            ? this.i18n.t('crewMessages.siteNobody', { site })
+            : this.i18n.t('crewMessages.siteFailed', { site, reason: this.refusal(error) }),
+        );
+      }
+    }
+    this.results.set(lines);
+    const sentSomewhere = left.size + empty.size < targets.length;
+    if (sentSomewhere && left.size === 0) this.clear();
+    else this.sites.set(sentSomewhere ? left : new Map(targets));
+    if (left.size > 0) this.error.set(this.i18n.t('crewMessages.sitesLeft'));
+    if (sentSomewhere) await this.load();
   }
 }

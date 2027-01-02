@@ -4632,6 +4632,21 @@ export const pagesFr: PageMessages = {
   'crewMessages.emptyTranslation': 'Remplissez chaque version, ou retirez celle qui est vide.',
   'crewMessages.askConfirmation': 'Demander à chacun de confirmer la lecture',
   'crewMessages.send': 'Envoyer à l’équipe',
+  'crewMessages.otherSites': 'Envoyer aussi à d’autres chantiers',
+  'crewMessages.thisSite': 'Ce chantier',
+  'crewMessages.noOtherSites': 'Il n’y a pas d’autre chantier actif.',
+  'crewMessages.sendTo': 'Envoyer à l’équipe de',
+  'crewMessages.allSites': 'Cocher tous les chantiers',
+  'crewMessages.people': 'personnes : {count}',
+  'crewMessages.sitesHint':
+    'Chaque chantier reçoit son propre message, avec sa propre liste des personnes qui l’ont lu. Une personne prévue sur deux de ces chantiers le reçoit deux fois.',
+  'crewMessages.sitesFailed':
+    'La liste des chantiers n’a pas pu être lue. Fermez ceci et rouvrez-le.',
+  'crewMessages.siteSent': '{site} : envoyé à {count} personnes.',
+  'crewMessages.siteNobody': '{site} : personne n’est prévu ce jour-là, rien n’a donc été envoyé.',
+  'crewMessages.siteFailed': '{site} : non envoyé. {reason}',
+  'crewMessages.sitesLeft':
+    'Le message n’est pas arrivé à tous les chantiers. Ceux-ci restent cochés : envoyez à nouveau pour n’essayer que ceux-là.',
   'crewMessages.sentNotice': 'Envoyé à {count} personnes.',
   'crewMessages.error.no-crew': 'Personne d’autre n’est affecté à ce chantier ce jour-là.',
   // Ground works and utility plans (BC27, ADR 0066).

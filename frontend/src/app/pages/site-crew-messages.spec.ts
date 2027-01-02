@@ -262,6 +262,103 @@ describe('SiteCrewMessages', () => {
     expect(root.textContent).toContain('Nobody else is assigned to this site that day.');
   });
 
+  // BC20, ADR 0034 amendment of 2 January 2027.
+  describe('to several sites', () => {
+    const site = (id: string, state = 'active') => ({ id, label: `Site ${id} (demo)`, state });
+    const box = (id: string): HTMLInputElement =>
+      must(root.querySelector<HTMLInputElement>(`[data-site="${id}"]`));
+    const posts = (id: string) =>
+      http.expectOne(
+        (r) => r.method === 'POST' && r.url === `/api/v1/worksites/${id}/crew-messages`,
+      );
+    const results = () =>
+      [...root.querySelectorAll('[data-results] li')].map((line) => line.textContent.trim());
+
+    async function open(): Promise<void> {
+      await render([]);
+      must(root.querySelector('details')).dispatchEvent(new Event('toggle'));
+      http
+        .expectOne('/api/v1/worksites')
+        .flush({ worksites: [site('s1'), site('s3'), site('s2'), site('s4', 'archived')] });
+      await settle(fixture);
+    }
+    async function crew(id: string, employers: readonly string[]): Promise<void> {
+      const request = http.expectOne((r) =>
+        r.url.startsWith(`/api/v1/worksites/${id}/crew-messages/crew?date=`),
+      );
+      request.flush({
+        date: must(request.request.url.split('date=')[1]),
+        crew: employers.map((employerName) => ({
+          employerId: employerName,
+          employerName,
+          ownCompany: employerName === 'Own',
+          temporaryAgency: false,
+        })),
+        instructionsClauseRecorded: false,
+      });
+      await settle(fixture);
+    }
+
+    it('offers the other active sites, with the people and the note of a ticked one', async () => {
+      await open();
+      expect(
+        [...root.querySelectorAll<HTMLElement>('[data-site]')].map((one) => one.dataset['site']),
+      ).toEqual(['here', 's2', 's3']);
+      box('s2').click();
+      await settle(fixture);
+      await crew('s2', ['Own', 'Example Plastering']);
+      expect(root.querySelector('[data-people="s2"]')?.textContent).toContain('people: 2');
+      expect(root.querySelector('[data-note="s2"]')?.textContent).toContain('Example Plastering');
+      box('here').click();
+      await settle(fixture);
+      box('s2').click();
+      type('#crew-message-body', 'Helm op.');
+      await settle(fixture);
+      expect(button('Send to the crew').disabled).toBe(true);
+    });
+
+    it('tries only the sites that failed again, with the same id', async () => {
+      await open();
+      button('Tick all sites').click();
+      await settle(fixture);
+      await crew('s2', ['Own']);
+      await crew('s3', []);
+      type('#crew-message-body', 'Crane at 10.');
+      await settle(fixture);
+      button('Send to the crew').click();
+      await settle(fixture);
+      posts('s1').flush(SENT);
+      await settle(fixture);
+      const failed = posts('s2');
+      const { id } = failed.request.body as { id: string };
+      failed.flush(null, { status: 500, statusText: 'x' });
+      await settle(fixture);
+      posts('s3').flush({ status: 409, reason: 'no-crew' }, { status: 409, statusText: 'x' });
+      await settle(fixture);
+      http.expectOne('/api/v1/worksites/s1/crew-messages').flush({ messages: [SENT] });
+      await settle(fixture);
+      expect(results()[0]).toBe('This site: sent to 3 people.');
+      expect(results()[1]).toContain('Site s2 (demo): not sent.');
+      expect(results()[2]).toContain('Site s3 (demo): nobody is planned');
+      expect(['here', 's2', 's3'].map((one) => box(one).checked)).toEqual([false, true, false]);
+      const text = must(root.querySelector<HTMLTextAreaElement>('#crew-message-body'));
+      expect(text.value).toBe('Crane at 10.');
+
+      button('Send to the crew').click();
+      await settle(fixture);
+      const again = posts('s2');
+      expect(again.request.body).toMatchObject({ id, body: 'Crane at 10.' });
+      again.flush(SENT);
+      await settle(fixture);
+      http.expectOne('/api/v1/worksites/s1/crew-messages').flush({ messages: [SENT] });
+      await settle(fixture);
+      expect(results()).toEqual(['Site s2 (demo): sent to 3 people.']);
+      expect(text.value).toBe('');
+      expect(['here', 's2'].map((one) => box(one).checked)).toEqual([true, false]);
+      expect(root.querySelector('.notice-error')).toBeNull();
+    });
+  });
+
   // BC26, ADR 0047 amendment of 7 December 2026: the art. 31 note, advice only.
   describe("the note on instructions to another company's workers", () => {
     const member = (employerName: string, kind: 'own' | 'agency' | 'other') => ({

@@ -21,7 +21,7 @@ A foreman who needs a crew to know something today ("the crane arrives at 10:00,
 
 Three tables (`crew_messages`, `crew_message_versions` and `crew_message_recipients`, which holds the confirmation), a **Crew messages** section on the site page, a **Messages** card on Today, screens in English, Dutch and French, demo data with a Dutch safety note with a French version, sent to a crew of two, one of whom has confirmed, and API tests for another worker's message, an unassigned site, a replayed send and a replayed confirmation. No navigation entry is added: the card is on Today and the section on the site page.
 
-Not in this slice: editing or withdrawing a sent message, sending to several sites or to a project at once, attachments and photos, push or e-mail notifications, confirming offline, and reminders to people who have not confirmed.
+Not in this slice: editing or withdrawing a sent message, sending to several sites at once (see the amendment of 2 January 2027), attachments and photos, push or e-mail notifications, confirming offline, and reminders to people who have not confirmed.
 
 ## Amendment: suggestions from the browser's built-in translator (3 December 2026)
 
@@ -45,3 +45,15 @@ Status: proposed on 4 December 2026 and accepted by the project owner on 5 Decem
 ## Note: the language picker only when there is a choice (6 December 2026)
 
 [ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026): the crew card shows **Show messages in** only when a message has a version in another language. Messages themselves always show (safety; Welfare Act art. 5, royal decree of 25 January 2001).
+
+## Amendment: one message to several sites (2 January 2027)
+
+Accepted by the agent under the owner's wish of 24 December 2026 that Flie takes over as much of the paperwork as possible. A heat warning or the start of the building holiday concerns every crew, and the sender typed it again on each site. No migration, no new route and no company choice.
+
+- **Under the message, "Send to other sites too"** opens the sender's other active sites to tick, or all at once. The site whose page it is starts ticked and can be unticked. Without opening it nothing changes.
+- **Each site gets a message of its own,** with its own recipients, confirmations and history. The server checks each one as before: a supervisor reaches only the sites they supervise today, and the 20 messages a day count per site.
+- **A ticked site shows how many people** the message would reach there, and that site's note on instructions to another company's workers ([ADR 0047](0047-another-companys-crew.md)).
+- **The result stands per site.** A site that failed stays ticked with the text, and the next try sends to it alone, under the same id, so nobody gets it twice by that.
+- **Somebody planned on two of these sites gets two messages.** Joining them would need a message that belongs to no site, and would mix the lists of who confirmed.
+
+Not built: choosing the sites of one project with one tick. Evidence: [EV-d914cc24-e9ee-4312-9653-cbf142311dec](../evidence/ev-d914cc24-e9ee-4312-9653-cbf142311dec.md).

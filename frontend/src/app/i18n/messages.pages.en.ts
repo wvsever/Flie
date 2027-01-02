@@ -4495,6 +4495,20 @@ export const pagesEn = {
   'crewMessages.emptyTranslation': 'Fill in every version, or remove the empty one.',
   'crewMessages.askConfirmation': 'Ask each person to confirm they read it',
   'crewMessages.send': 'Send to the crew',
+  'crewMessages.otherSites': 'Send to other sites too',
+  'crewMessages.thisSite': 'This site',
+  'crewMessages.noOtherSites': 'There is no other active site.',
+  'crewMessages.sendTo': 'Send to the crew of',
+  'crewMessages.allSites': 'Tick all sites',
+  'crewMessages.people': 'people: {count}',
+  'crewMessages.sitesHint':
+    'Every site gets its own message, with its own list of who read it. Somebody planned on two of these sites gets it twice.',
+  'crewMessages.sitesFailed': 'The list of sites could not be read. Close this and open it again.',
+  'crewMessages.siteSent': '{site}: sent to {count} people.',
+  'crewMessages.siteNobody': '{site}: nobody is planned that day, so nothing was sent.',
+  'crewMessages.siteFailed': '{site}: not sent. {reason}',
+  'crewMessages.sitesLeft':
+    'The message did not reach every site. Those sites are still ticked: send again to try only them.',
   'crewMessages.sentNotice': 'Sent to {count} people.',
   'crewMessages.error.no-crew': 'Nobody else is assigned to this site that day.',
   // Ground works and utility plans (BC27, ADR 0066).
