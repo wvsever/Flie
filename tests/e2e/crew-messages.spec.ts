@@ -115,3 +115,26 @@ test('an administrator sends one message to several sites and sees what happened
   expect(problems.filter((line) => line.includes('status of 409'))).toHaveLength(nobody);
   expect(problems.filter((line) => !line.includes('status of 409'))).toEqual([]);
 });
+
+// BC20, ADR 0034 second amendment of 2 January 2027.
+test('an administrator looks up a site’s messages and who confirmed them', async ({ page }) => {
+  const problems = collectProblems(page);
+  const text = `Helmet on level 2 (${String(Date.now())}).`;
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${HARBOUR_SITE}`);
+  const section = page.getByRole('region', { name: 'Crew messages' });
+  await section.getByLabel('Kind').selectOption('safety');
+  await section.getByLabel('Message', { exact: true }).fill(text);
+  await section.getByRole('button', { name: 'Send to the crew' }).click();
+  await expect(section.getByRole('status')).toContainText('Sent to');
+  await section.getByRole('link', { name: 'Crew messages and who read them' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Crew messages and who read them' }),
+  ).toBeVisible();
+  const card = page.getByRole('region').filter({ hasText: text });
+  await expect(card).toContainText('0 of');
+  await page.getByLabel('Only safety notes').check();
+  await expect(card).toBeVisible();
+  await expectNoAxeViolations(page);
+  expect(problems).toEqual([]);
+});

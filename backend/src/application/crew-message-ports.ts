@@ -52,8 +52,8 @@ export interface CrewEmployer extends CrewMember {
 /** Persistence for crew messages. Every send and confirmation is audited in the same batch. */
 export interface CrewMessageStore {
   get(id: string): Promise<CrewMessage | null>;
-  /** A site's messages dated from `fromDate`, newest first, at most 200. */
-  listForSite(worksiteId: string, fromDate: LocalDate): Promise<CrewMessage[]>;
+  /** A site's messages dated from `fromDate`, up to `toDate` if given, newest first, at most 200. */
+  listForSite(worksiteId: string, fromDate: LocalDate, toDate?: LocalDate): Promise<CrewMessage[]>;
   /** The messages a worker received, dated from `fromDate`, newest first, at most 200. */
   listForWorker(workerId: string, fromDate: LocalDate): Promise<CrewMessage[]>;
   /** How many messages a site has on a day. */

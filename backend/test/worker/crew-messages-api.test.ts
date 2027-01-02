@@ -263,6 +263,35 @@ describe('reading and confirming', () => {
     expect(samList.messages.map((m) => m.id)).toEqual([plain.id]);
   });
 
+  // ADR 0034 amendment of 2 January 2027.
+  it('looks up an earlier period for an administrator only', async () => {
+    const { id } = await json<Sent>(await send());
+    await env.DB.prepare("UPDATE crew_messages SET message_date = '2026-03-10' WHERE id = ?")
+      .bind(id)
+      .run();
+    const read = (query: string, cookie = admin): Promise<Response> =>
+      call(`/api/v1/worksites/${SITE.harbour}/crew-messages${query}`, { cookie });
+    const ids = async (query: string): Promise<string[]> =>
+      (await json<{ messages: Sent[] }>(await read(query))).messages.map((one) => one.id);
+    expect(await ids('')).toEqual([]);
+    expect(await ids('?from=2026-03-10&to=2026-03-10')).toEqual([id]);
+    expect(await ids('?from=2026-01-01&to=2026-03-09')).toEqual([]);
+    expect(await ids('?from=2026-03-11&to=2026-06-10')).toEqual([]);
+    for (const [query, reason] of [
+      ['?from=2026-03-10', 'date'],
+      ['?to=2026-03-10', 'order'],
+      ['?from=2026-03-11&to=2026-03-10', 'order'],
+      ['?from=2026-03-10&to=2026-06-10', 'too-long'],
+    ] as const) {
+      const refused = await read(query);
+      expect(refused.status).toBe(422);
+      expect(await json<{ reason: string }>(refused)).toMatchObject({ reason });
+    }
+    const period = '?from=2026-03-10&to=2026-03-10';
+    expect((await read(period, sam)).status).toBe(403);
+    expect((await read(period, robin)).status).toBe(403);
+  });
+
   it('keeps a site’s messages from workers and other supervisors', async () => {
     await send();
     expect(

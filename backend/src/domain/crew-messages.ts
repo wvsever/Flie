@@ -160,6 +160,9 @@ export function isMessageDay(value: unknown, today: LocalDate): value is LocalDa
   return isLocalDate(value) && (value === today || value === addDays(today, 1));
 }
 
+/** The longest period an administrator looks up at once (ADR 0034 amendment of 2 January 2027). */
+export const MESSAGE_PERIOD_DAYS = 92;
+
 /** The first day whose messages are still listed on `today`. */
 export function historyStart(today: LocalDate): LocalDate {
   return addDays(today, -MESSAGE_HISTORY_DAYS);

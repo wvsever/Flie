@@ -182,7 +182,11 @@ import { localToday } from '../shared/today';
             </ul>
           </section>
 
-          <flie-site-crew-messages [siteId]="site.id" [siteActive]="site.state === 'active'" />
+          <flie-site-crew-messages
+            [siteId]="site.id"
+            [siteActive]="site.state === 'active'"
+            [older]="admin()"
+          />
 
           <flie-site-safety
             [siteId]="site.id"

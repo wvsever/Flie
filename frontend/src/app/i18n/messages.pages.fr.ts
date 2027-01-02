@@ -4647,6 +4647,22 @@ export const pagesFr: PageMessages = {
   'crewMessages.siteFailed': '{site} : non envoyé. {reason}',
   'crewMessages.sitesLeft':
     'Le message n’est pas arrivé à tous les chantiers. Ceux-ci restent cochés : envoyez à nouveau pour n’essayer que ceux-là.',
+  'siteMessages.title': 'Messages pour l’équipe et qui les a lus',
+  'siteMessages.back': 'Retour au chantier',
+  'siteMessages.onlySafety': 'Uniquement les notes de sécurité',
+  'siteMessages.hint':
+    '92 jours à la fois au maximum. Les messages sont conservés aussi longtemps que le planning, selon les délais de conservation choisis.',
+  'siteMessages.tooLong': 'Choisissez 92 jours au maximum.',
+  'siteMessages.none': 'Aucun message pendant cette période.',
+  'siteMessages.cutOff':
+    'Seuls les 200 messages les plus récents de cette période sont affichés. Choisissez une période plus courte pour voir les autres.',
+  'siteMessages.about': '{day} · {kind} · {sender}, envoyé le {time}',
+  'siteMessages.noLogin': 'pas d’accès à Flie aujourd’hui',
+  'siteMessages.print': 'Imprimer ces messages',
+  'siteMessages.printHint':
+    'Le papier contient les noms des personnes qui ont reçu un message. Ne le remettez qu’à quelqu’un qui peut les voir.',
+  'siteMessages.meaning':
+    'Une confirmation est un appui sur « J’ai lu ce message » sous la version affichée. Flie ne sait pas qui a été informé de vive voix.',
   'crewMessages.sentNotice': 'Envoyé à {count} personnes.',
   'crewMessages.error.no-crew': 'Personne d’autre n’est affecté à ce chantier ce jour-là.',
   // Ground works and utility plans (BC27, ADR 0066).

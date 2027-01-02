@@ -1374,7 +1374,14 @@ const SITE_HANDLERS = {
   'visit.act': siteMutation((c, b) => visits.actOnVisit(c.sites, c.actor, id(c), b)),
   'visitFlag.resolve': siteMutation((c, b) => visits.resolveVisitFlag(c.sites, c.actor, id(c), b)),
   'worksite.crewMessages.list': siteRead(
-    (c) => crewMessages.listSiteMessages(c.sites, c.actor, id(c)),
+    (c) =>
+      crewMessages.listSiteMessages(
+        c.sites,
+        c.actor,
+        id(c),
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
     (messages) => ({ messages }),
   ),
   'worksite.crewMessages.create': (c) =>

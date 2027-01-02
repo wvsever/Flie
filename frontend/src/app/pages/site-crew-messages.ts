@@ -8,6 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { CrewEmployers, CrewMessageKind, SentCrewMessage } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -58,7 +59,7 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
  */
 @Component({
   selector: 'flie-site-crew-messages',
-  imports: [CrewMessageSites],
+  imports: [CrewMessageSites, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     textarea {
@@ -176,6 +177,13 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
           }
         </ul>
 
+        @if (older()) {
+          <p class="small">
+            <a [routerLink]="['/sites', siteId(), 'messages']">{{
+              i18n.t('siteMessages.title')
+            }}</a>
+          </p>
+        }
         @if (siteActive()) {
           <form class="form" (submit)="send($event)" aria-labelledby="site-messages-new">
             <h3 id="site-messages-new">{{ i18n.t('crewMessages.new') }}</h3>
@@ -365,6 +373,8 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
 export class SiteCrewMessages {
   readonly siteId = input.required<string>();
   readonly siteActive = input(true);
+  /** Administrators also look up older messages. */
+  readonly older = input(false);
 
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
