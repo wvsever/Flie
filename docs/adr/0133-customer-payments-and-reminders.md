@@ -68,6 +68,6 @@ Accepted by the agent. A customer with several late invoices got a letter per in
 - **One last day for the whole letter:** the latest that any invoice in it gives. Nobody gets less time than with a reminder of their own, and some get more.
 - **An invoice whose kind of customer is unknown** makes the letter follow the rules for a private person, and the page says so.
 - **After sending, one button records the reminder of today on every invoice** that has none of today yet. When one fails, pressing again adds only what is missing.
-- Not built: sending this letter by e-mail from Flie (each letter is kept per invoice, [ADR 0190](0190-letters-by-email.md)), or interest for several invoices at once ([ADR 0177](0177-interest-and-costs-on-late-payment.md)). An AI reading; no lawyer checked it.
+- Sending this letter by e-mail from Flie followed the same day ([ADR 0190](0190-letters-by-email.md#amendment-one-e-mail-about-several-late-invoices-2-january-2027)). Not built: interest for several invoices at once ([ADR 0177](0177-interest-and-costs-on-late-payment.md)). An AI reading; no lawyer checked it.
 
 Evidence: [EV-d71a6881-d372-4282-8676-d46dc77621bd](../evidence/ev-d71a6881-d372-4282-8676-d46dc77621bd.md).

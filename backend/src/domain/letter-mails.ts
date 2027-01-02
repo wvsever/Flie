@@ -29,6 +29,9 @@ export const LETTER_MAX = 10_000;
 /** Letters in any 24 hours; a provider's free plan allows 100 e-mails a day (ADR 0028). */
 export const LETTERS_PER_DAY = 50;
 
+/** Invoices one payment reminder can name beside its first. */
+export const ALSO_INVOICES_MAX = 29;
+
 export interface LetterFields {
   readonly recipient: string;
   /** One second address that gets the same e-mail; both see each other's address. */

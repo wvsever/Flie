@@ -57,20 +57,21 @@ const run = (sql: string, ...values: unknown[]) =>
 const count = async (from: string): Promise<number> =>
   (await env.DB.prepare(`SELECT count(*) AS n FROM ${from}`).first<{ n: number }>())?.n ?? 0;
 
-async function invoice(): Promise<string> {
+async function invoice(sequence = 1): Promise<string> {
   const id = crypto.randomUUID();
   const at = `${addDays(today, -40)}T09:00:00.000Z`;
   await run(
     `INSERT INTO invoices (id, kind, project_id, bill_to_name, state, number_year, number_sequence,
        number, issued_on, due_on, net_cents, tax_cents, gross_cents, seller_name, seller_address,
        created_by, created_at, updated_at)
-     SELECT ?1, 'invoice', ?2, 'Customer Example (synthetic)', 'issued', 2026, 1, 'SYNTH-1', ?3, ?4,
+     SELECT ?1, 'invoice', ?2, 'Customer Example (synthetic)', 'issued', 2026, ?6, 'SYNTH-' || ?6, ?3, ?4,
        10000, 0, 10000, 'Company Example (synthetic)', '', id, ?5, ?5 FROM users ORDER BY id LIMIT 1`,
     id,
     PROJECT,
     addDays(today, -40),
     addDays(today, -10),
     at,
+    sequence,
   );
   return id;
 }
@@ -290,6 +291,72 @@ describe('letters by e-mail', () => {
     expect(results).toEqual([
       { action: 'letter-mail.unconfirmed', metadata: '{"kind":"payment-reminder"}' },
       { action: 'letter-mail.sent', metadata: '{"kind":"payment-reminder"}' },
+    ]);
+  });
+
+  it('sends one reminder about several invoices and records it on each (BC66)', async () => {
+    const [first, second, third] = [await invoice(), await invoice(2), await invoice(3)];
+    const body = (also: unknown, over: Fields = {}) =>
+      letter('payment-reminder', first, { alsoInvoiceIds: also, ...over });
+    for (const also of [
+      'x',
+      [first],
+      [second, second],
+      ['no-id'],
+      Array.from({ length: 30 }, () => crypto.randomUUID()),
+    ])
+      expect(await reason(send(body(also)))).toEqual([422, 'alsoInvoiceIds']);
+    const elsewhere = letter('after-sales', await complaint(), { alsoInvoiceIds: [second] });
+    expect(await reason(send(elsewhere))).toEqual([422, 'alsoInvoiceIds']);
+    expect((await send(body([second, crypto.randomUUID()]))).status).toBe(404);
+    // One that cannot be reminded of stops the whole letter.
+    await run("UPDATE invoices SET bill_to_name = 'Another (synthetic)' WHERE id = ?", third);
+    expect(await reason(send(body([second, third])))).toEqual([422, 'alsoInvoiceIds']);
+    await run(
+      "UPDATE invoices SET bill_to_name = ' customer  EXAMPLE (synthetic)' WHERE id = ?",
+      third,
+    );
+    await run(
+      `INSERT INTO invoice_collections (invoice_id, customer_kind, disputed_since, version, updated_at)
+       VALUES (?, 'consumer', ?, 1, ?)`,
+      third,
+      today,
+      `${today}T09:00:00.000Z`,
+    );
+    expect(await reason(send(body([second, third])))).toEqual([409, 'disputed']);
+    await run('DELETE FROM invoice_collections');
+
+    // Without an answer nothing is recorded; the same letter later is recorded on all three, once.
+    const silent = body([second, third], { recipient: 'ann@silent.example.invalid' });
+    expect((await send(silent)).status).toBe(201);
+    expect(await count('invoice_payment_entries')).toBe(0);
+    await run("UPDATE letter_mails SET recipient = 'ann@example.invalid'");
+    expect(await json(await retry(silent['id']))).toMatchObject({
+      state: 'sent',
+      subjectId: first,
+      alsoInvoiceIds: [second, third],
+    });
+    await retry(silent['id']);
+    const { results } = await env.DB.prepare(
+      'SELECT invoice_id, kind, happened_on, channel FROM invoice_payment_entries',
+    ).all<{ invoice_id: string }>();
+    expect(results.map(({ invoice_id }) => invoice_id).sort()).toEqual(
+      [first, second, third].sort(),
+    );
+    expect(results[1]).toMatchObject({
+      kind: 'reminder',
+      happened_on: today,
+      channel: 'electronic',
+    });
+    expect(await count("audit_events WHERE action = 'invoice.payment-entry-added'")).toBe(3);
+    // Each of the invoices shows the letter.
+    for (const id of [first, second, third])
+      expect((await read('payment-reminder', id)).mails).toHaveLength(1);
+    const again = { ...silent, recipient: 'ann@example.invalid' };
+    expect((await send(again)).status).toBe(200);
+    expect(await reason(send({ ...again, alsoInvoiceIds: [second] }))).toEqual([
+      409,
+      'mutation-reused',
     ]);
   });
 

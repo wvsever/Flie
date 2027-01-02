@@ -11164,6 +11164,7 @@ export const pagesEn = {
     'The kind of customer is not chosen on every invoice. The text then follows the rules for a private person. You choose it below, at each invoice.',
   'customerOverview.clauseHint':
     'If your terms have a penalty clause, the first reminder to a private person is complete only with the amount you will claim. Name the amount for each invoice. Art. XIX.4 limits it; when in doubt, ask your adviser. Flie does not keep what you type here.',
+  'customerOverview.mail': 'E-mail this letter to the customer',
   'customerOverview.record': 'I sent it today: record the reminder on every invoice',
   'customerOverview.recorded': 'Today’s reminder is recorded on every invoice in this letter.',
   'customerOverview.doc.subject': 'Reminder of {count} invoices',

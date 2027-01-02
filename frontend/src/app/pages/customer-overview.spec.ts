@@ -78,7 +78,14 @@ describe('one letter for all late invoices of a customer', () => {
         {
           provide: Api,
           useValue: {
-            get: () => Promise.resolve({ enabled: false, parties: [] }),
+            get: () =>
+              Promise.resolve({
+                enabled: true,
+                from: 'office@example.invalid',
+                suggested: 'ann@example.invalid',
+                mails: [],
+                parties: [],
+              }),
             send: (_method: string, path: string, body: Record<string, unknown>) => {
               sent.push({ path, body });
               return send(path);
@@ -147,6 +154,30 @@ describe('one letter for all late invoices of a customer', () => {
     fixture.detectChanges();
     expect(root.querySelector('.btn-primary')).toBeNull();
     expect(root.querySelector('#overview-recorded')).not.toBeNull();
+  });
+
+  it('e-mails the letter with the term that starts the day after, naming every invoice', async () => {
+    const { root, sent, press, reread } = render([invoice('1'), invoice('2')], () =>
+      Promise.resolve({ mail: { state: 'sent', failure: null }, replayed: false }),
+    );
+    await press('button');
+    expect(must(root.querySelector('article')).textContent).toContain('19 Nov 2026');
+    await press('[data-letter-mail] button');
+    expect(
+      must(root.querySelector<HTMLTextAreaElement>('#payment-reminder-all-text')).value,
+    ).toContain('17 Nov 2026');
+    await press('[data-letter-mail] [type="submit"]');
+    await press('[data-letter-mail] .btn-primary');
+    expect(sent[0]).toMatchObject({
+      path: '/letter-mails',
+      body: {
+        kind: 'payment-reminder',
+        subjectId: '1',
+        alsoInvoiceIds: ['2'],
+        subject: 'Reminder of 2 invoices',
+      },
+    });
+    expect(reread).toHaveBeenCalledTimes(1);
   });
 
   it('sends the same id again after a failure, so no reminder counts twice', async () => {

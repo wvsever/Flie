@@ -8,6 +8,7 @@ import type {
 } from '../../application/letter-mails';
 import type { MailFailure } from '../../application/mail-ports';
 import type { LocalDate } from '../../domain/dates';
+import { customerKey } from '../../domain/customer-payments';
 import type { LetterKind } from '../../domain/letter-mails';
 import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
 import { UNANSWERED } from './d1-follow-up-store';
@@ -151,6 +152,7 @@ interface Row {
   supplier_invoice_id: string | null;
   appliance_id: string | null;
   project_id: string | null;
+  also_invoices: string | null;
   recipient: string;
   copy_to: string | null;
   subject: string;
@@ -169,6 +171,7 @@ const toMail = (row: Row): LetterMail => ({
   kind: row.kind,
   subjectId: row[COLUMN[row.kind]] ?? '',
   companyId: row.kind === 'snag-list' ? row.employer_id : null,
+  alsoInvoiceIds: row.also_invoices === null ? [] : (JSON.parse(row.also_invoices) as string[]),
   recipient: row.recipient,
   copyTo: row.copy_to,
   subject: row.subject,
@@ -192,7 +195,8 @@ export class D1LetterMailStore implements LetterMailStore {
   ) {}
 
   async facts(about: LetterSubject, on: LocalDate): Promise<LetterFacts | null> {
-    const { kind, subjectId, companyId } = about;
+    const { kind, subjectId, companyId, alsoInvoiceIds } = about;
+    if (alsoInvoiceIds.length > 0) return this.severalInvoices([subjectId, ...alsoInvoiceIds]);
     const dated = kind === 'contract-renewal' || kind === 'late-claim';
     const values = dated
       ? [subjectId, on]
@@ -208,7 +212,41 @@ export class D1LetterMailStore implements LetterMailStore {
         askableCents: number;
         entries: number;
       }>();
-    return row === null ? null : { ...row, closed: row.closed === 1, disputed: row.disputed === 1 };
+    return row === null
+      ? null
+      : { ...row, closed: row.closed === 1, disputed: row.disputed === 1, sameCustomer: true };
+  }
+
+  /** A reminder about several invoices goes only when one about each of them could go. */
+  private async severalInvoices(ids: readonly string[]): Promise<LetterFacts | null> {
+    interface InvoiceFacts {
+      readonly disputed: number;
+      readonly askableCents: number;
+      readonly entries: number;
+    }
+    interface Billed {
+      readonly name: string;
+      readonly address: string;
+      readonly vatNumber: string | null;
+    }
+    const [billed, ...each] = await this.db.batch([
+      this.db
+        .prepare(
+          `SELECT bill_to_name AS name, bill_to_address AS address, bill_to_vat_number AS vatNumber
+           FROM invoices WHERE id IN (SELECT value FROM json_each(?))`,
+        )
+        .bind(JSON.stringify(ids)),
+      ...ids.map((id) => this.db.prepare(FACTS['payment-reminder']).bind(id)),
+    ]);
+    const rows = each.flatMap(({ results }) => results as InvoiceFacts[]);
+    if (rows.length !== ids.length) return null;
+    return {
+      closed: false,
+      disputed: rows.some(({ disputed }) => disputed === 1),
+      askableCents: Math.min(...rows.map(({ askableCents }) => askableCents)),
+      entries: Math.max(...rows.map(({ entries }) => entries)),
+      sameCustomer: new Set(((billed?.results ?? []) as Billed[]).map(customerKey)).size === 1,
+    };
   }
 
   async suggested(about: LetterSubject, on: LocalDate): Promise<string | null> {
@@ -269,7 +307,9 @@ export class D1LetterMailStore implements LetterMailStore {
   async list({ kind, subjectId, companyId }: LetterSubject): Promise<LetterMail[]> {
     const { results } = await this.db
       .prepare(
-        `SELECT * FROM letter_mails WHERE ${COLUMN[kind]} = ?1 AND kind = ?2 AND (?3 IS NULL OR employer_id = ?3)
+        `SELECT * FROM letter_mails WHERE (${COLUMN[kind]} = ?1 OR (also_invoices IS NOT NULL
+             AND ?1 IN (SELECT value FROM json_each(also_invoices))))
+           AND kind = ?2 AND (?3 IS NULL OR employer_id = ?3)
          ORDER BY created_at DESC, id LIMIT 100`,
       )
       .bind(subjectId, kind, companyId)
@@ -311,15 +351,16 @@ export class D1LetterMailStore implements LetterMailStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO letter_mails (id, kind, ${about.join(', ')}, recipient, copy_to, subject, body,
+            `INSERT INTO letter_mails (id, kind, ${about.join(', ')}, also_invoices, recipient, copy_to, subject, body,
                written_on, provider, state, created_at, updated_at)
-             VALUES (?, ?, ${about.map(() => '?').join(', ')}, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             VALUES (?, ?, ${about.map(() => '?').join(', ')}, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             value.id,
             value.kind,
             value.subjectId,
             ...(value.companyId === null ? [] : [value.companyId]),
+            value.alsoInvoiceIds.length === 0 ? null : JSON.stringify(value.alsoInvoiceIds),
             value.recipient,
             value.copyTo,
             value.subject,
@@ -368,6 +409,33 @@ export class D1LetterMailStore implements LetterMailStore {
           )
           .bind(this.newId(), actorId, value.subjectId, value.updatedAt),
       );
+    if (value.alsoInvoiceIds.length > 0 && value.state === 'sent') {
+      // The same for each other invoice the reminder names, with an id of its own.
+      const others = JSON.stringify(
+        value.alsoInvoiceIds.map((invoice) => ({
+          invoice,
+          entry: this.newId(),
+          event: this.newId(),
+        })),
+      );
+      statements.push(
+        this.db
+          .prepare(
+            `INSERT INTO invoice_payment_entries
+               (id, invoice_id, kind, happened_on, amount_cents, channel, recorded_at)
+             SELECT value ->> 'entry', value ->> 'invoice', 'reminder', ?2, NULL, 'electronic', ?3
+             FROM json_each(?1) WHERE changes() = 1`,
+          )
+          .bind(others, value.writtenOn, value.updatedAt),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             SELECT value ->> 'event', ?2, 'invoice.payment-entry-added', 'invoice', value ->> 'invoice', ?3,
+               json_object('kind', 'reminder') FROM json_each(?1) WHERE changes() = ?4`,
+          )
+          .bind(others, actorId, value.updatedAt, value.alsoInvoiceIds.length),
+      );
+    }
     if (value.kind === 'contract-renewal' && value.state === 'sent')
       // The day the customer was reminded (BC76, ADR 0132); an earlier day stays, it counts first.
       statements.push(

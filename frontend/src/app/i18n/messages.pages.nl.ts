@@ -11365,6 +11365,7 @@ export const pagesNl: PageMessages = {
     'Niet op elke factuur is het soort klant gekozen. De tekst volgt dan de regels voor een particulier. Je kiest het hieronder, bij elke factuur.',
   'customerOverview.clauseHint':
     'Staat er een schadebeding in je voorwaarden, dan is de eerste herinnering aan een particulier pas volledig met het bedrag dat je zult vragen. Vermeld het bedrag per factuur. Art. XIX.4 beperkt het; vraag bij twijfel je adviseur. Flie bewaart niet wat je hier typt.',
+  'customerOverview.mail': 'Deze brief naar de klant mailen',
   'customerOverview.record': 'Ik heb hem vandaag verstuurd: noteer de herinnering op elke factuur',
   'customerOverview.recorded': 'De herinnering van vandaag staat op elke factuur in deze brief.',
   'customerOverview.doc.subject': 'Herinnering voor {count} facturen',

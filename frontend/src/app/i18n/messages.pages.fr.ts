@@ -11482,6 +11482,7 @@ export const pagesFr: PageMessages = {
     'Le type de client n’est pas choisi sur chaque facture. Le texte suit alors les règles pour un particulier. Vous le choisissez ci-dessous, pour chaque facture.',
   'customerOverview.clauseHint':
     'Si vos conditions contiennent une clause indemnitaire, le premier rappel à un particulier n’est complet qu’avec le montant que vous réclamerez. Indiquez le montant par facture. L’art. XIX.4 le limite ; en cas de doute, demandez à votre conseiller. Flie ne conserve pas ce que vous tapez ici.',
+  'customerOverview.mail': 'Envoyer cette lettre au client par e-mail',
   'customerOverview.record': 'Je l’ai envoyée aujourd’hui : noter le rappel sur chaque facture',
   'customerOverview.recorded':
     'Le rappel d’aujourd’hui est noté sur chaque facture de cette lettre.',

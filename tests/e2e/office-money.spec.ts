@@ -291,6 +291,16 @@ test.describe('several late invoices of one customer', () => {
         },
       }),
     );
+    await page.route('**/api/v1/letter-mails?*', (route) =>
+      route.fulfill({
+        json: {
+          enabled: true,
+          from: 'office@example.invalid',
+          suggested: 'ann@example.invalid',
+          mails: [],
+        },
+      }),
+    );
     await page.route('**/api/v1/invoices/*/payment-entries', async (route) => {
       reminded.push(new URL(route.request().url()).pathname.split('/').at(-2) ?? '');
       await route.fulfill({ status: 201, json: {} });
@@ -300,6 +310,15 @@ test.describe('several late invoices of one customer', () => {
     await expect(card).toContainText('2 late invoices, €2,000.00 still to pay');
     await card.getByRole('button', { name: 'Write one letter to Customer Example' }).click();
     await expect(card.getByRole('article')).toContainText('Total still to pay: €2,000.00');
+    await expectNoAxeViolations(page);
+    // The same letter by e-mail, beside the one about a single invoice (ADR 0190).
+    await card.getByRole('button', { name: 'E-mail this letter to the customer' }).click();
+    await expect(card.getByLabel('Subject')).toHaveValue('Reminder of 2 invoices');
+    await page.getByRole('button', { name: 'Payment or reminder for SYNTH-1' }).click();
+    await page
+      .locator('[data-invoice="SYNTH-1"]')
+      .getByRole('button', { name: 'Send by e-mail' })
+      .click();
     await expectNoAxeViolations(page);
     await card.getByRole('button', { name: /^I sent it today/ }).click();
     await expect(card.locator('#overview-recorded')).toBeFocused();

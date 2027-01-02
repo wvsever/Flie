@@ -102,11 +102,11 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
             <p class="muted small">{{ i18n.t('letterMail.from', { address: known.from }) }}</p>
             <form class="form" (submit)="ask($event)">
               <div class="field">
-                <label class="field-label" [attr.for]="kind() + '-to'">{{
+                <label class="field-label" [attr.for]="prefix() + '-to'">{{
                   i18n.t('letterMail.to')
                 }}</label>
                 <input
-                  [id]="kind() + '-to'"
+                  [id]="prefix() + '-to'"
                   type="email"
                   required
                   maxlength="254"
@@ -116,28 +116,28 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
                 />
               </div>
               <div class="field">
-                <label class="field-label" [attr.for]="kind() + '-copy'">{{
+                <label class="field-label" [attr.for]="prefix() + '-copy'">{{
                   i18n.t('letterMail.copy')
                 }}</label>
                 <input
-                  [id]="kind() + '-copy'"
+                  [id]="prefix() + '-copy'"
                   type="email"
                   maxlength="254"
                   autocomplete="off"
-                  [attr.aria-describedby]="kind() + '-copy-hint'"
+                  [attr.aria-describedby]="prefix() + '-copy-hint'"
                   [value]="copyTo()"
                   (input)="change(copyTo, $any($event.target).value)"
                 />
-                <span [id]="kind() + '-copy-hint'" class="muted small">{{
+                <span [id]="prefix() + '-copy-hint'" class="muted small">{{
                   i18n.t('letterMail.copyHint')
                 }}</span>
               </div>
               <div class="field">
-                <label class="field-label" [attr.for]="kind() + '-subject'">{{
+                <label class="field-label" [attr.for]="prefix() + '-subject'">{{
                   i18n.t('letterMail.subject')
                 }}</label>
                 <input
-                  [id]="kind() + '-subject'"
+                  [id]="prefix() + '-subject'"
                   required
                   maxlength="200"
                   autocomplete="off"
@@ -146,20 +146,20 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
                 />
               </div>
               <div class="field">
-                <label class="field-label" [attr.for]="kind() + '-text'">{{
+                <label class="field-label" [attr.for]="prefix() + '-text'">{{
                   i18n.t('letterMail.text')
                 }}</label>
                 <textarea
-                  [id]="kind() + '-text'"
+                  [id]="prefix() + '-text'"
                   rows="14"
                   required
                   maxlength="10000"
-                  [attr.aria-describedby]="openPlaces() ? kind() + '-open' : null"
+                  [attr.aria-describedby]="openPlaces() ? prefix() + '-open' : null"
                   [value]="text()"
                   (input)="change(text, $any($event.target).value)"
                 ></textarea>
                 @if (openPlaces()) {
-                  <span [id]="kind() + '-open'" class="small">{{
+                  <span [id]="prefix() + '-open'" class="small">{{
                     i18n.t('letterMail.openPlaces')
                   }}</span>
                 }
@@ -264,6 +264,12 @@ export class LetterMail {
   readonly subjectId = input.required<string>();
   /** The company the snag list of a site goes to; no other letter has one. */
   readonly companyId = input<string | null>(null);
+  /** The other invoices a payment reminder names; the server records it on each of them. */
+  readonly alsoInvoiceIds = input<readonly string[]>([]);
+  /** Keeps field ids apart when a letter about one invoice is open on the same page. */
+  protected readonly prefix = computed(() =>
+    this.alsoInvoiceIds().length === 0 ? this.kind() : `${this.kind()}-all`,
+  );
   /** Names the button and the part; two letters about one record can stand on one page. */
   readonly label = input<MessageKey>('letterMail.title');
   /** The subject and the text to start from; the office may change both. */
@@ -375,6 +381,7 @@ export class LetterMail {
       kind: this.kind(),
       subjectId: this.subjectId(),
       ...(this.companyId() === null ? {} : { companyId: this.companyId() }),
+      ...(this.alsoInvoiceIds().length === 0 ? {} : { alsoInvoiceIds: this.alsoInvoiceIds() }),
       recipient: this.recipient().trim(),
       copyTo: this.copyTo().trim() || null,
       subject: this.subject(),

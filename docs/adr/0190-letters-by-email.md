@@ -165,3 +165,15 @@ Accepted by the agent for [BC97](../belgian-construction/bc97.md). Migration `03
 - The letter goes with its project, and is in the customer's export and erasure by address.
 
 Evidence: [EV-1e6ac550-78e4-47a3-9bf7-febccc65cddc](../evidence/ev-1e6ac550-78e4-47a3-9bf7-febccc65cddc.md).
+
+## Amendment: one e-mail about several late invoices (2 January 2027)
+
+Accepted by the agent for [BC66](../belgian-construction/bc66.md). Migration `0371_reminder_for_several_invoices.sql`. The `payment-reminder` can name up to 29 other invoices beside its first ([ADR 0133](0133-customer-payments-and-reminders.md#amendment-one-letter-for-several-late-invoices-2-january-2027)).
+
+- **No new kind of letter.** The first invoice stays the record the letter is about; the others are a list of ids in `also_invoices`. Issued invoices are never deleted one by one, so the list needs no table.
+- **The server checks every invoice.** One that is unknown, disputed, fully paid or full of entries stops the whole letter, and so does an invoice of another customer: the company number, or else the same name and address.
+- **Once sent, the reminder is recorded on each invoice** in the same step, once; also when the answer came only at a second try. Without an answer nothing is recorded.
+- **Each of the invoices shows the letter.** The term in it starts the day after sending, as in a reminder about one invoice.
+- The customer's export, their erasure and the years for payments work as before, by the same letter. No new personal data.
+
+Evidence: [EV-ef9f0f0b-7b95-407f-91e2-e710ea6c329b](../evidence/ev-ef9f0f0b-7b95-407f-91e2-e710ea6c329b.md).
