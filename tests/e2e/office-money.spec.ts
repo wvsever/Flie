@@ -311,6 +311,7 @@ test.describe('several late invoices of one customer', () => {
     await card.getByRole('button', { name: 'Write one letter to Customer Example' }).click();
     await expect(card.getByRole('article')).toContainText('Total still to pay: €2,000.00');
     await expectNoAxeViolations(page);
+    await expect(card).toContainText('work it out at each invoice below');
     // The same letter by e-mail, beside the one about a single invoice (ADR 0190).
     await card.getByRole('button', { name: 'E-mail this letter to the customer' }).click();
     await expect(card.getByLabel('Subject')).toHaveValue('Reminder of 2 invoices');

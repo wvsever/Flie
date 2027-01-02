@@ -11154,6 +11154,12 @@ export const pagesEn = {
   'customerPayments.doc.crossed':
     'Did you pay meanwhile, or do you disagree with the invoice? Let us know.',
   'customerPayments.doc.sign': 'Kind regards,\n{company}',
+  'customerClaim.open': 'Work out interest and costs on all these invoices',
+  'customerClaim.perInvoice':
+    'Flie adds this up only when every invoice is marked as for a business or a public authority. For a private person, work it out at each invoice below.',
+  'customerClaim.line': 'Invoice {number}: {interest} interest, {costs} costs',
+  'customerClaim.doc.subject': 'Late payment of {count} invoices',
+  'customerClaim.doc.open': '{count} of our invoices are past their due day and not fully paid.',
   'customerOverview.title': 'One letter for several late invoices',
   'customerOverview.hint':
     'For a customer with two or more invoices past their due day. Disputed invoices, held money and invoices without a due day stay out.',
