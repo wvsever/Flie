@@ -11472,6 +11472,26 @@ export const pagesFr: PageMessages = {
   'customerPayments.doc.crossed':
     'Avez-vous déjà payé entre-temps, ou n’êtes-vous pas d’accord avec la facture ? Faites-le-nous savoir.',
   'customerPayments.doc.sign': 'Cordialement,\n{company}',
+  'customerOverview.title': 'Une seule lettre pour plusieurs factures en retard',
+  'customerOverview.hint':
+    'Pour un client dont au moins deux factures ont dépassé leur échéance. Les factures contestées, l’argent retenu et les factures sans échéance n’y figurent pas.',
+  'customerOverview.count': '{count} factures en retard, {amount} restant à payer',
+  'customerOverview.open': 'Rédiger une seule lettre',
+  'customerOverview.openNamed': 'Rédiger une seule lettre pour {name}',
+  'customerOverview.unknown':
+    'Le type de client n’est pas choisi sur chaque facture. Le texte suit alors les règles pour un particulier. Vous le choisissez ci-dessous, pour chaque facture.',
+  'customerOverview.clauseHint':
+    'Si vos conditions contiennent une clause indemnitaire, le premier rappel à un particulier n’est complet qu’avec le montant que vous réclamerez. Indiquez le montant par facture. L’art. XIX.4 le limite ; en cas de doute, demandez à votre conseiller. Flie ne conserve pas ce que vous tapez ici.',
+  'customerOverview.record': 'Je l’ai envoyée aujourd’hui : noter le rappel sur chaque facture',
+  'customerOverview.recorded':
+    'Le rappel d’aujourd’hui est noté sur chaque facture de cette lettre.',
+  'customerOverview.doc.subject': 'Rappel de {count} factures',
+  'customerOverview.doc.open':
+    'Il reste au total {amount} à payer sur {count} de nos factures. Elles vous ont peut-être échappé.',
+  'customerOverview.doc.invoice': 'Facture {number}',
+  'customerOverview.doc.total': 'Total restant à payer : {amount}',
+  'customerOverview.doc.crossed':
+    'Avez-vous déjà payé entre-temps, ou n’êtes-vous pas d’accord avec l’une des factures ? Faites-le-nous savoir.',
   'followUps.title': 'Devis sans réponse',
   'followUps.hint':
     'Les devis à relancer aujourd’hui, jusqu’à quand un prix vaut et pourquoi un devis a été perdu.',
