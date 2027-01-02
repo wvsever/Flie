@@ -22,6 +22,11 @@ interface ScheduleShift {
   readonly startsAt: string;
   readonly endsAt: string;
   readonly worksiteLabel: string;
+  readonly worksiteId?: string;
+}
+interface SiteDayOff extends DayOff {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
 }
 interface Schedule {
   readonly revision: { readonly number: number; readonly publishedAt: string } | null;
@@ -33,6 +38,8 @@ interface Schedule {
   }[];
   /** The company's days off of the next 60 days (BC12); absent from a plan cached before it. */
   readonly daysOff?: DayOff[];
+  /** Days off of the worker's own sites (ADR 0033, 2 January 2027); absent from an older cache. */
+  readonly siteDaysOff?: SiteDayOff[];
 }
 
 /** How far ahead a worker's Today lists the company's days off. */
@@ -125,6 +132,12 @@ export const DAYS_OFF_COMPACT = 42;
                   <span class="agenda-what"
                     ><span class="visually-hidden"> · </span>{{ shift.worksiteLabel }}</span
                   >
+                  @if (closedOn(shift); as off) {
+                    <span class="agenda-what" data-closed
+                      ><span class="visually-hidden"> · </span
+                      >{{ i18n.t('schedule.closedThen', { name: off.name }) }}</span
+                    >
+                  }
                 </span>
               </li>
             }
@@ -162,6 +175,25 @@ export const DAYS_OFF_COMPACT = 42;
             }
           </ul>
         }
+        @if (siteDaysOff().length > 0) {
+          <h3 class="days-off" id="site-days-off-heading">
+            {{ i18n.t('schedule.siteDaysOff') }}
+          </h3>
+          <ul class="agenda" aria-labelledby="site-days-off-heading" data-site-days-off>
+            @for (off of siteDaysOff(); track off.id + off.worksiteId) {
+              <li [attr.data-today]="off.startsOn <= todayDate() ? '' : null">
+                <span class="agenda-day">{{ period(off) }}</span>
+                <span class="agenda-slot">
+                  <span class="agenda-time">{{ off.worksiteLabel }}</span>
+                  <span class="agenda-what"
+                    ><span class="visually-hidden"> · </span>{{ off.name }}</span
+                  >
+                </span>
+              </li>
+            }
+          </ul>
+          <p class="muted small">{{ i18n.t('schedule.siteDaysOffHint') }}</p>
+        }
       }
     </section>
   `,
@@ -180,12 +212,8 @@ export class MySchedule implements OnInit {
   /** The next few shifts answer "where am I going"; the rest is one tap away. */
   protected readonly first = computed(() => (this.compact() ? 3 : 5));
   /** The company's days off shown: all the server sent, or about six weeks on a worker's Today. */
-  protected readonly daysOff = computed(() => {
-    const all = this.schedule()?.daysOff ?? [];
-    if (!this.compact()) return all;
-    const until = shiftDays(this.todayDate(), DAYS_OFF_COMPACT);
-    return all.filter((off) => off.startsOn <= until);
-  });
+  protected readonly daysOff = computed(() => this.soon(this.schedule()?.daysOff ?? []));
+  protected readonly siteDaysOff = computed(() => this.soon(this.schedule()?.siteDaysOff ?? []));
   protected readonly all = signal(false);
   protected readonly offline = signal(false);
   /** The revision this phone last showed, when the server now has a newer one. */
@@ -193,6 +221,19 @@ export class MySchedule implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+  }
+
+  private soon<T extends DayOff>(all: readonly T[]): readonly T[] {
+    if (!this.compact()) return all;
+    const until = shiftDays(this.todayDate(), DAYS_OFF_COMPACT);
+    return all.filter((off) => off.startsOn <= until);
+  }
+
+  /** A day off of the shift's own site on its day: the plan still stands, so it only says so. */
+  protected closedOn({ date, worksiteId }: ScheduleShift): SiteDayOff | undefined {
+    return this.schedule()?.siteDaysOff?.find(
+      (off) => off.worksiteId === worksiteId && off.startsOn <= date && date <= off.endsOn,
+    );
   }
 
   private async load(): Promise<void> {

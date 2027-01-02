@@ -3217,6 +3217,11 @@ export const pagesFr: PageMessages = {
   'calendar.problem.too-long': 'Un congé dure au plus 42 jours.',
   'calendar.problem.kind': "Le type n'est pas public-holiday, rest-day ou building-holiday.",
   'calendar.problem.name': 'Le nom manque ou dépasse 80 caractères.',
+  'schedule.siteDaysOff': 'Jours de fermeture de vos chantiers',
+  'schedule.siteDaysOffHint':
+    'Seul ce chantier est fermé. Ce n’est pas d’office un jour de congé pour vous : votre planning indique où vous travaillez.',
+  'schedule.closedThen':
+    'Jour de fermeture de ce chantier : {name}. En cas de doute, demandez à la personne qui vous a planifié.',
   'schedule.daysOff': "Jours de congé de l'entreprise",
   'schedule.title': 'Votre planning',
   'schedule.revision': 'Version {n} du planning, publiée le {time}',

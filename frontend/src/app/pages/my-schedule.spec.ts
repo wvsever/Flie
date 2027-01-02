@@ -194,4 +194,37 @@ describe('MySchedule', () => {
     expect(root.textContent).toContain('Day b');
     expect(root.textContent).not.toContain('Day c');
   });
+
+  it('names the days off of the worker’s own sites, also at a shift planned on one', async () => {
+    const today = localToday('Europe/Brussels');
+    const shift = { ...SHIFT, worksiteId: 'h', date: shiftDays(today, 1) };
+    const off = {
+      id: 'o1',
+      kind: 'rest-day',
+      name: 'Harbour feast',
+      startsOn: shiftDays(today, 1),
+      endsOn: shiftDays(today, 1),
+      worksiteId: 'h',
+      worksiteLabel: 'Harbour Lane 12',
+    };
+    const far = { ...off, id: 'o2', name: 'Far', startsOn: shiftDays(today, 50) };
+    const root = await render(
+      null,
+      {
+        ...REVISION_1,
+        shifts: [shift, { ...shift, id: 's2', worksiteId: 'yard' }],
+        siteDaysOff: [off, { ...far, endsOn: far.startsOn }],
+      },
+      true,
+    );
+    const notes = [...root.querySelectorAll('li.shift')].map(
+      (row) => row.querySelector('[data-closed]')?.textContent,
+    );
+    expect(notes[0]).toContain('Day off at this site: Harbour feast');
+    expect(notes[1]).toBeUndefined();
+    const list = root.querySelector('[data-site-days-off]');
+    expect(list?.querySelectorAll('li')).toHaveLength(1);
+    expect(list?.textContent).toContain('Harbour Lane 12');
+    expect(root.textContent).toContain('not a day off for you by itself');
+  });
 });

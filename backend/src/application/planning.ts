@@ -21,6 +21,7 @@ import {
 const isAbsenceKind = (value: unknown): value is AbsenceKind =>
   typeof value === 'string' && (ABSENCE_KINDS as readonly string[]).includes(value);
 import { fail, ok, type Result } from './result';
+import type { Assignment, Worksite } from '../domain/sites';
 import { today, type SiteDeps } from './sites';
 
 export interface PlanningDeps extends SiteDeps {
@@ -357,9 +358,20 @@ export interface MySchedule {
   readonly changes: (ShiftChange & { readonly worksiteLabel: string })[];
   /** The company's days off from today on (BC12), with no origin: a worker needs the days. */
   readonly daysOff: DayOff[];
+  /**
+   * Days off of a site or region, for the sites the worker is assigned to or planned on (ADR 0033,
+   * 2 January 2027). About the site only: the worker may work elsewhere that day.
+   */
+  readonly siteDaysOff: SiteDayOff[];
 }
 
 export type DayOff = Omit<CalendarEntry, 'origin'>;
+
+export interface SiteDayOff extends Pick<CalendarEntry, 'kind' | 'name' | 'startsOn' | 'endsOn'> {
+  readonly id: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+}
 
 /** The signed-in worker's published shifts for the coming two weeks and what last changed. */
 export async function mySchedule(
@@ -368,18 +380,28 @@ export async function mySchedule(
 ): Promise<Result<MySchedule>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   const date = await today(deps);
-  const [worker, [latest, previous], calendar] = await Promise.all([
+  const [worker, [latest, previous], all] = await Promise.all([
     deps.store.findWorkerByUser(actor.userId),
     deps.planning.latestRevisions(2),
-    deps.planning.calendarBetween(date, addDays(date, DAYS_OFF_AHEAD - 1)),
+    deps.planning.calendarWithSites(date, addDays(date, DAYS_OFF_AHEAD - 1)),
   ]);
-  const daysOff = calendar.map(({ id, kind, name, startsOn, endsOn }) => ({
+  const { entries, siteEntries } = splitCalendar(all);
+  const daysOff = entries.map(({ id, kind, name, startsOn, endsOn }) => ({
     id,
     kind,
     name,
     startsOn,
     endsOn,
   }));
+  const offAt = async (shifts: readonly PlannedShift[]): Promise<SiteDayOff[]> =>
+    worker === null || siteEntries.length === 0
+      ? []
+      : siteDaysOff(
+          siteEntries,
+          await deps.store.listWorksites(),
+          await deps.store.listAssignmentsForWorker(worker.id),
+          shifts,
+        );
   if (worker === null || latest === undefined)
     return ok({
       revision:
@@ -387,6 +409,7 @@ export async function mySchedule(
       shifts: [],
       changes: [],
       daysOff,
+      siteDaysOff: await offAt([]),
     });
   const last = addDays(date, SCHEDULE_DAYS - 1);
   const own = (shifts: readonly PlannedShift[]): PlannedShift[] =>
@@ -410,5 +433,42 @@ export async function mySchedule(
             worksiteLabel: site(change.shift.worksiteId),
           })),
     daysOff,
+    siteDaysOff: await offAt(own(latest.shifts)),
   });
+}
+
+/** One line per day off and site that concerns the worker: assigned in its days, or planned on one. */
+function siteDaysOff(
+  entries: readonly CalendarEntry[],
+  sites: readonly Worksite[],
+  assignments: readonly Assignment[],
+  shifts: readonly PlannedShift[],
+): SiteDayOff[] {
+  return entries.flatMap((entry) =>
+    sites
+      .filter(
+        (site) =>
+          site.state === 'active' &&
+          appliesToSite(entry, site) &&
+          (assignments.some(
+            ({ worksiteId, startsOn, endsOn }) =>
+              worksiteId === site.id &&
+              startsOn <= entry.endsOn &&
+              (endsOn === null || endsOn >= entry.startsOn),
+          ) ||
+            shifts.some(
+              ({ worksiteId, date }) =>
+                worksiteId === site.id && date >= entry.startsOn && date <= entry.endsOn,
+            )),
+      )
+      .map((site) => ({
+        id: entry.id,
+        kind: entry.kind,
+        name: entry.name,
+        startsOn: entry.startsOn,
+        endsOn: entry.endsOn,
+        worksiteId: site.id,
+        worksiteLabel: site.label,
+      })),
+  );
 }

@@ -3123,6 +3123,11 @@ export const pagesEn = {
   'calendar.problem.too-long': 'A day off lasts at most 42 days.',
   'calendar.problem.kind': 'The kind is not public-holiday, rest-day or building-holiday.',
   'calendar.problem.name': 'The name is missing or longer than 80 characters.',
+  'schedule.siteDaysOff': 'Days off of your sites',
+  'schedule.siteDaysOffHint':
+    'Only that site is closed. It is not a day off for you by itself: your plan says where you work.',
+  'schedule.closedThen':
+    'Day off at this site: {name}. Ask whoever planned you if you are not sure.',
   'schedule.daysOff': 'Company days off',
   'schedule.title': 'Your plan',
   'schedule.revision': 'Plan revision {n}, published {time}',
