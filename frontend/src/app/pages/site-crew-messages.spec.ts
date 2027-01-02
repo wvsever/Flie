@@ -105,6 +105,28 @@ describe('SiteCrewMessages', () => {
     history.replaceState(null, '');
   });
 
+  it('starts with the versions another page handed over, each marked as suggested', async () => {
+    const crewMessage = {
+      body: 'Vous pouvez…',
+      tomorrow: false,
+      kind: 'instruction',
+      language: 'fr',
+      translations: [
+        { language: 'pl', body: 'Możesz…' },
+        { language: 'xx', body: 'not a language of Flie' },
+      ],
+    };
+    history.replaceState({ crewMessage }, '');
+    await render([]);
+    expect(must(root.querySelector<HTMLSelectElement>('#crew-message-original')).value).toBe('fr');
+    const versions = [...root.querySelectorAll('.translation')];
+    expect(versions).toHaveLength(1);
+    expect(must(versions[0]?.querySelector('textarea')).value).toBe('Możesz…');
+    expect(versions[0]?.textContent).toContain('the crew sees that it was suggested');
+    expect(button('Send to the crew').disabled).toBe(false);
+    history.replaceState(null, '');
+  });
+
   it('starts as an instruction when the other page says so', async () => {
     const crewMessage = { body: 'New drawing', tomorrow: false, kind: 'instruction' };
     history.replaceState({ crewMessage }, '');
@@ -232,7 +254,7 @@ describe('SiteCrewMessages', () => {
       expect(must(root.querySelector<HTMLTextAreaElement>(`#${bodyId}`)).value).toBe(
         '[fr] Helm op.',
       );
-      expect(root.textContent).toContain("Suggested by this browser's translator, on this device.");
+      expect(root.textContent).toContain('A suggested translation.');
 
       // No extra checkbox: the note says the crew sees it was suggested.
       expect(root.querySelector('input[name=checkedSuggestions]')).toBeNull();

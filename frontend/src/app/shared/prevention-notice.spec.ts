@@ -1,9 +1,11 @@
 import type { Engagement } from '../api/models';
-import { MESSAGE_LANGUAGES } from './crew-messages';
+import { MESSAGE_BODY_MAX, MESSAGE_LANGUAGES } from './crew-messages';
 import {
   CONTACT_KINDS,
   contactsMark,
   missingKinds,
+  NOTICE_MESSAGES,
+  noticeMessage,
   NOTICE_TEXT,
   tellInPerson,
   yearLater,
@@ -80,5 +82,15 @@ describe('the yearly notice about the company doctor', () => {
         '2027-01-10',
       ),
     ).toEqual(['Ann', 'Cas']);
+  });
+
+  it('fits a crew message in every language, and says where the contacts are', () => {
+    for (const language of MESSAGE_LANGUAGES) {
+      const texts = NOTICE_MESSAGES.map((part) => noticeMessage(part, language));
+      for (const text of texts) expect(text.length).toBeLessThanOrEqual(MESSAGE_BODY_MAX);
+      for (const paragraph of NOTICE_TEXT[language].paragraphs)
+        expect(texts.filter((text) => text.includes(paragraph))).toHaveLength(1);
+    }
+    expect(noticeMessage('return', 'en')).toContain('on the sheet hung up at work');
   });
 });

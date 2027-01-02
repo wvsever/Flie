@@ -6990,7 +6990,7 @@ export const pagesEn = {
   'crewMessages.suggest': 'Suggest a translation',
   'crewMessages.suggesting': 'Translating on this device…',
   'crewMessages.suggestedNote':
-    "Suggested by this browser's translator, on this device. Read it and correct it before sending; the crew sees that it was suggested.",
+    'A suggested translation. Read it and correct it before sending; the crew sees that it was suggested.',
   'crewMessages.suggestFailed':
     'This browser could not suggest a translation. Write the version yourself.',
   'crewMessages.suggestedShown': 'Translation suggested by a translator and sent by {name}.',
@@ -16155,6 +16155,16 @@ export const pagesEn = {
     'Hang the sheet where everybody passes, such as the depot and the site cabin.',
   'preventionNotice.printedToday': 'I printed it today',
   'preventionNotice.printed': 'Printed on {day}',
+  'preventionNotice.message': 'Send the text to a crew',
+  'preventionNotice.messageHint':
+    'Starts a crew message in the languages ticked above, without the names and phone numbers: those stay on the sheet. You read it and send it on the site’s page, where “Send to other sites too” reaches other crews. Only people planned there that day get it.',
+  'preventionNotice.messageNoSite': 'There is no active site to start from.',
+  'preventionNotice.messageNoLanguage': 'Tick at least one language above.',
+  'preventionNotice.messageSite': 'Site',
+  'preventionNotice.messageMost':
+    'A crew message holds at most six languages. These are used: {languages}.',
+  'preventionNotice.message.yearly': 'Start the yearly reminder',
+  'preventionNotice.message.return': 'Start the text on a visit before returning to work',
   'preventionNotice.tell': 'Tell in person',
   'preventionNotice.tellHint':
     'Your own workers without a login in Flie. The law asks you to remind all workers and does not say how: make sure the others see the sheet or get a message too.',

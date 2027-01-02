@@ -7192,7 +7192,7 @@ export const pagesFr: PageMessages = {
   'crewMessages.suggest': 'Proposer une traduction',
   'crewMessages.suggesting': 'Traduction sur cet appareil…',
   'crewMessages.suggestedNote':
-    'Proposée par le traducteur de ce navigateur, sur cet appareil. Relisez-la et corrigez-la avant l’envoi ; l’équipe voit qu’elle a été proposée.',
+    'Une traduction proposée. Relisez-la et corrigez-la avant l’envoi ; l’équipe voit qu’elle a été proposée.',
   'crewMessages.suggestFailed':
     'Ce navigateur n’a pas pu proposer de traduction. Rédigez la version vous-même.',
   'crewMessages.suggestedShown': 'Traduction proposée par un traducteur et envoyée par {name}.',
@@ -16632,6 +16632,16 @@ export const pagesFr: PageMessages = {
     'Affichez la feuille là où tout le monde passe, comme le dépôt et la cabane de chantier.',
   'preventionNotice.printedToday': 'Je l’ai imprimée aujourd’hui',
   'preventionNotice.printed': 'Imprimée le {day}',
+  'preventionNotice.message': 'Envoyer le texte à une équipe',
+  'preventionNotice.messageHint':
+    'Commence un message pour l’équipe dans les langues cochées ci-dessus, sans les noms ni les numéros de téléphone : ceux-ci restent sur la feuille. Vous le lisez et l’envoyez sur la page du chantier, où « Envoyer aussi à d’autres chantiers » atteint d’autres équipes. Seules les personnes prévues là ce jour-là le reçoivent.',
+  'preventionNotice.messageNoSite': 'Il n’y a pas de chantier actif d’où partir.',
+  'preventionNotice.messageNoLanguage': 'Cochez au moins une langue ci-dessus.',
+  'preventionNotice.messageSite': 'Chantier',
+  'preventionNotice.messageMost':
+    'Un message pour l’équipe contient au maximum six langues. Celles-ci sont utilisées : {languages}.',
+  'preventionNotice.message.yearly': 'Commencer le rappel annuel',
+  'preventionNotice.message.return': 'Commencer le texte sur la visite de pré-reprise',
   'preventionNotice.tell': 'À dire en personne',
   'preventionNotice.tellHint':
     'Vos propres travailleurs sans accès à Flie. La loi demande de rappeler ce droit à tous les travailleurs sans dire comment : veillez à ce que les autres voient aussi la feuille ou reçoivent un message.',

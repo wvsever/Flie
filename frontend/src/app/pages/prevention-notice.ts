@@ -1,10 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import type { Employer } from '../api/models';
-import { languageName, MESSAGE_LANGUAGES, type MessageLanguage } from '../shared/crew-messages';
+import { RouterLink } from '@angular/router';
+import type { Employer, Worksite } from '../api/models';
+import type { CrewMessageDraft } from '../shared/crew-message-draft';
+import {
+  languageName,
+  MAX_TRANSLATIONS,
+  MESSAGE_LANGUAGES,
+  type MessageLanguage,
+} from '../shared/crew-messages';
 import {
   CONTACT_KINDS,
   contactsMark,
   missingKinds,
+  NOTICE_MESSAGES,
+  noticeMessage,
   NOTICE_TEXT,
   sortedContacts,
   tellInPerson,
@@ -36,11 +45,12 @@ const BLANK: Draft = { kind: 'physician', name: '', phone: '', email: '', worker
 /**
  * The yearly notice about the company doctor (BC110, ADR 0235), for administrators, once the
  * company switched it on: whom workers can turn to, encrypted; the sheet to hang up in the crew's
- * languages; when it was last printed; and whom to tell in person. Flie sends nothing.
+ * languages; when it was last printed; and whom to tell in person. Its text can start a crew message,
+ * without the contacts, which the office then reads and sends from a site's page.
  */
 @Component({
   selector: 'flie-prevention-notice',
-  imports: [PrintPaper, RegisterActions, RegisterHead, SelectField, TextField],
+  imports: [PrintPaper, RegisterActions, RegisterHead, RouterLink, SelectField, TextField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -205,6 +215,39 @@ const BLANK: Draft = { kind: 'physician', name: '', phone: '', email: '', worker
               </ul>
             }
           </section>
+          <section class="card" aria-labelledby="notice-message">
+            <h2 id="notice-message">{{ i18n.t('preventionNotice.message') }}</h2>
+            <p>{{ i18n.t('preventionNotice.messageHint') }}</p>
+            @if (sites().length === 0) {
+              <p class="muted">{{ i18n.t('preventionNotice.messageNoSite') }}</p>
+            } @else if (messages().length === 0) {
+              <p class="muted">{{ i18n.t('preventionNotice.messageNoLanguage') }}</p>
+            } @else {
+              <flie-select-field
+                fieldId="notice-site"
+                [label]="i18n.t('preventionNotice.messageSite')"
+                [options]="siteOptions()"
+                [value]="site()"
+                (valueChange)="site.set($event)"
+              />
+              @if (chosen().length > mostLanguages) {
+                <p class="notice small" role="note" data-too-many>
+                  {{ i18n.t('preventionNotice.messageMost', { languages: messageLanguages() }) }}
+                </p>
+              }
+              <div class="row-actions">
+                @for (one of messages(); track one.part) {
+                  <a
+                    class="btn btn-secondary"
+                    [routerLink]="['/sites', site()]"
+                    [state]="{ crewMessage: one.draft }"
+                    [attr.data-message]="one.part"
+                    >{{ one.label }}</a
+                  >
+                }
+              </div>
+            }
+          </section>
           <section class="card" aria-labelledby="notice-tell">
             <h2 id="notice-tell">{{ i18n.t('preventionNotice.tell') }}</h2>
             <p class="small muted">{{ i18n.t('preventionNotice.tellHint') }}</p>
@@ -229,6 +272,11 @@ export default class PreventionNoticePage extends RegisterPage<PreventionContact
   protected readonly draft = signal<Draft>(BLANK);
   protected readonly chosen = signal<readonly MessageLanguage[]>([]);
   protected readonly printed = signal<readonly PrintedNotice[]>([]);
+  protected readonly sites = signal<readonly Worksite[]>([]);
+  /** The site whose page the message starts on. */
+  protected readonly site = signal('');
+  /** The languages one crew message holds. */
+  protected readonly mostLanguages = MAX_TRANSLATIONS + 1;
   private readonly employers = signal<readonly Employer[]>([]);
 
   protected readonly contacts = computed(() => sortedContacts(this.records()));
@@ -261,6 +309,40 @@ export default class PreventionNoticePage extends RegisterPage<PreventionContact
     tellInPerson(this.workers(), this.employers(), this.today()),
   );
 
+  protected readonly siteOptions = computed((): SelectOption[] =>
+    this.sites().map(({ id, label }) => ({ value: id, label })),
+  );
+  /** The app's language first if it is chosen: the office can read that one. */
+  private readonly inMessage = computed(() => {
+    const own = this.i18n.language();
+    return [...this.chosen()]
+      .sort((a, b) => Number(b === own) - Number(a === own))
+      .slice(0, this.mostLanguages);
+  });
+  protected readonly messageLanguages = computed(() =>
+    this.inMessage()
+      .map((language) => this.languageName(language))
+      .join(', '),
+  );
+  protected readonly messages = computed(() => {
+    const [language, ...others] = this.inMessage();
+    if (language === undefined) return [];
+    return NOTICE_MESSAGES.map((part) => ({
+      part,
+      label: this.i18n.t(`preventionNotice.message.${part}`),
+      draft: {
+        kind: 'instruction',
+        tomorrow: false,
+        language,
+        body: noticeMessage(part, language),
+        translations: others.map((other) => ({
+          language: other,
+          body: noticeMessage(part, other),
+        })),
+      } satisfies CrewMessageDraft,
+    }));
+  });
+
   constructor() {
     super();
     this.chosen.set([this.i18n.language()]);
@@ -280,6 +362,14 @@ export default class PreventionNoticePage extends RegisterPage<PreventionContact
     if (this.enabled() !== true) return;
     const { records } = await this.api.get<{ records: PrintedNotice[] }>('/prevention-notices');
     this.printed.set(records);
+    const { worksites } = await this.api.get<{ worksites: Worksite[] }>('/worksites');
+    this.sites.set(
+      worksites
+        .filter(({ state }) => state === 'active')
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    );
+    if (!this.sites().some(({ id }) => id === this.site()))
+      this.site.set(this.sites()[0]?.id ?? '');
   }
   protected clear(): void {
     this.draft.set(BLANK);

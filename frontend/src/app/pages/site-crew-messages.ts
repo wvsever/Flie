@@ -443,6 +443,10 @@ export class SiteCrewMessages {
       this.setKind(draft.kind ?? 'safety');
       this.tomorrow.set(draft.tomorrow);
       this.body.set(draft.body);
+      if (draft.language !== undefined) this.original.set(draft.language);
+      this.translations.set(
+        (draft.translations ?? []).map((one) => ({ ...one, key: this.nextKey++, suggested: true })),
+      );
       // The site page is long: go to the message instead of leaving the sender at its top.
       afterPaint(() => document.querySelector<HTMLElement>('#crew-message-body')?.focus());
     }

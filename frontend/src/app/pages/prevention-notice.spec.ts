@@ -1,7 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
+import { vi } from 'vitest';
+import type { CrewMessageDraft } from '../shared/crew-message-draft';
 import { contactsMark } from '../shared/prevention-notice';
 import { settle } from '../testing/settle';
 import PreventionNoticePage from './prevention-notice';
@@ -17,6 +19,12 @@ const DOCTOR = {
   workerId: null,
 };
 
+const SITES = [
+  { id: 's2', label: 'Yard', state: 'active' },
+  { id: 's1', label: 'Harbour', state: 'active' },
+  { id: 's3', label: 'Old site', state: 'archived' },
+];
+
 async function open(contacts: unknown[], notices: unknown[] = [], enabled = true) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
@@ -29,7 +37,11 @@ async function open(contacts: unknown[], notices: unknown[] = [], enabled = true
   http.expectOne('/api/v1/workers').flush({ workers: [] });
   http.expectOne('/api/v1/employers').flush({ employers: [] });
   await settle(fixture);
-  if (enabled) http.expectOne('/api/v1/prevention-notices').flush({ enabled, records: notices });
+  if (enabled) {
+    http.expectOne('/api/v1/prevention-notices').flush({ enabled, records: notices });
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites').flush({ worksites: SITES });
+  }
   await settle(fixture);
   return { http, fixture, root: fixture.nativeElement as HTMLElement };
 }
@@ -61,6 +73,26 @@ describe('PreventionNoticePage (BC110)', () => {
       [{ ...notice, contacts: contactsMark([DOCTOR]) }],
     );
     expect(second.root.querySelector('[data-state]')?.textContent).toContain('Print again');
+  });
+
+  it('starts a crew message in the chosen languages, without the contacts', async () => {
+    const { root, fixture } = await open([DOCTOR]);
+    const go = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    expect(
+      [...root.querySelectorAll('#notice-site option')].map((one) => one.textContent.trim()),
+    ).toEqual(['Harbour', 'Yard']);
+    for (const label of root.querySelectorAll<HTMLLabelElement>('.chooser label'))
+      if (!label.textContent.includes('English')) label.querySelector('input')?.click();
+    await settle(fixture);
+    expect(root.querySelector('[data-too-many]')?.textContent).toContain('English, Dutch');
+    root.querySelector<HTMLAnchorElement>('[data-message="yearly"]')?.click();
+    const [tree, extras] = go.mock.calls[0] ?? [];
+    expect(String(tree)).toBe('/sites/s1');
+    const { crewMessage } = extras?.state as { crewMessage: CrewMessageDraft };
+    expect(crewMessage).toMatchObject({ kind: 'instruction', language: 'en' });
+    expect(crewMessage.body).toContain('You can go to the company doctor yourself.');
+    expect(crewMessage.translations).toHaveLength(5);
+    expect(JSON.stringify(crewMessage)).not.toContain('Voorbeeld');
   });
 
   it('adds a language and records the day it was printed', async () => {
