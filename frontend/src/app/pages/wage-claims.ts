@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, signal, type OnInit } from '@angular/core';
 import { SelectField, TextField, type SelectOption } from '../shared/text-field';
 import { RegisterActions, RegisterHead, RegisterPage, type Stored } from './people-register-page';
-import { claimOrder, claimSteps, type WageClaim } from './wage-claim-rules';
+import { OfficePaper } from './office-paper';
+import { claimOrder, claimSteps, earlierWageClaims, type WageClaim } from './wage-claim-rules';
+import { wageClaimSheet } from './wage-claim-sheet';
 
 interface Draft {
   readonly workerId: string;
@@ -19,7 +21,7 @@ const BLANK: Draft = { workerId: '', receivedOn: '', declaredOn: '', payrollOn: 
  */
 @Component({
   selector: 'flie-wage-claims',
-  imports: [RegisterActions, RegisterHead, SelectField, TextField],
+  imports: [OfficePaper, RegisterActions, RegisterHead, SelectField, TextField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -106,12 +108,30 @@ const BLANK: Draft = { workerId: '', receivedOn: '', declaredOn: '', payrollOn: 
                     <span class="small" [class.notice]="line.asks">{{ line.text }}</span>
                   }
                 </div>
+                @if (row.claim.closedOn === null) {
+                  <div class="row-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [attr.aria-expanded]="sheetOf() === row.claim.id"
+                      [attr.aria-label]="
+                        i18n.t('holds.sheet') + ': ' + row.name + ', ' + row.received
+                      "
+                      (click)="sheetOf.set(sheetOf() === row.claim.id ? null : row.claim.id)"
+                    >
+                      {{ i18n.t('holds.sheet') }}
+                    </button>
+                  </div>
+                }
                 <flie-register-actions
                   [what]="row.name + ', ' + row.received"
                   [busy]="busy()"
                   (edit)="edit(row.claim)"
                   (removed)="remove(row.claim)"
                 />
+                @if (sheetOf() === row.claim.id && sheet(); as paragraphs) {
+                  <flie-office-paper [label]="i18n.t('holds.sheet')" [paragraphs]="paragraphs" />
+                }
               </li>
             } @empty {
               <li class="muted">{{ i18n.t('holds.none') }}</li>
@@ -141,6 +161,23 @@ export class WageClaims extends RegisterPage<WageClaim> implements OnInit {
       .map((worker) => ({ value: worker.id, label: worker.displayName }))
       .sort((a, b) => a.label.localeCompare(b.label)),
   ]);
+  /** The letter whose sheet is open: one at a time, so printing never prints two. */
+  protected readonly sheetOf = signal<string | null>(null);
+  protected readonly sheet = computed((): readonly string[] | null => {
+    const claim = this.records().find(({ id }) => id === this.sheetOf());
+    if (claim === undefined || claim.closedOn !== null) return null;
+    return wageClaimSheet(
+      claim,
+      {
+        company: this.company.name(),
+        today: this.today(),
+        name: this.name(claim.workerId),
+        worker: this.workers().find(({ id }) => id === claim.workerId),
+        earlier: earlierWageClaims(claim, this.records()),
+      },
+      this.i18n,
+    );
+  });
   protected readonly rows = computed(() => {
     const claims = this.records();
     return [...claims].sort(claimOrder).map((claim) => ({

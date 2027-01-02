@@ -25,6 +25,8 @@ test('a letter that claims a wage: recorded, passed on, ended and removed', asyn
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
     ),
   ).toBe(true);
+  await page.getByRole('button', { name: /^Facts for the declaration: Robin Worker/ }).click();
+  await expect(page.locator('.office-paper')).toContainText('To fill in with the payroll office');
   await expectNoAxeViolations(page);
 
   await page.getByRole('button', { name: /^Change Robin Worker/ }).click();

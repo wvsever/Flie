@@ -84,7 +84,19 @@ describe('WageClaims', () => {
     root = fixture.nativeElement as HTMLElement;
     await settle(fixture);
     http.expectOne('/api/v1/workers').flush({
-      workers: [{ id: ANN, displayName: 'Ann (demo)', userId: null, active: false, erased: false }],
+      workers: [
+        {
+          id: ANN,
+          displayName: 'Ann (demo)',
+          userId: null,
+          active: false,
+          erased: false,
+          engagements: [
+            { startsOn: '2025-02-03', endsOn: null },
+            { startsOn: '2024-01-08', endsOn: '2024-06-28' },
+          ],
+        },
+      ],
     });
     await list(records, enabled);
   }
@@ -107,6 +119,38 @@ describe('WageClaims', () => {
     await open([], false);
     expect(root.querySelector('[data-off] a')?.getAttribute('href')).toBe('/settings/choices');
     expect(root.querySelector('form')).toBeNull();
+  });
+
+  it('puts together the facts for the declaration, with the earlier claims that run', async () => {
+    const at = (id: string, over: Partial<WageClaim>): object => ({
+      ...claim(over),
+      id,
+      version: 1,
+    });
+    await open([
+      at('letter-1', {}),
+      at('letter-2', { receivedOn: '2027-04-01' }),
+      at('letter-3', { closedOn: '2027-03-20' }),
+    ]);
+    const press = async (id: string): Promise<void> => {
+      must(
+        root.querySelector<HTMLButtonElement>(`[data-wage-claim="${id}"] [aria-expanded]`),
+      ).click();
+      await settle(fixture);
+    };
+    await press('letter-2');
+    const paper = (): string => root.querySelector('.office-paper')?.textContent ?? '';
+    expect(paper()).toContain('Facts for the declaration about Ann (demo)');
+    expect(paper()).toContain('From 8 Jan 2024 to 28 Jun 2024\nSince 3 Feb 2025, still running');
+    expect(paper()).toContain('Received 5 Mar 2027, from:');
+    expect(paper()).not.toContain('None recorded in Flie.');
+    // One sheet at a time; an ended claim needs none.
+    await press('letter-1');
+    expect(root.querySelectorAll('.office-paper')).toHaveLength(1);
+    expect(paper()).toContain('None recorded in Flie.');
+    expect(root.querySelector('[data-wage-claim="letter-3"] [aria-expanded]')).toBeNull();
+    await press('letter-1');
+    expect(paper()).toBe('');
   });
 
   it('says what a letter still asks, and sends only the days', async () => {

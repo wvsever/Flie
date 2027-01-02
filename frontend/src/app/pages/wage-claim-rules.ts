@@ -37,17 +37,19 @@ export function claimSteps<C extends WageClaim>(
     declareBy: by,
     late: by !== null && by < today,
     tellPayroll: runs && claim.payrollOn === null,
-    earlier: runs
-      ? claims.filter(
-          (other) =>
-            other !== claim &&
-            other.workerId === claim.workerId &&
-            other.closedOn === null &&
-            other.receivedOn <= claim.receivedOn,
-        ).length
-      : 0,
+    earlier: runs ? earlierWageClaims(claim, claims).length : 0,
   };
 }
+
+/** Claims of the same worker that run too and came before this one, or the same day. */
+export const earlierWageClaims = <C extends WageClaim>(claim: C, claims: readonly C[]): C[] =>
+  claims.filter(
+    (other) =>
+      other !== claim &&
+      other.workerId === claim.workerId &&
+      other.closedOn === null &&
+      other.receivedOn <= claim.receivedOn,
+  );
 
 /** Claims that run first, the oldest of them on top; then the ended ones, the newest on top. */
 export const claimOrder = (a: WageClaim, b: WageClaim): number =>

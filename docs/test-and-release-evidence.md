@@ -382,3 +382,4 @@
 | [EV-09817484-cd8d-4f08-bc33-8c55af51573d](evidence/ev-09817484-cd8d-4f08-bc33-8c55af51573d.md#ev-09817484-cd8d-4f08-bc33-8c55af51573d) | A vehicle's service history (BC45) |
 | [EV-01ed440a-083d-4c04-8748-b59995a15854](evidence/ev-01ed440a-083d-4c04-8748-b59995a15854.md#ev-01ed440a-083d-4c04-8748-b59995a15854) | Claims on a worker's wage (BC82) |
 | [EV-f7f7b475-3b95-46b9-89a7-1e7fed32b193](evidence/ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193.md#ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193) | Reminders for claims on a wage (BC82) |
+| [EV-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12](evidence/ev-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12.md#ev-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12) | Facts for the declaration about a wage (BC82) |
