@@ -47,6 +47,12 @@ test('an administrator records a posted worker’s A1 and sees what to ask the a
   );
   await expectNoAxeViolations(page);
 
+  // BC36, ADR 0032 amendment of 2 January 2027: a declaration without a last day.
+  await form.getByLabel('Document').selectOption('limosa');
+  await form.getByRole('button', { name: 'Add' }).click();
+  await expect(worker).toContainText('One Limosa declaration covers at most 24 months');
+  await expectNoAxeViolations(page);
+
   await worker.getByRole('button', { name: 'Withdraw A1 certificate' }).click();
   await expect(worker).not.toContainText('SYNTH-A1-E2E');
 });

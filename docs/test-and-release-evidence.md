@@ -378,3 +378,4 @@
 | [EV-403ca09f-2c83-4107-98a1-3741f7642919](evidence/ev-403ca09f-2c83-4107-98a1-3741f7642919.md#ev-403ca09f-2c83-4107-98a1-3741f7642919) | Older crew messages and who confirmed them (BC20) |
 | [EV-32e336d2-87c8-438b-b53a-91e264243e53](evidence/ev-32e336d2-87c8-438b-b53a-91e264243e53.md#ev-32e336d2-87c8-438b-b53a-91e264243e53) | The company doctor's notice as a crew message (BC110) |
 | [EV-9a27e7ca-982b-4af2-b0b9-05acc3319dea](evidence/ev-9a27e7ca-982b-4af2-b0b9-05acc3319dea.md#ev-9a27e7ca-982b-4af2-b0b9-05acc3319dea) | A site's day off on a worker's Today (BC12) |
+| [EV-6af63335-2b0a-42ef-8100-89ac35b833b5](evidence/ev-6af63335-2b0a-42ef-8100-89ac35b833b5.md#ev-6af63335-2b0a-42ef-8100-89ac35b833b5) | The sites of one project for a crew message, and two Limosa hints (BC20, BC36) |

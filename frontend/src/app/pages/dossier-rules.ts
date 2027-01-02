@@ -110,6 +110,21 @@ export function renewPermitBy(
     : null;
 }
 
+/** At most 24 months in one Limosa declaration (RSZ page `limosa-client-report-before-you-start`, not law). */
+export const LIMOSA_MONTHS = 24;
+
+/**
+ * The latest last day a Limosa declaration can have, when the recorded one is later or missing
+ * (ADR 0032, note of 6 December 2026). Null for other kinds and for a period that fits.
+ */
+export function limosaAtMostUntil(
+  document: Pick<DossierDocument, 'kind' | 'validFrom' | 'validUntil'>,
+): string | null {
+  if (document.kind !== 'limosa') return null;
+  const last = shiftDays(addMonths(document.validFrom, LIMOSA_MONTHS), -1);
+  return document.validUntil === null || document.validUntil > last ? last : null;
+}
+
 /** The engagement that covers today, if any. */
 export function currentEngagement<E extends Pick<Engagement, 'startsOn' | 'endsOn'>>(
   engagements: readonly E[],

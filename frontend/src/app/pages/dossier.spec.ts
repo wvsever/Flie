@@ -232,6 +232,22 @@ describe('Dossier', () => {
     http.verify();
   });
 
+  it('says how long a Limosa declaration can run, not beside one that fits or has ended', async () => {
+    const limosa = (validFrom: string, validUntil: string | null) =>
+      document({ workerId: 'w1', kind: 'limosa', validFrom, validUntil });
+    const { root } = await render({
+      documents: [
+        limosa(shiftDays(TODAY, -10), null),
+        limosa(shiftDays(TODAY, -10), shiftDays(TODAY, 300)),
+        limosa(shiftDays(TODAY, -1000), shiftDays(TODAY, -1)),
+      ],
+      onwardSubcontracting: [],
+    });
+    const hints = root.querySelectorAll('[data-limosa-months]');
+    expect(hints).toHaveLength(1);
+    expect(hints[0]?.textContent).toContain('at most 24 months');
+  });
+
   it('adds a ten-year insurance for a company, with its insurer and policy (BC36)', async () => {
     const { fixture, http, root } = await render({ documents: [], onwardSubcontracting: [] });
     const form = root.querySelector<HTMLFormElement>('form[aria-label="Add a document"]');

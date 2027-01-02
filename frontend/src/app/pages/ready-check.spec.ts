@@ -100,7 +100,7 @@ describe('ReadyCheckSection', () => {
     );
     expect(items).toEqual([
       'Gap Mill Road: no declaration of works recorded for this day, so its obligations cannot be decided. Record the declaration on the site page. Open the site',
-      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form). Open the dossier',
+      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form). Keep the receipt you get for your own report: you must be able to show it to an inspector. Open the dossier',
     ]);
     // The rest is said once under the list (ADR 0032 amendment of 5 December 2026).
     const notes = [...root.querySelectorAll('.notes li')].map((note) => note.textContent.trim());
