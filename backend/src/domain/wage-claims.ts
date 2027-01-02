@@ -42,3 +42,8 @@ export function readWageClaim(body: Body, today: LocalDate): ReadFields<WageClai
 /** A claim that still runs is never old enough to delete: it can take years to pay off. */
 export const claimKeptFrom = ({ closedOn }: Pick<WageClaim, 'closedOn'>): LocalDate =>
   `${closedOn === null ? '9999' : closedOn.slice(0, 4)}-12-31`;
+
+/** Whether somebody still has to declare or pass on a claim that runs. */
+export const wageClaimWaits = (
+  claim: Pick<WageClaim, 'declaredOn' | 'payrollOn' | 'closedOn'>,
+): boolean => claim.closedOn === null && (claim.declaredOn === null || claim.payrollOn === null);

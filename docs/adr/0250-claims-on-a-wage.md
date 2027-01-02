@@ -23,7 +23,7 @@ A bailiff or the tax collector can claim part of a worker's wage. The company mu
 - A claim nobody closes stays until somebody removes it or the worker is erased.
 - A Worker rolled back to the previous version ignores these records and still deletes them.
 
-Not built: a line on the Overview or in the weekly office e-mail, a line on the page for a worker who leaves, and a sheet with facts for the declaration.
+Not built: a sheet with facts for the declaration. The reminders came with the amendment below.
 
 ## Alternatives considered
 
@@ -31,3 +31,13 @@ Not built: a line on the Overview or in the weekly office e-mail, a line on the 
 - **Working out the part that may be held back.** It depends on other income and dependent children, which Flie does not know and need not know.
 
 Evidence: [EV-01ed440a-083d-4c04-8748-b59995a15854](../evidence/ev-01ed440a-083d-4c04-8748-b59995a15854.md).
+
+## Amendment, 2 January 2027: reminders
+
+Accepted by the agent, while `wageClaims` is on. No migration and no new personal data.
+
+- **Overview:** the first last day for a declaration that is still open, and how many running claims nobody passed to the payroll office. `GET /office-reminders` gives the days and the count, never whose wage, so this reading is not audited, as in ADR 0158. Without the right key it gives nothing; the page itself says what is wrong.
+- **Weekly office e-mail:** one count of running claims with either step open ([ADR 0137](0137-office-registers.md)).
+- **Page for a worker who leaves:** a line when a claim on that worker's wage still runs ([ADR 0095](0095-worker-leaving.md)). It says to ask the payroll office what it means for the last pay and whom to tell; Flie states no rule. The page reads the audited list, so opening it for a worker who leaves adds an audit event.
+
+Evidence: [EV-f7f7b475-3b95-46b9-89a7-1e7fed32b193](../evidence/ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193.md).

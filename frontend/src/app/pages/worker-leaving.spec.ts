@@ -117,6 +117,14 @@ const answers = (request: TestRequest): void => {
         { workerId: 'w2', engagementId: 'e9', endsOn: null, downloadedOn: null },
       ],
     });
+  else if (url === '/api/v1/wage-claims')
+    request.flush({
+      enabled: true,
+      records: [
+        { workerId: 'w1', receivedOn: '2026-05-01', closedOn: null },
+        { workerId: 'w2', receivedOn: '2026-05-02', closedOn: null },
+      ],
+    });
   else if (url === '/api/v1/worker-items')
     request.flush({
       enabled: true,
@@ -172,6 +180,7 @@ describe('WorkerLeaving', () => {
     await answer(answers);
     expect(text()).toContain('Dimona exit: on 1 Feb 2027 at the latest');
     expect(text()).toContain('by 31 May 2027');
+    expect(text()).toContain('A claim on this worker’s wage still runs.');
     expect(text()).toContain('Shifts planned after the last day: 2 Feb 2027.');
     expect(text()).toContain('Absences planned after the last day: 8 Feb 2027.');
     expect(text()).toContain('starting on: 25 Jan 2027.');

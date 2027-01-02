@@ -279,7 +279,7 @@ export const fitnessStore = (db: D1Database, key: Key): OfficeRecordStore<Fitnes
   new D1SealedRecordStore<FitnessDecision>(db, key, 'fitness-decision');
 export const awayStayStore = (db: D1Database, key: Key): OfficeRecordStore<AwayStay> =>
   new D1SealedRecordStore<AwayStay>(db, key, 'away-stay', stayKeptFrom);
-export const wageClaimStore = (db: D1Database, key: Key): OfficeRecordStore<WageClaim> =>
+export const wageClaimStore = (db: D1Database, key: Key): D1SealedRecordStore<WageClaim> =>
   new D1SealedRecordStore<WageClaim>(db, key, 'wage-claim', claimKeptFrom);
 export const competentPersonStore = (
   db: D1Database,

@@ -19,7 +19,10 @@ import {
   type PaperworkSources,
   type SitePaperwork,
 } from './open-paperwork';
+import type { WageClaim } from '../domain/wage-claims';
+import type { OfficeRecordStore } from './office-records';
 import { undeclaredSince } from './payment-holds';
+import { MissingRecordKey, UnreadableRecord } from './sealed-records';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
@@ -62,6 +65,12 @@ export interface OfficeReminders extends OpenPaperwork {
    * declaration is still open (BC82, ADR 0158); none while that is off or without a key.
    */
   readonly undeclaredHolds: readonly LocalDate[];
+  /**
+   * The same for letters that claim a worker's wage (BC82, ADR 0250), without whose wage, and how
+   * many of them nobody passed to the payroll office.
+   */
+  readonly undeclaredWageClaims: readonly LocalDate[];
+  readonly wageClaimsToPass: number;
   /** Appliances in the maintenance register (BC57, ADR 0116); 0 while that is off. */
   readonly maintainedAppliances: number;
   /**
@@ -109,7 +118,14 @@ export interface OfficeReminderStore {
     /** The company's, for the day of what was booked or accepted. */
     readonly timeZone: string;
   }): Promise<
-    Omit<OfficeReminders, 'inspectionDay' | 'undeclaredHolds' | keyof OpenPaperwork> & {
+    Omit<
+      OfficeReminders,
+      | 'inspectionDay'
+      | 'undeclaredHolds'
+      | 'undeclaredWageClaims'
+      | 'wageClaimsToPass'
+      | keyof OpenPaperwork
+    > & {
       readonly paperwork: PaperworkFound;
     }
   >;
@@ -120,6 +136,19 @@ export interface OfficeReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, '
   readonly paperworkSources: PaperworkSources;
   readonly inspectionVisits: Parameters<typeof firstOpenDay>[0];
   readonly paymentHolds: Parameters<typeof undeclaredSince>[0];
+  readonly wageClaims: Pick<OfficeRecordStore<WageClaim>, 'list'>;
+}
+
+/** The claims that still run; none without the right key, as their page then says so. */
+async function runningWageClaims(
+  store: OfficeReminderDeps['wageClaims'],
+): Promise<readonly WageClaim[]> {
+  try {
+    return (await store.list()).filter(({ closedOn }) => closedOn === null);
+  } catch (error: unknown) {
+    if (error instanceof MissingRecordKey || error instanceof UnreadableRecord) return [];
+    throw error;
+  }
 }
 
 /** The return is due before 15 March (BC88, ADR 0152). */
@@ -143,6 +172,7 @@ export async function readOfficeReminders(
     timeZone,
   });
   const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
+  const wageClaims = choices.wageClaims ? await runningWageClaims(deps.wageClaims) : [];
   return ok({
     ...found,
     ...(await openPaperwork(paperwork, choices, deps.paperworkSources)),
@@ -151,6 +181,11 @@ export async function readOfficeReminders(
         ? inspectionDay
         : null,
     undeclaredHolds: choices.paymentHolds ? await undeclaredSince(deps.paymentHolds) : [],
+    undeclaredWageClaims: wageClaims
+      .filter(({ declaredOn }) => declaredOn === null)
+      .map(({ receivedOn }) => receivedOn)
+      .sort(),
+    wageClaimsToPass: wageClaims.filter(({ payrollOn }) => payrollOn === null).length,
     maintainedAppliances: choices.maintenanceRegister ? found.maintainedAppliances : 0,
     lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
     overpaidInvoices: choices.customerPayments ? found.overpaidInvoices : 0,

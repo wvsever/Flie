@@ -738,6 +738,8 @@ describe('OfficeReminder', () => {
           ...none,
           inspectionDay: null,
           undeclaredHolds: [shiftDays(TODAY, -40)],
+          undeclaredWageClaims: [shiftDays(TODAY, -2), shiftDays(TODAY, -40)],
+          wageClaimsToPass: 2,
           maintainedAppliances: 2,
         },
       ],
@@ -749,6 +751,9 @@ describe('OfficeReminder', () => {
     );
     expect(page.text()).toContain('declare what you owe after a creditor’s claim was');
     expect(page.root.querySelector('a[href="/payment-holds"]')).not.toBeNull();
+    expect(page.text()).toContain('after a claim on a worker’s wage was');
+    expect(page.text()).toContain('2 claims on a wage to pass to the payroll office');
+    expect(page.root.querySelectorAll('a[href="/payroll/wage-claims"]')).toHaveLength(2);
     expect(page.text()).toContain('Maintenance: 2 jobs to do, the first by');
     expect(page.root.querySelector('a[href="/maintenance"]')).not.toBeNull();
   });

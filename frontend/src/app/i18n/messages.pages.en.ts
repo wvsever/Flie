@@ -12670,7 +12670,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, customers who paid too much, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, final acceptances to ask for, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well, tachographs to download or inspect, and drivers’ cards while that list is on. Site power that came late or needs its yearly check, while you keep those cards. Also dates at your own buildings, your own pay days, and what to look at near 20 or 50 people. Contracts whose term ends soon, extra days a customer has not answered about for two weeks, and public works where the authority is late, too. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, customers who paid too much, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, claims on a wage still to declare or to pass to the payroll office, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, final acceptances to ask for, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well, tachographs to download or inspect, and drivers’ cards while that list is on. Site power that came late or needs its yearly check, while you keep those cards. Also dates at your own buildings, your own pay days, and what to look at near 20 or 50 people. Contracts whose term ends soon, extra days a customer has not answered about for two weeks, and public works where the authority is late, too. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -14872,6 +14872,12 @@ export const pagesEn = {
   'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
   'officeReminder.receiptsMore':
     'Waste removals without a receipt recorded on other sites: {count}',
+  'officeReminder.wageClaim':
+    'The last day to declare what you owe after a claim on a worker’s wage is {day}',
+  'officeReminder.wageClaimPassed':
+    'The last day to declare what you owe after a claim on a worker’s wage was {day}',
+  'officeReminder.wageClaimPass': '{count} claims on a wage to pass to the payroll office',
+  'officeReminder.wageClaimPass.one': '1 claim on a wage to pass to the payroll office',
   'officeReminder.repay': '{count} approved receipts without a recorded repayment',
   'officeReminder.repay.one': '1 approved receipt without a recorded repayment',
   'officeReminder.starter':
@@ -16884,6 +16890,8 @@ export const pagesEn = {
   'driverCards.endsOn': 'Card ends on',
   'driverCards.ends': 'Card ends on {day}. Download it before it goes back for renewal.',
   'driverCards.ended': 'Card ended on {day}. Download it before it goes back.',
+  'leaving.wageClaim':
+    'A claim on this worker’s wage still runs. Ask the payroll office what it means for the last pay and whom to tell that the work ended.',
   'leaving.driverCard':
     'The driver’s tachograph card was not downloaded since the last day. Download it, then remove its line.',
   'abroadTools.title': 'Own tools in another EU country',
