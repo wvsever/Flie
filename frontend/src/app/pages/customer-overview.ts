@@ -5,6 +5,7 @@ import { formatEuro } from '../shared/expense-receipts';
 import { holdFocus } from '../shared/focus';
 import { BankruptcyWarning } from './bankruptcy-warning';
 import { lateCustomers, sharedTerm, type LateCustomer } from './customer-overview-rules';
+import { CustomerClaim } from './customer-claim';
 import {
   askableCents,
   entryRefusal,
@@ -24,7 +25,7 @@ import { OfficePaper } from './office-paper';
  */
 @Component({
   selector: 'flie-customer-overview',
-  imports: [BankruptcyWarning, LetterMail, OfficePaper],
+  imports: [BankruptcyWarning, CustomerClaim, LetterMail, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -148,6 +149,21 @@ import { OfficePaper } from './office-paper';
                       {{ i18n.t('customerOverview.recorded') }}
                     </p>
                   }
+                  <h3>{{ i18n.t('lateClaim.title') }}</h3>
+                  @if (!ownsInterest(customer)) {
+                    <p class="muted small">{{ i18n.t('customerClaim.perInvoice') }}</p>
+                  } @else if (claiming()) {
+                    <flie-customer-claim [customer]="customer" [today]="today()" />
+                  } @else {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-claim-all
+                      (click)="claiming.set(true)"
+                    >
+                      {{ i18n.t('customerClaim.open') }}
+                    </button>
+                  }
                 </div>
               }
             </li>
@@ -172,6 +188,8 @@ export class CustomerOverview {
   protected readonly channel = signal<Channel>('post');
   /** What the company's terms claim after the term; printed in the letter and never sent. */
   protected readonly clause = signal('');
+  /** Whether the open customer shows interest and costs. */
+  protected readonly claiming = signal(false);
   protected readonly busy = signal(false);
   protected readonly failure = signal<string | null>(null);
   /** One id per invoice, day and channel, so sending again after a lost answer adds nothing. */
@@ -201,6 +219,12 @@ export class CustomerOverview {
   protected unknownKind(customer: LateCustomer): boolean {
     return customer.invoices.some(({ customerKind }) => customerKind === 'unknown');
   }
+  /** A private person owes only what the terms say, after a term per invoice (ADR 0177). */
+  protected ownsInterest(customer: LateCustomer): boolean {
+    return customer.invoices.every(
+      ({ customerKind }) => customerKind === 'business' || customerKind === 'authority',
+    );
+  }
   protected term(customer: LateCustomer): string | null {
     return sharedTerm(customer.invoices, this.today(), this.channel());
   }
@@ -215,6 +239,7 @@ export class CustomerOverview {
     this.opened.update((key) => (key === customer.key ? null : customer.key));
     this.channel.set('post');
     this.clause.set('');
+    this.claiming.set(false);
     this.failure.set(null);
   }
 

@@ -11472,6 +11472,13 @@ export const pagesFr: PageMessages = {
   'customerPayments.doc.crossed':
     'Avez-vous déjà payé entre-temps, ou n’êtes-vous pas d’accord avec la facture ? Faites-le-nous savoir.',
   'customerPayments.doc.sign': 'Cordialement,\n{company}',
+  'customerClaim.open': 'Calculer les intérêts et les frais sur toutes ces factures',
+  'customerClaim.perInvoice':
+    'Flie ne fait ce total que si chaque facture est marquée comme destinée à une entreprise ou à un pouvoir public. Pour un particulier, calculez-le ci-dessous, pour chaque facture.',
+  'customerClaim.line': 'Facture {number} : {interest} d’intérêts, {costs} de frais',
+  'customerClaim.doc.subject': 'Retard de paiement de {count} factures',
+  'customerClaim.doc.open':
+    '{count} de nos factures ont dépassé leur échéance et ne sont pas entièrement payées.',
   'customerOverview.title': 'Une seule lettre pour plusieurs factures en retard',
   'customerOverview.hint':
     'Pour un client dont au moins deux factures ont dépassé leur échéance. Les factures contestées, l’argent retenu et les factures sans échéance n’y figurent pas.',

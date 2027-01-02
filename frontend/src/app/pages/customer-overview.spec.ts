@@ -85,6 +85,7 @@ describe('one letter for all late invoices of a customer', () => {
                 suggested: 'ann@example.invalid',
                 mails: [],
                 parties: [],
+                rates: [{ kind: 'commercial', startsOn: '2027-01-01', rateBp: 1000 }],
               }),
             send: (_method: string, path: string, body: Record<string, unknown>) => {
               sent.push({ path, body });
@@ -178,6 +179,36 @@ describe('one letter for all late invoices of a customer', () => {
       },
     });
     expect(reread).toHaveBeenCalledTimes(1);
+  });
+
+  it('adds up interest and costs for a business, and sends a private person to each invoice', async () => {
+    const business = { customerKind: 'business' } as const;
+    const { fixture, root, press } = render(
+      [invoice('1', business), invoice('2', { ...business, customerKind: 'authority' })],
+      () => Promise.resolve({}),
+    );
+    await press('button');
+    await press('[data-claim-all]');
+    // 33 days at 10.5% on €1,000 is €9.49, and €40 for each invoice.
+    const rows = [...root.querySelectorAll('[data-claim]')].map((row) => row.textContent);
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toContain('Invoice 1: €9.49 interest, €40.00 costs');
+    expect(root.textContent).toContain('€98.98 on top, €2,098.98 in all today');
+    const letter = must(root.querySelectorAll('article')[1]).textContent;
+    expect(letter).toContain('Late payment of 2 invoices');
+    expect(letter).toContain('€2,098.98');
+    // An agreed rate counts for the business only.
+    const rate = must(root.querySelector<HTMLInputElement>('#field-all-claim-rate'));
+    rate.value = '5';
+    rate.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(root.textContent).toContain('Invoice 1: €4.52 interest');
+    expect(root.textContent).toContain('Invoice 2: €9.49 interest');
+
+    fixture.componentRef.setInput('invoices', [invoice('1', business), invoice('2')]);
+    fixture.detectChanges();
+    expect(root.querySelector('flie-customer-claim')).toBeNull();
+    expect(root.textContent).toContain('work it out at each invoice below');
   });
 
   it('sends the same id again after a failure, so no reminder counts twice', async () => {

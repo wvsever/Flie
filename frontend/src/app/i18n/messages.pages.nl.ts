@@ -11355,6 +11355,13 @@ export const pagesNl: PageMessages = {
   'customerPayments.doc.crossed':
     'Betaalde je intussen al, of ben je het niet eens met de factuur? Laat het ons weten.',
   'customerPayments.doc.sign': 'Met vriendelijke groeten,\n{company}',
+  'customerClaim.open': 'Rente en kosten op al deze facturen berekenen',
+  'customerClaim.perInvoice':
+    'Flie telt dit alleen op als op elke factuur een onderneming of overheid als klant gekozen is. Voor een particulier bereken je het hieronder, bij elke factuur.',
+  'customerClaim.line': 'Factuur {number}: {interest} rente, {costs} kosten',
+  'customerClaim.doc.subject': 'Late betaling van {count} facturen',
+  'customerClaim.doc.open':
+    'Van {count} van onze facturen is de vervaldag voorbij en ze zijn niet volledig betaald.',
   'customerOverview.title': 'Eén brief voor meerdere late facturen',
   'customerOverview.hint':
     'Voor een klant met twee of meer facturen waarvan de vervaldag voorbij is. Betwiste facturen, ingehouden geld en facturen zonder vervaldag blijven erbuiten.',

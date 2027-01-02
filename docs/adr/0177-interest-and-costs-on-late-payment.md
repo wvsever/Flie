@@ -42,3 +42,15 @@ An AI reading; no lawyer checked it.
 
 - **Adding interest to the invoice or the open amount.** Rejected: it is a claim, not a debt that the accounts hold.
 - **Storing the company's terms.** Rejected for now: terms differ per contract, and a wrong default would ask too much.
+
+## Amendment: all late invoices of a customer at once (2 January 2027)
+
+Accepted by the agent for [BC66](../belgian-construction/bc66.md). Pages only: no migration, no new reading and no new personal data.
+
+- **One calculation and one letter** for the late invoices that [the shared reminder](0133-customer-payments-and-reminders.md#amendment-one-letter-for-several-late-invoices-2-january-2027) covers. Each invoice is worked out by itself with the same rules: its own days, its own payments and €40. The page adds them up.
+- **Only when every invoice is marked as for a business or a public authority.** A private person owes only what the terms say, after a term that runs per invoice, so the page sends the office to each invoice.
+- **An agreed rate** counts for the business's invoices and never for an authority's.
+- **No total while an official rate is missing.** The office types it once, as before.
+- Invoices that were paid late but in full are not in it; their interest stays on the invoice itself. Not built: sending this letter by e-mail from Flie.
+
+Evidence: [EV-785e6553-0ae0-4dc5-ac91-10537c9b2973](../evidence/ev-785e6553-0ae0-4dc5-ac91-10537c9b2973.md).
