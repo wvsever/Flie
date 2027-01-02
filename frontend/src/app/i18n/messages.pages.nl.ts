@@ -4584,6 +4584,21 @@ export const pagesNl: PageMessages = {
   'crewMessages.emptyTranslation': 'Vul elke versie in, of verwijder de lege.',
   'crewMessages.askConfirmation': 'Vraag iedereen te bevestigen dat ze het lazen',
   'crewMessages.send': 'Naar de ploeg sturen',
+  'crewMessages.otherSites': 'Ook naar andere werven sturen',
+  'crewMessages.thisSite': 'Deze werf',
+  'crewMessages.noOtherSites': 'Er is geen andere actieve werf.',
+  'crewMessages.sendTo': 'Sturen naar de ploeg van',
+  'crewMessages.allSites': 'Alle werven aanvinken',
+  'crewMessages.people': 'personen: {count}',
+  'crewMessages.sitesHint':
+    'Elke werf krijgt een eigen bericht, met een eigen lijst van wie het las. Wie op twee van deze werven gepland staat, krijgt het twee keer.',
+  'crewMessages.sitesFailed':
+    'De lijst met werven kon niet gelezen worden. Sluit dit en open het opnieuw.',
+  'crewMessages.siteSent': '{site}: verstuurd naar {count} personen.',
+  'crewMessages.siteNobody': '{site}: er is die dag niemand gepland, dus er is niets verstuurd.',
+  'crewMessages.siteFailed': '{site}: niet verstuurd. {reason}',
+  'crewMessages.sitesLeft':
+    'Het bericht is niet op elke werf aangekomen. Die werven zijn nog aangevinkt: verstuur opnieuw om alleen die te proberen.',
   'crewMessages.sentNotice': 'Verstuurd naar {count} personen.',
   'crewMessages.error.no-crew': 'Er is die dag niemand anders aan deze werf toegewezen.',
   // Ground works and utility plans (BC27, ADR 0066).

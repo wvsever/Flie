@@ -88,3 +88,30 @@ test('a worker cannot send to the crew', async ({ page }) => {
   }, HARBOUR_SITE);
   expect(status).toBe(403);
 });
+
+// BC20, ADR 0034 amendment of 2 January 2027.
+test('an administrator sends one message to several sites and sees what happened on each', async ({
+  page,
+}) => {
+  const problems = collectProblems(page);
+  const text = `Crane at 10 (${String(Date.now())}).`;
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${HARBOUR_SITE}`);
+  const section = page.getByRole('region', { name: 'Crew messages' });
+  await section.getByLabel('Message', { exact: true }).fill(text);
+  await section.getByText('Send to other sites too').click();
+  await section.getByRole('button', { name: 'Tick all sites' }).click();
+  await expect(section.locator('[data-people]').first()).toContainText('people:');
+  await expectNoAxeViolations(page);
+  await section.getByRole('button', { name: 'Send to the crew' }).click();
+  const results = section.locator('[data-results] li');
+  await expect(results.first()).toContainText('This site: sent to');
+  expect(await results.count()).toBeGreaterThan(1);
+  await expect(section.getByLabel('Message', { exact: true })).toHaveValue('');
+  await expect(section.getByRole('listitem').filter({ hasText: text })).toHaveCount(1);
+  await expectNoAxeViolations(page);
+  // The browser logs the server's refusal for each site where nobody is planned, and nothing else.
+  const nobody = await results.filter({ hasText: 'nobody is planned' }).count();
+  expect(problems.filter((line) => line.includes('status of 409'))).toHaveLength(nobody);
+  expect(problems.filter((line) => !line.includes('status of 409'))).toEqual([]);
+});
