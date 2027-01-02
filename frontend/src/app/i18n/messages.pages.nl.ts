@@ -4593,6 +4593,7 @@ export const pagesNl: PageMessages = {
   'crewMessages.thisSite': 'Deze werf',
   'crewMessages.noOtherSites': 'Er is geen andere actieve werf.',
   'crewMessages.sendTo': 'Sturen naar de ploeg van',
+  'crewMessages.projectSites': 'De andere werven van dit project aanvinken ({count})',
   'crewMessages.allSites': 'Alle werven aanvinken',
   'crewMessages.people': 'personen: {count}',
   'crewMessages.sitesHint':
@@ -5057,6 +5058,8 @@ export const pagesNl: PageMessages = {
     'Documenten die aantonen wie voor wie werkt op je werven. Flie bewaart referenties en datums, geen kopieën, en beslist niet welke documenten verplicht zijn.',
   'dossier.reminder':
     'Documenten die binnen 30 dagen aflopen (arbeidsvergunningen: 120 dagen): {ending}. Afgelopen: {ended}.',
+  'dossier.limosaMonths':
+    'Eén Limosa-melding geldt hoogstens 24 maanden, deze dus uiterlijk tot en met {day}. Kijk de laatste dag na op het ontvangstbewijs. (Pagina van de RSZ, geen wet.)',
   'dossier.renewPermitBy':
     'Vraag de hernieuwing aan uiterlijk op {day}: twee maanden voor het einde, de laatste dag in Vlaanderen en Wallonië. Voor sommige vergunningen is dat één maand; de termijn voor Brussel is niet gevonden.',
   'dossier.own': 'ons bedrijf',
@@ -6159,7 +6162,7 @@ export const pagesNl: PageMessages = {
   'ready.chain.documents': 'de documenten over werknemers van buiten de EU',
   'ready.openChain': 'Open de keten bij Werven',
   'ready.code.limosa-missing':
-    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, het L-1-document, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon: in het portaal van de sociale zekerheid, onder Limosa, de melding die de RSZ-instructies „ontbreken van formulier L-1” noemen.',
+    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, het L-1-document, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon: in het portaal van de sociale zekerheid, onder Limosa, de melding die de RSZ-instructies „ontbreken van formulier L-1” noemen. Bewaar het meldingsbewijs dat je voor je eigen melding krijgt: je moet het aan een inspecteur kunnen tonen.',
   'ready.code.limosa-own':
     'ingevuld als gedetacheerd naar België met je bedrijf als werkgever, zonder geldige Limosa-melding. Volgens de RSZ gaat Limosa in principe over werknemers die niet aan de Belgische sociale zekerheid zijn onderworpen; de wet dekt wie gewoonlijk in een ander land werkt of er werd aangeworven. Controleer eerst of deze persoon echt naar België gedetacheerd is; is dat zo, doe dan de Limosa-melding vóór het werk begint, en vul de referentie in het dossier in.',
   'ready.limosa.today':

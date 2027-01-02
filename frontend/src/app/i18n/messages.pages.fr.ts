@@ -4641,6 +4641,7 @@ export const pagesFr: PageMessages = {
   'crewMessages.thisSite': 'Ce chantier',
   'crewMessages.noOtherSites': 'Il n’y a pas d’autre chantier actif.',
   'crewMessages.sendTo': 'Envoyer à l’équipe de',
+  'crewMessages.projectSites': 'Cocher les autres chantiers de ce projet ({count})',
   'crewMessages.allSites': 'Cocher tous les chantiers',
   'crewMessages.people': 'personnes : {count}',
   'crewMessages.sitesHint':
@@ -5113,6 +5114,8 @@ export const pagesFr: PageMessages = {
     'Les documents qui montrent qui travaille pour qui sur vos chantiers. Flie garde des références et des dates, pas de copies, et ne décide pas quels documents sont obligatoires.',
   'dossier.reminder':
     'Documents qui expirent dans les 30 jours (permis de travail : 120 jours) : {ending}. Expirés : {ended}.',
+  'dossier.limosaMonths':
+    'Une déclaration Limosa couvre 24 mois au plus, celle-ci donc jusqu’au {day} inclus au plus tard. Vérifiez le dernier jour sur le récépissé. (Page de l’ONSS, pas une loi.)',
   'dossier.renewPermitBy':
     'Demandez le renouvellement au plus tard le {day} : deux mois avant la fin, dernier jour en Flandre et en Wallonie. Pour certains permis, c’est un mois ; le délai pour Bruxelles n’a pas été trouvé.',
   'dossier.own': 'notre entreprise',
@@ -6216,7 +6219,7 @@ export const pagesFr: PageMessages = {
   'ready.chain.documents': 'ses documents sur les travailleurs de pays hors UE',
   'ready.openChain': 'Ouvrir la chaîne sous Chantiers',
   'ready.code.limosa-missing':
-    'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne, le document L-1, avant le premier jour, et renseignez sa référence dans le dossier. Si aucun n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne : sur le portail de la sécurité sociale, rubrique Limosa, la déclaration que les instructions de l’ONSS appellent « ontbreken van formulier L-1 » (absence du formulaire L-1).',
+    'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne, le document L-1, avant le premier jour, et renseignez sa référence dans le dossier. Si aucun n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne : sur le portail de la sécurité sociale, rubrique Limosa, la déclaration que les instructions de l’ONSS appellent « ontbreken van formulier L-1 » (absence du formulaire L-1). Conservez le récépissé que vous recevez pour votre propre déclaration : vous devez pouvoir le montrer à un inspecteur.',
   'ready.code.limosa-own':
     'renseigné comme détaché en Belgique avec votre entreprise comme employeur, sans déclaration Limosa valable. Selon l’ONSS, Limosa concerne en principe les travailleurs qui ne sont pas assujettis à la sécurité sociale belge ; la loi vise une personne qui travaille habituellement dans un autre pays ou y a été recrutée. Vérifiez d’abord que cette personne est vraiment détachée en Belgique ; si c’est le cas, faites la déclaration Limosa avant le début du travail, et renseignez sa référence dans le dossier.',
   'ready.limosa.today':

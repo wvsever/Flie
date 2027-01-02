@@ -297,12 +297,12 @@ describe('SiteCrewMessages', () => {
     const results = () =>
       [...root.querySelectorAll('[data-results] li')].map((line) => line.textContent.trim());
 
-    async function open(): Promise<void> {
+    async function open(
+      worksites: readonly object[] = [site('s1'), site('s3'), site('s2'), site('s4', 'archived')],
+    ): Promise<void> {
       await render([]);
       must(root.querySelector('details')).dispatchEvent(new Event('toggle'));
-      http
-        .expectOne('/api/v1/worksites')
-        .flush({ worksites: [site('s1'), site('s3'), site('s2'), site('s4', 'archived')] });
+      http.expectOne('/api/v1/worksites').flush({ worksites });
       await settle(fixture);
     }
     async function crew(id: string, employers: readonly string[]): Promise<void> {
@@ -327,6 +327,7 @@ describe('SiteCrewMessages', () => {
       expect(
         [...root.querySelectorAll<HTMLElement>('[data-site]')].map((one) => one.dataset['site']),
       ).toEqual(['here', 's2', 's3']);
+      expect(root.querySelector('[data-same-project]')).toBeNull();
       box('s2').click();
       await settle(fixture);
       await crew('s2', ['Own', 'Example Plastering']);
@@ -338,6 +339,29 @@ describe('SiteCrewMessages', () => {
       type('#crew-message-body', 'Helm op.');
       await settle(fixture);
       expect(button('Send to the crew').disabled).toBe(true);
+    });
+
+    it('ticks the other sites of the same project at once, and offers it only where there are any', async () => {
+      const of = (id: string, projectId: string | null, state?: string) => ({
+        ...site(id, state),
+        projectId,
+      });
+      await open([
+        of('s1', 'p'),
+        of('s2', 'p'),
+        of('s3', 'q'),
+        of('s4', 'p', 'archived'),
+        of('s5', null),
+      ]);
+      button('Tick the other sites of this project (1)').click();
+      await settle(fixture);
+      await crew('s2', ['Own']);
+      expect(['here', 's2', 's3', 's5'].map((one) => box(one).checked)).toEqual([
+        true,
+        true,
+        false,
+        false,
+      ]);
     });
 
     it('tries only the sites that failed again, with the same id', async () => {

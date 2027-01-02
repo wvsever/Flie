@@ -15,6 +15,7 @@ import { registerErrorKey } from './people-register-page';
 import {
   A1_COUNTRIES,
   ownWords,
+  limosaAtMostUntil,
   renewPermitBy,
   validity,
   type OwnWordsKind,
@@ -109,6 +110,11 @@ export class RemovePermit {
             @if (renewBy(document); as day) {
               <span class="row-meta">{{
                 i18n.t('dossier.renewPermitBy', { day: i18n.formatLocalDate(day) })
+              }}</span>
+            }
+            @if (limosaUntil(document); as day) {
+              <span class="row-meta" data-limosa-months>{{
+                i18n.t('dossier.limosaMonths', { day: i18n.formatLocalDate(day) })
               }}</span>
             }
             @if (editing() === document.id) {
@@ -353,6 +359,12 @@ export class DossierDocuments {
   /** The day to ask for a permit's renewal, once its end comes near. */
   protected renewBy(document: DossierDocument): string | null {
     return validity(document, this.today()) === 'ending' ? renewPermitBy(document) : null;
+  }
+
+  protected limosaUntil(document: DossierDocument): string | null {
+    return document.withdrawnOn === null && validity(document, this.today()) !== 'ended'
+      ? limosaAtMostUntil(document)
+      : null;
   }
 
   protected badge(document: DossierDocument): string {

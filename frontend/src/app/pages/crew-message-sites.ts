@@ -77,6 +77,16 @@ export type MessageSites = ReadonlyMap<string, string>;
               }
             }
           </fieldset>
+          @if (sameProject().length > 0) {
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-same-project
+              (click)="tick(sameProject(), true)"
+            >
+              {{ i18n.t('crewMessages.projectSites', { count: sameProject().length }) }}
+            </button>
+          }
           <button type="button" class="btn btn-secondary" (click)="tick(all(), true)">
             {{ i18n.t('crewMessages.allSites') }}
           </button>
@@ -114,6 +124,16 @@ export class CrewMessageSites {
   protected readonly all = computed(() =>
     (this.sites() ?? []).map((site) => [site.id, site.label] as const),
   );
+
+  /** The other active sites of the project this site belongs to; none for a site without one. */
+  protected readonly sameProject = computed(() => {
+    const project = this.read()?.find((site) => site.id === this.siteId())?.projectId ?? null;
+    return project === null
+      ? []
+      : (this.sites() ?? [])
+          .filter((site) => site.projectId === project)
+          .map((site) => [site.id, site.label] as const);
+  });
 
   constructor() {
     effect(() => {

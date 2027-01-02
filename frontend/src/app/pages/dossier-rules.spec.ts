@@ -3,6 +3,7 @@ import {
   adviserQuestions,
   currentEngagement,
   dossierEngagement,
+  limosaAtMostUntil,
   longPosting,
   reminderCounts,
   renewPermitBy,
@@ -126,6 +127,15 @@ describe('dossierEngagement', () => {
     expect(renewPermitBy({ ...permit, validUntil: '2027-04-30' })).toBe('2027-02-28');
     expect(renewPermitBy({ ...permit, validUntil: null })).toBeNull();
     expect(renewPermitBy(document({ validUntil: '2027-04-02' }))).toBeNull();
+  });
+
+  it('names the latest last day of a Limosa declaration recorded for more than 24 months', () => {
+    const limosa = (validUntil: string | null) =>
+      limosaAtMostUntil(document({ kind: 'limosa', validFrom: '2026-10-01', validUntil }));
+    expect(limosa('2028-09-30')).toBeNull();
+    expect(limosa('2028-10-01')).toBe('2028-09-30');
+    expect(limosa(null)).toBe('2028-09-30');
+    expect(limosaAtMostUntil(document({ validUntil: null }))).toBeNull();
   });
 
   it('lists the current engagement, or else the first starting within 30 days', () => {

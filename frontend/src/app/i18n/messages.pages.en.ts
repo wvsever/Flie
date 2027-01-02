@@ -4504,6 +4504,7 @@ export const pagesEn = {
   'crewMessages.thisSite': 'This site',
   'crewMessages.noOtherSites': 'There is no other active site.',
   'crewMessages.sendTo': 'Send to the crew of',
+  'crewMessages.projectSites': 'Tick the other sites of this project ({count})',
   'crewMessages.allSites': 'Tick all sites',
   'crewMessages.people': 'people: {count}',
   'crewMessages.sitesHint':
@@ -4962,6 +4963,8 @@ export const pagesEn = {
     'Documents that back up who works for whom on your sites. Flie keeps references and dates, not copies, and does not decide which documents are required.',
   'dossier.reminder':
     'Documents ending within 30 days (work permits: 120 days): {ending}. Ended: {ended}.',
+  'dossier.limosaMonths':
+    'One Limosa declaration covers at most 24 months, so this one until {day} at the latest. Check the last day on the receipt. (Page of the RSZ, not a law.)',
   'dossier.renewPermitBy':
     'Ask for the renewal by {day}: two months before the end, the last day in Flanders and Wallonia. Some permits have one month; the time limit for Brussels was not found.',
   'dossier.own': 'our company',
@@ -6049,7 +6052,7 @@ export const pagesEn = {
   'ready.chain.documents': 'its documents about workers from outside the EU',
   'ready.openChain': 'Open the chain on Sites',
   'ready.code.limosa-missing':
-    'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form).',
+    'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form). Keep the receipt you get for your own report: you must be able to show it to an inspector.',
   'ready.code.limosa-own':
     'recorded as posted to Belgium with your company as employer, with no current Limosa declaration recorded. According to the RSZ, Limosa in principle concerns workers not subject to Belgian social security; the Act covers a person who usually works in, or was recruited in, another country. First check that this person really is posted to Belgium; if so, make the Limosa declaration before the work starts, and record its reference in the dossier.',
   'ready.limosa.today':

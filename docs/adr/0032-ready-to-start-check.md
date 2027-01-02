@@ -205,3 +205,12 @@ Two more lines for administrators, each only while its company choice is on ([AD
 ## Amendment, 28 December 2026: a health decision that asks for a look
 
 One more line for administrators, only while the company records health decisions ([ADR 0210](0210-fitness-decisions.md)). `GET /ready-check` then also returns `fitnessLook`, worker ids without an outcome.
+
+## Amendment, 2 January 2027: two Limosa hints proposed on 6 December 2026
+
+Accepted by the agent within [BC36](../belgian-construction/bc36.md). Both rest on RSZ portal pages, which are **not law**, read by an AI; no lawyer checked them. No migration, no new record.
+
+- **At most 24 months per declaration** (`limosa-client-report-before-you-start`). In the dossier, a Limosa declaration recorded for longer, or without a last day, names the latest day it can cover and asks to check the receipt. It stays valid in Flie until the day the office recorded: the hint changes no status.
+- **Keep your own receipt** (`rsz-client-report-about`). The line about a missing Limosa receipt in the ready-to-start check adds that the company must be able to show the receipt of its own report. Flie records no reference for it.
+
+Evidence: [EV-6af63335-2b0a-42ef-8100-89ac35b833b5](../evidence/ev-6af63335-2b0a-42ef-8100-89ac35b833b5.md).

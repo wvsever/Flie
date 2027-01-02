@@ -56,7 +56,7 @@ Accepted by the agent under the owner's wish of 24 December 2026 that Flie takes
 - **The result stands per site.** A site that failed stays ticked with the text, and the next try sends to it alone, under the same id, so nobody gets it twice by that.
 - **Somebody planned on two of these sites gets two messages.** Joining them would need a message that belongs to no site, and would mix the lists of who confirmed.
 
-Not built: choosing the sites of one project with one tick. Evidence: [EV-d914cc24-e9ee-4312-9653-cbf142311dec](../evidence/ev-d914cc24-e9ee-4312-9653-cbf142311dec.md).
+Choosing the sites of one project with one tick came later that day (last amendment). Evidence: [EV-d914cc24-e9ee-4312-9653-cbf142311dec](../evidence/ev-d914cc24-e9ee-4312-9653-cbf142311dec.md).
 
 ## Amendment: looking up older messages (2 January 2027)
 
@@ -67,3 +67,9 @@ Accepted by the agent under the same wish. Messages are kept as long as the plan
 - **What it proves is limited, and the page and the paper say so:** a confirmation is a tap under the version shown. Who was told in person is not known. "No login" is today's state, not that of the day of the message.
 
 Not built: a file to download, and the same for a worker across sites; the data export of a person already holds what they were sent and confirmed. Evidence: [EV-403ca09f-2c83-4107-98a1-3741f7642919](../evidence/ev-403ca09f-2c83-4107-98a1-3741f7642919.md).
+
+## Amendment: the sites of one project with one tick (2 January 2027)
+
+Accepted by the agent within [BC20](../belgian-construction/bc20.md). Under "Send to other sites too", a button ticks the other active sites of the project this site belongs to. It shows only when there are any, and adds to what is already ticked. A supervisor sees only the sites they may read, as before. No migration, no new route, no company choice.
+
+Evidence: [EV-6af63335-2b0a-42ef-8100-89ac35b833b5](../evidence/ev-6af63335-2b0a-42ef-8100-89ac35b833b5.md).
