@@ -13312,6 +13312,38 @@ export const pagesEn = {
   'choices.ninePointsAnswers.law':
     'No text Flie read obliges you to keep this sheet, or says for how long. An inspector may ask for what you keep, and it can count against you. Ask your adviser before you switch it on.',
   'choices.ninePointsAnswers.link': 'Open the workers',
+  'choices.wageClaims.title': 'Claims on a worker’s wage',
+  'choices.wageClaims.question':
+    'Do you want to record the days of letters that claim a worker’s wage?',
+  'choices.wageClaims.on': 'Yes, encrypted',
+  'choices.wageClaims.what':
+    'The worker, the day the letter came, when you passed it to the payroll office, when you sent the declaration, and when it ended. Not who claims, why or how much. Only administrators see it, each reading is logged, and they can always remove it. Switching off hides the letters and deletes nothing.',
+  'choices.wageClaims.law':
+    'After a seizure you must declare within fifteen days what you owe (Judicial Code, art. 1452). Flie found no rule that says you must keep this list. Not checked by a lawyer.',
+  'choices.wageClaims.link': 'Open the claims on a wage',
+  'wageClaims.title': 'Claims on a worker’s wage',
+  'wageClaims.intro':
+    'A bailiff or the tax office can claim part of a worker’s wage. Keep only the days here, so nobody forgets the declaration or the payroll office.',
+  'wageClaims.add': 'Add a letter',
+  'wageClaims.change': 'Change the letter',
+  'wageClaims.payrollOn': 'Passed to the payroll office on',
+  'wageClaims.declaredHint':
+    'Also fill this in when the payroll office sent the declaration for you.',
+  'wageClaims.closedOn': 'Claim ended on',
+  'wageClaims.closedHint':
+    'Once the claim is lifted or paid off. Until then Flie keeps the letter.',
+  'wageClaims.tellPayroll': 'Pass this letter to the payroll office now.',
+  'wageClaims.toldPayroll': 'Passed to the payroll office on {day}',
+  'wageClaims.ended': 'Ended on {day}',
+  'wageClaims.earlier':
+    'Another claim on this worker’s wage still runs. Name it in the declaration.',
+  'wageClaims.payroll':
+    'Part of a wage is protected, and more of it when the worker has dependent children. The payroll office works out how much you may hold back and whom to pay. Ask before you pay the next wage.',
+  'wageClaims.other':
+    'Flie always shows fifteen days. A maintenance claim, a transfer of wage the worker signed for a loan, and collective debt settlement have rules of their own. Follow the letter and ask the payroll office or a lawyer.',
+  'wageClaims.source':
+    'Judicial Code, arts. 1409 and 1451 to 1456. An AI read these texts; no lawyer checked it.',
+  'officeRecords.error.before-received': 'A day is before the day the letter came.',
   'choices.awayStays.title': 'Work away from home',
   'choices.awayStays.question': 'Do you want to record when a worker cannot go home every day?',
   'choices.awayStays.on': 'Yes, encrypted',

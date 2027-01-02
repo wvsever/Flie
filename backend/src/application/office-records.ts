@@ -2,7 +2,7 @@
  * The office's registers about workers: sick-pay certificates (ADR 0141), yearly leave (BC71,
  * ADR 0142), trainings (BC74, ADR 0143), apprentices (BC75, ADR 0144) and, encrypted (ADR 0153),
  * flexi-jobs, student contracts, written requests (BC89 to BC91, ADRs 0154 to 0156) and the RVA's
- * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202), the answers of the nine-points sheet (ADR 0212), work away from home (ADR 0214),
+ * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202), the answers of the nine-points sheet (ADR 0212), work away from home (ADR 0214), claims on a wage (ADR 0250),
  * kinds of contract (ADR 0240), long service (ADR 0241),
  * and people at a company (ADR 0203). Each is a company choice that is off by default, for administrators only. While it is off nothing is listed, added or
  * changed; a record can still be removed. The browser chooses a record's id, so a repeated request
@@ -43,6 +43,7 @@ import {
   sameNotice,
   type WeatherNoticeNumber,
 } from '../domain/weather-notice-numbers';
+import { readWageClaim, type WageClaim } from '../domain/wage-claims';
 import { readWorkerRequest, type WorkerRequest } from '../domain/worker-requests';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import type { AbsenceRequest, AbsenceRequestStore } from './absence-request-ports';
@@ -91,6 +92,7 @@ export interface Register<F> {
     | 'ninePointsAnswers'
     | 'fitnessDecisions'
     | 'awayStays'
+    | 'wageClaims'
     | 'preventionContacts'
     | 'competentPersons'
     | 'temporaryContracts'
@@ -210,6 +212,13 @@ export const AWAY_STAY_REGISTER: Register<AwayStay> = {
   read: readAwayStay,
   workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
   same: sameStay,
+};
+/** Letters that claim a worker's wage (BC82, ADR 0250). They show a debt: each reading is audited. */
+export const WAGE_CLAIM_REGISTER: Register<WageClaim> = {
+  choice: 'wageClaims',
+  read: readWageClaim,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  audited: true,
 };
 /** Whom the company considers competent for risky work (BC102, ADR 0237), by its own judgement. */
 export const COMPETENT_PERSON_REGISTER: Register<CompetentPerson> = {

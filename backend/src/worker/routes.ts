@@ -495,6 +495,10 @@ export type RouteId =
   | 'driverCards.add'
   | 'driverCard.update'
   | 'driverCard.remove'
+  | 'wageClaims.list'
+  | 'wageClaims.add'
+  | 'wageClaim.update'
+  | 'wageClaim.remove'
   | 'awayStays.list'
   | 'awayStays.add'
   | 'awayStay.update'
@@ -1919,6 +1923,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/driver-cards/:id',
     methods: { PUT: 'driverCard.update', DELETE: 'driverCard.remove' },
+  },
+  { path: '/wage-claims', methods: { GET: 'wageClaims.list', POST: 'wageClaims.add' } },
+  {
+    path: '/wage-claims/:id',
+    methods: { PUT: 'wageClaim.update', DELETE: 'wageClaim.remove' },
   },
   { path: '/away-stays', methods: { GET: 'awayStays.list', POST: 'awayStays.add' } },
   {

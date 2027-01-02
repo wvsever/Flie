@@ -13679,6 +13679,38 @@ export const pagesFr: PageMessages = {
   'choices.ninePointsAnswers.law':
     'Aucun texte lu par Flie n’oblige à conserver cette fiche ni n’indique pour combien de temps. Un inspecteur peut demander ce que vous conservez, et cela peut être retenu contre vous. Demandez conseil avant de l’activer.',
   'choices.ninePointsAnswers.link': 'Ouvrir les travailleurs',
+  'choices.wageClaims.title': 'Saisie sur le salaire d’un ouvrier',
+  'choices.wageClaims.question':
+    'Voulez-vous noter les jours des lettres qui réclament le salaire d’un ouvrier ?',
+  'choices.wageClaims.on': 'Oui, chiffré',
+  'choices.wageClaims.what':
+    'L’ouvrier, le jour où la lettre est arrivée, quand vous l’avez transmise au secrétariat social, quand vous avez envoyé la déclaration et quand la saisie a pris fin. Ni qui réclame, ni pourquoi, ni combien. Seuls les administrateurs le voient, chaque lecture est consignée et ils peuvent toujours le supprimer. Désactiver cache les lettres et n’efface rien.',
+  'choices.wageClaims.law':
+    'Après une saisie, vous devez déclarer dans les quinze jours ce que vous devez (Code judiciaire, art. 1452). Flie n’a trouvé aucune règle qui vous oblige à tenir cette liste. Non vérifié par un juriste.',
+  'choices.wageClaims.link': 'Ouvrir les saisies sur salaire',
+  'wageClaims.title': 'Saisie sur le salaire d’un ouvrier',
+  'wageClaims.intro':
+    'Un huissier ou le fisc peut réclamer une partie du salaire d’un ouvrier. Gardez ici seulement les jours, pour que personne n’oublie la déclaration ou le secrétariat social.',
+  'wageClaims.add': 'Ajouter une lettre',
+  'wageClaims.change': 'Modifier la lettre',
+  'wageClaims.payrollOn': 'Transmise au secrétariat social le',
+  'wageClaims.declaredHint':
+    'Remplissez aussi ce champ si le secrétariat social a envoyé la déclaration pour vous.',
+  'wageClaims.closedOn': 'Saisie terminée le',
+  'wageClaims.closedHint':
+    'Dès que la saisie est levée ou remboursée. Jusque-là, Flie garde la lettre.',
+  'wageClaims.tellPayroll': 'Transmettez maintenant cette lettre au secrétariat social.',
+  'wageClaims.toldPayroll': 'Transmise au secrétariat social le {day}',
+  'wageClaims.ended': 'Terminée le {day}',
+  'wageClaims.earlier':
+    'Une autre saisie sur le salaire de cet ouvrier est en cours. Mentionnez-la dans la déclaration.',
+  'wageClaims.payroll':
+    'Une partie du salaire est protégée, et davantage si l’ouvrier a des enfants à charge. Le secrétariat social calcule combien vous pouvez retenir et à qui payer. Demandez-le avant de payer le prochain salaire.',
+  'wageClaims.other':
+    'Flie affiche toujours quinze jours. Une pension alimentaire, une cession de salaire signée pour un prêt et un règlement collectif de dettes suivent leurs propres règles. Suivez la lettre et demandez conseil au secrétariat social ou à un avocat.',
+  'wageClaims.source':
+    'Code judiciaire, art. 1409 et 1451 à 1456. Une IA a lu ces textes ; aucun juriste ne les a vérifiés.',
+  'officeRecords.error.before-received': 'Un jour précède celui où la lettre est arrivée.',
   'choices.awayStays.title': 'Travail loin du domicile',
   'choices.awayStays.question':
     'Voulez-vous noter quand un ouvrier ne peut pas rentrer chaque jour chez lui ?',

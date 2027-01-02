@@ -323,3 +323,7 @@ One more choice, off by default, a row of `company_choice_values`: whether the o
 ## Amendment, 30 December 2026: letters, signs, site power and drivers' cards
 
 Four more choices, off by default, and one number, rows of `company_choice_values`: `neighbourLetters` ([ADR 0245](0245-letter-to-the-neighbours.md)), `parkingSigns` ([ADR 0246](0246-parking-signs.md)), `sitePower` ([ADR 0247](0247-site-power.md)), `driverCards` ([ADR 0248](0248-tachographs.md)) and `streetRecordDays`, 7 to 730 and 90 at first. A body without a field keeps the stored value.
+
+## Amendment, 2 January 2027: claims on a worker's wage
+
+One more choice, off by default, a row of `company_choice_values`: `wageClaims` ([ADR 0250](0250-claims-on-a-wage.md)). A body without the field keeps the stored value.

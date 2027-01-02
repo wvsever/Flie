@@ -25,7 +25,7 @@ A mark on the supplier or the invoice, which would leave a readable trace of som
 
 - Without the installation's secret nothing is stored or read. After losing it the letters cannot be read again; the page then has no list to remove from, but the delete request itself still works.
 - Because no worker or customer is linked, erasing a person does not reach these letters. An administrator removes a sole trader's letter here. The invoice follows its own period.
-- Not built: the later slice for a worker's wage, sending the declaration.
+- Not built: sending the declaration. A worker's wage: see [ADR 0250](0250-claims-on-a-wage.md).
 - For a specialist: which day starts the fifteen days for a registered letter (Flie uses the day received and says so), the order between claimants, the split with the withholding for the RSZ and the tax office, and how many years to keep a letter. The Dutch and French texts need a native speaker's review.
 
 ## Amendment, 25 December 2026: a line on the Overview

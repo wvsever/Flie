@@ -151,6 +151,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'nine-points': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'fitness-decision': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'away-stay': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'wage-claim': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'competent-person': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'scaffold-inspection': 'SELECT 1 FROM scaffold_inspections r WHERE r.id = a.resource_id',
   'prevention-contact': 'SELECT 1 FROM sealed_company_records r WHERE r.id = a.resource_id',

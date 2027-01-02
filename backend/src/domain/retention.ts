@@ -316,6 +316,7 @@ export const AUDIT_RECORD_TYPES = [
   'nine-points',
   'fitness-decision',
   'away-stay',
+  'wage-claim',
   'competent-person',
   'scaffold-inspection',
   'prevention-contact',

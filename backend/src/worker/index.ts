@@ -68,6 +68,7 @@ import {
   dimonaStore,
   flexiJobStore,
   awayStayStore,
+  wageClaimStore,
   competentPersonStore,
   preventionContactStore,
   contractKindStore,
@@ -3044,6 +3045,7 @@ const PEOPLE_PAPER_HANDLERS = {
     officeRecords.DRIVER_CARD_REGISTER,
     driverCardStore,
   ),
+  ...sealedRegister('wageClaims', 'wageClaim', officeRecords.WAGE_CLAIM_REGISTER, wageClaimStore),
   ...sealedRegister('awayStays', 'awayStay', officeRecords.AWAY_STAY_REGISTER, awayStayStore),
   ...sealedRegister(
     'preventionContacts',

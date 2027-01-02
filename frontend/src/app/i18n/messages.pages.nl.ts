@@ -13538,6 +13538,38 @@ export const pagesNl: PageMessages = {
   'choices.ninePointsAnswers.law':
     'Geen tekst die Flie las, verplicht je om dit blad te bewaren of zegt hoelang. Een inspecteur mag opvragen wat je bewaart, en het kan tegen je gebruikt worden. Vraag je adviseur voor je dit aanzet.',
   'choices.ninePointsAnswers.link': 'Open de werknemers',
+  'choices.wageClaims.title': 'Beslag op het loon van een arbeider',
+  'choices.wageClaims.question':
+    'Wil je de dagen vastleggen van brieven die het loon van een arbeider opeisen?',
+  'choices.wageClaims.on': 'Ja, versleuteld',
+  'choices.wageClaims.what':
+    'De arbeider, de dag waarop de brief kwam, wanneer je hem aan het loonkantoor gaf, wanneer je de verklaring verstuurde en wanneer het eindigde. Niet wie iets opeist, waarom of hoeveel. Alleen beheerders zien het, elke lezing wordt gelogd, en ze kunnen het altijd verwijderen. Uitzetten verbergt de brieven en verwijdert niets.',
+  'choices.wageClaims.law':
+    'Na een beslag moet je binnen vijftien dagen verklaren wat je verschuldigd bent (Gerechtelijk Wetboek, art. 1452). Flie vond geen regel die je verplicht deze lijst bij te houden. Niet nagekeken door een jurist.',
+  'choices.wageClaims.link': 'Open het beslag op loon',
+  'wageClaims.title': 'Beslag op het loon van een arbeider',
+  'wageClaims.intro':
+    'Een gerechtsdeurwaarder of de fiscus kan een deel van het loon van een arbeider opeisen. Bewaar hier alleen de dagen, zodat niemand de verklaring of het loonkantoor vergeet.',
+  'wageClaims.add': 'Brief toevoegen',
+  'wageClaims.change': 'Brief wijzigen',
+  'wageClaims.payrollOn': 'Aan het loonkantoor gegeven op',
+  'wageClaims.declaredHint':
+    'Vul dit ook in als het loonkantoor de verklaring voor jou verstuurde.',
+  'wageClaims.closedOn': 'Beslag geëindigd op',
+  'wageClaims.closedHint':
+    'Zodra het beslag is opgeheven of afbetaald. Tot dan bewaart Flie de brief.',
+  'wageClaims.tellPayroll': 'Geef deze brief nu aan het loonkantoor.',
+  'wageClaims.toldPayroll': 'Aan het loonkantoor gegeven op {day}',
+  'wageClaims.ended': 'Geëindigd op {day}',
+  'wageClaims.earlier':
+    'Er loopt nog een ander beslag op het loon van deze arbeider. Vermeld het in de verklaring.',
+  'wageClaims.payroll':
+    'Een deel van het loon is beschermd, en meer als de arbeider kinderen ten laste heeft. Het loonkantoor berekent hoeveel je mag inhouden en aan wie je betaalt. Vraag het voor je het volgende loon betaalt.',
+  'wageClaims.other':
+    'Flie toont altijd vijftien dagen. Voor onderhoudsgeld, een loonoverdracht die de arbeider voor een lening tekende en een collectieve schuldenregeling gelden eigen regels. Volg de brief en vraag raad aan het loonkantoor of een advocaat.',
+  'wageClaims.source':
+    'Gerechtelijk Wetboek, art. 1409 en 1451 tot 1456. Een AI las deze teksten; geen jurist keek het na.',
+  'officeRecords.error.before-received': 'Een dag ligt voor de dag waarop de brief kwam.',
   'choices.awayStays.title': 'Werk ver van huis',
   'choices.awayStays.question':
     'Wil je vastleggen wanneer een arbeider niet elke dag naar huis kan?',

@@ -128,6 +128,7 @@ async function fixture(): Promise<void> {
         ['long-service', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['worker-request', null, '2026-12-31'],
         ['away-stay', null, '2026-12-31'],
+        ['wage-claim', null, '2026-12-31'],
         ['driver-card', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['weather-notice-number', null, '2026-12-31'],
       ] as const
@@ -601,6 +602,7 @@ describe('personal data export', () => {
         'ninePointsAnswers',
         'fitnessDecisions',
         'awayStays',
+        'wageClaims',
         'competentPersons',
         'preventionContacts',
         'contractKinds',

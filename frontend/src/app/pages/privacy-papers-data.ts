@@ -600,6 +600,7 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       'choice.payShiftHours',
       'choice.payOwnTools',
       'choice.awayStays',
+      'choice.wageClaims',
       'choice.mobilityCount',
       'holds.payRecords',
     ],
@@ -635,6 +636,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'dagen waarop iemand niet naar huis kon, en of het bedrijf kost en huisvesting gaf of betaalt (versleuteld)',
           fr: 'jours où la personne n’a pas pu rentrer chez elle, et si l’entreprise a fourni ou paie la nourriture et le logement (chiffré)',
           en: 'days on which somebody could not go home, and whether the company gave or pays for board and lodging (encrypted)',
+        },
+      },
+      {
+        when: 'choice.wageClaims',
+        data: {
+          nl: 'dat een schuldeiser het loon van iemand opeist, met alleen de dagen; geen schuldeiser en geen bedrag (versleuteld)',
+          fr: 'le fait qu’un créancier réclame le salaire de quelqu’un, avec seulement les jours ; ni créancier ni montant (chiffré)',
+          en: 'that a creditor claims somebody’s wage, with the days only; no creditor and no amount (encrypted)',
         },
       },
       {
@@ -1752,6 +1761,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Werk ver van huis',
     fr: 'Travail loin du domicile',
     en: 'Work away from home',
+  },
+  'choice.wageClaims': {
+    nl: 'Brieven die het loon van een arbeider opeisen',
+    fr: 'Lettres qui réclament le salaire d’un ouvrier',
+    en: 'Letters that claim a worker’s wage',
   },
   'choice.payOwnTools': { nl: 'Eigen gereedschap', fr: 'Outils personnels', en: 'Own tools' },
   'choice.partTime': {

@@ -158,6 +158,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   ninePointsAnswers: view.ninePointsAnswers,
   fitnessDecisions: view.fitnessDecisions,
   awayStays: view.awayStays,
+  wageClaims: view.wageClaims,
   headcountNotice: view.headcountNotice,
   competentPersons: view.competentPersons,
   preventionContacts: view.preventionContacts,

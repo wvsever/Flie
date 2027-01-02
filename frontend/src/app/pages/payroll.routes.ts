@@ -44,6 +44,11 @@ export default [
     path: 'away-from-home',
     loadComponent: () => import('./away-stays').then((m) => m.AwayStays),
   },
+  // Letters by which a creditor claims a worker's wage (BC82, ADR 0250).
+  {
+    path: 'wage-claims',
+    loadComponent: () => import('./wage-claims').then((m) => m.WageClaims),
+  },
   // Who worked as a team on site, confirmed by the office (BC51, ADR 0125).
   {
     path: 'team-work',
