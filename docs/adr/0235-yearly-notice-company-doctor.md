@@ -21,7 +21,7 @@ Every employer reminds all workers once a year that they can go to the occupatio
 - Without the installation's key nothing can be recorded, and existing contacts can still be deleted. The public demo has no key and shows no contacts.
 - Whether a screen counts as an easily accessible place is not settled, so the paper stays.
 
-Not built: sending the notice as a crew message, because those go to one site.
+Sending the notice as a crew message was added on 2 January 2027, see the amendment below.
 
 ## Alternatives considered
 
@@ -29,3 +29,15 @@ Not built: sending the notice as a crew message, because those go to one site.
 - **Noting that each worker read it.** The articles do not ask for it.
 
 Evidence: [EV-f715b86f-eb8d-4c28-bcb9-0d037dc2a01d](../evidence/ev-f715b86f-eb8d-4c28-bcb9-0d037dc2a01d.md).
+
+## Amendment: the text as a crew message (2 January 2027)
+
+Accepted by the agent within [BC110](../belgian-construction/bc110.md). It was left out because a crew message went to one site; since that day it can go to several ([ADR 0034](0034-crew-messages.md#amendment-one-message-to-several-sites-2-january-2027)). No migration, no new route and no company choice beyond `preventionContacts`.
+
+- **The page starts a message, the office sends it.** A site and the languages ticked for the sheet are taken over on the site's page, where the office reads the text, ticks other sites and sends. The app's language comes first if it is ticked; a message holds six languages at most, and the page names those it uses.
+- **Two messages,** because the whole text is longer than a message may be and the law asks for two things: the yearly reminder (arts. I.4-9 and I.4-37), and the visit before returning to work, "regularly" (art. I.4-71/4).
+- **Without names and phone numbers.** The contacts are encrypted and a crew message is not, and it is kept as long as the plan. The message says that they are on the sheet.
+- **Every further language is marked as suggested,** as AI wrote it. The note under a version no longer names the browser as its source, since it can come from either.
+- **It does not replace the sheet.** Only people planned that day get it, somebody off sick does not, and a message does not count as printed. The reminder stays.
+
+Evidence: [EV-32e336d2-87c8-438b-b53a-91e264243e53](../evidence/ev-32e336d2-87c8-438b-b53a-91e264243e53.md).

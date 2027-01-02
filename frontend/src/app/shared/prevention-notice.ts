@@ -285,3 +285,32 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
     },
   },
 };
+
+/** Where the contacts are, for a message: it holds no names, because those are kept encrypted. */
+const ON_THE_SHEET: Readonly<Record<MessageLanguage, string>> = {
+  nl: 'De namen en telefoonnummers staan op het blad dat bij het werk uithangt.',
+  fr: 'Les noms et numéros de téléphone figurent sur la feuille affichée au travail.',
+  de: 'Die Namen und Telefonnummern stehen auf dem Blatt, das bei der Arbeit aushängt.',
+  en: 'The names and phone numbers are on the sheet hung up at work.',
+  pl: 'Nazwiska i numery telefonów są na kartce wywieszonej w miejscu pracy.',
+  ro: 'Numele și numerele de telefon sunt pe foaia afișată la locul de muncă.',
+  pt: 'Os nomes e números de telefone estão na folha afixada no local de trabalho.',
+  es: 'Los nombres y teléfonos están en la hoja colgada en el trabajo.',
+  it: 'I nomi e i numeri di telefono sono sul foglio affisso al lavoro.',
+  bg: 'Имената и телефонните номера са на листа, окачен на работното място.',
+  tr: 'İsimler ve telefon numaraları iş yerinde asılı kâğıtta yazılıdır.',
+  uk: 'Імена та номери телефонів є на аркуші, вивішеному на роботі.',
+};
+
+/** The once-a-year reminder (art. I.4-9), or the visit before starting again (art. I.4-71/4). */
+export const NOTICE_MESSAGES = ['yearly', 'return'] as const;
+export type NoticeMessage = (typeof NOTICE_MESSAGES)[number];
+
+/** The sheet's text as a crew message: too long for one, so in two parts. */
+export function noticeMessage(part: NoticeMessage, language: MessageLanguage): string {
+  const { title, paragraphs } = NOTICE_TEXT[language];
+  return [
+    ...(part === 'yearly' ? [`${title}.`, ...paragraphs.slice(0, 2)] : paragraphs.slice(2)),
+    ON_THE_SHEET[language],
+  ].join('\n\n');
+}

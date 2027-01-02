@@ -101,6 +101,18 @@ test('the office prints the yearly notice about the company doctor', async ({ pa
   await expect(page.locator('[data-state]')).toContainText('Due again by');
   await expectNoAxeViolations(page);
   await page.screenshot({ path: 'test-results/prevention-notice.png', fullPage: true });
+  // The same text as a crew message, without the contacts.
+  await page.getByRole('checkbox', { name: 'French' }).check();
+  await page.getByLabel('Site', { exact: true }).selectOption('Harbour Lane 12 (demo)');
+  await page.getByRole('link', { name: 'Start the yearly reminder' }).click();
+  const message = page.getByRole('region', { name: 'Crew messages' });
+  await expect(message.getByLabel('Message', { exact: true })).toHaveValue(
+    /You can go to the company doctor yourself/,
+  );
+  await expect(message.getByLabel('Message in French')).toHaveValue(/médecin du travail/);
+  await message.getByRole('button', { name: 'Send to the crew' }).click();
+  await expect(message.getByRole('status')).toContainText('Sent to');
+  await expectNoAxeViolations(page);
   expect(problems).toEqual([]);
 });
 

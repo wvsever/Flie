@@ -7126,7 +7126,7 @@ export const pagesNl: PageMessages = {
   'crewMessages.suggest': 'Vertaling voorstellen',
   'crewMessages.suggesting': 'Vertalen op dit toestel…',
   'crewMessages.suggestedNote':
-    'Voorgesteld door de vertaler van deze browser, op dit toestel. Lees en verbeter ze voor je verstuurt; de ploeg ziet dat ze voorgesteld is.',
+    'Een voorgestelde vertaling. Lees en verbeter ze voor je verstuurt; de ploeg ziet dat ze voorgesteld is.',
   'crewMessages.suggestFailed':
     'Deze browser kon geen vertaling voorstellen. Schrijf de versie zelf.',
   'crewMessages.suggestedShown':
@@ -16448,6 +16448,16 @@ export const pagesNl: PageMessages = {
   'preventionNotice.hang': 'Hang het blad waar iedereen langskomt, zoals het depot en de werfkeet.',
   'preventionNotice.printedToday': 'Ik heb het vandaag afgedrukt',
   'preventionNotice.printed': 'Afgedrukt op {day}',
+  'preventionNotice.message': 'De tekst naar een ploeg sturen',
+  'preventionNotice.messageHint':
+    'Begint een bericht voor de ploeg in de talen die hierboven aangevinkt zijn, zonder de namen en telefoonnummers: die blijven op het blad. Je leest en verstuurt het op de pagina van de werf, waar “Ook naar andere werven sturen” andere ploegen bereikt. Alleen wie er die dag gepland staat, krijgt het.',
+  'preventionNotice.messageNoSite': 'Er is geen actieve werf om van te vertrekken.',
+  'preventionNotice.messageNoLanguage': 'Vink hierboven minstens één taal aan.',
+  'preventionNotice.messageSite': 'Werf',
+  'preventionNotice.messageMost':
+    'Een bericht voor de ploeg bevat hoogstens zes talen. Deze worden gebruikt: {languages}.',
+  'preventionNotice.message.yearly': 'De jaarlijkse herinnering beginnen',
+  'preventionNotice.message.return': 'De tekst over een bezoek vóór de werkhervatting beginnen',
   'preventionNotice.tell': 'Persoonlijk vertellen',
   'preventionNotice.tellHint':
     'Je eigen werknemers zonder login in Flie. De wet vraagt om alle werknemers te herinneren en zegt niet hoe: zorg dat ook de anderen het blad zien of een bericht krijgen.',
