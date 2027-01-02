@@ -6,6 +6,7 @@ import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // BC12, ADR 0033: the company calendar in planning. Administrators only; the dates are invented.
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const ORIGIN = 'Synthetic sector calendar (test)';
 
@@ -368,5 +369,39 @@ describe('a day off of one site or region', () => {
       await call('/api/v1/me/schedule', { cookie: robin }),
     );
     expect(schedule.daysOff).toEqual([]);
+  });
+
+  // ADR 0033 amendment of 2 January 2027.
+  it('is shown to a worker of that site, and never for a site of somebody else', async () => {
+    const robin = await signIn(DEMO.employee);
+    await env.DB.prepare('UPDATE worksites SET region = ?1 WHERE id = ?2')
+      .bind('flanders', HARBOUR)
+      .run();
+    const site = entry({ name: 'Site closed', worksiteId: HARBOUR });
+    const region = entry({ name: 'Region closed', region: 'flanders' });
+    const other = entry({ name: 'Yard closed', worksiteId: YARD });
+    const brussels = entry({ name: 'Elsewhere', region: 'brussels' });
+    expect(
+      (await post('/calendar/entries', { entries: [site, region, other, brussels] })).status,
+    ).toBe(201);
+    const read = async () =>
+      (
+        await json<{ siteDaysOff: Record<string, unknown>[] }>(
+          await call('/api/v1/me/schedule', { cookie: robin }),
+        )
+      ).siteDaysOff;
+    const shown = await read();
+    expect(shown.map((off) => [off['name'], off['worksiteId']]).sort()).toEqual([
+      ['Region closed', HARBOUR],
+      ['Site closed', HARBOUR],
+    ]);
+    expect(shown.every((off) => !('origin' in off))).toBe(true);
+    // Not once the worker's time at the site ends before the day off.
+    await env.DB.prepare(
+      'UPDATE assignments SET starts_on = ?1, ends_on = ?1 WHERE worksite_id = ?2',
+    )
+      .bind(addDays(restDay(), -1), HARBOUR)
+      .run();
+    expect(await read()).toEqual([]);
   });
 });

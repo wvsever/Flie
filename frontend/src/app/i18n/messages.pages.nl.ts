@@ -3183,6 +3183,11 @@ export const pagesNl: PageMessages = {
   'calendar.problem.too-long': 'Een vrije dag duurt hoogstens 42 dagen.',
   'calendar.problem.kind': 'De soort is niet public-holiday, rest-day of building-holiday.',
   'calendar.problem.name': 'De naam ontbreekt of is langer dan 80 tekens.',
+  'schedule.siteDaysOff': 'Vrije dagen van jouw werven',
+  'schedule.siteDaysOffHint':
+    'Alleen die werf is dicht. Dat is niet vanzelf een vrije dag voor jou: je planning zegt waar je werkt.',
+  'schedule.closedThen':
+    'Vrije dag op deze werf: {name}. Vraag bij twijfel na bij wie je inplande.',
   'schedule.daysOff': 'Vrije dagen van het bedrijf',
   'schedule.title': 'Jouw planning',
   'schedule.revision': 'Planningsversie {n}, gepubliceerd {time}',

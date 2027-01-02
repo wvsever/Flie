@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { belgianDay, expectNoAxeViolations, signInAs } from './support';
+import { asAdmin, belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 // BC12, ADR 0033: the company's days off in planning. Invented names and dates.
 
@@ -243,4 +243,41 @@ test('an administrator adds an event of an iCalendar file for one site, and only
   await expectNoAxeViolations(page);
   await list.getByRole('button', { name: /^Remove Site closed \(test\)/ }).click();
   await expect(page.getByRole('status').first()).toContainText('Site closed (test) removed.');
+});
+
+// ADR 0033 amendment of 2 January 2027.
+test.describe('a day off of one site', () => {
+  test.use({ freshDataPerTest: true });
+
+  test('shows on Today for a worker of that site, as no day off for the worker', async ({
+    page,
+    baseURL,
+  }) => {
+    await asAdmin(baseURL, async (api, headers) => {
+      const added = await api.post('/api/v1/calendar/entries', {
+        headers,
+        data: {
+          entries: [
+            {
+              id: crypto.randomUUID(),
+              kind: 'rest-day',
+              name: 'Harbour closed (demo)',
+              startsOn: belgianDay(2),
+              endsOn: belgianDay(2),
+              origin: null,
+              worksiteId: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01',
+            },
+          ],
+        },
+      });
+      expect(added.status()).toBe(201);
+    });
+    const problems = collectProblems(page);
+    await signInAs(page, /Robin Worker/);
+    const plan = page.getByRole('region', { name: 'Your plan' });
+    await expect(plan.locator('[data-site-days-off]')).toContainText('Harbour closed (demo)');
+    await expect(plan).toContainText('Only that site is closed.');
+    await expectNoAxeViolations(page);
+    expect(problems).toEqual([]);
+  });
 });

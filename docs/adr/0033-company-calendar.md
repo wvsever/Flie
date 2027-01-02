@@ -84,4 +84,17 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 - **Only the plan reads them.** The plan marks and counts a shift on such a day only when its site is reached, the form warns once such a site is chosen, and an optional reason is kept for that shift only. The day itself is not striped, since other sites work. Everything else keeps reading the company's days off alone: Today, leave requests, the catch-up rest page, the notices of economic unemployment and the payroll file. A closed site does not make the day a public holiday or a rest day for the worker, who may work elsewhere.
 - **The API keeps them apart.** `GET /calendar` answers `entries` (the whole company) and `siteEntries`, and `GET /plan` answers `calendar` and `siteCalendar`, so a reader that knows only the first field never counts a site's closure for everyone.
 
-Not in this slice: counting days off in leave balances and payroll; a site's day off on a worker's Today; a calendar that stays linked to a web address; recurring events.
+Not in this slice: counting days off in leave balances and payroll; a site's day off on a worker's Today (built on 2 January 2027, see the last amendment); a calendar that stays linked to a web address; recurring events.
+
+## Amendment, 2 January 2027: a site's day off on a worker's Today
+
+Accepted by the agent within [BC12](../belgian-construction/bc12.md). No migration, no company choice and no new personal data.
+
+The office could mark a site as closed, but only the plan showed it. A worker assigned to that site learned it from somebody, or at the gate.
+
+- **`GET /me/schedule` also answers `siteDaysOff`:** the days off of one site or region in the next 60 days, one line per active site the worker is assigned to in those days or planned on in the published plan. No other site's closure is sent, and no origin.
+- **On Today** they stand in a list of their own under the company's days off, six weeks ahead, and a planned shift on such a day says that the site has a day off and to ask in case of doubt. The office can plan there on purpose, so the plan still counts.
+- **It is not called a day off for the worker.** The line says so: who works elsewhere that day works. Leave requests, balances, the notices and payroll keep reading the company's days off alone.
+- **Without a signal** the phone shows the last answer, as it does for the plan.
+
+Evidence: [EV-9a27e7ca-982b-4af2-b0b9-05acc3319dea](../evidence/ev-9a27e7ca-982b-4af2-b0b9-05acc3319dea.md).
