@@ -36,3 +36,11 @@ A browser reports that the signal is back a moment before its network answers. T
 - **For five seconds after the signal comes back,** a send that failed is tried again every second. The server treats a repeat of the same action as a replay, so nothing is recorded twice.
 - **After that a failed send waits,** as before, for the next page, tap or reconnect.
 - **Photos** have a queue of their own; it tries again in the same way.
+
+## Amendment, 2 January 2027: the time card leaves a work-order action to its order
+
+When a worker pressed "Start" on a work order, the time card above it said that an action was waiting and took that line away once the server had answered. On a phone the order's next button then moved some 150 pixels, and a press at that moment did nothing. A hosted browser test failed that way; with the browser's own scroll correction off, as on an iPhone, it fails every time.
+
+- **On its first try** a work-order action shows as waiting on its own order only, below the buttons, where nothing moves.
+- **Once sending it failed,** the time card counts it too and offers "Send now", as before. Everything else that waits shows there at once, as before.
+- The button to hand in the week no longer hides while only a work-order action waits; it holds no hours.

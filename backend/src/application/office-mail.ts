@@ -45,6 +45,7 @@ import type { RunningTerm, WaitingContract } from './public-terms';
 import { CLAIM_WITHIN_DAYS, pumpingSeason, type PlannedSite } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
 import { undeclaredSince } from './payment-holds';
+import { wageClaimWaits, type WageClaim } from '../domain/wage-claims';
 import { MissingRecordKey, UnreadableRecord } from './sealed-records';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
 
@@ -73,6 +74,8 @@ export interface OfficeMailOpen {
   contracts(): Promise<readonly RunningContract[]>;
   /** Days of drivers' tachograph cards (BC119, ADR 0248); stored encrypted alike. */
   driverCards(): Promise<readonly DriverCard[]>;
+  /** Letters that claim a worker's wage (BC82, ADR 0250); stored encrypted alike. */
+  wageClaims(): Promise<readonly WageClaim[]>;
   /** Who may reach a number of years of service (BC126, ADR 0241); confirmed days are encrypted. */
   service(): Promise<ServiceFacts>;
   /** Appliances the company keeps in service, with their visits; none while it does not. */
@@ -193,6 +196,7 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
           (contract) => contractNeedsLook(contract, today),
         )
       : 0,
+    wageClaims: choices.wageClaims ? await counted(() => found.wageClaims(), wageClaimWaits) : 0,
     driverCards: choices.driverCards
       ? await counted(
           () => found.driverCards(),

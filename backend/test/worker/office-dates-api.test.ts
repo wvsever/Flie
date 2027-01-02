@@ -351,6 +351,41 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(1))).toBe('nothing-due');
   });
 
+  it('names and counts claims on a wage, never whose, with the right key only (BC82)', async () => {
+    await choose({ officeMail: true, wageClaims: true });
+    const claim = (over: Record<string, unknown>) =>
+      made('POST', '/wage-claims', {
+        id: crypto.randomUUID(),
+        workerId: workers[0],
+        receivedOn: addDays(today, -3),
+        ...over,
+      });
+    const overview = async (secret: string) => {
+      const found = await json(
+        await call('/api/v1/office-reminders', {
+          cookie: admin,
+          env: { OFFICIAL_ID_KEY: secret },
+        }),
+      );
+      return [found['undeclaredWageClaims'], found['wageClaimsToPass']];
+    };
+    await claim({ declaredOn: today, payrollOn: today });
+    await claim({ closedOn: today });
+    expect(await mail(key(1))).toBe('nothing-due');
+    await claim({ declaredOn: today });
+    await claim({ receivedOn: addDays(today, -40), payrollOn: today });
+    expect(await overview(key(1))).toEqual([[addDays(today, -40)], 1]);
+    expect(await overview(key(9))).toEqual([[], 0]);
+    expect(await mail(key(1))).toContain(
+      'Claims on a wage, still to declare or to pass to the payroll office: 2',
+    );
+    expect(await mail(key(9))).toBe('nothing-due');
+    expect(await mail(undefined)).toBe('nothing-due');
+    await choose({ wageClaims: false });
+    expect(await mail(key(1))).toBe('nothing-due');
+    expect(await overview(key(1))).toEqual([[], 0]);
+  });
+
   it('counts maintenance near its last day, without the customer, while it is followed (BC57)', async () => {
     await choose({ officeMail: true, maintenanceRegister: true });
     await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")

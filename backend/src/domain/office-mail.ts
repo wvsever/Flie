@@ -118,6 +118,8 @@ export interface OfficeCounts {
   readonly tachographs: number;
   /** Drivers' cards to download, or that end soon (BC119). */
   readonly driverCards: number;
+  /** Claims on a worker's wage still to declare or to pass to the payroll office (BC82). */
+  readonly wageClaims: number;
   /** Late site power to claim for, and yearly checks of it near or past (BC112). */
   readonly sitePower: number;
   /** Days that come back at the company's own buildings (BC100, BC120). */
@@ -204,6 +206,7 @@ const KINDS = [
   'services',
   'tachographs',
   'driverCards',
+  'wageClaims',
   'sitePower',
   'premises',
   'payDays',
@@ -277,6 +280,7 @@ export const NOTHING_DUE: OfficeCounts = {
   services: 0,
   tachographs: 0,
   driverCards: 0,
+  wageClaims: 0,
   sitePower: 0,
   premises: 0,
   payDays: 0,
@@ -419,6 +423,7 @@ const WORDS: Readonly<
       services: 'Vehicles due for a service',
       tachographs: 'Tachographs to download or have inspected',
       driverCards: 'Drivers’ tachograph cards to download or renew',
+      wageClaims: 'Claims on a wage, still to declare or to pass to the payroll office',
       sitePower: 'Site power that came late, or needs its yearly check',
       premises: 'Checks and exercises for our own buildings',
       payDays: 'Our own pay days for social security, stamps, VAT or a payment plan',
@@ -501,6 +506,7 @@ const WORDS: Readonly<
       services: 'Voertuigen die onderhoud nodig hebben',
       tachographs: 'Tachografen om uit te lezen of te laten inspecteren',
       driverCards: 'Bestuurderskaarten om uit te lezen of te vernieuwen',
+      wageClaims: 'Loonbeslagen, nog aan te geven of aan het loonkantoor te bezorgen',
       sitePower: 'Werfstroom die te laat kwam, of een jaarlijkse keuring nodig heeft',
       premises: 'Controles en oefeningen voor onze eigen gebouwen',
       payDays: 'Onze eigen betaaldagen voor RSZ, zegels, btw of een afbetalingsplan',
@@ -586,6 +592,7 @@ const WORDS: Readonly<
       services: 'Véhicules à faire entretenir',
       tachographs: 'Tachygraphes à télécharger ou à faire inspecter',
       driverCards: 'Cartes de conducteur à télécharger ou à renouveler',
+      wageClaims: 'Saisies sur salaire encore à déclarer ou à transmettre au secrétariat social',
       sitePower:
         'Électricité de chantier raccordée en retard, ou dont le contrôle annuel est à faire',
       premises: 'Contrôles et exercices pour nos propres bâtiments',

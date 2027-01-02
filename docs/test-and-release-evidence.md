@@ -381,3 +381,4 @@
 | [EV-6af63335-2b0a-42ef-8100-89ac35b833b5](evidence/ev-6af63335-2b0a-42ef-8100-89ac35b833b5.md#ev-6af63335-2b0a-42ef-8100-89ac35b833b5) | The sites of one project for a crew message, and two Limosa hints (BC20, BC36) |
 | [EV-09817484-cd8d-4f08-bc33-8c55af51573d](evidence/ev-09817484-cd8d-4f08-bc33-8c55af51573d.md#ev-09817484-cd8d-4f08-bc33-8c55af51573d) | A vehicle's service history (BC45) |
 | [EV-01ed440a-083d-4c04-8748-b59995a15854](evidence/ev-01ed440a-083d-4c04-8748-b59995a15854.md#ev-01ed440a-083d-4c04-8748-b59995a15854) | Claims on a worker's wage (BC82) |
+| [EV-f7f7b475-3b95-46b9-89a7-1e7fed32b193](evidence/ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193.md#ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193) | Reminders for claims on a wage (BC82) |

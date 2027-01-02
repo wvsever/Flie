@@ -17,6 +17,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox } from '../offline/outbox';
+import { workOrderIdOf } from '../offline/work-order-queue';
 import { formatDistance, rankByDistance } from '../shared/geo';
 import { matchesSearch } from '../shared/site-search';
 import { Icon } from '../shared/icon';
@@ -415,9 +416,9 @@ interface Overlay {
           <p>{{ notice.text }}</p>
         </div>
       }
-      @if (outbox.pending().length > 0) {
+      @if (unsent().length > 0) {
         <div class="notice notice-pending">
-          <p>{{ i18n.t('time.waiting', { count: outbox.pending().length }) }}</p>
+          <p>{{ i18n.t('time.waiting', { count: unsent().length }) }}</p>
           <button
             type="button"
             class="btn btn-secondary"
@@ -460,7 +461,7 @@ interface Overlay {
               }
             </ul>
             <!-- Once a week, after the day's hours: kept away from the start and stop buttons. -->
-            @if (state() === 'off' && outbox.pending().length === 0 && handInShown()) {
+            @if (state() === 'off' && !unsentTimes() && handInShown()) {
               <button type="button" class="btn btn-secondary hand-in" (click)="handIn()">
                 {{ i18n.t('time.handIn') }}
               </button>
@@ -536,6 +537,19 @@ export class TimeCard implements OnInit, OnDestroy {
   private readonly onOffline = (): void => {
     this.online.set(false);
   };
+
+  /** Whether something other than a work-order action still waits, such as a tap on this card. */
+  protected readonly unsentTimes = computed(() =>
+    this.outbox.pending().some((action) => workOrderIdOf(action) === null),
+  );
+  /**
+   * What the card says is waiting. A work-order action on its first try says so on its own order:
+   * a line here would appear and go above the order's button, and move it under a finger.
+   */
+  protected readonly unsent = computed(() => {
+    const pending = this.outbox.pending();
+    return this.unsentTimes() || pending.some(({ attempts }) => attempts > 0) ? pending : [];
+  });
 
   /** Refused time actions; a refused work-order action is shown on its order instead. */
   protected readonly rejectedTimeActions = computed(() =>

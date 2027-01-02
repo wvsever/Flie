@@ -40,3 +40,7 @@ Accepted by the agent. Ending an engagement leaves the worker's assignments and 
 - **Nothing is changed.** The office ends the assignment and gives the work to someone else itself.
 
 Evidence: [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](../evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md).
+
+## Amendment, 2 January 2027: claims on the wage
+
+Accepted by the agent. While `wageClaims` is on, the page names that a claim on the worker's wage still runs, with a link ([ADR 0250](0250-claims-on-a-wage.md), BC82). Not with a new contract after this one. Evidence: [EV-f7f7b475-3b95-46b9-89a7-1e7fed32b193](../evidence/ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193.md).

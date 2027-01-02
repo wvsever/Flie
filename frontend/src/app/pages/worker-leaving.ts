@@ -30,6 +30,7 @@ import { readCatchUp } from './catch-up-ledger';
 import type { WorkerItem } from './office-rules';
 import { notGiven, type PayrollGiven } from './payroll-given-rules';
 import type { DriverCard } from './tachograph-rules';
+import type { WageClaim } from './wage-claim-rules';
 import { holidaysAfter, leavingDates, weeksBefore } from './worker-leaving-rules';
 
 interface PlanAnswer {
@@ -450,6 +451,19 @@ export class WorkerLeaving implements OnInit {
                 text: this.i18n.t('leaving.driverCard'),
                 link: '/tachographs',
                 label: 'driverCards.title',
+              },
+            ]
+          : [];
+      }),
+      part('wageClaims.title', async () => {
+        if (next !== undefined) return [];
+        const { records } = await this.api.get<{ records: WageClaim[] }>('/wage-claims');
+        return records.some((one) => one.workerId === worker.id && one.closedOn === null)
+          ? [
+              {
+                text: this.i18n.t('leaving.wageClaim'),
+                link: '/payroll/wage-claims',
+                label: 'wageClaims.title',
               },
             ]
           : [];

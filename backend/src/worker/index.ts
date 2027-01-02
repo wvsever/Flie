@@ -4861,6 +4861,7 @@ const OFFICE_MONEY_HANDLERS = {
         {
           ...(await inspectionVisitDeps(c)),
           ...(await paymentHoldDeps(c)),
+          wageClaims: wageClaimStore(c.env.DB, () => recordSealer(c.env)),
           officeReminders: new D1OfficeReminderStore(c.env.DB),
           paperworkSources: {
             retention: c.sites.retention,

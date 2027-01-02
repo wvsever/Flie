@@ -28,6 +28,7 @@ import {
   type SiteCount,
 } from './paperwork-lines';
 import { declareBy } from './payment-hold-rules';
+import { claimDeclareBy } from './wage-claim-rules';
 
 interface OfficeReminders {
   readonly lateInvoices: number;
@@ -40,6 +41,9 @@ interface OfficeReminders {
   readonly plannedSites?: readonly PlannedSite[];
   /** The days claim letters came, and the size of the register; absent before them (BC82, BC57). */
   readonly undeclaredHolds?: readonly string[];
+  /** Absent in an answer from before claims on a wage (BC82, ADR 0250). */
+  readonly undeclaredWageClaims?: readonly string[];
+  readonly wageClaimsToPass?: number;
   readonly maintainedAppliances?: number;
   /** Absent in an answer from before BC88. */
   readonly pumpingReturns?: number;
@@ -167,6 +171,9 @@ export class OfficeReminder implements OnInit {
     const [declaration] = (found.undeclaredHolds ?? [])
       .flatMap((receivedOn) => declareBy({ kind: 'hold', receivedOn }) ?? [])
       .sort();
+    const [wage] = (found.undeclaredWageClaims ?? [])
+      .map((receivedOn) => claimDeclareBy({ receivedOn }))
+      .sort();
     const maintenance = this.maintenance();
     const [service] = maintenance;
     const starters = this.starters();
@@ -208,6 +215,22 @@ export class OfficeReminder implements OnInit {
               ),
             },
           ]),
+      ...(wage === undefined
+        ? []
+        : [
+            {
+              link: '/payroll/wage-claims',
+              text: this.i18n.t(
+                wage < today ? 'officeReminder.wageClaimPassed' : 'officeReminder.wageClaim',
+                { day: this.i18n.formatLocalDate(wage) },
+              ),
+            },
+          ]),
+      ...counted(
+        'officeReminder.wageClaimPass',
+        found.wageClaimsToPass ?? 0,
+        '/payroll/wage-claims',
+      ),
       ...(service === undefined
         ? []
         : [

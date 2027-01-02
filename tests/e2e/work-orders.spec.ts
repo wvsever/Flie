@@ -377,6 +377,8 @@ test('the worker’s button stays under the finger when the server confirms the 
     .filter({ hasText: title });
   await mine.getByRole('button', { name: 'Start' }).click();
   await expect(mine).toContainText('Waiting to be sent');
+  // As on an iPhone: the browser does not scroll along when something above the button changes.
+  await worker.addStyleTag({ content: '* { overflow-anchor: none !important }' });
   // Pressed before the answer, released after it.
   await mine.getByRole('button', { name: 'Mark complete' }).hover();
   await worker.mouse.down();

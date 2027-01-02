@@ -21342,6 +21342,8 @@ paths:
                     receiptsToRepay,
                     starters,
                     undeclaredHolds,
+                    undeclaredWageClaims,
+                    wageClaimsToPass,
                     maintainedAppliances,
                     inspectionDay,
                     pumpingReturns,
@@ -21410,6 +21412,14 @@ paths:
                     type: array
                     items: { type: string, format: date }
                     description: The days that letters came by which a creditor claims what the company owes, while the declaration is open (ADR 0158).
+                  undeclaredWageClaims:
+                    type: array
+                    items: { type: string, format: date }
+                    description: The days that letters came that claim a worker's wage, while the declaration is open (ADR 0250). Never whose wage.
+                  wageClaimsToPass:
+                    type: integer
+                    minimum: 0
+                    description: Claims on a wage that run and that nobody passed to the payroll office (ADR 0250).
                   maintainedAppliances:
                     type: integer
                     minimum: 0

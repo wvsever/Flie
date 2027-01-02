@@ -30,10 +30,12 @@ import {
   contractKindStore,
   type D1SealedRecordStore,
   driverCardStore,
+  wageClaimStore,
   workerRequestStore,
   type SealedRow,
 } from './d1-sealed-record-store';
 import { tachographsStatement, toTachograph, type TachographRow } from './d1-tachograph-store';
+import type { WageClaim } from '../../domain/wage-claims';
 import type { DriverCard } from '../../domain/tachographs';
 import { tachographDue } from '../../domain/tachograph-dates';
 import { powerDatesDue, type DatedPower } from '../../domain/site-power-dates';
@@ -196,6 +198,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
     return driverCardStore(this.db, () => Promise.resolve(this.sealer));
   }
 
+  private get wages(): D1SealedRecordStore<WageClaim> {
+    return wageClaimStore(this.db, () => Promise.resolve(this.sealer));
+  }
+
   /** Each contract with its engagement's first day; the store keeps the order of the rows. */
   private async contracts(rows: readonly SealedRow[]): Promise<RunningContract[]> {
     const kinds = await contractKindStore(this.db, () => Promise.resolve(this.sealer)).opened(rows);
@@ -268,6 +274,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       waiting,
       tachographs,
       cards,
+      wages,
       power,
       ...dated
     ] = await this.db.batch([
@@ -292,6 +299,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       ...publicTermStatements(this.db),
       tachographsStatement(this.db),
       this.cards.listStatement(),
+      this.wages.listStatement(),
       openPowerStatement(this.db, today),
       ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
@@ -351,6 +359,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       requests: () => this.requests.opened((requests?.results ?? []) as SealedRow[]),
       contracts: () => this.contracts((contracts?.results ?? []) as SealedRow[]),
       driverCards: () => this.cards.opened((cards?.results ?? []) as SealedRow[]),
+      wageClaims: () => this.wages.opened((wages?.results ?? []) as SealedRow[]),
       service: async () => ({
         own: (engagements?.results ?? []) as ServiceFacts['own'],
         records: await this.seniority.opened((seniority?.results ?? []) as SealedRow[]),
