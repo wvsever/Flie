@@ -203,8 +203,31 @@ const service = (over: Fields = {}): Fields => ({
   ...over,
 });
 /** Read lists that leave an event, because of what they say about somebody. */
-const AUDITED: readonly string[] = ['worker-request', 'nine-points', 'fitness-decision'];
+const AUDITED: readonly string[] = [
+  'wage-claim',
+  'worker-request',
+  'nine-points',
+  'fitness-decision',
+];
+const claim = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  receivedOn: '2026-11-02',
+  declaredOn: '2026-11-10',
+  payrollOn: null,
+  closedOn: '2026-12-01',
+  ...over,
+});
 const REGISTERS = [
+  {
+    path: 'wage-claims',
+    choice: 'wageClaims',
+    type: 'wage-claim',
+    section: 'wageClaims',
+    make: claim,
+    change: { payrollOn: '2026-11-03' },
+    secret: '2026-11-',
+  },
   {
     path: 'contract-kinds',
     choice: 'temporaryContracts',
@@ -361,7 +384,9 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
     expect(row?.['sealed']).toMatch(/^v1\.[\w-]{16}\.[\w-]+$/);
     expect(JSON.stringify({ ...row, created_at: '', updated_at: '' })).not.toContain(secret);
     expect(row?.['kept_from']).toBe(
-      ['worker-request', 'weather-notice-number', 'away-stay'].includes(type) ? '2026-12-31' : null,
+      ['worker-request', 'weather-notice-number', 'away-stay', 'wage-claim'].includes(type)
+        ? '2026-12-31'
+        : null,
     );
     expect(await events(type)).toEqual([`${type}.add{}`]);
     await send('GET', path);
@@ -498,6 +523,38 @@ describe('what a record may be about', () => {
     expect(await refused({ from: tomorrow, to: tomorrow, days: 1 })).toEqual([
       422,
       'to',
+      'not-after-today',
+    ]);
+  });
+
+  it('keeps a claim on a wage while it runs, and takes no day before the letter (BC82)', async () => {
+    await choose({ wageClaims: true });
+    const refused = async (over: Fields) =>
+      reasonOf(await send('POST', 'wage-claims', claim(over)));
+    const running = claim({ receivedOn: '2015-03-02', declaredOn: null, closedOn: null });
+    expect((await send('POST', 'wage-claims', running)).status).toBe(201);
+    // Another creditor can claim the same wage on the same day.
+    expect(
+      (await send('POST', 'wage-claims', { ...running, id: crypto.randomUUID() })).status,
+    ).toBe(201);
+    const kept = await env.DB.prepare(
+      "SELECT DISTINCT kept_from FROM sealed_worker_records WHERE register = 'wage-claim'",
+    ).all<{ kept_from: string }>();
+    expect(kept.results).toEqual([{ kept_from: '9999-12-31' }]);
+    expect(await refused({ receivedOn: null })).toEqual([422, 'receivedOn', 'required']);
+    expect(await refused({ receivedOn: addDays(today, 1) })).toEqual([
+      422,
+      'receivedOn',
+      'not-after-today',
+    ]);
+    expect(await refused({ payrollOn: '2026-11-01' })).toEqual([
+      422,
+      'payrollOn',
+      'before-received',
+    ]);
+    expect(await refused({ closedOn: addDays(today, 1) })).toEqual([
+      422,
+      'closedOn',
       'not-after-today',
     ]);
   });

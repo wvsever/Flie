@@ -29,6 +29,7 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
     'supplement_hours',
     'own_tools',
     "sealed_worker_records WHERE register = 'away-stay'",
+    "sealed_worker_records WHERE register = 'wage-claim'",
   ],
   safety: ['safety_qualifications', 'welcome_records', 'workstation_sheets'],
   accidents: ['accident_records', 'accident_log'],

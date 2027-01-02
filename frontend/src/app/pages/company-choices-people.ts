@@ -46,6 +46,7 @@ export interface PeopleChoices {
   readonly fitnessDecisions: boolean;
   /** Days on which a worker could not go home, encrypted (ADR 0214). */
   readonly awayStays: boolean;
+  readonly wageClaims: boolean;
   /** Risky work on orders, competent people and scaffold inspections (ADR 0237). */
   readonly competentPersons: boolean;
   /** Names and contact details of the prevention advisers, encrypted (ADR 0235). */
@@ -86,6 +87,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'ninePointsAnswers', link: '/workers' },
   { card: 'fitnessDecisions', link: '/dossier' },
   { card: 'awayStays', link: '/payroll/away-from-home' },
+  { card: 'wageClaims', link: '/payroll/wage-claims' },
   { card: 'competentPersons', link: '/settings/competent-persons' },
   { card: 'preventionContacts', link: '/settings/prevention-notice' },
   { card: 'temporaryContracts', link: '/plan/temporary-contracts' },
@@ -228,6 +230,7 @@ export class CompanyChoicesPeople {
       ninePointsAnswers: stored.ninePointsAnswers ?? false,
       fitnessDecisions: stored.fitnessDecisions ?? false,
       awayStays: stored.awayStays ?? false,
+      wageClaims: stored.wageClaims ?? false,
       competentPersons: stored.competentPersons ?? false,
       preventionContacts: stored.preventionContacts ?? false,
       temporaryContracts: stored.temporaryContracts ?? false,

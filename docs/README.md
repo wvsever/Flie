@@ -200,6 +200,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Building holiday, days not covered decision | [docs/adr/0239-closure-days-not-covered.md](adr/0239-closure-days-not-covered.md) |
 | Temporary contracts decision | [docs/adr/0240-temporary-contracts.md](adr/0240-temporary-contracts.md) |
 | Long service decision | [docs/adr/0241-long-service.md](adr/0241-long-service.md) |
+| Claims on a worker's wage decision | [docs/adr/0250-claims-on-a-wage.md](adr/0250-claims-on-a-wage.md) |
 | Work away from home decision | [docs/adr/0214-work-away-from-home.md](adr/0214-work-away-from-home.md) |
 | When the authority is late on public works decision | [docs/adr/0221-authority-late-on-public-works.md](adr/0221-authority-late-on-public-works.md) |
 | Days of the contract term used decision | [docs/adr/0222-days-of-the-contract-term.md](adr/0222-days-of-the-contract-term.md) |

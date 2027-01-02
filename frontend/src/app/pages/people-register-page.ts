@@ -27,6 +27,7 @@ const REASONS = [
   'before-sent',
   'before-asked',
   'before-start',
+  'before-received',
   'outside-training',
   'required',
   'past-period',

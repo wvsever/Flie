@@ -20,6 +20,7 @@ import {
 } from '../../domain/weather-notice-numbers';
 import type { CompetentPerson } from '../../domain/risky-work';
 import type { PreventionContact } from '../../domain/prevention-contacts';
+import { claimKeptFrom, type WageClaim } from '../../domain/wage-claims';
 import { requestKeptFrom, type WorkerRequest } from '../../domain/worker-requests';
 
 export const SEALED_REGISTERS = [
@@ -32,6 +33,7 @@ export const SEALED_REGISTERS = [
   'nine-points',
   'fitness-decision',
   'away-stay',
+  'wage-claim',
   'competent-person',
   'contract-kind',
   'long-service',
@@ -277,6 +279,8 @@ export const fitnessStore = (db: D1Database, key: Key): OfficeRecordStore<Fitnes
   new D1SealedRecordStore<FitnessDecision>(db, key, 'fitness-decision');
 export const awayStayStore = (db: D1Database, key: Key): OfficeRecordStore<AwayStay> =>
   new D1SealedRecordStore<AwayStay>(db, key, 'away-stay', stayKeptFrom);
+export const wageClaimStore = (db: D1Database, key: Key): OfficeRecordStore<WageClaim> =>
+  new D1SealedRecordStore<WageClaim>(db, key, 'wage-claim', claimKeptFrom);
 export const competentPersonStore = (
   db: D1Database,
   key: Key,
@@ -376,6 +380,7 @@ export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'nine-points': 'ninePointsAnswers',
   'fitness-decision': 'fitnessDecisions',
   'away-stay': 'awayStays',
+  'wage-claim': 'wageClaims',
   'competent-person': 'competentPersons',
   'contract-kind': 'contractKinds',
   'long-service': 'longService',

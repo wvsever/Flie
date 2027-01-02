@@ -345,6 +345,7 @@ export interface CompanyChoiceValues {
   /** Whether the outcome of a worker's health assessment is recorded, encrypted (BC8, BC37, ADR 0210). */
   readonly fitnessDecisions: boolean;
   readonly awayStays: boolean;
+  readonly wageClaims: boolean;
   /** Estimate the number of people and list what may change near 20 and 50 (BC115, ADR 0232). */
   readonly headcountNotice: boolean;
   readonly competentPersons: boolean;
@@ -579,6 +580,7 @@ export type ChoiceCard =
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
   | 'awayStays'
+  | 'wageClaims'
   | 'headcountNotice'
   | 'competentPersons'
   | 'preventionContacts'
@@ -667,6 +669,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'ninePointsAnswers',
   'fitnessDecisions',
   'awayStays',
+  'wageClaims',
   'headcountNotice',
   'competentPersons',
   'preventionContacts',
@@ -824,6 +827,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   ninePointsAnswers: false,
   fitnessDecisions: false,
   awayStays: false,
+  wageClaims: false,
   headcountNotice: false,
   competentPersons: false,
   preventionContacts: false,
@@ -921,6 +925,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     ninePointsAnswers: null,
     fitnessDecisions: null,
     awayStays: null,
+    wageClaims: null,
     headcountNotice: null,
     competentPersons: null,
     preventionContacts: null,
@@ -1024,6 +1029,7 @@ type Added = Pick<
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
   | 'awayStays'
+  | 'wageClaims'
   | 'headcountNotice'
   | 'competentPersons'
   | 'preventionContacts'
@@ -1126,6 +1132,7 @@ function readAddedChoices(
   if (typeof ninePointsAnswers !== 'boolean') return { field: 'ninePointsAnswers' };
   const fitnessDecisions = sent('fitnessDecisions');
   const awayStays = sent('awayStays');
+  const wageClaims = sent('wageClaims');
   const headcountNotice = sent('headcountNotice');
   const competentPersons = sent('competentPersons');
   const preventionContacts = sent('preventionContacts');
@@ -1133,6 +1140,7 @@ function readAddedChoices(
   const longService = sent('longService');
   if (typeof fitnessDecisions !== 'boolean') return { field: 'fitnessDecisions' };
   if (typeof awayStays !== 'boolean') return { field: 'awayStays' };
+  if (typeof wageClaims !== 'boolean') return { field: 'wageClaims' };
   if (typeof headcountNotice !== 'boolean') return { field: 'headcountNotice' };
   if (typeof competentPersons !== 'boolean') return { field: 'competentPersons' };
   if (typeof preventionContacts !== 'boolean') return { field: 'preventionContacts' };
@@ -1263,6 +1271,7 @@ function readAddedChoices(
       ninePointsAnswers,
       fitnessDecisions,
       awayStays,
+      wageClaims,
       headcountNotice,
       competentPersons,
       preventionContacts,
@@ -1698,6 +1707,7 @@ export function changedCards(
   if (differs('ninePointsAnswers')) changed.push('ninePointsAnswers');
   if (differs('fitnessDecisions')) changed.push('fitnessDecisions');
   if (differs('awayStays')) changed.push('awayStays');
+  if (differs('wageClaims')) changed.push('wageClaims');
   if (differs('headcountNotice')) changed.push('headcountNotice');
   if (differs('competentPersons')) changed.push('competentPersons');
   if (differs('preventionContacts')) changed.push('preventionContacts');

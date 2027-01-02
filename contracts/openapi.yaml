@@ -19779,6 +19779,97 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /wage-claims:
+    get:
+      operationId: listWageClaims
+      summary: The dates of letters by which a creditor claims a worker's wage (administrators, BC82, ADR 0250).
+      description: >-
+        While the company choice wageClaims is off, enabled is false and the list is
+        empty. Each reading of a list with records is audited. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WageClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWageClaim
+      summary: Record one (administrators).
+      description: >-
+        No creditor, debt, reference, kind or amount has a field. A worker can have several. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice wageClaims is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WageClaimFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WageClaim' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WageClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /wage-claims/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWageClaim
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WageClaimFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WageClaim' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWageClaim
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /competent-persons:
     get:
       operationId: listCompetentPersons
@@ -23176,6 +23267,7 @@ paths:
                 ninePointsAnswers: { type: boolean }
                 fitnessDecisions: { type: boolean }
                 awayStays: { type: boolean }
+                wageClaims: { type: boolean }
                 competentPersons: { type: boolean }
                 preventionContacts: { type: boolean }
                 temporaryContracts: { type: boolean }
@@ -29977,6 +30069,35 @@ components:
             recordedByName: { type: string }
             recordedAt: { type: string, format: date-time }
             version: { type: integer }
+    WageClaimFields:
+      type: object
+      required: [workerId, receivedOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        receivedOn:
+          type: string
+          format: date
+          description: The day the letter came; not after today.
+        declaredOn:
+          type: [string, 'null']
+          format: date
+          description: The day the declaration went out; from receivedOn to today, like the two below.
+        payrollOn:
+          type: [string, 'null']
+          format: date
+          description: The day the letter went to the payroll office.
+        closedOn:
+          type: [string, 'null']
+          format: date
+          description: The day the claim ended. The keeping period counts from the end of this year.
+    WageClaim:
+      allOf:
+        - $ref: '#/components/schemas/WageClaimFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     AwayStayFields:
       type: object
       required: [workerId, from, to, days, lodging, meals]
@@ -33286,6 +33407,7 @@ components:
           ninePointsAnswers,
           fitnessDecisions,
           awayStays,
+          wageClaims,
           competentPersons,
           preventionContacts,
           temporaryContracts,
@@ -33583,6 +33705,9 @@ components:
         awayStays:
           type: boolean
           description: Whether days on which a worker could not go home are recorded, encrypted (BC35, ADR 0214); off by default.
+        wageClaims:
+          type: boolean
+          description: Whether the dates of letters that claim a worker's wage are recorded, encrypted (BC82, ADR 0250); off by default.
         competentPersons:
           type: boolean
           description: >-
@@ -33981,6 +34106,7 @@ components:
               ninePointsAnswers,
               fitnessDecisions,
               awayStays,
+              wageClaims,
               competentPersons,
               preventionContacts,
               temporaryContracts,
@@ -34109,6 +34235,7 @@ components:
             ninePointsAnswers: { $ref: '#/components/schemas/CompanyChoiceChange' }
             fitnessDecisions: { $ref: '#/components/schemas/CompanyChoiceChange' }
             awayStays: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            wageClaims: { $ref: '#/components/schemas/CompanyChoiceChange' }
             competentPersons: { $ref: '#/components/schemas/CompanyChoiceChange' }
             preventionContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }
             temporaryContracts: { $ref: '#/components/schemas/CompanyChoiceChange' }
