@@ -23,7 +23,7 @@ A bailiff or the tax collector can claim part of a worker's wage. The company mu
 - A claim nobody closes stays until somebody removes it or the worker is erased.
 - A Worker rolled back to the previous version ignores these records and still deletes them.
 
-Not built: a sheet with facts for the declaration. The reminders came with the amendment below.
+The reminders and the sheet for the declaration came with the amendments below.
 
 ## Alternatives considered
 
@@ -41,3 +41,15 @@ Accepted by the agent, while `wageClaims` is on. No migration and no new persona
 - **Page for a worker who leaves:** a line when a claim on that worker's wage still runs ([ADR 0095](0095-worker-leaving.md)). It says to ask the payroll office what it means for the last pay and whom to tell; Flie states no rule. The page reads the audited list, so opening it for a worker who leaves adds an audit event.
 
 Evidence: [EV-f7f7b475-3b95-46b9-89a7-1e7fed32b193](../evidence/ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193.md).
+
+## Second amendment, 2 January 2027: facts for the declaration
+
+Accepted by the agent. Pages only: no migration, no new reading and no new personal data.
+
+- **Each claim that runs has a sheet** to print or copy, as a claim on a payment has ([ADR 0158](0158-claims-on-a-payment.md)). It is put together in the browser and not stored.
+- **What Flie knows is filled in:** the company, the worker, the day of the letter, the estimated last day, the worker's contracts, and the days of earlier claims that still run, because the declaration must name them (Judicial Code, art. 1452, 3°).
+- **What Flie does not hold stays a dotted line:** who claims and the reference, what was owed on the day of the letter and for what, when it is paid, the part that may be held back, and who sent the earlier claims. The sheet says that Flie keeps nothing of it.
+- It says that the declaration is due also when nothing is owed, to whom it goes and how (art. 1453), and that its cost is for the sender (art. 1454).
+- Not built: typing these facts in Flie, or sending the declaration. An AI reading of the saved copy; no lawyer checked it.
+
+Evidence: [EV-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12](../evidence/ev-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12.md).

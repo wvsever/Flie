@@ -13708,6 +13708,21 @@ export const pagesFr: PageMessages = {
     'Une partie du salaire est protégée, et davantage si l’ouvrier a des enfants à charge. Le secrétariat social calcule combien vous pouvez retenir et à qui payer. Demandez-le avant de payer le prochain salaire.',
   'wageClaims.other':
     'Flie affiche toujours quinze jours. Une pension alimentaire, une cession de salaire signée pour un prêt et un règlement collectif de dettes suivent leurs propres règles. Suivez la lettre et demandez conseil au secrétariat social ou à un avocat.',
+  'wageClaims.doc.contracts': 'Contrats dans Flie',
+  'wageClaims.doc.since': 'Depuis le {from}, en cours',
+  'wageClaims.doc.between': 'Du {from} au {to}',
+  'wageClaims.doc.payroll': 'À compléter avec le secrétariat social',
+  'wageClaims.doc.owed': 'Salaire et autres montants dus le jour de la lettre, et pourquoi',
+  'wageClaims.doc.payDay': 'Jour où ils sont payés',
+  'wageClaims.doc.held': 'Partie que nous pouvons retenir sur chaque salaire',
+  'wageClaims.doc.other': 'Avances, conditions ou contestations',
+  'wageClaims.doc.nothing':
+    'Si nous ne devons rien ou plus rien à cette personne, la déclaration doit le dire. Elle reste obligatoire.',
+  'wageClaims.doc.earlier': 'Saisies antérieures sur ce salaire encore en cours',
+  'wageClaims.doc.earlierNone': 'Aucune notée dans Flie.',
+  'wageClaims.doc.earlierLine': 'Reçue le {day}, de : {blank}',
+  'wageClaims.doc.copies':
+    'Joignez des copies des pièces justificatives pour l’expéditeur, ou pour l’huissier qui a agi pour lui. Les frais de la déclaration sont à charge de l’expéditeur, et vous pouvez les déduire de ce que vous devez (Code judiciaire, art. 1453 et 1454). Flie ne garde rien de ce que vous complétez ici.',
   'wageClaims.source':
     'Code judiciaire, art. 1409 et 1451 à 1456. Une IA a lu ces textes ; aucun juriste ne les a vérifiés.',
   'officeRecords.error.before-received': 'Un jour précède celui où la lettre est arrivée.',

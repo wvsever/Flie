@@ -13341,6 +13341,21 @@ export const pagesEn = {
     'Part of a wage is protected, and more of it when the worker has dependent children. The payroll office works out how much you may hold back and whom to pay. Ask before you pay the next wage.',
   'wageClaims.other':
     'Flie always shows fifteen days. A maintenance claim, a transfer of wage the worker signed for a loan, and collective debt settlement have rules of their own. Follow the letter and ask the payroll office or a lawyer.',
+  'wageClaims.doc.contracts': 'Contracts in Flie',
+  'wageClaims.doc.since': 'Since {from}, still running',
+  'wageClaims.doc.between': 'From {from} to {to}',
+  'wageClaims.doc.payroll': 'To fill in with the payroll office',
+  'wageClaims.doc.owed': 'Wage and other amounts we owed on the day of the letter, and what for',
+  'wageClaims.doc.payDay': 'Day they are paid',
+  'wageClaims.doc.held': 'Part we may hold back of each pay',
+  'wageClaims.doc.other': 'Advances, conditions or anything in dispute',
+  'wageClaims.doc.nothing':
+    'If we owe this person nothing, or nothing any more, the declaration must say so. It is still due.',
+  'wageClaims.doc.earlier': 'Earlier claims on this wage that still run',
+  'wageClaims.doc.earlierNone': 'None recorded in Flie.',
+  'wageClaims.doc.earlierLine': 'Received {day}, from: {blank}',
+  'wageClaims.doc.copies':
+    'Add copies of the supporting documents for the sender, or for the bailiff who acted for them. The cost of the declaration is for the sender, and you may take it off what you owe (Judicial Code, arts. 1453 and 1454). Flie keeps nothing of what you fill in here.',
   'wageClaims.source':
     'Judicial Code, arts. 1409 and 1451 to 1456. An AI read these texts; no lawyer checked it.',
   'officeRecords.error.before-received': 'A day is before the day the letter came.',

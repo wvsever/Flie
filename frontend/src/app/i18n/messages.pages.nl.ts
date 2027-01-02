@@ -13567,6 +13567,22 @@ export const pagesNl: PageMessages = {
     'Een deel van het loon is beschermd, en meer als de arbeider kinderen ten laste heeft. Het loonkantoor berekent hoeveel je mag inhouden en aan wie je betaalt. Vraag het voor je het volgende loon betaalt.',
   'wageClaims.other':
     'Flie toont altijd vijftien dagen. Voor onderhoudsgeld, een loonoverdracht die de arbeider voor een lening tekende en een collectieve schuldenregeling gelden eigen regels. Volg de brief en vraag raad aan het loonkantoor of een advocaat.',
+  'wageClaims.doc.contracts': 'Contracten in Flie',
+  'wageClaims.doc.since': 'Sinds {from}, loopt nog',
+  'wageClaims.doc.between': 'Van {from} tot {to}',
+  'wageClaims.doc.payroll': 'In te vullen met het loonkantoor',
+  'wageClaims.doc.owed':
+    'Loon en andere bedragen die we schuldig waren op de dag van de brief, en waarvoor',
+  'wageClaims.doc.payDay': 'Dag waarop ze betaald worden',
+  'wageClaims.doc.held': 'Deel dat we van elk loon mogen inhouden',
+  'wageClaims.doc.other': 'Voorschotten, voorwaarden of wat betwist wordt',
+  'wageClaims.doc.nothing':
+    'Als we deze persoon niets of niets meer schuldig zijn, moet de verklaring dat zeggen. Ze blijft verplicht.',
+  'wageClaims.doc.earlier': 'Eerdere beslagen op dit loon die nog lopen',
+  'wageClaims.doc.earlierNone': 'Geen genoteerd in Flie.',
+  'wageClaims.doc.earlierLine': 'Ontvangen op {day}, van: {blank}',
+  'wageClaims.doc.copies':
+    'Voeg kopieën van de bewijsstukken toe voor de afzender, of voor de gerechtsdeurwaarder die voor hen optrad. De kosten van de verklaring zijn voor de afzender, en je mag ze aftrekken van wat je schuldig bent (Gerechtelijk Wetboek, art. 1453 en 1454). Flie bewaart niets van wat je hier invult.',
   'wageClaims.source':
     'Gerechtelijk Wetboek, art. 1409 en 1451 tot 1456. Een AI las deze teksten; geen jurist keek het na.',
   'officeRecords.error.before-received': 'Een dag ligt voor de dag waarop de brief kwam.',
