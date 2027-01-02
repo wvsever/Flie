@@ -11355,6 +11355,25 @@ export const pagesNl: PageMessages = {
   'customerPayments.doc.crossed':
     'Betaalde je intussen al, of ben je het niet eens met de factuur? Laat het ons weten.',
   'customerPayments.doc.sign': 'Met vriendelijke groeten,\n{company}',
+  'customerOverview.title': 'Eén brief voor meerdere late facturen',
+  'customerOverview.hint':
+    'Voor een klant met twee of meer facturen waarvan de vervaldag voorbij is. Betwiste facturen, ingehouden geld en facturen zonder vervaldag blijven erbuiten.',
+  'customerOverview.count': '{count} late facturen, nog {amount} te betalen',
+  'customerOverview.open': 'Eén brief opstellen',
+  'customerOverview.openNamed': 'Eén brief opstellen voor {name}',
+  'customerOverview.unknown':
+    'Niet op elke factuur is het soort klant gekozen. De tekst volgt dan de regels voor een particulier. Je kiest het hieronder, bij elke factuur.',
+  'customerOverview.clauseHint':
+    'Staat er een schadebeding in je voorwaarden, dan is de eerste herinnering aan een particulier pas volledig met het bedrag dat je zult vragen. Vermeld het bedrag per factuur. Art. XIX.4 beperkt het; vraag bij twijfel je adviseur. Flie bewaart niet wat je hier typt.',
+  'customerOverview.record': 'Ik heb hem vandaag verstuurd: noteer de herinnering op elke factuur',
+  'customerOverview.recorded': 'De herinnering van vandaag staat op elke factuur in deze brief.',
+  'customerOverview.doc.subject': 'Herinnering voor {count} facturen',
+  'customerOverview.doc.open':
+    'Op {count} van onze facturen staat samen nog {amount} open. Misschien zijn ze aan je aandacht ontsnapt.',
+  'customerOverview.doc.invoice': 'Factuur {number}',
+  'customerOverview.doc.total': 'Totaal nog te betalen: {amount}',
+  'customerOverview.doc.crossed':
+    'Betaalde je intussen al, of ben je het niet eens met een van de facturen? Laat het ons weten.',
   'followUps.title': 'Offertes zonder antwoord',
   'followUps.hint':
     'Naar welke offertes je vandaag kunt vragen, tot wanneer een prijs geldt en waarom een offerte verloren ging.',

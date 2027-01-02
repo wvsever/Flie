@@ -11154,6 +11154,25 @@ export const pagesEn = {
   'customerPayments.doc.crossed':
     'Did you pay meanwhile, or do you disagree with the invoice? Let us know.',
   'customerPayments.doc.sign': 'Kind regards,\n{company}',
+  'customerOverview.title': 'One letter for several late invoices',
+  'customerOverview.hint':
+    'For a customer with two or more invoices past their due day. Disputed invoices, held money and invoices without a due day stay out.',
+  'customerOverview.count': '{count} late invoices, {amount} still to pay',
+  'customerOverview.open': 'Write one letter',
+  'customerOverview.openNamed': 'Write one letter to {name}',
+  'customerOverview.unknown':
+    'The kind of customer is not chosen on every invoice. The text then follows the rules for a private person. You choose it below, at each invoice.',
+  'customerOverview.clauseHint':
+    'If your terms have a penalty clause, the first reminder to a private person is complete only with the amount you will claim. Name the amount for each invoice. Art. XIX.4 limits it; when in doubt, ask your adviser. Flie does not keep what you type here.',
+  'customerOverview.record': 'I sent it today: record the reminder on every invoice',
+  'customerOverview.recorded': 'Today’s reminder is recorded on every invoice in this letter.',
+  'customerOverview.doc.subject': 'Reminder of {count} invoices',
+  'customerOverview.doc.open':
+    '{amount} is still open on {count} of our invoices. They may have escaped your attention.',
+  'customerOverview.doc.invoice': 'Invoice {number}',
+  'customerOverview.doc.total': 'Total still to pay: {amount}',
+  'customerOverview.doc.crossed':
+    'Did you pay meanwhile, or do you disagree with one of the invoices? Let us know.',
   'followUps.title': 'Quotations without an answer',
   'followUps.hint':
     'Which quotations to ask about today, until when a price holds and why one was lost.',

@@ -241,6 +241,74 @@ test.describe('a credit note', () => {
   });
 });
 
+test.describe('several late invoices of one customer', () => {
+  test.use({ freshDataPerTest: true });
+
+  // An invoice cannot be issued already late, so the browser gets a made-up list here.
+  test('go in one letter, and the reminder on each of them (BC66)', async ({ page }) => {
+    const problems = collectProblems(page);
+    await signInAs(page, /Alex Admin/);
+    const reminded: string[] = [];
+    const listed = (number: string): object => ({
+      id: number,
+      number,
+      projectLabel: 'House (synthetic)',
+      billToName: 'Customer Example',
+      billToAddress: 'Street 1, 0000 Example',
+      billToVatNumber: null,
+      customerReference: null,
+      issuedOn: day(-60),
+      dueOn: day(-30),
+      grossCents: 100_000,
+      creditedCents: 0,
+      heldCents: 0,
+      sellerName: 'Company Example',
+      sellerAddress: '',
+      sellerVatNumber: null,
+      sellerBankAccount: null,
+      customerKind: 'consumer',
+      disputedSince: null,
+      version: 0,
+      entries: reminded.includes(number)
+        ? [
+            {
+              id: `reminder-${number}`,
+              kind: 'reminder',
+              happenedOn: belgianDay(),
+              amountCents: null,
+              channel: 'post',
+            },
+          ]
+        : [],
+    });
+    await page.route('**/api/v1/customer-payments', (route) =>
+      route.fulfill({
+        json: {
+          enabled: true,
+          years: 7,
+          truncated: false,
+          invoices: ['SYNTH-1', 'SYNTH-2'].map(listed),
+        },
+      }),
+    );
+    await page.route('**/api/v1/invoices/*/payment-entries', async (route) => {
+      reminded.push(new URL(route.request().url()).pathname.split('/').at(-2) ?? '');
+      await route.fulfill({ status: 201, json: {} });
+    });
+    await page.goto('/invoices/payments');
+    const card = page.getByRole('region', { name: 'One letter for several late invoices' });
+    await expect(card).toContainText('2 late invoices, €2,000.00 still to pay');
+    await card.getByRole('button', { name: 'Write one letter to Customer Example' }).click();
+    await expect(card.getByRole('article')).toContainText('Total still to pay: €2,000.00');
+    await expectNoAxeViolations(page);
+    await card.getByRole('button', { name: /^I sent it today/ }).click();
+    await expect(card.locator('#overview-recorded')).toBeFocused();
+    expect(reminded).toEqual(['SYNTH-1', 'SYNTH-2']);
+    await expectNoAxeViolations(page);
+    expect(problems).toEqual([]);
+  });
+});
+
 test('an administrator keeps a file for a claim, as a company choice', async ({ page }) => {
   const problems = collectProblems(page);
   await signInAs(page, /Alex Admin/);

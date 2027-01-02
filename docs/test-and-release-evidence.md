@@ -383,3 +383,4 @@
 | [EV-01ed440a-083d-4c04-8748-b59995a15854](evidence/ev-01ed440a-083d-4c04-8748-b59995a15854.md#ev-01ed440a-083d-4c04-8748-b59995a15854) | Claims on a worker's wage (BC82) |
 | [EV-f7f7b475-3b95-46b9-89a7-1e7fed32b193](evidence/ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193.md#ev-f7f7b475-3b95-46b9-89a7-1e7fed32b193) | Reminders for claims on a wage (BC82) |
 | [EV-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12](evidence/ev-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12.md#ev-4a0b5edb-bb69-4a43-8a40-f1d2d2f7ea12) | Facts for the declaration about a wage (BC82) |
+| [EV-d71a6881-d372-4282-8676-d46dc77621bd](evidence/ev-d71a6881-d372-4282-8676-d46dc77621bd.md#ev-d71a6881-d372-4282-8676-d46dc77621bd) | One reminder for several late invoices (BC66) |

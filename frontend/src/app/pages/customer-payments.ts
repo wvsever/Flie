@@ -17,6 +17,7 @@ import { amountText, parseAmountCents } from '../shared/quotations';
 import { matchesSearch } from '../shared/site-search';
 import { localToday } from '../shared/today';
 import { BankruptcyWarning } from './bankruptcy-warning';
+import { CustomerOverview } from './customer-overview';
 import {
   askableCents,
   consumerTerm,
@@ -62,7 +63,15 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
  */
 @Component({
   selector: 'flie-customer-payments',
-  imports: [BankruptcyWarning, LateClaimPanel, LetterMail, ListSearch, RouterLink, OfficePaper],
+  imports: [
+    BankruptcyWarning,
+    CustomerOverview,
+    LateClaimPanel,
+    LetterMail,
+    ListSearch,
+    RouterLink,
+    OfficePaper,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -110,6 +119,11 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
           @if (listed.truncated) {
             <p class="notice small" role="note">{{ i18n.t('customerPayments.truncated') }}</p>
           }
+          <flie-customer-overview
+            [invoices]="listed.invoices"
+            [today]="today()"
+            [reread]="reread"
+          />
           <flie-list-search
             fieldId="customer-payments-search"
             [hint]="i18n.t('customerPayments.searchHint')"
@@ -706,6 +720,8 @@ export class CustomerPaymentsPage implements OnInit {
       this.busy.set(false);
     }
   }
+
+  protected readonly reread = (): Promise<void> => this.reload();
 
   /** A reminder that was e-mailed is recorded by the server. */
   protected refresh(): void {
