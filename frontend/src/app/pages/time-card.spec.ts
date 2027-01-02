@@ -4,6 +4,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import type { MyDay, MyTime } from '../api/models';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
+import { Outbox } from '../offline/outbox';
 import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { TimeCard, handInDue } from './time-card';
@@ -300,6 +301,22 @@ describe('TimeCard', () => {
     await answerRefresh(WORKING);
     expect(root.textContent).not.toContain('recorded on this device');
     expect(await device.keys('outbox:')).toEqual([]);
+  });
+
+  it('leaves a work-order action to its order, until sending it failed', async () => {
+    await render(day(HARBOUR));
+    const outbox = TestBed.inject(Outbox);
+    const path = '/work-orders/11111111-1111-4111-8111-111111111111/actions';
+    await outbox.add(path, { mutationId: crypto.randomUUID(), action: 'start', version: 1 });
+    await settle(fixture);
+    expect(root.textContent).not.toContain('recorded on this device');
+    const sent = outbox.sync();
+    await settle(fixture);
+    http.expectOne(`/api/v1${path}`).flush('', { status: 504, statusText: 'Gateway Timeout' });
+    await sent;
+    await settle(fixture);
+    expect(root.textContent).toContain('1 action(s) recorded on this device');
+    expect(button('Send now')).toBeTruthy();
   });
 
   it('shows a refused action with the reason and lets the worker discard it', async () => {
