@@ -16,6 +16,7 @@ import {
 } from './vehicle-cost-rules';
 import { VehicleCostSource } from './vehicle-cost-source';
 import type { CostSource } from './vehicle-cost-source-rules';
+import { VehicleHistory } from './vehicle-history';
 
 /**
  * What each vehicle costs per year (BC45, ADR 0215), for administrators: one line per invoice,
@@ -23,7 +24,7 @@ import type { CostSource } from './vehicle-cost-source-rules';
  */
 @Component({
   selector: 'flie-vehicle-costs',
-  imports: [RouterLink, RegisterForm, VehicleCostSource],
+  imports: [RouterLink, RegisterForm, VehicleCostSource, VehicleHistory],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -140,6 +141,7 @@ import type { CostSource } from './vehicle-cost-source-rules';
               </ul>
             </section>
           }
+          <flie-vehicle-history [vehicles]="vehicles()" [costs]="records()" [today]="today()" />
         }
       }
     </div>

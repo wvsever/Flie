@@ -40,6 +40,20 @@ test('vehicle costs: two invoices, the total, the file and a removal', async ({ 
   await expect(page.locator('[data-cost]').filter({ hasText: 'Money back' })).toContainText(
     '-€20.00',
   );
+  // ADR 0215 amendment of 2 January 2027: what was done to the van, on one paper.
+  await page.evaluate(() => {
+    window.print = () => undefined;
+  });
+  const history = page.getByRole('region', { name: 'Service history of a vehicle' });
+  await history.getByLabel('Vehicle', { exact: true }).selectOption({ label: van });
+  await expect(history.locator('[data-history]')).toHaveCount(1);
+  await expect(history.locator('[data-history]')).toContainText('42,500 km');
+  await history.getByRole('button', { name: 'Print this history' }).click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { name: `Service history of ${van}` })).toBeVisible();
+  await expect(page.locator('.print-area')).not.toContainText('€');
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(total).toContainText('384.50');
   await expect(form.getByLabel('Cost or money back')).toHaveValue('cost');
   await expectNoAxeViolations(page);

@@ -12557,6 +12557,19 @@ export const pagesEn = {
   'fuelFile.invoice.less':
     'The file is {difference} higher than the invoice: {file} against {invoice}. Check the period, the column with the amount, and whether a discount was given.',
   'fuelFile.saved': 'Lines saved.',
+  'vehicleHistory.title': 'Service history of a vehicle',
+  'vehicleHistory.hint':
+    'Servicing, repairs, tyres and inspections from the lines above, over all years.',
+  'vehicleHistory.choose': 'Choose a vehicle',
+  'vehicleHistory.amounts': 'Show the amounts on paper',
+  'vehicleHistory.print': 'Print this history',
+  'vehicleHistory.paper': 'Service history of {vehicle}',
+  'vehicleHistory.day': 'Day',
+  'vehicleHistory.reading': 'Odometer reading',
+  'vehicleHistory.note': 'Supplier or invoice number',
+  'vehicleHistory.amount': 'Amount without the VAT we get back',
+  'vehicleHistory.limit':
+    'From the costs this company recorded. Work without an invoice, or from a period it no longer keeps, is not on this list.',
   'vehicleCosts.title': 'What vehicles cost',
   'vehicleCosts.hint':
     'One line per invoice or receipt, with the total per vehicle and year. Do not note who drove.',

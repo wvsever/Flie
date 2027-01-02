@@ -12907,6 +12907,19 @@ export const pagesFr: PageMessages = {
   'fuelFile.invoice.less':
     'Le fichier dépasse la facture de {difference} : {file} contre {invoice}. Vérifiez la période, la colonne du montant et si une remise a été accordée.',
   'fuelFile.saved': 'Lignes enregistrées.',
+  'vehicleHistory.title': 'Historique d’entretien d’un véhicule',
+  'vehicleHistory.hint':
+    'Entretien, réparations, pneus et contrôles, d’après les lignes ci-dessus, sur toutes les années.',
+  'vehicleHistory.choose': 'Choisissez un véhicule',
+  'vehicleHistory.amounts': 'Afficher les montants sur papier',
+  'vehicleHistory.print': 'Imprimer cet historique',
+  'vehicleHistory.paper': 'Historique d’entretien de {vehicle}',
+  'vehicleHistory.day': 'Jour',
+  'vehicleHistory.reading': 'Relevé du compteur',
+  'vehicleHistory.note': 'Fournisseur ou numéro de facture',
+  'vehicleHistory.amount': 'Montant sans la TVA que nous récupérons',
+  'vehicleHistory.limit':
+    'D’après les coûts notés par cette entreprise. Un travail sans facture, ou d’une période qu’elle ne conserve plus, ne figure pas sur cette liste.',
   'vehicleCosts.title': 'Coût des véhicules',
   'vehicleCosts.hint':
     'Une ligne par facture ou ticket, avec le total par véhicule et par an. Ne notez pas qui conduisait.',

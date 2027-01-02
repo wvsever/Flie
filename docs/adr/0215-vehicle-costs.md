@@ -38,7 +38,7 @@ It is a reminder only: nothing blocks a trip or an assignment, workers and super
 
 The **weekly office e-mail** ([ADR 0137](0137-office-registers.md)), where the company switched it on, counts these vehicles by the same rules: a number only, no vehicle. The count joins the statement that reads the others, so the nightly run makes no extra call.
 
-Not built: a service history apart from the costs. Using the readings typed with costs: see the second amendment of 31 December 2026.
+The service history on paper: see the amendment of 2 January 2027. Using the readings typed with costs: see the second amendment of 31 December 2026.
 
 ## Amendment, 30 December 2026: a line taken over from an invoice or receipt
 
@@ -123,3 +123,14 @@ Nothing told the office whether a card company's file held everything it was bil
 - Accepted by the agent. Administrators only; no migration, no new route and no personal data.
 
 Evidence: [EV-8a787140-78c6-440d-83bd-913e30572e07](../evidence/ev-8a787140-78c6-440d-83bd-913e30572e07.md).
+
+## Amendment, 2 January 2027: a vehicle's service history
+
+A garage or a buyer asks what was done to a van. The office had to choose each year in turn and copy the lines.
+
+- **What vehicles cost** lists one vehicle's servicing and repairs, tyres and inspections over all years, oldest first, with the odometer reading and the supplier or invoice number. A vehicle no longer in use can be chosen too.
+- **One paper** with the same lines. The amounts are left off unless the office ticks them, because a buyer need not see them.
+- **From the cost lines only.** Money back is left out. The paper says that work without an invoice, or from a period the company no longer keeps, is missing. A separate register would ask for the same work twice.
+- Accepted by the agent. Administrators only; no migration, no new route, nothing stored and no personal data.
+
+Evidence: [EV-09817484-cd8d-4f08-bc33-8c55af51573d](../evidence/ev-09817484-cd8d-4f08-bc33-8c55af51573d.md).
